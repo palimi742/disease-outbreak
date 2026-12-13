@@ -1,0 +1,75 @@
+/* Color palette */
+:root {
+  color-scheme: dark;
+  --ice: #e8e6e3;
+  --pale-blue: #c4c1bd;
+  --blue-gray: #aaa7a3;
+  --slate: #454545;
+  --charcoal: #242424;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  background: var(--charcoal);
+  color: var(--ice);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Horizontal header */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.25rem 2rem;
+  background: var(--charcoal);
+  color: var(--ice);
+  border-bottom: 1px solid var(--slate);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+}
+
+.brand p {
+  margin: 0.375rem 0 0;
+  color: var(--pale-blue);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Main content */
+main {
+  padding: 2rem;
+}
+
+main p {
+  line-height: 1.6;
+}
+
+/* Smaller screens */
+@media (max-width: 40rem) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+}

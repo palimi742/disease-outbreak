@@ -1,0 +1,84 @@
+/* Disease search */
+.disease-search {
+  position: relative;
+  flex: 0 1 28rem;
+  min-width: 0;
+}
+
+.disease-search label {
+  display: block;
+  margin-bottom: 0.625rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.disease-search input {
+  display: block;
+  width: 100%;
+  padding: 1em 1.125em;
+  border: 1px solid var(--blue-gray);
+  border-radius: 0.75rem;
+  background: var(--charcoal);
+  color: var(--ice);
+}
+
+.disease-search input::placeholder {
+  color: var(--blue-gray);
+}
+
+.disease-search input:focus-visible {
+  outline: 2px solid var(--pale-blue);
+  outline-offset: 3px;
+}
+
+/* Search dropdown */
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 20rem;
+  overflow-y: auto;
+  margin: 0.5rem 0 0;
+  padding: 0.375rem;
+  list-style: none;
+  border: 1px solid var(--slate);
+  border-radius: 0.75rem;
+  background: var(--charcoal);
+  color: var(--ice);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 30%);
+}
+
+.search-results button {
+  display: block;
+  width: 100%;
+  padding: 0.75em;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ice);
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-results button:hover {
+  background: var(--slate);
+}
+
+.search-results button:focus-visible {
+  outline: 2px solid var(--pale-blue);
+  outline-offset: -2px;
+}
+
+.search-results li:not(:has(button)) {
+  padding: 0.75em;
+  color: var(--blue-gray);
+}
+
+/* Smaller screens */
+@media (max-width: 40rem) {
+  .disease-search {
+    flex: auto;
+  }
+}
