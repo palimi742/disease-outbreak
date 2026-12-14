@@ -17,7 +17,7 @@ function DiseaseSearch({ diseases, onSelect }) {
       <input
         id="disease-search"
         type="search"
-        placeholder="Try covid or influenza"
+        placeholder="influenza"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />

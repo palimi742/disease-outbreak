@@ -6,6 +6,7 @@ const diseases = ["Dengue", "Influenza", "Measles", "Cholera", "COVID-19"];
 
 function App() {
   const [selectedDisease, setSelectedDisease] = useState("");
+  const [selectedRegion, setSelectedRegion] = useState(null);
   return (
     <div className="app">
       <header className="top-bar">
@@ -23,7 +24,10 @@ function App() {
             ? `Selected disease: ${selectedDisease}`
             : "Choose a disease to begin."}
         </p>
-        <Globe />
+        <Globe
+          selectedRegion={selectedRegion}
+          onRegionSelect={setSelectedRegion}
+        />
       </main>
     </div>
   );

@@ -4,32 +4,50 @@ import { useEffect, useRef, useState } from "react";
 import world from "../data/countries-110m.json";
 import regionalWorld from "../data/north-america-regions.json";
 
-const countries = feature(world, world.objects.countries).features.filter(
-  (country) => !["840", "124", "484"].includes(String(country.id)),
-); // Remove USA, Canada, and Mexico to not redraw.
+const countries = feature(world, world.objects.countries)
+  .features.filter(
+    (country) => !["840", "124", "484"].includes(String(country.id)),
+  )
+  // Some boundary features have no country ID; use their name as a fallback.
+  .map((country) => ({
+    ...country,
+    id: country.id ?? `country:${country.properties.name}`,
+  })); // Remove USA, Canada, and Mexico to not redraw.
 
 const regions = feature(regionalWorld, regionalWorld.objects.regions).features;
+
+const selectableAreas = [...countries, ...regions];
 
 const MIN_SCALE = 200;
 const MAX_SCALE = 5000;
 
-function Globe() {
+function Globe({ selectedRegion, onRegionSelect }) {
   const width = 850;
   const height = 850;
 
   const [rotation, setRotation] = useState([100, -25, 0]);
   const zoomAnimation = useRef(null);
+  const selectionTimer = useRef(null);
+
   // Remembers the starting position of a drag without triggering a render.
   const dragStart = useRef(null);
   const [scale, setScale] = useState(390);
 
   useEffect(() => {
-    return () => cancelAnimationFrame(zoomAnimation.current);
+    return () => {
+      cancelAnimationFrame(zoomAnimation.current);
+      clearTimeout(selectionTimer.current);
+    };
   }, []);
 
   function stopZoomAnimation() {
     cancelAnimationFrame(zoomAnimation.current);
     zoomAnimation.current = null;
+  }
+
+  function cancelPendingSelection() {
+    clearTimeout(selectionTimer.current);
+    selectionTimer.current = null;
   }
 
   const projection = geoOrthographic()
@@ -43,7 +61,8 @@ function Globe() {
   function handleWheel(event) {
     stopZoomAnimation();
     // Wheel events can report pixels, lines, or pages. Normalize before zooming.
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
+    const unit =
+      event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
     const delta = Math.max(-100, Math.min(100, event.deltaY * unit));
     setScale((currentScale) => {
       // Proportional zoom stays responsive even when viewing a single region.
@@ -56,12 +75,17 @@ function Globe() {
     //Only begin to drag with the primary pointer and left mouse button.
     if (!event.isPrimary || event.button !== 0) return;
     stopZoomAnimation();
+    cancelPendingSelection();
+    const regionElement = event.target.closest("[data-region-id]");
+    const regionId = regionElement?.getAttribute("data-region-id");
 
     dragStart.current = {
       pointerId: event.pointerId,
+      regionId,
       x: event.clientX,
       y: event.clientY,
       rotation: [...rotation],
+      moved: false,
     };
 
     // Continue receiving movement even if the pointer leaves the SVG.
@@ -74,6 +98,10 @@ function Globe() {
 
     const distanceX = event.clientX - start.x;
     const distanceY = event.clientY - start.y;
+
+    if (Math.hypot(distanceX, distanceY) > 5) {
+      start.moved = true;
+    }
 
     // Convert movement in screen pixels into rotation in degrees.
     const matrix = event.currentTarget.getScreenCTM();
@@ -90,15 +118,39 @@ function Globe() {
   }
 
   function handlePointerUp(event) {
-    if (dragStart.current?.pointerId !== event.pointerId) return;
+    const start = dragStart.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+
     dragStart.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+
+    if (
+      event.type !== "pointerup" ||
+      start.moved ||
+      Math.hypot(event.clientX - start.x, event.clientY - start.y) > 5 ||
+      start.regionId === undefined
+    ) {
+      return;
+    }
+
+    const region = selectableAreas.find(
+      (candidate) => String(candidate.id) === start.regionId,
+    );
+    if (!region) return;
+
+    selectionTimer.current = setTimeout(() => {
+      selectionTimer.current = null;
+      onRegionSelect((currentRegion) =>
+        currentRegion?.id === region.id ? null : region,
+      );
+    }, 300);
   }
 
   function handleDoubleClick(event) {
     event.preventDefault();
+    cancelPendingSelection();
     // D3 pointer converts browser coordinates into the SVG's viewBox units.
     const [x, y] = pointer(event.nativeEvent, event.currentTarget);
     const [centerX, centerY] = projection.translate();
@@ -119,7 +171,11 @@ function Globe() {
       ((((-longitude - startRotation[0]) % 360) + 540) % 360) - 180;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setRotation([startRotation[0] + longitudeChange, targetLatitudeRotation, 0]);
+      setRotation([
+        startRotation[0] + longitudeChange,
+        targetLatitudeRotation,
+        0,
+      ]);
       setScale(targetScale);
       return;
     }
@@ -170,19 +226,23 @@ function Globe() {
       {countries.map((country) => (
         <path
           key={country.id}
+          data-region-id={country.id}
           d={path(country)}
           fill="#62615f"
-          stroke="#242424"
-          strokeWidth={0.5}
-        />
+          stroke={selectedRegion?.id === country.id ? "#f5b942" : "#242424"}
+          strokeWidth={selectedRegion?.id === country.id ? 2 : 0.5}
+        >
+          <title>{country.properties.name}</title>
+        </path>
       ))}
       {regions.map((region) => (
         <path
           key={region.id}
+          data-region-id={region.id}
           d={path(region)}
           fill="#62615f"
-          stroke="#242424"
-          strokeWidth={0.5}
+          stroke={selectedRegion?.id === region.id ? "#f5b942" : "#242424"}
+          strokeWidth={selectedRegion?.id === region.id ? 2 : 0.5}
         >
           <title>{region.properties.name}</title>
         </path>
