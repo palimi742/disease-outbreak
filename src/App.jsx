@@ -1,5 +1,6 @@
 import { useState } from "react";
 import DiseaseSearch from "./components/DiseaseSearch";
+import Globe from "./components/Globe";
 
 const diseases = ["Dengue", "Influenza", "Measles", "Cholera", "COVID-19"];
 
@@ -22,6 +23,7 @@ function App() {
             ? `Selected disease: ${selectedDisease}`
             : "Choose a disease to begin."}
         </p>
+        <Globe />
       </main>
     </>
   );
