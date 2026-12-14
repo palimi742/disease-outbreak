@@ -67,6 +67,7 @@ function Globe() {
 
   return (
     <svg
+      className="globe-canvas"
       onWheel={handleWheel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -76,11 +77,7 @@ function Globe() {
         dragStart.current = null;
       }}
       viewBox={`0 0 ${width} ${height}`}
-      width="100%"
       style={{
-        maxWidth: "1000px",
-        display: "block",
-        margin: "0 auto",
         touchAction: "none",
         cursor: "grab",
       }}

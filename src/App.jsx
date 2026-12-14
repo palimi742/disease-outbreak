@@ -7,7 +7,7 @@ const diseases = ["Dengue", "Influenza", "Measles", "Cholera", "COVID-19"];
 function App() {
   const [selectedDisease, setSelectedDisease] = useState("");
   return (
-    <>
+    <div className="app">
       <header className="top-bar">
         <div className="brand">
           <h1>Outbreak Tracker</h1>
@@ -18,14 +18,14 @@ function App() {
       </header>
 
       <main>
-        <p aria-live="polite">
+        <p className="disease-status" aria-live="polite">
           {selectedDisease
             ? `Selected disease: ${selectedDisease}`
             : "Choose a disease to begin."}
         </p>
         <Globe />
       </main>
-    </>
+    </div>
   );
 }
 export default App;
