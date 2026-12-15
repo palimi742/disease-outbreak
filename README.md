@@ -93,3 +93,18 @@ These scripts validate and transform local downloads; they are not live data-fet
 - `scripts/`: preparation scripts and validation tests.
 
 Built with React, D3, TopoJSON, and Vite. The GitHub mark comes from [GitHub's Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), licensed under [MIT](https://github.com/primer/octicons/blob/main/LICENSE). GitHub's mark identifies the repository link and remains a GitHub trademark.
+
+## License
+
+Original project code and documentation are licensed under the [MIT License](LICENSE), copyright (c) 2026 Christian Palomo.
+
+The project MIT license does not relicense third-party data, assets, or dependencies. These retain their respective copyright notices, licenses, terms of use, and attribution requirements, including when bundled with this project:
+
+- Surveillance data from WHO, CDC, PHAC, and Mexico DGE/SISVER, including prepared snapshots and aggregates, remain subject to the applicable source terms. See [Data sources](#data-sources) and the source and provenance notes under `data/raw/`. The project MIT license grants no additional rights to these datasets.
+- Map boundaries and other external geographic data retain their original source terms.
+- The country-code lookup is derived from mledoze/countries under the ODbL; see its [attribution](src/data/country-codes-README.md) and [license](src/data/country-codes-LICENSE.txt).
+- The browser-tab favicon uses [Lucide’s radar icon](https://lucide.dev/icons/radar), adapted with light/dark colors. It retains the [Lucide ISC license notice](public/favicon-LICENSE.txt).
+- The GitHub mark retains its [GitHub MIT license notice](public/github-mark-LICENSE.txt) and remains a GitHub trademark.
+- Third-party software dependencies retain their own licenses and notices.
+
+Preserve the applicable third-party notices and check the original source terms before redistributing data or assets.
