@@ -14,7 +14,7 @@ Keep these original files unchanged. The download date records when the files we
 ## Preparing data for the globe
 
 Run `npm run prepare:flunet` from the project root. This writes
-`src/data/influenza.json` using the last 104 calendar weeks ending at the
+`src/data/surveillance/influenza.json` using the last 104 calendar weeks ending at the
 latest reporting week in the CSV. Run `npm run test:flunet` to check the
 processing rules.
 

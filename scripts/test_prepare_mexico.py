@@ -43,7 +43,7 @@ class MexicoPreparationTests(unittest.TestCase):
 
     def test_snapshot_aggregate_matches_independent_audit(self):
         import json
-        data = json.loads((module.ROOT / "src/data/mexico-influenza.json").read_text())
+        data = json.loads((module.ROOT / "src/data/surveillance/mexico-influenza.json").read_text())
         rows = [row for row in data["observations"] if row["periodEnd"] == "2026-12-05" and row["patientSetting"] == "pooled"]
         self.assertEqual(len(rows), 32)
         self.assertEqual(sum(row["confirmed"] for row in rows), 383)

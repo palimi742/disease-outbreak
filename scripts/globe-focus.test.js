@@ -6,7 +6,7 @@ import { geoOrthographic, geoPath } from "d3";
 import { focusForArea } from "../src/lib/globeFocus.js";
 const topology = JSON.parse(
   await readFile(
-    new URL("../src/data/north-america-regions.json", import.meta.url),
+    new URL("../src/data/geography/north-america-regions.json", import.meta.url),
     "utf8",
   ),
 );

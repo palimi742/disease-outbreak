@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import dataset from "../data/mexico-influenza.json";
+import dataset from "../data/surveillance/mexico-influenza.json";
 import { hasClassifiedShare } from "../lib/mexicoInfluenza";
 
 export default function useMexicoInfluenzaData(selectedRegion) {

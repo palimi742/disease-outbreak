@@ -1,4 +1,4 @@
-import cdc from "../data/cdc-influenza.json";
+import cdc from "../data/surveillance/cdc-influenza.json";
 import useRegionalInfluenzaData from "./useRegionalInfluenzaData";
 
 export default function useCdcInfluenzaData(influenzaEnabled) {

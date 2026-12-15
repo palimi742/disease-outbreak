@@ -68,7 +68,7 @@ The snapshot records source URL, retrieval date, page update date, and extractio
 settings. It is a dated extraction, not a live feed or the national CSV download.
 
 Run `npm run prepare:phac` to validate it and generate
-`src/data/phac-influenza.json`. The parser rejects duplicate jurisdictions,
+`src/data/surveillance/phac-influenza.json`. The parser rejects duplicate jurisdictions,
 missing provinces, unmapped names, malformed counts, invalid date intervals,
 and disagreements with national totals. Missing and zero-test observations
 remain unavailable. Quebec is explicitly mapped to `CA-QC`.

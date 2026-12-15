@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "data/raw/dge/influenza/datos-abiertos-2026-12-14.zip"
-OUTPUT = ROOT / "src/data/mexico-influenza.json"
+OUTPUT = ROOT / "src/data/surveillance/mexico-influenza.json"
 SOURCE = "https://www.gob.mx/salud/documentos/datos-abiertos-152127?idiom=es"
 # DGE entity catalog codes -> IDs in north-america-regions.json.
 STATE_IDS = dict(zip([f"{n:02}" for n in range(1, 33)], [
@@ -86,7 +86,7 @@ def prepare(rows, names):
 
 
 def main():
-    geometry = json.loads((ROOT / "src/data/north-america-regions.json").read_text())
+    geometry = json.loads((ROOT / "src/data/geography/north-america-regions.json").read_text())
     names = {r["id"]: r["properties"]["name"] for r in geometry["objects"]["regions"]["geometries"]
              if r["properties"]["adm0_a3"] == "MEX"}
     if set(names) != set(STATE_IDS.values()):

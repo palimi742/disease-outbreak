@@ -183,7 +183,7 @@ settings are selectable. Pooled details show each setting's numerator and
 denominator separately. Denominators below 100 are labeled small samples.
 
 `npm run prepare:mexico` reads the original ZIP (ignored by Git) and creates
-aggregate-only `src/data/mexico-influenza.json` with no patient identifiers or
+aggregate-only `src/data/surveillance/mexico-influenza.json` with no patient identifiers or
 individual records. It preserves all available 2026 symptom-onset weeks and
 all 32 state IDs across the three patient-setting modes. Default week ending
 is December 5, 2026: the latest ending at least seven days before the snapshot,

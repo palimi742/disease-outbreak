@@ -32,3 +32,5 @@ dist-ssr
 # Python preparation-script caches
 __pycache__/
 *.pyc
+
+/docs/shared-data-model.md

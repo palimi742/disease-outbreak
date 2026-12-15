@@ -1,6 +1,6 @@
-import influenza from "../data/influenza.json";
-import cdc from "../data/cdc-influenza.json";
-import phac from "../data/phac-influenza.json";
+import influenza from "../data/surveillance/influenza.json";
+import cdc from "../data/surveillance/cdc-influenza.json";
+import phac from "../data/surveillance/phac-influenza.json";
 import {
   hasPositivity,
   nationalObservationsWithFallback,

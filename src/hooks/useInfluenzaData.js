@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import influenza from "../data/influenza.json";
+import influenza from "../data/surveillance/influenza.json";
 import {
   hasPositivity,
   nationalObservationsWithFallback,

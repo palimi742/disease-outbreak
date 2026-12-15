@@ -1,0 +1,30 @@
+{
+  "retrievedOn": "2026-12-15",
+  "publisher": "Pan American Health Organization",
+  "landingUrl": "https://www.paho.org/en/arbo-portal/dengue-data-and-analysis",
+  "dashboardUrl": "https://ais.paho.org/arboportal/DENG/1001en_DENG_AME_Cases.asp",
+  "workbook": "1001en",
+  "view": "Numeralia",
+  "selectedYear": 2026,
+  "method": "Tableau toolbar: Download > Crosstab > selected sheet > CSV",
+  "sheets": [
+    "W Cases",
+    "W Trend"
+  ],
+  "geographicScope": "Region of the Americas (aggregate)",
+  "status": "preliminary",
+  "countryLevel": false,
+  "exactObservationCutoff": null,
+  "files": [
+    {
+      "file": "americas-annual-trend-retrieved-2026-12-15.csv",
+      "bytes": 750,
+      "sha256": "2873124d33809dfde3e9beb6ac44e15902f898bda171ae21c99288309b4b779e"
+    },
+    {
+      "file": "americas-suspected-cases-2026-retrieved-2026-12-15.csv",
+      "bytes": 24,
+      "sha256": "eb20a81617b684bb9433d057a5f0eac4194d92a965a4890d024940957d85c290"
+    }
+  ]
+}

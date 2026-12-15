@@ -1,5 +1,5 @@
 import { scaleSequential, interpolateYlOrRd } from "d3";
-import codes from "../data/country-codes.json" with { type: "json" };
+import codes from "../data/geography/country-codes.json" with { type: "json" };
 
 export const NO_DATA_COLOR = "#62615f";
 // A fixed domain makes the same percentage the same color in every week.

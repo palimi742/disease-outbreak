@@ -37,7 +37,7 @@ The percentage is confirmed influenza cases divided by confirmed plus negative c
 | Canadian provinces and territories | [PHAC FluWatch+](https://health-infobase.canada.ca/respiratory-virus-surveillance/explore.html)                               |
 | Mexican state case classifications | [Mexico DGE / SISVER open data](https://www.gob.mx/salud/documentos/datos-abiertos-152127?idiom=es)                           |
 
-Reporting dates and source links appear in **Learn more**. Preparation notes and snapshot provenance are maintained under `data/raw/`. Simplified map boundaries may omit small territories; dataset coverage does not guarantee a visible polygon. Geographic-code attribution is in [country-codes-README.md](src/data/country-codes-README.md).
+Reporting dates and source links appear in **Learn more**. Preparation notes and snapshot provenance are maintained under `data/raw/`. Simplified map boundaries may omit small territories; dataset coverage does not guarantee a visible polygon. Geographic-code attribution is in [country-codes-README.md](src/data/geography/country-codes-README.md).
 
 ## Run locally
 
@@ -80,10 +80,26 @@ These scripts validate and transform local downloads; they are not live data-fet
 - `src/components/influenza/` and `mexico/`: metric-specific details and controls.
 - `src/hooks/`: data selection and globe sizing.
 - `src/lib/`: geographic features, observation matching, formatting, and metric helpers.
-- `src/data/`: prepared surveillance snapshots and map boundaries.
+- `src/data/geography/`: map boundaries, country codes, and geographic attribution.
+- `src/data/surveillance/`: prepared surveillance snapshots consumed by the app.
+- `data/raw/`: source downloads, samples, and provider-specific provenance notes.
+- `docs/`: architecture and implementation plans, including the [shared data model](docs/shared-data-model.md).
 - `scripts/`: preparation scripts and validation tests.
 
 Built with React, D3, TopoJSON, Codex, and Vite. The GitHub mark comes from [GitHub's Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), licensed under [MIT](https://github.com/primer/octicons/blob/main/LICENSE). GitHub's mark identifies the repository link and remains a GitHub trademark.
+
+## Future implementations
+
+The goal is a multi-disease tracker where users can search for a disease and explore verified observations with clear units, dates, coverage, and sources. Influenza is currently connected; dengue is the next disease to validate switching.
+
+1. **Implement the shared data model.** Turn the [design draft](docs/shared-data-model.md) into machine-readable disease, metric, location, source, and observation contracts. Adapt the four influenza formats while preserving current values, selection behavior, and fallback labels.
+2. **Connect dengue and verify disease switching.** Obtain country-level PAHO observations with explicit reporting periods and definitions, then add an adapter and validation. The [official export sample and source notes](data/raw/paho/dengue/README.md) currently cover regional aggregates only. Switching diseases must update data, units, legends, formatting, dates, and source details together. Preserve missing data separately from zero; do not apply influenza percentage scales to counts or incidence.
+3. **Add a database and API.** Store accepted observations, source metadata, ingestion runs, historical values, and revisions in PostgreSQL. Serve compact map responses or JSON snapshots.
+4. **Automate data updates.** Add repeatable retrieval and source-specific validation, publish accepted updates, expose freshness and failures, and keep the last valid snapshot when an update fails.
+5. **Expand coverage and trends.** Add official sources and diseases, historical views, coverage indicators, and comparisons where measurement definitions are compatible. Recognizing a disease in search does not imply data is available.
+6. **Add optional AI features last.** Introduce natural-language filtering, source-grounded explanations, and controlled discovery after the data pipeline works. AI can assist development and source research now; published measurements must remain traceable to validated evidence.
+
+The current checkpoint and next concrete task are recorded in [project status](docs/project-status.md).
 
 ## License
 
@@ -93,7 +109,7 @@ The project MIT license does not relicense third-party data, assets, or dependen
 
 - Surveillance data from WHO, CDC, PHAC, and Mexico DGE/SISVER, including prepared snapshots and aggregates, remain subject to the applicable source terms. See [Data sources](#data-sources) and the source and provenance notes under `data/raw/`. The project MIT license grants no additional rights to these datasets.
 - Map boundaries and other external geographic data retain their original source terms.
-- The country-code lookup is derived from mledoze/countries under the ODbL; see its [attribution](src/data/country-codes-README.md) and [license](src/data/country-codes-LICENSE.txt).
+- The country-code lookup is derived from mledoze/countries under the ODbL; see its [attribution](src/data/geography/country-codes-README.md) and [license](src/data/geography/country-codes-LICENSE.txt).
 - The browser-tab favicon uses [Lucide’s radar icon](https://lucide.dev/icons/radar), adapted with light/dark colors. It retains the [Lucide ISC license notice](public/favicon-LICENSE.txt).
 - The GitHub mark retains its [GitHub MIT license notice](public/github-mark-LICENSE.txt) and remains a GitHub trademark.
 - Third-party software dependencies retain their own licenses and notices.

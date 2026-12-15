@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import process from "node:process";
 
 const inputUrl = new URL("../data/raw/who/flunet/VIW_FNT.csv", import.meta.url);
-const outputUrl = new URL("../src/data/influenza.json", import.meta.url);
+const outputUrl = new URL("../src/data/surveillance/influenza.json", import.meta.url);
 const requiredColumns = [
   "COUNTRY_CODE",
   "COUNTRY_AREA_TERRITORY",

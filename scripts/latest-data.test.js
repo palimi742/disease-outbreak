@@ -36,7 +36,7 @@ test("automatic source weeks come from usable observations in real snapshots", a
   ]) {
     const data = JSON.parse(
       await readFile(
-        new URL(`../src/data/${name}.json`, import.meta.url),
+        new URL(`../src/data/surveillance/${name}.json`, import.meta.url),
         "utf8",
       ),
     );

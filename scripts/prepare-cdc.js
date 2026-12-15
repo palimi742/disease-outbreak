@@ -143,13 +143,13 @@ async function main() {
   );
   const geometry = JSON.parse(
     await readFile(
-      new URL("../src/data/north-america-regions.json", import.meta.url),
+      new URL("../src/data/geography/north-america-regions.json", import.meta.url),
       "utf8",
     ),
   );
   const data = prepareCdc(text, geometry);
   await writeFile(
-    new URL("../src/data/cdc-influenza.json", import.meta.url),
+    new URL("../src/data/surveillance/cdc-influenza.json", import.meta.url),
     JSON.stringify(data) + "\n",
   );
   console.log(

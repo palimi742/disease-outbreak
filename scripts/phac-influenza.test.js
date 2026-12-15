@@ -19,7 +19,7 @@ const snapshot = JSON.parse(
 );
 const geometry = JSON.parse(
   await readFile(
-    new URL("../src/data/north-america-regions.json", import.meta.url),
+    new URL("../src/data/geography/north-america-regions.json", import.meta.url),
     "utf8",
   ),
 );

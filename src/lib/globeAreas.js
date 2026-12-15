@@ -1,6 +1,6 @@
 import { feature } from "topojson-client";
-import world from "../data/countries-110m.json";
-import regionalWorld from "../data/north-america-regions.json";
+import world from "../data/geography/countries-110m.json";
+import regionalWorld from "../data/geography/north-america-regions.json";
 
 export const allCountries = feature(world, world.objects.countries).features;
 export const countries = allCountries

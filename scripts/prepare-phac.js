@@ -138,7 +138,7 @@ async function main() {
   );
   const data = preparePhac(snapshot);
   await writeFile(
-    new URL("../src/data/phac-influenza.json", import.meta.url),
+    new URL("../src/data/surveillance/phac-influenza.json", import.meta.url),
     JSON.stringify(data) + "\n",
   );
   console.log(
