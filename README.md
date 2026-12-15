@@ -24,7 +24,7 @@ WHO positivity uses positive plus negative results as the preferred denominator,
 
 ### Mexico's separate metric
 
-In **Learn more**, select **Mexico · confirmed share of classified USMER cases**. This view covers Mexican states and uses a separate blue scale. Choose outpatient, hospitalized, or pooled cases and a symptom-onset week.
+In **Learn more**, select **Mexico confirmed share of classified USMER cases**. This view covers Mexican states and uses a separate blue scale. Choose outpatient, hospitalized, or pooled cases and a symptom-onset week.
 
 The percentage is confirmed influenza cases divided by confirmed plus negative classifications in the USMER surveillance data. Suspected, invalid, and unprocessed classifications are excluded. This is a case-classification share, not verified specimen test positivity or population prevalence. Patient settings have different sampling practices, so pooling them changes the population being measured. National positivity is never substituted into this metric. Recent records are provisional.
 
@@ -92,7 +92,7 @@ These scripts validate and transform local downloads; they are not live data-fet
 - `src/data/`: prepared surveillance snapshots and map boundaries.
 - `scripts/`: preparation scripts and validation tests.
 
-Built with React, D3, TopoJSON, and Vite. The GitHub mark comes from [GitHub's Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), licensed under [MIT](https://github.com/primer/octicons/blob/main/LICENSE). GitHub's mark identifies the repository link and remains a GitHub trademark.
+Built with React, D3, TopoJSON, Codex, and Vite. The GitHub mark comes from [GitHub's Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), licensed under [MIT](https://github.com/primer/octicons/blob/main/LICENSE). GitHub's mark identifies the repository link and remains a GitHub trademark.
 
 ## License
 
