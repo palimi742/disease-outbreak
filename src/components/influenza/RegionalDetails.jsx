@@ -6,11 +6,11 @@ export default function RegionalDetails({ selectedRegion, observation }) {
     <section aria-live="polite">
       <h2>{selectedRegion.properties.name}</h2>
       <p>
-        {observation.geographyLevel ?? "State"}-level data ·{" "}
+        {observation.geographyLevel ?? "State"}-level data —{" "}
         {observation.sourceName}
       </p>
       <p>
-        {observation.periodStart} – {observation.periodEnd} ·{" "}
+        {observation.periodStart} – {observation.periodEnd} —{" "}
         {observation.weekSystem} week {observation.week}, {observation.year}
       </p>
       {hasPositivity(observation) && (

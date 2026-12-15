@@ -22,5 +22,5 @@ export function mexicoAreaDescription(area, observations, snapshotDate) {
   if (area.properties.adm0_a3 !== "MEX")
     return `${area.properties.name}: outside Mexico classification metric coverage`;
   const row = observations.get(area.id);
-  return `${area.properties.name}: ${hasClassifiedShare(row) ? `${row.value.toFixed(2)}% influenza-confirmed share of classified USMER cases; ${row.confirmed}/${row.classified}` : "no classified cases available"} · ${patientSettings[row?.patientSetting] ?? ""} · symptom onset ${row?.periodStart ?? ""} to ${row?.periodEnd ?? ""} · Mexico DGE/SISVER snapshot ${snapshotDate}. Not specimen test positivity.`;
+  return `${area.properties.name}: ${hasClassifiedShare(row) ? `${row.value.toFixed(2)}% influenza-confirmed share of classified USMER cases; ${row.confirmed}/${row.classified}` : "no classified cases available"} — ${patientSettings[row?.patientSetting] ?? ""} — symptom onset ${row?.periodStart ?? ""} to ${row?.periodEnd ?? ""} — Mexico DGE/SISVER snapshot ${snapshotDate}. Not specimen test positivity.`;
 }

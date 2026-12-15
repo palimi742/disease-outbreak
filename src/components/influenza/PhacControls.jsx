@@ -10,7 +10,7 @@ export default function PhacControls({ data }) {
           checked={data.showRegions}
           onChange={(event) => data.setShowRegions(event.target.checked)}
         />{" "}
-        Canadian provincial values · PHAC FluWatch+
+        Canadian provincial values — PHAC FluWatch+
       </label>
       {data.showRegions && (
         <>
@@ -28,7 +28,7 @@ export default function PhacControls({ data }) {
             </select>
           </label>
           <span aria-live="polite">
-            {data.validCount} provinces/territories with usable data ·
+            {data.validCount} provinces/territories with usable data —
             Sunday–Saturday; selected separately from WHO week
           </span>
         </>

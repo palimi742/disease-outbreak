@@ -35,7 +35,7 @@ export default function MexicoControls({ data }) {
         </select>
       </label>
       <span aria-live="polite">
-        {data.validCount} states with classified cases · USMER only · snapshot{" "}
+        {data.validCount} states with classified cases — USMER only — snapshot{" "}
         {formatDate(data.source.snapshotDate)}
       </span>
     </section>

@@ -19,7 +19,7 @@ export default function MexicoDetails({
   return (
     <section aria-live="polite">
       <h2>{area.properties.name}</h2>
-      <p>State of residence · {patientSettings[patientSetting]} · USMER only</p>
+      <p>State of residence — {patientSettings[patientSetting]} — USMER only</p>
       {row && (
         <p>Symptom onset: {formatDateRange(row.periodStart, row.periodEnd)}</p>
       )}

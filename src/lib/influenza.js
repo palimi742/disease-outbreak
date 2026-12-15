@@ -77,7 +77,7 @@ export function nationalObservationLabel(row) {
       : row.fallbackReason === "alternate_national_source"
         ? "National fallback from another surveillance source"
         : "National observation";
-  return `${fallback} · WHO FluNet · ${source} · week starting ${row.weekStart}`;
+  return `${fallback} — WHO FluNet — ${source} — week starting ${row.weekStart}`;
 }
 
 // A Set enables countries independently; boolean support keeps older callers valid.
@@ -120,13 +120,13 @@ export function areaDescription(
   const state = stateMode ? regional.get(area.id) : null;
   const row = observationForArea(area, observations, regional, regionalEnabled);
   if (stateMode && hasPositivity(state))
-    return `${name}: ${row.positivity.toFixed(2)}% · ${row.sourceName ?? "CDC clinical labs"} · ${row.periodStart} to ${row.periodEnd}`;
+    return `${name}: ${row.positivity.toFixed(2)}% — ${row.sourceName ?? "CDC clinical labs"} — ${row.periodStart} to ${row.periodEnd}`;
   const scope = area.properties.adm0_a3
     ? stateMode
       ? " — WHO national fallback; regional value unavailable"
       : " — national value, not state/province data"
     : "";
   return hasPositivity(row)
-    ? `${name}: ${row.positivity.toFixed(2)}% influenza positivity · ${nationalObservationLabel(row)}${scope}`
+    ? `${name}: ${row.positivity.toFixed(2)}% influenza positivity — ${nationalObservationLabel(row)}${scope}`
     : `${name}: no usable influenza data for this week/source${scope}`;
 }

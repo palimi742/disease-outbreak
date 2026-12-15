@@ -25,7 +25,7 @@ export default function CountryDetails({
             {selected.positivity.toFixed(2)}%
           </strong>
           <p>
-            {selected.countryName} · {nationalObservationLabel(selected)}
+            {selected.countryName} — {nationalObservationLabel(selected)}
           </p>
           {selected.fallbackReason && (
             <p>

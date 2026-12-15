@@ -7,7 +7,7 @@ export default function CdcControls({ data }) {
           checked={data.showStates}
           onChange={(event) => data.setShowStates(event.target.checked)}
         />{" "}
-        US state values · CDC clinical labs
+        US state values — CDC clinical labs
       </label>
       {data.showStates && (
         <>
@@ -25,7 +25,7 @@ export default function CdcControls({ data }) {
             </select>
           </label>
           <span aria-live="polite">
-            {data.validCount} states with usable data · Sunday–Saturday;
+            {data.validCount} states with usable data — Sunday–Saturday;
             selected separately from WHO week
           </span>
         </>

@@ -7,8 +7,8 @@ export default function MapKey({ mexicoMode }) {
     <aside className="map-key" aria-label="Map key">
       <strong>
         {mexicoMode
-          ? "Mexico · classified-case share"
-          : "Influenza · test positivity"}{" "}
+          ? "Mexico — classified-case share"
+          : "Influenza — test positivity"}{" "}
         (%)
       </strong>
       <div
