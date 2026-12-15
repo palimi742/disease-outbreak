@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import world from "../data/countries-110m.json";
 import regionalWorld from "../data/north-america-regions.json";
 import GlobeLabels from "./GlobeLabels";
+import { areaColor, areaDescription } from "../lib/influenza";
 
 const allCountries = feature(world, world.objects.countries).features;
 const countries = feature(world, world.objects.countries)
@@ -23,7 +24,12 @@ const selectableAreas = [...countries, ...regions];
 const MIN_SCALE = 200;
 const MAX_SCALE = 5000;
 
-function Globe({ selectedRegion, onRegionSelect }) {
+function Globe({
+  selectedRegion,
+  onRegionSelect,
+  observations,
+  influenzaEnabled,
+}) {
   const width = 850;
   const height = 850;
 
@@ -230,11 +236,13 @@ function Globe({ selectedRegion, onRegionSelect }) {
           key={country.id}
           data-region-id={country.id}
           d={path(country)}
-          fill="#62615f"
+          fill={areaColor(country, observations)}
           stroke={selectedRegion?.id === country.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === country.id ? 2 : 0.5}
         >
-          <title>{country.properties.name}</title>
+          <title>
+            {areaDescription(country, observations, influenzaEnabled)}
+          </title>
         </path>
       ))}
       {regions.map((region) => (
@@ -242,11 +250,13 @@ function Globe({ selectedRegion, onRegionSelect }) {
           key={region.id}
           data-region-id={region.id}
           d={path(region)}
-          fill="#62615f"
+          fill={areaColor(region, observations)}
           stroke={selectedRegion?.id === region.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === region.id ? 2 : 0.5}
         >
-          <title>{region.properties.name}</title>
+          <title>
+            {areaDescription(region, observations, influenzaEnabled)}
+          </title>
         </path>
       ))}
       <GlobeLabels

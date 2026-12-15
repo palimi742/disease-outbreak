@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "prepare:flunet": "node scripts/prepare-flunet.js",
+    "test:flunet": "node --test scripts/prepare-flunet.test.js",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",

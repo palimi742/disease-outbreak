@@ -1,0 +1,22 @@
+.data-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--slate);
+}
+.data-controls label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.data-controls select {
+  font: inherit;
+  background: #303030;
+  color: var(--ice);
+  border: 1px solid var(--blue-gray);
+  border-radius: 0.25rem;
+  padding: 0.35rem;
+}

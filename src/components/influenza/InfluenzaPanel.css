@@ -1,0 +1,47 @@
+.data-panel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 17rem;
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  background: #242424ed;
+  border: 1px solid var(--slate);
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+}
+.data-panel p {
+  margin: 0.6rem 0;
+}
+.data-panel a {
+  color: #a8dce8;
+}
+.data-panel h2 {
+  font-size: 1rem;
+}
+.positivity-gradient {
+  height: 0.75rem;
+  margin-top: 0.75rem;
+}
+.legend-ticks {
+  display: flex;
+  justify-content: space-between;
+}
+.no-data-swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: #62615f;
+}
+.positivity-value {
+  font-size: 1.5rem;
+}
+@media (max-width: 60rem) {
+  .data-panel {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 1rem;
+  }
+}

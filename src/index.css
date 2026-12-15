@@ -91,3 +91,13 @@ main p {
   margin: 0;
   pointer-events: none;
 }
+
+@media (max-width: 60rem) {
+  .app {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .globe-canvas {
+    height: 65dvh;
+  }
+}
