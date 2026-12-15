@@ -1,6 +1,7 @@
 {
   "name": "disease-outbreak",
   "private": true,
+  "license": "MIT",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
@@ -9,7 +10,11 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare:cdc": "node scripts/prepare-cdc.js",
+    "prepare:phac": "node scripts/prepare-phac.js",
+    "prepare:mexico": "python3 scripts/prepare-mexico.py",
+    "test:mexico": "python3 -m unittest discover -s scripts -p test_prepare_mexico.py"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

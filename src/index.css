@@ -92,12 +92,8 @@ main p {
   pointer-events: none;
 }
 
-@media (max-width: 60rem) {
-  .app {
-    height: auto;
-    min-height: 100dvh;
-  }
+@media (max-width: 40rem) {
   .globe-canvas {
-    height: 65dvh;
+    min-height: 0;
   }
 }

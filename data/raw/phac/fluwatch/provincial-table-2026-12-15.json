@@ -1,0 +1,1576 @@
+{
+  "sourceUrl": "https://health-infobase.canada.ca/respiratory-virus-surveillance/explore.html",
+  "retrievedOn": "2026-12-15",
+  "pageUpdatedOn": "2026-12-11",
+  "extraction": "Rendered Table 1; selected week; province and territory; visible Influenza tests and Total influenza detections columns",
+  "rows": [
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 409,
+      "detections": 50
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 193,
+      "detections": 38
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 1274,
+      "detections": 148
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 1122,
+      "detections": 120
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 12020,
+      "detections": 1873
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 11716,
+      "detections": 1490
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 1434,
+      "detections": 238
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 1671,
+      "detections": 354
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 5439,
+      "detections": 897
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 4652,
+      "detections": 603
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 48,
+      "detections": 12
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 49,
+      "detections": 9
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 119,
+      "detections": 15
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 48,
+      "periodEnd": "2026-12-05",
+      "tests": 40146,
+      "detections": 5847
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 428,
+      "detections": 30
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 203,
+      "detections": 47
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 1314,
+      "detections": 127
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 1127,
+      "detections": 120
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 11195,
+      "detections": 1625
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 10543,
+      "detections": 1091
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 1175,
+      "detections": 186
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 1460,
+      "detections": 289
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 5608,
+      "detections": 1054
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 4824,
+      "detections": 741
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 57,
+      "detections": 11
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 48,
+      "detections": 13
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 96,
+      "detections": 17
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 47,
+      "periodEnd": "2026-11-28",
+      "tests": 38078,
+      "detections": 5351
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 323,
+      "detections": 29
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 181,
+      "detections": 53
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 1015,
+      "detections": 89
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 925,
+      "detections": 58
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 10313,
+      "detections": 1361
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 10192,
+      "detections": 986
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 1253,
+      "detections": 224
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 1350,
+      "detections": 227
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 5662,
+      "detections": 1313
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 4809,
+      "detections": 873
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 73,
+      "detections": 17
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 63,
+      "detections": 14
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 127,
+      "detections": 33
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 46,
+      "periodEnd": "2026-11-21",
+      "tests": 36286,
+      "detections": 5277
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 329,
+      "detections": 23
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 166,
+      "detections": 49
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 1183,
+      "detections": 113
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 991,
+      "detections": 76
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 9791,
+      "detections": 1143
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 9900,
+      "detections": 778
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 982,
+      "detections": 122
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 1226,
+      "detections": 218
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 5896,
+      "detections": 1618
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 5091,
+      "detections": 1009
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 70,
+      "detections": 28
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 42,
+      "detections": 14
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 104,
+      "detections": 29
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 45,
+      "periodEnd": "2026-11-14",
+      "tests": 35771,
+      "detections": 5220
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 389,
+      "detections": 39
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 175,
+      "detections": 55
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 1304,
+      "detections": 175
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 909,
+      "detections": 66
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 9495,
+      "detections": 1164
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 9792,
+      "detections": 788
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 860,
+      "detections": 111
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 1135,
+      "detections": 116
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 5415,
+      "detections": 1341
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 5116,
+      "detections": 989
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 70,
+      "detections": 23
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 65,
+      "detections": 22
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 110,
+      "detections": 37
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 44,
+      "periodEnd": "2026-11-07",
+      "tests": 34835,
+      "detections": 4926
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 347,
+      "detections": 31
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 192,
+      "detections": 47
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 1083,
+      "detections": 107
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 863,
+      "detections": 48
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 8553,
+      "detections": 659
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 9163,
+      "detections": 675
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 784,
+      "detections": 56
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 932,
+      "detections": 62
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 4520,
+      "detections": 818
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 4785,
+      "detections": 852
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 50,
+      "detections": 9
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 62,
+      "detections": 10
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 53,
+      "detections": 44
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 43,
+      "periodEnd": "2026-10-31",
+      "tests": 31387,
+      "detections": 3418
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 328,
+      "detections": 5
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 174,
+      "detections": 44
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 1120,
+      "detections": 74
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 875,
+      "detections": 22
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 7709,
+      "detections": 383
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 8893,
+      "detections": 416
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 888,
+      "detections": 55
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 916,
+      "detections": 46
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 4124,
+      "detections": 513
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 4613,
+      "detections": 732
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 42,
+      "detections": 8
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 56,
+      "detections": 16
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 70,
+      "detections": 19
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 42,
+      "periodEnd": "2026-10-24",
+      "tests": 29808,
+      "detections": 2333
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 340,
+      "detections": 3
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 120,
+      "detections": 13
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 1057,
+      "detections": 40
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 868,
+      "detections": 31
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 7105,
+      "detections": 272
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 9018,
+      "detections": 330
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 893,
+      "detections": 40
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 909,
+      "detections": 25
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 3671,
+      "detections": 362
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 4426,
+      "detections": 673
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 53,
+      "detections": 7
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 37,
+      "detections": 6
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 71,
+      "detections": 23
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 41,
+      "periodEnd": "2026-10-17",
+      "tests": 28568,
+      "detections": 1825
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 337,
+      "detections": 12
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 138,
+      "detections": 16
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 1037,
+      "detections": 39
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 846,
+      "detections": 36
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 6780,
+      "detections": 191
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 8447,
+      "detections": 238
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 858,
+      "detections": 14
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 948,
+      "detections": 29
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 3584,
+      "detections": 281
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 4313,
+      "detections": 648
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 52,
+      "detections": 7
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 44,
+      "detections": 5
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 66,
+      "detections": 10
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 40,
+      "periodEnd": "2026-10-10",
+      "tests": 27450,
+      "detections": 1526
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 323,
+      "detections": 9
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 113,
+      "detections": 16
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 950,
+      "detections": 30
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 598,
+      "detections": 18
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 6460,
+      "detections": 159
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 8263,
+      "detections": 292
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 799,
+      "detections": 13
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 896,
+      "detections": 16
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 3081,
+      "detections": 178
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 4052,
+      "detections": 518
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 42,
+      "detections": 3
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 38,
+      "detections": 4
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 58,
+      "detections": 10
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 39,
+      "periodEnd": "2026-10-03",
+      "tests": 25673,
+      "detections": 1266
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 276,
+      "detections": 4
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 71,
+      "detections": 5
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 836,
+      "detections": 22
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 535,
+      "detections": 10
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 5835,
+      "detections": 86
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 7436,
+      "detections": 235
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 671,
+      "detections": 13
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 822,
+      "detections": 13
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 2304,
+      "detections": 82
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 3524,
+      "detections": 434
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 29,
+      "detections": 1
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 22,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 69,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 38,
+      "periodEnd": "2026-09-26",
+      "tests": 22430,
+      "detections": 905
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 262,
+      "detections": 3
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 44,
+      "detections": 1
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 768,
+      "detections": 9
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 416,
+      "detections": 2
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 5168,
+      "detections": 52
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 6765,
+      "detections": 128
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 637,
+      "detections": 8
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 816,
+      "detections": 8
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 1857,
+      "detections": 75
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 2843,
+      "detections": 297
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 40,
+      "detections": 7
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 19,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 54,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 37,
+      "periodEnd": "2026-09-19",
+      "tests": 19689,
+      "detections": 590
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 228,
+      "detections": 2
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 29,
+      "detections": 1
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 654,
+      "detections": 10
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 369,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 4920,
+      "detections": 32
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 6065,
+      "detections": 113
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 557,
+      "detections": 4
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 644,
+      "detections": 3
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 1725,
+      "detections": 44
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 2489,
+      "detections": 222
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 40,
+      "detections": 8
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 20,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 45,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 36,
+      "periodEnd": "2026-09-12",
+      "tests": 17785,
+      "detections": 439
+    },
+    {
+      "jurisdiction": "Newfoundland and Labrador",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 187,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Prince Edward Island",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 27,
+      "detections": 1
+    },
+    {
+      "jurisdiction": "Nova Scotia",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 595,
+      "detections": 9
+    },
+    {
+      "jurisdiction": "New Brunswick",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 347,
+      "detections": 5
+    },
+    {
+      "jurisdiction": "Quebec",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 4426,
+      "detections": 31
+    },
+    {
+      "jurisdiction": "Ontario",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 5910,
+      "detections": 80
+    },
+    {
+      "jurisdiction": "Manitoba",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 561,
+      "detections": 4
+    },
+    {
+      "jurisdiction": "Saskatchewan",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 596,
+      "detections": 6
+    },
+    {
+      "jurisdiction": "Alberta",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 1544,
+      "detections": 30
+    },
+    {
+      "jurisdiction": "British Columbia",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 2235,
+      "detections": 125
+    },
+    {
+      "jurisdiction": "Yukon",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 25,
+      "detections": 6
+    },
+    {
+      "jurisdiction": "Northwest Territories",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 27,
+      "detections": 0
+    },
+    {
+      "jurisdiction": "Nunavut",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 55,
+      "detections": 1
+    },
+    {
+      "jurisdiction": "Canada",
+      "year": 2026,
+      "week": 35,
+      "periodEnd": "2026-09-05",
+      "tests": 16535,
+      "detections": 298
+    }
+  ]
+}

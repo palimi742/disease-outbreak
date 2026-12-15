@@ -1,23 +1,11 @@
 import { geoOrthographic, geoPath, pointer } from "d3";
-import { feature } from "topojson-client";
-import { useEffect, useRef, useState } from "react";
-import world from "../data/countries-110m.json";
-import regionalWorld from "../data/north-america-regions.json";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import { focusForArea } from "../lib/globeFocus";
+import useGlobeLabelSize from "../hooks/useGlobeLabelSize";
 import GlobeLabels from "./GlobeLabels";
 import { areaColor, areaDescription } from "../lib/influenza";
 
-const allCountries = feature(world, world.objects.countries).features;
-const countries = feature(world, world.objects.countries)
-  .features.filter(
-    (country) => !["840", "124", "484"].includes(String(country.id)),
-  )
-  // Some boundary features have no country ID; use their name as a fallback.
-  .map((country) => ({
-    ...country,
-    id: country.id ?? `country:${country.properties.name}`,
-  })); // Remove USA, Canada, and Mexico to not redraw.
-
-const regions = feature(regionalWorld, regionalWorld.objects.regions).features;
+import { allCountries, countries, regions } from "../lib/globeAreas";
 
 const selectableAreas = [...countries, ...regions];
 
@@ -25,13 +13,20 @@ const MIN_SCALE = 200;
 const MAX_SCALE = 5000;
 
 function Globe({
+  ref,
   selectedRegion,
   onRegionSelect,
   observations,
   influenzaEnabled,
+  regionalObservations,
+  regionalEnabled,
+  getAreaColor,
+  getAreaDescription,
 }) {
   const width = 850;
   const height = 850;
+  const svgRef = useRef(null);
+  const labelFontSize = useGlobeLabelSize(svgRef, width);
 
   const [rotation, setRotation] = useState([100, -25, 0]);
   const zoomAnimation = useRef(null);
@@ -150,9 +145,9 @@ function Globe({
 
     selectionTimer.current = setTimeout(() => {
       selectionTimer.current = null;
-      onRegionSelect((currentRegion) =>
-        currentRegion?.id === region.id ? null : region,
-      );
+      onRegionSelect(region);
+      const focus = focusForArea(region, width, height);
+      if (focus) animateTo(focus.rotation, focus.scale);
     }, 300);
   }
 
@@ -168,15 +163,18 @@ function Globe({
     const location = projection.invert([x, y]);
     if (!location || !location.every(Number.isFinite)) return;
 
-    stopZoomAnimation();
     const [longitude, latitude] = location;
+    animateTo([-longitude, -latitude, 0], Math.min(MAX_SCALE, scale * 1.8));
+  }
+
+  function animateTo(targetRotation, targetScale) {
+    stopZoomAnimation();
     const startRotation = [...rotation];
     const startScale = scale;
-    const targetScale = Math.min(MAX_SCALE, startScale * 1.8);
-    const targetLatitudeRotation = -latitude;
+    const targetLatitudeRotation = targetRotation[1];
     // Wrap the longitude difference so the globe takes the shorter turn.
     const longitudeChange =
-      ((((-longitude - startRotation[0]) % 360) + 540) % 360) - 180;
+      ((((targetRotation[0] - startRotation[0]) % 360) + 540) % 360) - 180;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setRotation([
@@ -210,8 +208,17 @@ function Globe({
     }
     zoomAnimation.current = requestAnimationFrame(animate);
   }
+  useImperativeHandle(ref, () => ({
+    focusArea(area) {
+      cancelPendingSelection();
+      const focus = focusForArea(area, width, height);
+      if (focus) animateTo(focus.rotation, focus.scale);
+    },
+  }));
+
   return (
     <svg
+      ref={svgRef}
       className="globe-canvas"
       onWheel={handleWheel}
       onDoubleClick={handleDoubleClick}
@@ -236,12 +243,29 @@ function Globe({
           key={country.id}
           data-region-id={country.id}
           d={path(country)}
-          fill={areaColor(country, observations)}
+          fill={
+            getAreaColor
+              ? getAreaColor(country)
+              : areaColor(
+                  country,
+                  observations,
+                  regionalObservations,
+                  regionalEnabled,
+                )
+          }
           stroke={selectedRegion?.id === country.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === country.id ? 2 : 0.5}
         >
           <title>
-            {areaDescription(country, observations, influenzaEnabled)}
+            {getAreaDescription
+              ? getAreaDescription(country)
+              : areaDescription(
+                  country,
+                  observations,
+                  influenzaEnabled,
+                  regionalObservations,
+                  regionalEnabled,
+                )}
           </title>
         </path>
       ))}
@@ -250,16 +274,34 @@ function Globe({
           key={region.id}
           data-region-id={region.id}
           d={path(region)}
-          fill={areaColor(region, observations)}
+          fill={
+            getAreaColor
+              ? getAreaColor(region)
+              : areaColor(
+                  region,
+                  observations,
+                  regionalObservations,
+                  regionalEnabled,
+                )
+          }
           stroke={selectedRegion?.id === region.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === region.id ? 2 : 0.5}
         >
           <title>
-            {areaDescription(region, observations, influenzaEnabled)}
+            {getAreaDescription
+              ? getAreaDescription(region)
+              : areaDescription(
+                  region,
+                  observations,
+                  influenzaEnabled,
+                  regionalObservations,
+                  regionalEnabled,
+                )}
           </title>
         </path>
       ))}
       <GlobeLabels
+        fontSize={labelFontSize}
         countries={allCountries}
         regions={regions}
         projection={projection}

@@ -1,0 +1,488 @@
+"*Beginning for the 2015-16 season, reports from public health and clinical laboratories are presented separately in the weekly influenza update, FluView. Data from clinical laboratories include the weekly total number of specimens tested, the number of positive influenza test, and the percent positive by influenza type."
+REGION TYPE,REGION,YEAR,WEEK,TOTAL SPECIMENS,TOTAL A,TOTAL B,PERCENT POSITIVE,PERCENT A,PERCENT B
+States,Alabama,2026,40,192,4,0,2.08,2.08,0
+States,Alaska,2026,40,X,X,X,X,X,X
+States,Arizona,2026,40,534,33,0,6.18,6.18,0
+States,Arkansas,2026,40,363,11,0,3.03,3.03,0
+States,California,2026,40,5929,597,16,10.34,10.07,0.27
+States,Colorado,2026,40,1609,69,1,4.35,4.29,0.06
+States,Connecticut,2026,40,1299,24,0,1.85,1.85,0
+States,Delaware,2026,40,X,X,X,X,X,X
+States,District of Columbia,2026,40,X,X,X,X,X,X
+States,Florida,2026,40,186,9,1,5.38,4.84,0.54
+States,Georgia,2026,40,1831,129,2,7.15,7.05,0.11
+States,Hawaii,2026,40,808,84,0,10.4,10.4,0
+States,Idaho,2026,40,162,20,1,12.96,12.35,0.62
+States,Illinois,2026,40,1043,10,0,0.96,0.96,0
+States,Indiana,2026,40,266,3,0,1.13,1.13,0
+States,Iowa,2026,40,1296,12,1,1,0.93,0.08
+States,Kansas,2026,40,X,X,X,X,X,X
+States,Kentucky,2026,40,667,18,0,2.7,2.7,0
+States,Louisiana,2026,40,167,5,1,3.59,2.99,0.6
+States,Maine,2026,40,869,27,1,3.22,3.11,0.12
+States,Maryland,2026,40,343,4,0,1.17,1.17,0
+States,Massachusetts,2026,40,1610,30,3,2.05,1.86,0.19
+States,Michigan,2026,40,927,13,0,1.4,1.4,0
+States,Minnesota,2026,40,1814,56,0,3.09,3.09,0
+States,Mississippi,2026,40,133,8,0,6.02,6.02,0
+States,Missouri,2026,40,2038,36,0,1.77,1.77,0
+States,Montana,2026,40,257,29,0,11.28,11.28,0
+States,Nebraska,2026,40,1109,84,2,7.75,7.57,0.18
+States,Nevada,2026,40,750,73,7,10.67,9.73,0.93
+States,New Hampshire,2026,40,X,X,X,X,X,X
+States,New Jersey,2026,40,846,16,1,2.01,1.89,0.12
+States,New Mexico,2026,40,2957,73,1,2.5,2.47,0.03
+States,New York,2026,40,3768,88,1,2.36,2.34,0.03
+States,North Carolina,2026,40,1786,55,1,3.14,3.08,0.06
+States,North Dakota,2026,40,201,5,0,2.49,2.49,0
+States,Ohio,2026,40,4854,128,3,2.7,2.64,0.06
+States,Oklahoma,2026,40,X,X,X,X,X,X
+States,Oregon,2026,40,2174,76,1,3.54,3.5,0.05
+States,Pennsylvania,2026,40,1978,55,1,2.83,2.78,0.05
+States,Rhode Island,2026,40,X,X,X,X,X,X
+States,South Carolina,2026,40,316,8,0,2.53,2.53,0
+States,South Dakota,2026,40,101,2,0,1.98,1.98,0
+States,Tennessee,2026,40,X,X,X,X,X,X
+States,Texas,2026,40,4171,374,11,9.23,8.97,0.26
+States,Utah,2026,40,X,X,X,X,X,X
+States,Vermont,2026,40,283,12,0,4.24,4.24,0
+States,Virginia,2026,40,1544,45,0,2.91,2.91,0
+States,Washington,2026,40,3314,391,0,11.8,11.8,0
+States,West Virginia,2026,40,1196,25,0,2.09,2.09,0
+States,Wisconsin,2026,40,5853,144,1,2.48,2.46,0.02
+States,Wyoming,2026,40,X,X,X,X,X,X
+States,Puerto Rico,2026,40,0,0,0,0,0,0
+States,Virgin Islands,2026,40,X,X,X,X,X,X
+States,New York City,2026,40,X,X,X,X,X,X
+States,Alabama,2026,41,227,8,3,4.85,3.52,1.32
+States,Alaska,2026,41,X,X,X,X,X,X
+States,Arizona,2026,41,515,25,2,5.24,4.85,0.39
+States,Arkansas,2026,41,423,18,1,4.49,4.26,0.24
+States,California,2026,41,6235,833,25,13.76,13.36,0.4
+States,Colorado,2026,41,1632,93,0,5.7,5.7,0
+States,Connecticut,2026,41,1322,40,0,3.03,3.03,0
+States,Delaware,2026,41,X,X,X,X,X,X
+States,District of Columbia,2026,41,X,X,X,X,X,X
+States,Florida,2026,41,225,17,1,8,7.56,0.44
+States,Georgia,2026,41,1798,138,0,7.68,7.68,0
+States,Hawaii,2026,41,1103,104,2,9.61,9.43,0.18
+States,Idaho,2026,41,152,19,0,12.5,12.5,0
+States,Illinois,2026,41,1034,8,0,0.77,0.77,0
+States,Indiana,2026,41,273,2,0,0.73,0.73,0
+States,Iowa,2026,41,1216,17,0,1.4,1.4,0
+States,Kansas,2026,41,X,X,X,X,X,X
+States,Kentucky,2026,41,694,30,2,4.61,4.32,0.29
+States,Louisiana,2026,41,173,11,0,6.36,6.36,0
+States,Maine,2026,41,821,42,0,5.12,5.12,0
+States,Maryland,2026,41,449,10,0,2.23,2.23,0
+States,Massachusetts,2026,41,1639,63,2,3.97,3.84,0.12
+States,Michigan,2026,41,959,14,0,1.46,1.46,0
+States,Minnesota,2026,41,1643,48,1,2.98,2.92,0.06
+States,Mississippi,2026,41,185,13,1,7.57,7.03,0.54
+States,Missouri,2026,41,2007,46,0,2.29,2.29,0
+States,Montana,2026,41,274,26,1,9.85,9.49,0.36
+States,Nebraska,2026,41,973,65,0,6.68,6.68,0
+States,Nevada,2026,41,770,99,6,13.64,12.86,0.78
+States,New Hampshire,2026,41,X,X,X,X,X,X
+States,New Jersey,2026,41,879,34,0,3.87,3.87,0
+States,New Mexico,2026,41,3325,205,2,6.23,6.17,0.06
+States,New York,2026,41,3767,119,0,3.16,3.16,0
+States,North Carolina,2026,41,1891,78,0,4.12,4.12,0
+States,North Dakota,2026,41,209,11,0,5.26,5.26,0
+States,Ohio,2026,41,5310,167,3,3.2,3.15,0.06
+States,Oklahoma,2026,41,X,X,X,X,X,X
+States,Oregon,2026,41,2237,119,1,5.36,5.32,0.04
+States,Pennsylvania,2026,41,2421,69,1,2.89,2.85,0.04
+States,Rhode Island,2026,41,X,X,X,X,X,X
+States,South Carolina,2026,41,321,13,0,4.05,4.05,0
+States,South Dakota,2026,41,119,1,0,0.84,0.84,0
+States,Tennessee,2026,41,X,X,X,X,X,X
+States,Texas,2026,41,4157,371,11,9.19,8.92,0.26
+States,Utah,2026,41,X,X,X,X,X,X
+States,Vermont,2026,41,334,13,1,4.19,3.89,0.3
+States,Virginia,2026,41,1550,63,0,4.06,4.06,0
+States,Washington,2026,41,3256,382,7,11.95,11.73,0.21
+States,West Virginia,2026,41,1295,39,0,3.01,3.01,0
+States,Wisconsin,2026,41,5360,155,2,2.93,2.89,0.04
+States,Wyoming,2026,41,10,1,0,10,10,0
+States,Puerto Rico,2026,41,0,0,0,0,0,0
+States,Virgin Islands,2026,41,X,X,X,X,X,X
+States,New York City,2026,41,X,X,X,X,X,X
+States,Alabama,2026,42,216,9,0,4.17,4.17,0
+States,Alaska,2026,42,X,X,X,X,X,X
+States,Arizona,2026,42,544,51,0,9.38,9.38,0
+States,Arkansas,2026,42,384,23,0,5.99,5.99,0
+States,California,2026,42,6936,1154,23,16.97,16.64,0.33
+States,Colorado,2026,42,1779,153,2,8.71,8.6,0.11
+States,Connecticut,2026,42,1382,39,0,2.82,2.82,0
+States,Delaware,2026,42,X,X,X,X,X,X
+States,District of Columbia,2026,42,X,X,X,X,X,X
+States,Florida,2026,42,219,18,2,9.13,8.22,0.91
+States,Georgia,2026,42,1873,206,1,11.05,11,0.05
+States,Hawaii,2026,42,988,94,2,9.72,9.51,0.2
+States,Idaho,2026,42,157,9,0,5.73,5.73,0
+States,Illinois,2026,42,1080,5,0,0.46,0.46,0
+States,Indiana,2026,42,306,11,0,3.59,3.59,0
+States,Iowa,2026,42,1159,27,3,2.59,2.33,0.26
+States,Kansas,2026,42,X,X,X,X,X,X
+States,Kentucky,2026,42,803,56,1,7.1,6.97,0.12
+States,Louisiana,2026,42,189,26,0,13.76,13.76,0
+States,Maine,2026,42,861,41,1,4.88,4.76,0.12
+States,Maryland,2026,42,487,24,0,4.93,4.93,0
+States,Massachusetts,2026,42,1593,70,5,4.71,4.39,0.31
+States,Michigan,2026,42,920,23,0,2.5,2.5,0
+States,Minnesota,2026,42,1651,58,0,3.51,3.51,0
+States,Mississippi,2026,42,189,10,0,5.29,5.29,0
+States,Missouri,2026,42,2110,57,0,2.7,2.7,0
+States,Montana,2026,42,265,36,0,13.58,13.58,0
+States,Nebraska,2026,42,1161,102,1,8.87,8.79,0.09
+States,Nevada,2026,42,955,161,5,17.38,16.86,0.52
+States,New Hampshire,2026,42,X,X,X,X,X,X
+States,New Jersey,2026,42,787,48,0,6.1,6.1,0
+States,New Mexico,2026,42,3927,340,7,8.84,8.66,0.18
+States,New York,2026,42,3581,132,3,3.77,3.69,0.08
+States,North Carolina,2026,42,1941,94,2,4.95,4.84,0.1
+States,North Dakota,2026,42,235,12,0,5.11,5.11,0
+States,Ohio,2026,42,5068,212,2,4.22,4.18,0.04
+States,Oklahoma,2026,42,X,X,X,X,X,X
+States,Oregon,2026,42,2046,166,0,8.11,8.11,0
+States,Pennsylvania,2026,42,2384,100,1,4.24,4.19,0.04
+States,Rhode Island,2026,42,X,X,X,X,X,X
+States,South Carolina,2026,42,387,16,0,4.13,4.13,0
+States,South Dakota,2026,42,114,1,0,0.88,0.88,0
+States,Tennessee,2026,42,X,X,X,X,X,X
+States,Texas,2026,42,4480,520,11,11.85,11.61,0.25
+States,Utah,2026,42,X,X,X,X,X,X
+States,Vermont,2026,42,302,9,0,2.98,2.98,0
+States,Virginia,2026,42,1574,90,0,5.72,5.72,0
+States,Washington,2026,42,3134,398,4,12.83,12.7,0.13
+States,West Virginia,2026,42,1245,54,0,4.34,4.34,0
+States,Wisconsin,2026,42,5805,221,5,3.89,3.81,0.09
+States,Wyoming,2026,42,11,0,0,0,0,0
+States,Puerto Rico,2026,42,0,0,0,0,0,0
+States,Virgin Islands,2026,42,X,X,X,X,X,X
+States,New York City,2026,42,X,X,X,X,X,X
+States,Alabama,2026,43,261,22,0,8.43,8.43,0
+States,Alaska,2026,43,X,X,X,X,X,X
+States,Arizona,2026,43,593,80,0,13.49,13.49,0
+States,Arkansas,2026,43,473,43,1,9.3,9.09,0.21
+States,California,2026,43,7705,1434,25,18.94,18.61,0.32
+States,Colorado,2026,43,1832,226,2,12.45,12.34,0.11
+States,Connecticut,2026,43,1407,90,0,6.4,6.4,0
+States,Delaware,2026,43,X,X,X,X,X,X
+States,District of Columbia,2026,43,X,X,X,X,X,X
+States,Florida,2026,43,212,18,0,8.49,8.49,0
+States,Georgia,2026,43,2213,339,3,15.45,15.32,0.14
+States,Hawaii,2026,43,962,110,1,11.54,11.43,0.1
+States,Idaho,2026,43,152,16,1,11.18,10.53,0.66
+States,Illinois,2026,43,996,12,0,1.2,1.2,0
+States,Indiana,2026,43,306,11,0,3.59,3.59,0
+States,Iowa,2026,43,1275,33,3,2.82,2.59,0.24
+States,Kansas,2026,43,X,X,X,X,X,X
+States,Kentucky,2026,43,486,66,4,14.4,13.58,0.82
+States,Louisiana,2026,43,237,32,0,13.5,13.5,0
+States,Maine,2026,43,941,85,0,9.03,9.03,0
+States,Maryland,2026,43,481,25,1,5.41,5.2,0.21
+States,Massachusetts,2026,43,1556,152,2,9.9,9.77,0.13
+States,Michigan,2026,43,1007,34,0,3.38,3.38,0
+States,Minnesota,2026,43,1693,69,0,4.08,4.08,0
+States,Mississippi,2026,43,177,6,0,3.39,3.39,0
+States,Missouri,2026,43,2249,54,0,2.4,2.4,0
+States,Montana,2026,43,259,40,2,16.22,15.44,0.77
+States,Nebraska,2026,43,1120,81,3,7.5,7.23,0.27
+States,Nevada,2026,43,932,154,4,16.95,16.52,0.43
+States,New Hampshire,2026,43,X,X,X,X,X,X
+States,New Jersey,2026,43,1030,129,0,12.52,12.52,0
+States,New Mexico,2026,43,4012,386,7,9.8,9.62,0.17
+States,New York,2026,43,3854,266,3,6.98,6.9,0.08
+States,North Carolina,2026,43,2009,133,0,6.62,6.62,0
+States,North Dakota,2026,43,216,14,0,6.48,6.48,0
+States,Ohio,2026,43,5684,366,6,6.54,6.44,0.11
+States,Oklahoma,2026,43,X,X,X,X,X,X
+States,Oregon,2026,43,2308,247,3,10.83,10.7,0.13
+States,Pennsylvania,2026,43,2589,187,2,7.3,7.22,0.08
+States,Rhode Island,2026,43,X,X,X,X,X,X
+States,South Carolina,2026,43,401,29,0,7.23,7.23,0
+States,South Dakota,2026,43,93,0,0,0,0,0
+States,Tennessee,2026,43,X,X,X,X,X,X
+States,Texas,2026,43,5191,906,20,17.84,17.45,0.39
+States,Utah,2026,43,X,X,X,X,X,X
+States,Vermont,2026,43,327,15,0,4.59,4.59,0
+States,Virginia,2026,43,1658,133,1,8.08,8.02,0.06
+States,Washington,2026,43,3324,500,3,15.13,15.04,0.09
+States,West Virginia,2026,43,1276,97,0,7.6,7.6,0
+States,Wisconsin,2026,43,5971,268,4,4.56,4.49,0.07
+States,Wyoming,2026,43,19,5,0,26.32,26.32,0
+States,Puerto Rico,2026,43,0,0,0,0,0,0
+States,Virgin Islands,2026,43,X,X,X,X,X,X
+States,New York City,2026,43,X,X,X,X,X,X
+States,Alabama,2026,44,279,39,0,13.98,13.98,0
+States,Alaska,2026,44,X,X,X,X,X,X
+States,Arizona,2026,44,805,128,3,16.27,15.9,0.37
+States,Arkansas,2026,44,494,51,0,10.32,10.32,0
+States,California,2026,44,8857,1804,35,20.76,20.37,0.4
+States,Colorado,2026,44,2119,248,3,11.85,11.7,0.14
+States,Connecticut,2026,44,1650,116,0,7.03,7.03,0
+States,Delaware,2026,44,X,X,X,X,X,X
+States,District of Columbia,2026,44,X,X,X,X,X,X
+States,Florida,2026,44,199,12,2,7.04,6.03,1.01
+States,Georgia,2026,44,2541,486,2,19.21,19.13,0.08
+States,Hawaii,2026,44,884,112,1,12.78,12.67,0.11
+States,Idaho,2026,44,176,22,0,12.5,12.5,0
+States,Illinois,2026,44,1089,18,0,1.65,1.65,0
+States,Indiana,2026,44,363,15,0,4.13,4.13,0
+States,Iowa,2026,44,1262,42,2,3.49,3.33,0.16
+States,Kansas,2026,44,X,X,X,X,X,X
+States,Kentucky,2026,44,520,61,0,11.73,11.73,0
+States,Louisiana,2026,44,280,55,0,19.64,19.64,0
+States,Maine,2026,44,1086,112,1,10.41,10.31,0.09
+States,Maryland,2026,44,562,27,0,4.8,4.8,0
+States,Massachusetts,2026,44,2032,316,2,15.65,15.55,0.1
+States,Michigan,2026,44,1056,49,0,4.64,4.64,0
+States,Minnesota,2026,44,1587,60,1,3.84,3.78,0.06
+States,Mississippi,2026,44,217,24,1,11.52,11.06,0.46
+States,Missouri,2026,44,2401,96,2,4.08,4,0.08
+States,Montana,2026,44,340,56,1,16.76,16.47,0.29
+States,Nebraska,2026,44,1306,120,1,9.26,9.19,0.08
+States,Nevada,2026,44,951,148,11,16.72,15.56,1.16
+States,New Hampshire,2026,44,X,X,X,X,X,X
+States,New Jersey,2026,44,1112,144,1,13.04,12.95,0.09
+States,New Mexico,2026,44,4457,493,6,11.2,11.06,0.13
+States,New York,2026,44,4178,453,7,11.01,10.84,0.17
+States,North Carolina,2026,44,2308,208,1,9.06,9.01,0.04
+States,North Dakota,2026,44,201,12,0,5.97,5.97,0
+States,Ohio,2026,44,6317,430,2,6.84,6.81,0.03
+States,Oklahoma,2026,44,X,X,X,X,X,X
+States,Oregon,2026,44,2408,364,1,15.16,15.12,0.04
+States,Pennsylvania,2026,44,2919,340,3,11.75,11.65,0.1
+States,Rhode Island,2026,44,X,X,X,X,X,X
+States,South Carolina,2026,44,439,38,0,8.66,8.66,0
+States,South Dakota,2026,44,108,2,0,1.85,1.85,0
+States,Tennessee,2026,44,X,X,X,X,X,X
+States,Texas,2026,44,5996,1302,15,21.96,21.71,0.25
+States,Utah,2026,44,X,X,X,X,X,X
+States,Vermont,2026,44,385,37,0,9.61,9.61,0
+States,Virginia,2026,44,1310,122,0,9.31,9.31,0
+States,Washington,2026,44,3752,694,2,18.55,18.5,0.05
+States,West Virginia,2026,44,1462,92,1,6.36,6.29,0.07
+States,Wisconsin,2026,44,6674,346,5,5.26,5.18,0.07
+States,Wyoming,2026,44,52,17,0,32.69,32.69,0
+States,Puerto Rico,2026,44,0,0,0,0,0,0
+States,Virgin Islands,2026,44,X,X,X,X,X,X
+States,New York City,2026,44,X,X,X,X,X,X
+States,Alabama,2026,45,322,49,0,15.22,15.22,0
+States,Alaska,2026,45,X,X,X,X,X,X
+States,Arizona,2026,45,955,152,1,16.02,15.92,0.1
+States,Arkansas,2026,45,598,76,0,12.71,12.71,0
+States,California,2026,45,9730,1966,37,20.59,20.21,0.38
+States,Colorado,2026,45,2320,298,4,13.02,12.84,0.17
+States,Connecticut,2026,45,1653,115,2,7.08,6.96,0.12
+States,Delaware,2026,45,X,X,X,X,X,X
+States,District of Columbia,2026,45,X,X,X,X,X,X
+States,Florida,2026,45,223,26,1,12.11,11.66,0.45
+States,Georgia,2026,45,2138,472,3,22.22,22.08,0.14
+States,Hawaii,2026,45,864,85,0,9.84,9.84,0
+States,Idaho,2026,45,251,45,0,17.93,17.93,0
+States,Illinois,2026,45,1081,14,0,1.3,1.3,0
+States,Indiana,2026,45,339,16,1,5.01,4.72,0.29
+States,Iowa,2026,45,1412,49,2,3.61,3.47,0.14
+States,Kansas,2026,45,X,X,X,X,X,X
+States,Kentucky,2026,45,522,74,0,14.18,14.18,0
+States,Louisiana,2026,45,332,50,0,15.06,15.06,0
+States,Maine,2026,45,1098,104,0,9.47,9.47,0
+States,Maryland,2026,45,574,41,2,7.49,7.14,0.35
+States,Massachusetts,2026,45,1899,282,1,14.9,14.85,0.05
+States,Michigan,2026,45,1282,69,0,5.38,5.38,0
+States,Minnesota,2026,45,2011,100,2,5.07,4.97,0.1
+States,Mississippi,2026,45,283,65,0,22.97,22.97,0
+States,Missouri,2026,45,2613,120,0,4.59,4.59,0
+States,Montana,2026,45,380,83,0,21.84,21.84,0
+States,Nebraska,2026,45,1488,182,2,12.37,12.23,0.13
+States,Nevada,2026,45,1107,256,3,23.4,23.13,0.27
+States,New Hampshire,2026,45,X,X,X,X,X,X
+States,New Jersey,2026,45,1081,111,1,10.36,10.27,0.09
+States,New Mexico,2026,45,4752,703,7,14.94,14.79,0.15
+States,New York,2026,45,4260,415,6,9.88,9.74,0.14
+States,North Carolina,2026,45,2416,186,1,7.74,7.7,0.04
+States,North Dakota,2026,45,236,15,0,6.36,6.36,0
+States,Ohio,2026,45,6380,560,6,8.87,8.78,0.09
+States,Oklahoma,2026,45,X,X,X,X,X,X
+States,Oregon,2026,45,2750,464,1,16.91,16.87,0.04
+States,Pennsylvania,2026,45,3050,326,7,10.92,10.69,0.23
+States,Rhode Island,2026,45,X,X,X,X,X,X
+States,South Carolina,2026,45,486,43,0,8.85,8.85,0
+States,South Dakota,2026,45,119,0,0,0,0,0
+States,Tennessee,2026,45,X,X,X,X,X,X
+States,Texas,2026,45,6075,1437,14,23.88,23.65,0.23
+States,Utah,2026,45,X,X,X,X,X,X
+States,Vermont,2026,45,353,40,0,11.33,11.33,0
+States,Virginia,2026,45,1551,157,0,10.12,10.12,0
+States,Washington,2026,45,3977,722,1,18.18,18.15,0.03
+States,West Virginia,2026,45,1484,72,0,4.85,4.85,0
+States,Wisconsin,2026,45,6981,349,7,5.1,5,0.1
+States,Wyoming,2026,45,41,14,0,34.15,34.15,0
+States,Puerto Rico,2026,45,0,0,0,0,0,0
+States,Virgin Islands,2026,45,X,X,X,X,X,X
+States,New York City,2026,45,X,X,X,X,X,X
+States,Alabama,2026,46,389,82,1,21.34,21.08,0.26
+States,Alaska,2026,46,X,X,X,X,X,X
+States,Arizona,2026,46,904,166,4,18.81,18.36,0.44
+States,Arkansas,2026,46,668,124,0,18.56,18.56,0
+States,California,2026,46,9370,1733,51,19.04,18.5,0.54
+States,Colorado,2026,46,2560,452,9,18.01,17.66,0.35
+States,Connecticut,2026,46,1781,168,0,9.43,9.43,0
+States,Delaware,2026,46,X,X,X,X,X,X
+States,District of Columbia,2026,46,X,X,X,X,X,X
+States,Florida,2026,46,229,25,1,11.35,10.92,0.44
+States,Georgia,2026,46,2489,666,5,26.96,26.76,0.2
+States,Hawaii,2026,46,816,62,1,7.72,7.6,0.12
+States,Idaho,2026,46,224,53,0,23.66,23.66,0
+States,Illinois,2026,46,1115,21,0,1.88,1.88,0
+States,Indiana,2026,46,342,22,0,6.43,6.43,0
+States,Iowa,2026,46,1522,89,6,6.24,5.85,0.39
+States,Kansas,2026,46,X,X,X,X,X,X
+States,Kentucky,2026,46,585,114,1,19.66,19.49,0.17
+States,Louisiana,2026,46,279,41,0,14.7,14.7,0
+States,Maine,2026,46,1151,124,0,10.77,10.77,0
+States,Maryland,2026,46,584,51,0,8.73,8.73,0
+States,Massachusetts,2026,46,2243,393,1,17.57,17.52,0.04
+States,Michigan,2026,46,1422,97,0,6.82,6.82,0
+States,Minnesota,2026,46,2045,118,1,5.82,5.77,0.05
+States,Mississippi,2026,46,359,88,1,24.79,24.51,0.28
+States,Missouri,2026,46,1834,185,2,10.2,10.09,0.11
+States,Montana,2026,46,466,130,1,28.11,27.9,0.21
+States,Nebraska,2026,46,2012,305,3,15.31,15.16,0.15
+States,Nevada,2026,46,1170,317,5,27.52,27.09,0.43
+States,New Hampshire,2026,46,X,X,X,X,X,X
+States,New Jersey,2026,46,1091,177,1,16.32,16.22,0.09
+States,New Mexico,2026,46,5128,888,6,17.43,17.32,0.12
+States,New York,2026,46,4611,576,0,12.49,12.49,0
+States,North Carolina,2026,46,2507,208,5,8.5,8.3,0.2
+States,North Dakota,2026,46,329,38,0,11.55,11.55,0
+States,Ohio,2026,46,6050,624,2,10.35,10.31,0.03
+States,Oklahoma,2026,46,X,X,X,X,X,X
+States,Oregon,2026,46,2730,436,5,16.15,15.97,0.18
+States,Pennsylvania,2026,46,3271,454,2,13.94,13.88,0.06
+States,Rhode Island,2026,46,X,X,X,X,X,X
+States,South Carolina,2026,46,571,58,0,10.16,10.16,0
+States,South Dakota,2026,46,125,3,0,2.4,2.4,0
+States,Tennessee,2026,46,X,X,X,X,X,X
+States,Texas,2026,46,6777,1682,24,25.17,24.82,0.35
+States,Utah,2026,46,X,X,X,X,X,X
+States,Vermont,2026,46,382,48,0,12.57,12.57,0
+States,Virginia,2026,46,1588,261,0,16.44,16.44,0
+States,Washington,2026,46,3675,619,6,17.01,16.84,0.16
+States,West Virginia,2026,46,1520,41,0,2.7,2.7,0
+States,Wisconsin,2026,46,7474,545,7,7.39,7.29,0.09
+States,Wyoming,2026,46,55,9,0,16.36,16.36,0
+States,Puerto Rico,2026,46,0,0,0,0,0,0
+States,Virgin Islands,2026,46,X,X,X,X,X,X
+States,New York City,2026,46,X,X,X,X,X,X
+States,Alabama,2026,47,299,45,0,15.05,15.05,0
+States,Alaska,2026,47,X,X,X,X,X,X
+States,Arizona,2026,47,871,176,4,20.67,20.21,0.46
+States,Arkansas,2026,47,605,127,1,21.16,20.99,0.17
+States,California,2026,47,8462,1491,43,18.13,17.62,0.51
+States,Colorado,2026,47,2698,569,8,21.39,21.09,0.3
+States,Connecticut,2026,47,1857,254,2,13.79,13.68,0.11
+States,Delaware,2026,47,X,X,X,X,X,X
+States,District of Columbia,2026,47,X,X,X,X,X,X
+States,Florida,2026,47,225,23,0,10.22,10.22,0
+States,Georgia,2026,47,2304,580,8,25.52,25.17,0.35
+States,Hawaii,2026,47,830,64,0,7.71,7.71,0
+States,Idaho,2026,47,214,48,0,22.43,22.43,0
+States,Illinois,2026,47,1075,27,0,2.51,2.51,0
+States,Indiana,2026,47,393,39,0,9.92,9.92,0
+States,Iowa,2026,47,1250,122,3,10,9.76,0.24
+States,Kansas,2026,47,X,X,X,X,X,X
+States,Kentucky,2026,47,595,122,1,20.67,20.5,0.17
+States,Louisiana,2026,47,282,41,0,14.54,14.54,0
+States,Maine,2026,47,1255,205,0,16.33,16.33,0
+States,Maryland,2026,47,700,59,0,8.43,8.43,0
+States,Massachusetts,2026,47,2332,530,1,22.77,22.73,0.04
+States,Michigan,2026,47,1523,165,0,10.83,10.83,0
+States,Minnesota,2026,47,1992,163,4,8.38,8.18,0.2
+States,Mississippi,2026,47,336,69,0,20.54,20.54,0
+States,Missouri,2026,47,1540,240,1,15.65,15.58,0.06
+States,Montana,2026,47,489,171,1,35.17,34.97,0.2
+States,Nebraska,2026,47,2058,349,0,16.96,16.96,0
+States,Nevada,2026,47,1419,360,14,26.36,25.37,0.99
+States,New Hampshire,2026,47,X,X,X,X,X,X
+States,New Jersey,2026,47,1170,243,3,21.03,20.77,0.26
+States,New Mexico,2026,47,5012,1021,2,20.41,20.37,0.04
+States,New York,2026,47,4367,735,7,16.99,16.83,0.16
+States,North Carolina,2026,47,2371,317,2,13.45,13.37,0.08
+States,North Dakota,2026,47,293,36,0,12.29,12.29,0
+States,Ohio,2026,47,3037,451,1,14.88,14.85,0.03
+States,Oklahoma,2026,47,X,X,X,X,X,X
+States,Oregon,2026,47,2960,566,8,19.39,19.12,0.27
+States,Pennsylvania,2026,47,3073,450,7,14.87,14.64,0.23
+States,Rhode Island,2026,47,X,X,X,X,X,X
+States,South Carolina,2026,47,621,76,0,12.24,12.24,0
+States,South Dakota,2026,47,111,1,0,0.9,0.9,0
+States,Tennessee,2026,47,X,X,X,X,X,X
+States,Texas,2026,47,5949,1775,27,30.29,29.84,0.45
+States,Utah,2026,47,X,X,X,X,X,X
+States,Vermont,2026,47,393,39,0,9.92,9.92,0
+States,Virginia,2026,47,1697,404,2,23.92,23.81,0.12
+States,Washington,2026,47,3582,637,6,17.95,17.78,0.17
+States,West Virginia,2026,47,1434,99,0,6.9,6.9,0
+States,Wisconsin,2026,47,6595,504,6,7.73,7.64,0.09
+States,Wyoming,2026,47,18,2,0,11.11,11.11,0
+States,Puerto Rico,2026,47,0,0,0,0,0,0
+States,Virgin Islands,2026,47,X,X,X,X,X,X
+States,New York City,2026,47,X,X,X,X,X,X
+States,Alabama,2026,48,345,67,0,19.42,19.42,0
+States,Alaska,2026,48,X,X,X,X,X,X
+States,Arizona,2026,48,X,X,X,X,X,X
+States,Arkansas,2026,48,587,127,1,21.81,21.64,0.17
+States,California,2026,48,1284,161,11,13.4,12.54,0.86
+States,Colorado,2026,48,2258,532,1,23.6,23.56,0.04
+States,Connecticut,2026,48,2199,271,3,12.46,12.32,0.14
+States,Delaware,2026,48,X,X,X,X,X,X
+States,District of Columbia,2026,48,X,X,X,X,X,X
+States,Florida,2026,48,245,19,4,9.39,7.76,1.63
+States,Georgia,2026,48,2086,406,3,19.61,19.46,0.14
+States,Hawaii,2026,48,874,65,0,7.44,7.44,0
+States,Idaho,2026,48,272,62,0,22.79,22.79,0
+States,Illinois,2026,48,153,24,0,15.69,15.69,0
+States,Indiana,2026,48,485,55,0,11.34,11.34,0
+States,Iowa,2026,48,1389,124,6,9.36,8.93,0.43
+States,Kansas,2026,48,X,X,X,X,X,X
+States,Kentucky,2026,48,X,X,X,X,X,X
+States,Louisiana,2026,48,X,X,X,X,X,X
+States,Maine,2026,48,1333,205,1,15.45,15.38,0.08
+States,Maryland,2026,48,518,54,1,10.62,10.42,0.19
+States,Massachusetts,2026,48,2558,459,1,17.98,17.94,0.04
+States,Michigan,2026,48,2015,212,1,10.57,10.52,0.05
+States,Minnesota,2026,48,2402,275,3,11.57,11.45,0.12
+States,Mississippi,2026,48,434,62,2,14.75,14.29,0.46
+States,Missouri,2026,48,1894,329,0,17.37,17.37,0
+States,Montana,2026,48,625,210,2,33.92,33.6,0.32
+States,Nebraska,2026,48,2862,559,6,19.74,19.53,0.21
+States,Nevada,2026,48,X,X,X,X,X,X
+States,New Hampshire,2026,48,X,X,X,X,X,X
+States,New Jersey,2026,48,1358,263,2,19.51,19.37,0.15
+States,New Mexico,2026,48,6176,1365,8,22.23,22.1,0.13
+States,New York,2026,48,1046,140,5,13.86,13.38,0.48
+States,North Carolina,2026,48,2232,265,2,11.96,11.87,0.09
+States,North Dakota,2026,48,383,75,2,20.1,19.58,0.52
+States,Ohio,2026,48,1269,133,2,10.64,10.48,0.16
+States,Oklahoma,2026,48,X,X,X,X,X,X
+States,Oregon,2026,48,2241,390,3,17.54,17.4,0.13
+States,Pennsylvania,2026,48,3215,436,3,13.65,13.56,0.09
+States,Rhode Island,2026,48,X,X,X,X,X,X
+States,South Carolina,2026,48,623,45,0,7.22,7.22,0
+States,South Dakota,2026,48,135,5,0,3.7,3.7,0
+States,Tennessee,2026,48,X,X,X,X,X,X
+States,Texas,2026,48,6885,1581,61,23.85,22.96,0.89
+States,Utah,2026,48,X,X,X,X,X,X
+States,Vermont,2026,48,422,60,1,14.45,14.22,0.24
+States,Virginia,2026,48,765,145,0,18.95,18.95,0
+States,Washington,2026,48,3992,589,5,14.88,14.75,0.13
+States,West Virginia,2026,48,1715,113,1,6.65,6.59,0.06
+States,Wisconsin,2026,48,6793,616,8,9.19,9.07,0.12
+States,Wyoming,2026,48,X,X,X,X,X,X
+States,Puerto Rico,2026,48,0,0,0,0,0,0
+States,Virgin Islands,2026,48,X,X,X,X,X,X
+States,New York City,2026,48,X,X,X,X,X,X

@@ -67,3 +67,65 @@ test("regional descriptions label the national scope", () => {
   );
   assert.match(areaDescription(texas, new Map([["USA", row]]), true), /0.00%/);
 });
+
+test("national fallback prioritizes selected week/source, then same-week alternatives, then history", async () => {
+  const { nationalObservationsWithFallback, nationalObservationLabel } =
+    await import("../src/lib/influenza.js");
+  const rows = [
+    { ...row, weekStart: "2026-11-09", positivity: 11 },
+    { ...row, surveillanceSource: "NONSENTINEL", positivity: 22 },
+    { ...row, weekStart: "2026-11-23", positivity: 99 },
+    { ...row, countryCode: "CAN", positivity: null, status: "missing_counts" },
+    {
+      ...row,
+      countryCode: "CAN",
+      weekStart: "2026-11-09",
+      positivity: 0,
+      surveillanceSource: "NOTDEFINED",
+    },
+  ];
+  const map = nationalObservationsWithFallback(
+    { observations: rows },
+    "2026-11-16",
+    "SENTINEL",
+  );
+  assert.equal(map.get("USA").positivity, 22);
+  assert.equal(map.get("USA").fallbackReason, "alternate_national_source");
+  assert.equal(map.get("CAN").positivity, 0);
+  assert.equal(map.get("CAN").weekStart, "2026-11-09");
+  assert.equal(map.get("CAN").requestedWeek, "2026-11-16");
+  assert.equal(map.get("CAN").fallbackReason, "latest_available_national");
+  assert.match(
+    nationalObservationLabel(map.get("CAN")),
+    /WHO FluNet.*Source undefined.*2026-11-09/,
+  );
+  const preferred = nationalObservationsWithFallback(
+    { observations: [...rows, row] },
+    row.weekStart,
+    "SENTINEL",
+  ).get("USA");
+  assert.equal(preferred.positivity, 0);
+  assert.equal(preferred.fallbackReason, null);
+  assert.equal(
+    nationalObservationsWithFallback(
+      { observations: rows },
+      "2026-11-02",
+      "SENTINEL",
+    ).size,
+    0,
+  );
+});
+
+test("countries without any valid history remain unavailable", async () => {
+  const { nationalObservationsWithFallback } =
+    await import("../src/lib/influenza.js");
+  const data = {
+    observations: [{ ...row, status: "missing_counts", positivity: null }],
+  };
+  const resolved = nationalObservationsWithFallback(
+    data,
+    row.weekStart,
+    "SENTINEL",
+  );
+  assert.equal(areaColor(area, resolved), NO_DATA_COLOR);
+});
