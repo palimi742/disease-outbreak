@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import AppHeader from "./components/AppHeader";
 import Globe from "./components/Globe";
 import DataControls from "./components/influenza/DataControls";
@@ -38,6 +39,7 @@ function App() {
           />
         )}
       </main>
+      <Analytics />
     </div>
   );
 }
