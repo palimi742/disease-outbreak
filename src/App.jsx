@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { useRef, useState } from "react";
 import LocationSearch from "./components/explorer/LocationSearch";
 import GitHubLink from "./components/explorer/GitHubLink";
@@ -100,6 +101,7 @@ function App() {
           </p>
         )}
       </main>
+      <Analytics />
       <LearnMoreDialog
         open={learnMoreOpen}
         onClose={() => setLearnMoreOpen(false)}
