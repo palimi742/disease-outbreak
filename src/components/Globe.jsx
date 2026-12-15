@@ -3,7 +3,9 @@ import { feature } from "topojson-client";
 import { useEffect, useRef, useState } from "react";
 import world from "../data/countries-110m.json";
 import regionalWorld from "../data/north-america-regions.json";
+import GlobeLabels from "./GlobeLabels";
 
+const allCountries = feature(world, world.objects.countries).features;
 const countries = feature(world, world.objects.countries)
   .features.filter(
     (country) => !["840", "124", "484"].includes(String(country.id)),
@@ -247,6 +249,14 @@ function Globe({ selectedRegion, onRegionSelect }) {
           <title>{region.properties.name}</title>
         </path>
       ))}
+      <GlobeLabels
+        countries={allCountries}
+        regions={regions}
+        projection={projection}
+        scale={scale}
+        width={width}
+        height={height}
+      />
     </svg>
   );
 }

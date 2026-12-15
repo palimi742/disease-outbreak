@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Original WHO FluNet dataset
+/data/raw/who/flunet/VIW_FNT.csv
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
