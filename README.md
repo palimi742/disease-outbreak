@@ -1,52 +1,95 @@
-# React + Vite
+# Outbreak Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Explore influenza surveillance around the world on an interactive globe. Find a country, state, or province, see its reported percentage, and open **Learn more** for dates, sources, and context.
 
-Currently, two official plugins are available:
+## Using the globe
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Drag to rotate and scroll or double-click to zoom.
+- Click an area to focus on it, or use **Find a location** to search by name. Press Enter to select the first match, or Tab to reach other results.
+- The glass card shows the selected area's name, percentage, and a short explanation.
+- The bottom-left key explains the colors. Gray means no usable data; 0% is a valid result.
+- Open **Learn more** for observation dates, reporting sources, denominator details, and the separate Mexico metric.
 
-## React Compiler
+Influenza is currently the only connected disease. Other disease-search entries do not yet have data.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Understanding the percentages
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+**Worldwide test positivity** is the share of reported surveillance specimens positive for influenza. It is not the percentage of residents infected or a measure of your personal infection risk. Testing practices, surveillance populations, and reporting dates differ across sources.
 
-## Expanding the ESLint configuration
+US states use CDC clinical laboratory data, and Canadian provinces and territories use PHAC FluWatch+ data automatically. Other locations use WHO national observations. Where local data is unavailable, the app uses an available national observation and identifies that fallback in the details. A national value displayed on a state or province is not a measurement specific to that region.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The default dates come from saved data snapshots. For WHO, CDC, and PHAC, the app chooses the newest week reaching at least 90% of the best geographic coverage across that source's last 12 available weeks. This is an app heuristic, not an official completeness rating. Missing WHO records fall back to another source for the same week, then the latest usable earlier observation within the loaded history. **The app does not fetch live updates automatically**, and the map can combine different reporting dates.
 
-## Influenza globe
+WHO positivity uses positive plus negative results as the preferred denominator, with processed specimens as a fallback. CDC and PHAC use positive detections divided by reported tests/specimens. Source details retain the actual denominator and date. CDC's New York series excludes New York City, so it is not used to represent the entire state.
 
-Run `npm run dev`. Influenza is selected initially, with the preparation
-script's suggested reporting week and sentinel surveillance. Choose a week
-or source to recolor all available countries. Other diseases currently have
-no connected observations. Gray means unavailable, while 0% has its own valid
-color. The fixed 0–100% scale is shared across all weeks and sources.
+### Mexico's separate metric
 
-Click a country or region for its value, source, and denominator method.
-States/provinces share their country's national value; no state-level
-observations are included. Geographic code attribution is documented in
-`src/data/country-codes-README.md`. Small territories may be absent from the
-simplified world geometry. Coverage counts describe the dataset, including
-territories absent from that geometry.
+In **Learn more**, select **Mexico · confirmed share of classified USMER cases**. This view covers Mexican states and uses a separate blue scale. Choose outpatient, hospitalized, or pooled cases and a symptom-onset week.
 
-Run `node --test scripts/globe-data.test.js` to check the geographic joins,
-source/week filtering, and missing-versus-zero coloring.
+The percentage is confirmed influenza cases divided by confirmed plus negative classifications in the USMER surveillance data. Suspected, invalid, and unprocessed classifications are excluded. This is a case-classification share, not verified specimen test positivity or population prevalence. Patient settings have different sampling practices, so pooling them changes the population being measured. National positivity is never substituted into this metric. Recent records are provisional.
 
-## React organization
+## Data sources
 
-- `App.jsx`: page composition and selected disease/region state.
-- `components/AppHeader.jsx`: branding and disease search.
-- `components/influenza/DataControls.jsx`: week and surveillance selectors.
-- `components/influenza/InfluenzaPanel.jsx`: assembles the data sidebar.
-- `components/influenza/PositivityLegend.jsx`: scale and missing-data key.
-- `components/influenza/CountryDetails.jsx`: selected area's national observation.
-- `hooks/useInfluenzaData.js`: filter state, dataset lookup, and coverage count.
-- `config/diseases.js`: disease names and surveillance labels.
-- `lib/influenza.js`: geographic joins, filtering, colors, and descriptions.
+| Coverage                           | Source                                                                                                                        |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Worldwide national observations    | [WHO FluNet](https://www.who.int/teams/global-influenza-programme/surveillance-and-monitoring/influenza-surveillance-outputs) |
+| US states                          | [CDC FluView Interactive](https://gis.cdc.gov/grasp/fluview/fluportaldashboard.html)                                          |
+| Canadian provinces and territories | [PHAC FluWatch+](https://health-infobase.canada.ca/respiratory-virus-surveillance/explore.html)                               |
+| Mexican state case classifications | [Mexico DGE / SISVER open data](https://www.gob.mx/salud/documentos/datos-abiertos-152127?idiom=es)                           |
 
-Influenza controls and panel styles live beside their components. Global layout
-and globe styles remain in `index.css`.
+Reporting dates and source links appear in **Learn more**. Preparation notes and snapshot provenance are maintained under `data/raw/`. Simplified map boundaries may omit small territories; dataset coverage does not guarantee a visible polygon. Geographic-code attribution is in [country-codes-README.md](src/data/country-codes-README.md).
+
+## Run locally
+
+Requires Node.js compatible with Vite 8 (Node 20.19+ or 22.12+) and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. The prepared JSON snapshots are included, so downloading raw surveillance data is not required to run the app.
+
+```sh
+npm run build
+npm run preview
+npm run lint
+node --test scripts/*.test.js
+npm run test:mexico
+```
+
+The Mexico preparation tests require Python 3.
+
+## Deploy to Vercel
+
+1. Import [this GitHub repository](https://github.com/palimi742/disease-outbreak) into Vercel.
+2. Choose the **Vite** framework preset and the repository root as the root directory.
+3. Use `npm run build` as the build command and `dist` as the output directory.
+4. Deploy. No API keys or environment variables are required for the current snapshot-based app.
+
+Commit the prepared files in `src/data/` before deploying. Raw data files excluded by `.gitignore` are not needed at build time. A new data snapshot requires running its preparation script locally, committing the aggregate output, and redeploying. This project currently has no client-side routes requiring rewrite rules.
+
+## Refreshing datasets
+
+Follow each source's notes under `data/raw/` before replacing a snapshot, then run the matching preparation command:
+
+```sh
+npm run prepare:flunet
+npm run prepare:cdc
+npm run prepare:phac
+npm run prepare:mexico
+```
+
+These scripts validate and transform local downloads; they are not live data-fetch commands. Preserve source attribution and download dates, inspect the output, and run the relevant tests before publishing. Mexico preparation emits aggregates rather than patient-level records.
+
+## Project structure
+
+- `src/components/explorer/`: location search, selection card, map key, Learn more dialog, and GitHub link.
+- `src/components/Globe.jsx` and `GlobeLabels.jsx`: globe rendering and navigation.
+- `src/components/influenza/` and `mexico/`: metric-specific details and controls.
+- `src/hooks/`: data selection and globe sizing.
+- `src/lib/`: geographic features, observation matching, formatting, and metric helpers.
+- `src/data/`: prepared surveillance snapshots and map boundaries.
+- `scripts/`: preparation scripts and validation tests.
+
+Built with React, D3, TopoJSON, and Vite. The GitHub mark comes from [GitHub's Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), licensed under [MIT](https://github.com/primer/octicons/blob/main/LICENSE). GitHub's mark identifies the repository link and remains a GitHub trademark.

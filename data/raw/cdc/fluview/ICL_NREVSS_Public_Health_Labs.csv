@@ -1,0 +1,57 @@
+"*Beginning for the 2015-16 season, reports from public health and clinical laboratories are presented separately in the weekly influenza update, FluView.  Data presented from public health laboratories include the weekly total number of specimens tested, the number of positive influenza tests, and the number by influenza virus type, subtype, and influenza B lineage."
+REGION TYPE,REGION,SEASON_DESCRIPTION,TOTAL SPECIMENS,A (2009 H1N1),A (H3),A (Subtyping not Performed),B,BVic,BYam,H3N2v,A (H5)
+States,Alabama,Season 2026-27,92,45,0,10,0,0,0,0,0
+States,Alaska,Season 2026-27,303,162,0,0,0,0,0,0,0
+States,Arizona,Season 2026-27,404,267,1,1,2,0,0,0,0
+States,Arkansas,Season 2026-27,243,23,0,30,0,0,0,0,0
+States,California,Season 2026-27,3289,1729,10,231,36,0,0,0,0
+States,Colorado,Season 2026-27,474,407,4,25,3,0,0,0,0
+States,Connecticut,Season 2026-27,58,23,2,1,2,0,0,0,0
+States,Delaware,Season 2026-27,154,19,0,3,1,0,0,0,0
+States,District of Columbia,Season 2026-27,31,10,0,21,0,0,0,0,0
+States,Florida,Season 2026-27,590,359,8,14,13,0,0,0,0
+States,Georgia,Season 2026-27,497,307,1,23,7,0,0,0,0
+States,Hawaii,Season 2026-27,893,639,15,25,2,0,0,0,0
+States,Idaho,Season 2026-27,257,176,1,38,1,0,0,0,0
+States,Illinois,Season 2026-27,543,338,2,10,2,0,0,0,0
+States,Indiana,Season 2026-27,71,36,2,3,1,0,0,0,0
+States,Iowa,Season 2026-27,254,146,1,13,1,0,0,0,0
+States,Kansas,Season 2026-27,136,28,0,1,0,0,0,0,0
+States,Kentucky,Season 2026-27,370,214,1,8,0,0,0,0,0
+States,Louisiana,Season 2026-27,678,314,0,116,9,0,0,0,0
+States,Maine,Season 2026-27,210,162,0,2,6,0,0,0,0
+States,Maryland,Season 2026-27,1132,137,0,256,18,0,0,0,0
+States,Massachusetts,Season 2026-27,390,274,4,3,1,0,0,0,0
+States,Michigan,Season 2026-27,371,296,3,20,4,0,0,0,0
+States,Minnesota,Season 2026-27,621,275,0,7,0,0,0,0,0
+States,Mississippi,Season 2026-27,52,24,0,6,2,0,0,0,0
+States,Missouri,Season 2026-27,298,99,0,28,1,0,0,0,0
+States,Montana,Season 2026-27,176,147,1,0,2,0,0,0,0
+States,Nebraska,Season 2026-27,X,X,X,X,X,X,X,X,0
+States,Nevada,Season 2026-27,971,272,2,131,51,0,0,0,0
+States,New Hampshire,Season 2026-27,389,179,1,92,2,0,0,0,0
+States,New Jersey,Season 2026-27,331,171,11,14,1,0,0,0,0
+States,New Mexico,Season 2026-27,342,99,1,2,1,0,0,0,0
+States,New York,Season 2026-27,982,598,0,23,1,0,0,0,0
+States,North Carolina,Season 2026-27,238,53,0,3,1,0,0,0,0
+States,North Dakota,Season 2026-27,190,74,0,0,0,0,0,0,0
+States,Ohio,Season 2026-27,325,284,23,3,0,0,0,0,0
+States,Oklahoma,Season 2026-27,485,185,1,22,4,0,0,0,0
+States,Oregon,Season 2026-27,807,403,2,22,2,0,0,0,2
+States,Pennsylvania,Season 2026-27,426,200,0,9,0,0,0,0,0
+States,Rhode Island,Season 2026-27,622,277,0,126,1,0,0,0,0
+States,South Carolina,Season 2026-27,224,101,0,13,0,0,0,0,0
+States,South Dakota,Season 2026-27,57,55,0,0,0,0,0,0,0
+States,Tennessee,Season 2026-27,139,71,0,1,1,0,0,0,0
+States,Texas,Season 2026-27,952,531,10,23,11,0,0,0,0
+States,Utah,Season 2026-27,181,127,3,2,2,0,0,0,0
+States,Vermont,Season 2026-27,117,109,0,7,0,0,0,0,0
+States,Virginia,Season 2026-27,709,357,0,16,5,0,0,0,0
+States,Washington,Season 2026-27,703,428,1,38,2,0,0,0,4
+States,West Virginia,Season 2026-27,97,46,0,2,2,0,0,0,0
+States,Wisconsin,Season 2026-27,872,213,3,22,7,0,0,0,0
+States,Wyoming,Season 2026-27,205,7,0,0,0,0,0,0,0
+States,American Samoa,Season 2026-27,X,X,X,X,X,X,X,X,X
+States,Puerto Rico,Season 2026-27,79,16,11,28,7,0,0,0,0
+States,Virgin Islands,Season 2026-27,X,X,X,X,X,X,X,X,X
+States,New York City,Season 2026-27,X,X,X,X,X,X,X,X,X

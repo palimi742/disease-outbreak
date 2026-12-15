@@ -10,6 +10,7 @@ export default function DataControls({
   source,
   onSourceChange,
   validCount,
+  fallbackCount,
 }) {
   return (
     <section className="data-controls" aria-label="Disease data controls">
@@ -43,7 +44,8 @@ export default function DataControls({
             </select>
           </label>
           <span aria-live="polite">
-            {validCount} countries/territories with usable data
+            {validCount} countries/territories with usable data ({fallbackCount}{" "}
+            using another source or earlier week)
           </span>
         </>
       ) : (

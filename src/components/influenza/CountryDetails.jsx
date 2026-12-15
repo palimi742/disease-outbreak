@@ -1,5 +1,8 @@
-import { countryCodeFor, hasPositivity } from "../../lib/influenza";
-import { surveillanceSources as sources } from "../../config/diseases";
+import {
+  countryCodeFor,
+  hasPositivity,
+  nationalObservationLabel,
+} from "../../lib/influenza";
 
 export default function CountryDetails({
   selectedRegion,
@@ -22,9 +25,17 @@ export default function CountryDetails({
             {selected.positivity.toFixed(2)}%
           </strong>
           <p>
-            {selected.countryName} · {sources[selected.surveillanceSource]} ·{" "}
-            {selected.weekStart}
+            {selected.countryName} · {nationalObservationLabel(selected)}
           </p>
+          {selected.fallbackReason && (
+            <p>
+              Requested WHO week starting {selected.requestedWeek} (
+              {selected.requestedSource}).
+              {selected.fallbackReason === "latest_available_national"
+                ? " No usable national value for that week; using the latest available observation on or before it."
+                : " Selected surveillance source unavailable; using another source for the same week."}
+            </p>
+          )}
           <p>
             {selected.detections.toLocaleString()} positive /{" "}
             {selected.denominatorValue.toLocaleString()}{" "}

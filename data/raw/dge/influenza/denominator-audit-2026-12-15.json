@@ -1,0 +1,53 @@
+{
+  "all_USMER": {
+    "records": 132511,
+    "classifications": {
+      "6": 58818,
+      "3": 9966,
+      "7": 60845,
+      "5": 2842,
+      "4": 40
+    },
+    "classified_positive_or_negative": 70811,
+    "confirmed_share_percent": 14.07,
+    "negative_classification_primary_SARSCoV2": 3213,
+    "sensitivity_excluding_those_negatives_percent": 14.74,
+    "care_settings": {
+      "outpatient": {
+        "classified": 17653,
+        "confirmed": 4290,
+        "confirmed_share_percent": 24.3
+      },
+      "hospitalized": {
+        "classified": 53158,
+        "confirmed": 5676,
+        "confirmed_share_percent": 10.68
+      }
+    }
+  },
+  "week_ending_2026-12-05_USMER": {
+    "records": 4388,
+    "classifications": {
+      "7": 1491,
+      "6": 2481,
+      "3": 383,
+      "5": 33
+    },
+    "classified_positive_or_negative": 1874,
+    "confirmed_share_percent": 20.44,
+    "negative_classification_primary_SARSCoV2": 3,
+    "sensitivity_excluding_those_negatives_percent": 20.47,
+    "care_settings": {
+      "outpatient": {
+        "classified": 450,
+        "confirmed": 160,
+        "confirmed_share_percent": 35.56
+      },
+      "hospitalized": {
+        "classified": 1424,
+        "confirmed": 223,
+        "confirmed_share_percent": 15.66
+      }
+    }
+  }
+}

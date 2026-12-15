@@ -1,0 +1,301 @@
+.selection-card {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  width: 14rem;
+  min-height: 18rem;
+  max-width: calc(100% - 2.5rem);
+  padding: 1.5rem;
+  background: rgb(27 30 33 / 38%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  box-shadow:
+    inset 0 1px 0 #ffffff0a,
+    0 12px 36px #00000014;
+  color: #f1f1ef;
+}
+.selection-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #e1e2df;
+}
+.selection-card.selection-card-empty {
+  min-height: 0;
+  width: auto;
+  padding: 1rem 1.25rem;
+  gap: 0.75rem;
+}
+.selection-hint {
+  margin: 0;
+  color: #dedfdb;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.selection-card-empty button {
+  margin-top: 0;
+}
+.selection-card .selection-percentage {
+  margin: 0.75rem 0 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.selection-explanation {
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #dedfdb;
+}
+.selection-card button,
+.learn-more-header button {
+  font: inherit;
+  cursor: pointer;
+  color: #e8e6e3;
+  background: #ffffff08;
+  border: 1px solid #ffffff24;
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.selection-card button,
+.learn-more-header button {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+.selection-card button {
+  margin-top: 2rem;
+}
+.selection-card button:hover,
+.learn-more-header button:hover {
+  color: #202422;
+  background: #f1f4ee;
+  border-color: #f1f4ee;
+  box-shadow: 0 3px 14px #0003;
+}
+.selection-card button:focus-visible,
+.learn-more-header button:focus-visible {
+  outline: 2px solid #dcebcf;
+  outline-offset: 4px;
+}
+.map-key {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  width: 17rem;
+  max-width: calc(100% - 2.5rem);
+  padding: 0.85rem 1rem;
+  border: 1px solid #ffffff24;
+  border-radius: 0.65rem;
+  background: rgb(27 30 33 / 38%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  font-size: 0.8rem;
+}
+.map-key strong {
+  font-weight: 400;
+  color: #dedfdb;
+}
+.key-gradient {
+  height: 0.65rem;
+  border-radius: 999px;
+  margin-top: 0.65rem;
+}
+.key-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+}
+.key-unavailable {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  color: #c4c1bd;
+}
+.key-unavailable i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: #62615f;
+}
+.learn-more-dialog {
+  padding: 0;
+  width: min(42rem, calc(100% - 2rem));
+  max-height: 85dvh;
+  color: #e8e6e3;
+  background: rgb(27 30 33 / 80%);
+  backdrop-filter: blur(28px) saturate(120%);
+  -webkit-backdrop-filter: blur(28px) saturate(120%);
+  border: 1px solid #ffffff26;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 80px #0004;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.learn-more-dialog::backdrop {
+  background: #0004;
+}
+.learn-more-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid #ffffff12;
+}
+.learn-more-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+.learn-more-body {
+  padding: 0.5rem 1.75rem 1.75rem;
+  color: #cbceca;
+}
+.learn-more-dialog .data-controls {
+  padding: 1rem 0;
+}
+.learn-more-dialog .data-panel {
+  position: static;
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  padding: 1rem 0;
+  border: 0;
+  background: none;
+  margin: 0;
+  box-shadow: none;
+}
+.automatic-data-notes {
+  line-height: 1.6;
+}
+.automatic-data-notes h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #eff0ec;
+  margin-top: 1.5rem;
+}
+.automatic-data-notes dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1rem;
+}
+.automatic-data-notes dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 40rem) {
+  .selection-card {
+    right: 0.75rem;
+    padding: 0.75rem;
+    width: 12rem;
+    min-height: 15rem;
+  }
+  .selection-card .selection-percentage {
+    font-size: 1.65rem;
+  }
+  .map-key {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: 15rem;
+  }
+}
+.location-search {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: min(20rem, calc(100% - 2.5rem));
+  z-index: 2;
+}
+.location-search label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  color: #dedfdb;
+}
+.location-search input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid #ffffff24;
+  color: #f1f1ef;
+  background: rgb(27 30 33 / 70%);
+  backdrop-filter: blur(20px);
+  font-size: 0.9rem;
+}
+.location-results {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0.4rem;
+  border: 1px solid #ffffff24;
+  border-radius: 0.8rem;
+  background: #202326f5;
+  max-height: 40dvh;
+  overflow: auto;
+}
+.location-results button {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #f1f1ef;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.location-results button span {
+  display: block;
+  color: #aaa;
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+}
+.location-results button:hover,
+.location-results button:focus-visible {
+  background: #ffffff18;
+}
+.location-no-results {
+  padding: 0.75rem;
+  font-size: 0.85rem;
+}
+.github-link {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid #ffffff24;
+  background: #1b1e2166;
+  backdrop-filter: blur(20px);
+}
+.github-link img {
+  filter: invert(1);
+}
+.github-link:hover {
+  background: #ffffff30;
+}
+.github-link:focus-visible,
+.location-search input:focus-visible {
+  outline: 2px solid #dcebcf;
+  outline-offset: 3px;
+}

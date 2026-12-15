@@ -1,22 +1,24 @@
 import { useMemo, useState } from "react";
 import influenza from "../data/influenza.json";
 import {
-  countryCodeFor,
   hasPositivity,
-  observationsFor,
+  nationalObservationsWithFallback,
 } from "../lib/influenza";
 
 const weeks = [...influenza.coverageByWeek].reverse();
 
 // Owns the data filters and derived lookups used by the controls and globe.
-export default function useInfluenzaData(selectedDisease, selectedRegion) {
+export default function useInfluenzaData(selectedDisease) {
   const [week, setWeek] = useState(
     influenza.window.suggestedWeek ?? influenza.window.latestWeek,
   );
   const [source, setSource] = useState("SENTINEL");
   const enabled = selectedDisease === "Influenza";
   const observations = useMemo(
-    () => (enabled ? observationsFor(influenza, week, source) : new Map()),
+    () =>
+      enabled
+        ? nationalObservationsWithFallback(influenza, week, source)
+        : new Map(),
     [enabled, week, source],
   );
   return {
@@ -28,7 +30,9 @@ export default function useInfluenzaData(selectedDisease, selectedRegion) {
     setSource,
     observations,
     validCount: [...observations.values()].filter(hasPositivity).length,
-    selectedObservation: observations.get(countryCodeFor(selectedRegion)),
+    fallbackCount: [...observations.values()].filter(
+      (row) => hasPositivity(row) && row.fallbackReason,
+    ).length,
     sourceUrl: influenza.source.url,
   };
 }

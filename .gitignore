@@ -25,3 +25,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original Mexico case-level surveillance download
+/data/raw/dge/influenza/datos-abiertos-*.zip
+
+# Python preparation-script caches
+__pycache__/
+*.pyc

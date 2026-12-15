@@ -75,11 +75,20 @@ export default function GlobeLabels({
   scale,
   width,
   height,
+  fontSize = 18,
 }) {
   const path = geoPath(projection);
   const viewCenter = projection.invert([width / 2, height / 2]);
 
-  const areas = scale >= 850 ? [...countries, ...regions] : countries;
+  const areas =
+    scale >= 850
+      ? [
+          ...regions,
+          ...countries.filter(
+            (area) => !["840", "124", "484"].includes(String(area.id)),
+          ),
+        ]
+      : countries;
   const occupiedLabels = [];
 
   const labels = areas.flatMap((area) => {
@@ -102,18 +111,18 @@ export default function GlobeLabels({
     }
 
     const [[left, top], [right, bottom]] = path.bounds(area);
-    const labelWidth = name.length * 6.5 + 12;
+    const labelWidth = name.length * fontSize * 0.58 + fontSize;
 
     // Only show names when there is enough room.
-    if (right - left < labelWidth || bottom - top < 18) {
+    if (right - left < labelWidth || bottom - top < fontSize * 1.4) {
       return [];
     }
 
     const box = {
       left: x - labelWidth / 2,
       right: x + labelWidth / 2,
-      top: y - 10,
-      bottom: y + 10,
+      top: y - fontSize * 0.75,
+      bottom: y + fontSize * 0.75,
     };
 
     const overlaps = occupiedLabels.some(
@@ -142,12 +151,12 @@ export default function GlobeLabels({
           dominantBaseline="middle"
           fill="#ffffff"
           stroke="#202020"
-          strokeWidth={3}
+          strokeWidth={fontSize * 0.12}
           strokeLinejoin="round"
           paintOrder="stroke"
           fontFamily="system-ui, sans-serif"
-          fontSize={12}
-          fontWeight={600}
+          fontSize={fontSize}
+          fontWeight={400}
         >
           {label.name}
         </text>
