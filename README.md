@@ -60,15 +60,6 @@ npm run test:mexico
 
 The Mexico preparation tests require Python 3.
 
-## Deploy to Vercel
-
-1. Import [this GitHub repository](https://github.com/palimi742/disease-outbreak) into Vercel.
-2. Choose the **Vite** framework preset and the repository root as the root directory.
-3. Use `npm run build` as the build command and `dist` as the output directory.
-4. Deploy. No API keys or environment variables are required for the current snapshot-based app.
-
-Commit the prepared files in `src/data/` before deploying. Raw data files excluded by `.gitignore` are not needed at build time. A new data snapshot requires running its preparation script locally, committing the aggregate output, and redeploying. This project currently has no client-side routes requiring rewrite rules.
-
 ## Refreshing datasets
 
 Follow each source's notes under `data/raw/` before replacing a snapshot, then run the matching preparation command:
