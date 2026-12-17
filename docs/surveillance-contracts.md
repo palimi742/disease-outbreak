@@ -74,3 +74,23 @@ establish complete/current global coverage. `npm run prepare:who-dengue` validat
 the full original artifact before replacing the compact serving snapshot, then
 formats generated JSON with Prettier. Raw source bytes are excluded from formatting
 to preserve the hash. See `data/raw/who/dengue/README.md` and `NOTICE.md`.
+
+## US and Canadian dengue reports (2026-12-17)
+
+`northAmericaDengue.js` adapts CDC ArboNET jurisdiction CSVs and PHAC's official annual NML study into distinct confirmed/probable and travel-related laboratory case metrics. The USA report is year to date through December 15, 2026, aggregating only 50 states and DC; territory counts remain excluded. Every travel stratum reconciles to the official all-jurisdiction summary. The Canada report is an annual 2025 NML-only pilot result with partial coverage, not a complete national count. It retains the study's mixed date basis and explicit historical/limited-coverage flags.
+
+The worldwide selector accepts these dated reports alongside WHO/PAHO streams without changing their canonical identities. Cards, tooltips, legend and Learn more distinguish year-to-date and historical annual periods. Subdivisions receive explicit national-observation labels. The combined response now has 163 reported locations (90 weekly, 71 monthly, one year-to-date, one historical annual) and 31 missing. Earlier counts in this document describe the WHO/PAHO-only checkpoint.
+
+`npm run prepare:north-america-dengue` verifies every raw artifact's SHA-256, parses and validates both sources, and replaces one serving snapshot atomically. Source-specific preparation and provenance are in the [CDC notes](../data/raw/cdc/dengue/README.md) and [PHAC notes](../data/raw/phac/dengue/README.md). `npm run test:dengue` includes reconciliation, malformed/missing count rejection, cutoff mismatches, period/coverage semantics, original WHO missing-record preservation, national fallback and rendered source/license checks. Retrieval and storage of durable revisions remain unscheduled.
+
+## State-level CDC dengue extension (2026-12-17)
+
+CDC adapter v2 retains the national aggregate and adds 51 subnational state/DC locations and series with a USA parent. Each state preserves its explicit `All` row and travel strata; absent state rows have missing/null observations and absent travel strata remain null. The snapshot has 44 reported state/DC counts. Texas is 49 cases through December 15, 2026, distinct from the USA's 1,814. Crosswalk, per-row parity, national reconciliation and synthetic explicit-zero checks guard preparation.
+
+`regionalDengueRows` exposes state observations separately from worldwide country selection so they cannot replace a country count or inflate national coverage. The serving hook combines country and state IDs for lookup. US subdivision requests resolve only their own CDC row; other countries retain labeled national fallbacks. Cards display source snapshot freshness and checked dates separately from observation dates. Re-downloaded CDC export hashes matched on December 17; unattended retrieval remains future work.
+
+## Active reporting year and Canadian source review (2026-12-17)
+
+The current dengue view filters both country and regional observations to reporting year 2026. `worldwideDengueRows` and `regionalDengueRows` accept a reporting-year argument; the hook supplies the explicit year in the Canadian source review manifest. Publication/retrieval dates do not determine inclusion. The earlier 2025 PHAC/NML observation remains in its source snapshot but cannot fill the current Canadian map. National coverage is now 162 reported values and 32 missing; US state coverage remains 44 reported jurisdictions.
+
+No usable 2026 Canadian provincial case-count source was verified. Canadian subdivision lookup is strict, with no national-value fallback; all 13 remain unavailable with a dated source-review explanation. Historical Alberta 2024 and PEI 2025 artifacts, checksums and visually checked count-table extracts are research evidence only. No unused provincial runtime adapter or historical-view UI was added. See [review notes](../data/raw/canada/dengue/README.md). Tests enforce year filtering (including exclusion of older zeros), archival preservation, province unavailability and current rendered source text.

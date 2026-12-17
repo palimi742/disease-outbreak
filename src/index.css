@@ -116,6 +116,16 @@ main p {
   height: 100%;
 }
 
+.globe-canvas [data-region-id] {
+  transition: fill 600ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-canvas [data-region-id] {
+    transition: none;
+  }
+}
+
 @media (max-width: 40rem) {
   .globe-canvas {
     min-height: 0;

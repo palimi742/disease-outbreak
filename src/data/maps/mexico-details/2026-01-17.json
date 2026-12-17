@@ -1,0 +1,2786 @@
+{
+  "2026-01-17:outpatient:MX-AGU": {
+    "areaId": "MX-AGU",
+    "areaName": "Aguascalientes",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 3,
+    "negative": 14,
+    "classified": 17,
+    "suspected": 83,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 100,
+    "value": 17.65,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 17.65,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[192]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-AGU": {
+    "areaId": "MX-AGU",
+    "areaName": "Aguascalientes",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 6,
+    "negative": 60,
+    "classified": 66,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 66,
+    "value": 9.09,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 9.09,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[193]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-AGU": {
+    "areaId": "MX-AGU",
+    "areaName": "Aguascalientes",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 9,
+    "negative": 74,
+    "classified": 83,
+    "suspected": 83,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 166,
+    "value": 10.84,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 10.84,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[194]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-BCN": {
+    "areaId": "MX-BCN",
+    "areaName": "Baja California",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 0,
+    "negative": 6,
+    "classified": 6,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 8,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[195]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-BCN": {
+    "areaId": "MX-BCN",
+    "areaName": "Baja California",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 3,
+    "negative": 21,
+    "classified": 24,
+    "suspected": 1,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 25,
+    "value": 12.5,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 12.5,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[196]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-BCN": {
+    "areaId": "MX-BCN",
+    "areaName": "Baja California",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 3,
+    "negative": 27,
+    "classified": 30,
+    "suspected": 3,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 33,
+    "value": 10,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 10,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[197]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-BCS": {
+    "areaId": "MX-BCS",
+    "areaName": "Baja California Sur",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 2,
+    "negative": 6,
+    "classified": 8,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 10,
+    "value": 25,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 25,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[198]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-BCS": {
+    "areaId": "MX-BCS",
+    "areaName": "Baja California Sur",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 9,
+    "negative": 35,
+    "classified": 44,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 3,
+    "reported": 47,
+    "value": 20.45,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 20.45,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[199]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-BCS": {
+    "areaId": "MX-BCS",
+    "areaName": "Baja California Sur",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 11,
+    "negative": 41,
+    "classified": 52,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 3,
+    "reported": 57,
+    "value": 21.15,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 21.15,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[200]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-CAM": {
+    "areaId": "MX-CAM",
+    "areaName": "Campeche",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 0,
+    "negative": 2,
+    "classified": 2,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 4,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[201]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-CAM": {
+    "areaId": "MX-CAM",
+    "areaName": "Campeche",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 0,
+    "negative": 15,
+    "classified": 15,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 18,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[202]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-CAM": {
+    "areaId": "MX-CAM",
+    "areaName": "Campeche",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 0,
+    "negative": 17,
+    "classified": 17,
+    "suspected": 4,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 22,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[203]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-COA": {
+    "areaId": "MX-COA",
+    "areaName": "Coahuila",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 8,
+    "negative": 13,
+    "classified": 21,
+    "suspected": 8,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 30,
+    "value": 38.1,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 38.1,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[204]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-COA": {
+    "areaId": "MX-COA",
+    "areaName": "Coahuila",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 8,
+    "negative": 46,
+    "classified": 54,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 55,
+    "value": 14.81,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 14.81,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[205]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-COA": {
+    "areaId": "MX-COA",
+    "areaName": "Coahuila",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 16,
+    "negative": 59,
+    "classified": 75,
+    "suspected": 8,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 85,
+    "value": 21.33,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 21.33,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[206]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-COL": {
+    "areaId": "MX-COL",
+    "areaName": "Colima",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 1,
+    "negative": 2,
+    "classified": 3,
+    "suspected": 12,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 15,
+    "value": 33.33,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 33.33,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[207]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-COL": {
+    "areaId": "MX-COL",
+    "areaName": "Colima",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 0,
+    "negative": 6,
+    "classified": 6,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 7,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[208]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-COL": {
+    "areaId": "MX-COL",
+    "areaName": "Colima",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 1,
+    "negative": 8,
+    "classified": 9,
+    "suspected": 12,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 22,
+    "value": 11.11,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 11.11,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[209]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-CHP": {
+    "areaId": "MX-CHP",
+    "areaName": "Chiapas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 0,
+    "negative": 2,
+    "classified": 2,
+    "suspected": 17,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 20,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[210]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-CHP": {
+    "areaId": "MX-CHP",
+    "areaName": "Chiapas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 0,
+    "negative": 15,
+    "classified": 15,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 17,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[211]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-CHP": {
+    "areaId": "MX-CHP",
+    "areaName": "Chiapas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 0,
+    "negative": 17,
+    "classified": 17,
+    "suspected": 19,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 37,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[212]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-CHH": {
+    "areaId": "MX-CHH",
+    "areaName": "Chihuahua",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 0,
+    "negative": 2,
+    "classified": 2,
+    "suspected": 13,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 15,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[213]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-CHH": {
+    "areaId": "MX-CHH",
+    "areaName": "Chihuahua",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 11,
+    "negative": 44,
+    "classified": 55,
+    "suspected": 1,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 56,
+    "value": 20,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 20,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[214]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-CHH": {
+    "areaId": "MX-CHH",
+    "areaName": "Chihuahua",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 11,
+    "negative": 46,
+    "classified": 57,
+    "suspected": 14,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 71,
+    "value": 19.3,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 19.3,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[215]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-CMX": {
+    "areaId": "MX-CMX",
+    "areaName": "Mexico City",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 75,
+    "negative": 136,
+    "classified": 211,
+    "suspected": 227,
+    "invalid": 0,
+    "unprocessed": 6,
+    "reported": 444,
+    "value": 35.55,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 35.55,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[216]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-CMX": {
+    "areaId": "MX-CMX",
+    "areaName": "Mexico City",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 57,
+    "negative": 273,
+    "classified": 330,
+    "suspected": 12,
+    "invalid": 0,
+    "unprocessed": 7,
+    "reported": 349,
+    "value": 17.27,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 17.27,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[217]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-CMX": {
+    "areaId": "MX-CMX",
+    "areaName": "Mexico City",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 132,
+    "negative": 409,
+    "classified": 541,
+    "suspected": 239,
+    "invalid": 0,
+    "unprocessed": 13,
+    "reported": 793,
+    "value": 24.4,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 24.4,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[218]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-DUR": {
+    "areaId": "MX-DUR",
+    "areaName": "Durango",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 1,
+    "negative": 3,
+    "classified": 4,
+    "suspected": 8,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 14,
+    "value": 25,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 25,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[219]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-DUR": {
+    "areaId": "MX-DUR",
+    "areaName": "Durango",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 7,
+    "negative": 20,
+    "classified": 27,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 28,
+    "value": 25.93,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 25.93,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[220]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-DUR": {
+    "areaId": "MX-DUR",
+    "areaName": "Durango",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 8,
+    "negative": 23,
+    "classified": 31,
+    "suspected": 8,
+    "invalid": 0,
+    "unprocessed": 3,
+    "reported": 42,
+    "value": 25.81,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 25.81,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[221]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-GUA": {
+    "areaId": "MX-GUA",
+    "areaName": "Guanajuato",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 6,
+    "negative": 13,
+    "classified": 19,
+    "suspected": 126,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 147,
+    "value": 31.58,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 31.58,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[222]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-GUA": {
+    "areaId": "MX-GUA",
+    "areaName": "Guanajuato",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 22,
+    "negative": 47,
+    "classified": 69,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 71,
+    "value": 31.88,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 31.88,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[223]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-GUA": {
+    "areaId": "MX-GUA",
+    "areaName": "Guanajuato",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 28,
+    "negative": 60,
+    "classified": 88,
+    "suspected": 126,
+    "invalid": 0,
+    "unprocessed": 4,
+    "reported": 218,
+    "value": 31.82,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 31.82,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[224]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-GRO": {
+    "areaId": "MX-GRO",
+    "areaName": "Guerrero",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 7,
+    "negative": 6,
+    "classified": 13,
+    "suspected": 12,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 25,
+    "value": 53.85,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 53.85,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[225]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-GRO": {
+    "areaId": "MX-GRO",
+    "areaName": "Guerrero",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 12,
+    "negative": 46,
+    "classified": 58,
+    "suspected": 1,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 60,
+    "value": 20.69,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 20.69,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[226]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-GRO": {
+    "areaId": "MX-GRO",
+    "areaName": "Guerrero",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 19,
+    "negative": 52,
+    "classified": 71,
+    "suspected": 13,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 85,
+    "value": 26.76,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 26.76,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[227]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-HID": {
+    "areaId": "MX-HID",
+    "areaName": "Hidalgo",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 12,
+    "negative": 13,
+    "classified": 25,
+    "suspected": 83,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 108,
+    "value": 48,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 48,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[228]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-HID": {
+    "areaId": "MX-HID",
+    "areaName": "Hidalgo",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 25,
+    "negative": 56,
+    "classified": 81,
+    "suspected": 4,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 86,
+    "value": 30.86,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 30.86,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[229]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-HID": {
+    "areaId": "MX-HID",
+    "areaName": "Hidalgo",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 37,
+    "negative": 69,
+    "classified": 106,
+    "suspected": 87,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 194,
+    "value": 34.91,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 34.91,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[230]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-JAL": {
+    "areaId": "MX-JAL",
+    "areaName": "Jalisco",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 7,
+    "negative": 8,
+    "classified": 15,
+    "suspected": 56,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 72,
+    "value": 46.67,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 46.67,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[231]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-JAL": {
+    "areaId": "MX-JAL",
+    "areaName": "Jalisco",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 7,
+    "negative": 51,
+    "classified": 58,
+    "suspected": 4,
+    "invalid": 0,
+    "unprocessed": 3,
+    "reported": 65,
+    "value": 12.07,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 12.07,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[232]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-JAL": {
+    "areaId": "MX-JAL",
+    "areaName": "Jalisco",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 14,
+    "negative": 59,
+    "classified": 73,
+    "suspected": 60,
+    "invalid": 0,
+    "unprocessed": 4,
+    "reported": 137,
+    "value": 19.18,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 19.18,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[233]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-MEX": {
+    "areaId": "MX-MEX",
+    "areaName": "México",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 13,
+    "negative": 44,
+    "classified": 57,
+    "suspected": 75,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 133,
+    "value": 22.81,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 22.81,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[234]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-MEX": {
+    "areaId": "MX-MEX",
+    "areaName": "México",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 40,
+    "negative": 194,
+    "classified": 234,
+    "suspected": 15,
+    "invalid": 0,
+    "unprocessed": 6,
+    "reported": 255,
+    "value": 17.09,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 17.09,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[235]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-MEX": {
+    "areaId": "MX-MEX",
+    "areaName": "México",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 53,
+    "negative": 238,
+    "classified": 291,
+    "suspected": 90,
+    "invalid": 0,
+    "unprocessed": 7,
+    "reported": 388,
+    "value": 18.21,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 18.21,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[236]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-MIC": {
+    "areaId": "MX-MIC",
+    "areaName": "Michoacán",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 4,
+    "negative": 9,
+    "classified": 13,
+    "suspected": 15,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 28,
+    "value": 30.77,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 30.77,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[237]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-MIC": {
+    "areaId": "MX-MIC",
+    "areaName": "Michoacán",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 9,
+    "negative": 57,
+    "classified": 66,
+    "suspected": 5,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 71,
+    "value": 13.64,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 13.64,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[238]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-MIC": {
+    "areaId": "MX-MIC",
+    "areaName": "Michoacán",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 13,
+    "negative": 66,
+    "classified": 79,
+    "suspected": 20,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 99,
+    "value": 16.46,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 16.46,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[239]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-MOR": {
+    "areaId": "MX-MOR",
+    "areaName": "Morelos",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 7,
+    "negative": 12,
+    "classified": 19,
+    "suspected": 12,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 32,
+    "value": 36.84,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 36.84,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[240]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-MOR": {
+    "areaId": "MX-MOR",
+    "areaName": "Morelos",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 5,
+    "negative": 14,
+    "classified": 19,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 21,
+    "value": 26.32,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 26.32,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[241]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-MOR": {
+    "areaId": "MX-MOR",
+    "areaName": "Morelos",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 12,
+    "negative": 26,
+    "classified": 38,
+    "suspected": 12,
+    "invalid": 0,
+    "unprocessed": 3,
+    "reported": 53,
+    "value": 31.58,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 31.58,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[242]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-NAY": {
+    "areaId": "MX-NAY",
+    "areaName": "Nayarit",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 5,
+    "negative": 3,
+    "classified": 8,
+    "suspected": 28,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 36,
+    "value": 62.5,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 62.5,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[243]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-NAY": {
+    "areaId": "MX-NAY",
+    "areaName": "Nayarit",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 11,
+    "negative": 15,
+    "classified": 26,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 29,
+    "value": 42.31,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 42.31,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[244]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-NAY": {
+    "areaId": "MX-NAY",
+    "areaName": "Nayarit",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 16,
+    "negative": 18,
+    "classified": 34,
+    "suspected": 30,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 65,
+    "value": 47.06,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 47.06,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[245]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-NLE": {
+    "areaId": "MX-NLE",
+    "areaName": "Nuevo León",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 44,
+    "negative": 42,
+    "classified": 86,
+    "suspected": 49,
+    "invalid": 0,
+    "unprocessed": 3,
+    "reported": 138,
+    "value": 51.16,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 51.16,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[246]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-NLE": {
+    "areaId": "MX-NLE",
+    "areaName": "Nuevo León",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 32,
+    "negative": 102,
+    "classified": 134,
+    "suspected": 3,
+    "invalid": 0,
+    "unprocessed": 6,
+    "reported": 143,
+    "value": 23.88,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 23.88,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[247]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-NLE": {
+    "areaId": "MX-NLE",
+    "areaName": "Nuevo León",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 76,
+    "negative": 144,
+    "classified": 220,
+    "suspected": 52,
+    "invalid": 0,
+    "unprocessed": 9,
+    "reported": 281,
+    "value": 34.55,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 34.55,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[248]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-OAX": {
+    "areaId": "MX-OAX",
+    "areaName": "Oaxaca",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 1,
+    "negative": 2,
+    "classified": 3,
+    "suspected": 26,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 30,
+    "value": 33.33,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 33.33,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[249]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-OAX": {
+    "areaId": "MX-OAX",
+    "areaName": "Oaxaca",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 24,
+    "negative": 59,
+    "classified": 83,
+    "suspected": 10,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 95,
+    "value": 28.92,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 28.92,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[250]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-OAX": {
+    "areaId": "MX-OAX",
+    "areaName": "Oaxaca",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 25,
+    "negative": 61,
+    "classified": 86,
+    "suspected": 36,
+    "invalid": 0,
+    "unprocessed": 3,
+    "reported": 125,
+    "value": 29.07,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 29.07,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[251]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-PUE": {
+    "areaId": "MX-PUE",
+    "areaName": "Puebla",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 17,
+    "negative": 23,
+    "classified": 40,
+    "suspected": 338,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 379,
+    "value": 42.5,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 42.5,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[252]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-PUE": {
+    "areaId": "MX-PUE",
+    "areaName": "Puebla",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 39,
+    "negative": 105,
+    "classified": 144,
+    "suspected": 1,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 146,
+    "value": 27.08,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 27.08,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[253]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-PUE": {
+    "areaId": "MX-PUE",
+    "areaName": "Puebla",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 56,
+    "negative": 128,
+    "classified": 184,
+    "suspected": 339,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 525,
+    "value": 30.43,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 30.43,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[254]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-QUE": {
+    "areaId": "MX-QUE",
+    "areaName": "Querétaro",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 6,
+    "negative": 8,
+    "classified": 14,
+    "suspected": 19,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 33,
+    "value": 42.86,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 42.86,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[255]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-QUE": {
+    "areaId": "MX-QUE",
+    "areaName": "Querétaro",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 10,
+    "negative": 14,
+    "classified": 24,
+    "suspected": 12,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 36,
+    "value": 41.67,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 41.67,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[256]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-QUE": {
+    "areaId": "MX-QUE",
+    "areaName": "Querétaro",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 16,
+    "negative": 22,
+    "classified": 38,
+    "suspected": 31,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 69,
+    "value": 42.11,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 42.11,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[257]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-ROO": {
+    "areaId": "MX-ROO",
+    "areaName": "Quintana Roo",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 1,
+    "negative": 2,
+    "classified": 3,
+    "suspected": 9,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 13,
+    "value": 33.33,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 33.33,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[258]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-ROO": {
+    "areaId": "MX-ROO",
+    "areaName": "Quintana Roo",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 1,
+    "negative": 22,
+    "classified": 23,
+    "suspected": 1,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 24,
+    "value": 4.35,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 4.35,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[259]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-ROO": {
+    "areaId": "MX-ROO",
+    "areaName": "Quintana Roo",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 2,
+    "negative": 24,
+    "classified": 26,
+    "suspected": 10,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 37,
+    "value": 7.69,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 7.69,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[260]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-SLP": {
+    "areaId": "MX-SLP",
+    "areaName": "San Luis Potosí",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 2,
+    "negative": 2,
+    "classified": 4,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 6,
+    "value": 50,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 50,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[261]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-SLP": {
+    "areaId": "MX-SLP",
+    "areaName": "San Luis Potosí",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 17,
+    "negative": 68,
+    "classified": 85,
+    "suspected": 1,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 86,
+    "value": 20,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 20,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[262]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-SLP": {
+    "areaId": "MX-SLP",
+    "areaName": "San Luis Potosí",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 19,
+    "negative": 70,
+    "classified": 89,
+    "suspected": 3,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 92,
+    "value": 21.35,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 21.35,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[263]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-SIN": {
+    "areaId": "MX-SIN",
+    "areaName": "Sinaloa",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 1,
+    "negative": 5,
+    "classified": 6,
+    "suspected": 47,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 53,
+    "value": 16.67,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 16.67,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[264]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-SIN": {
+    "areaId": "MX-SIN",
+    "areaName": "Sinaloa",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 7,
+    "negative": 15,
+    "classified": 22,
+    "suspected": 2,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 26,
+    "value": 31.82,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 31.82,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[265]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-SIN": {
+    "areaId": "MX-SIN",
+    "areaName": "Sinaloa",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 8,
+    "negative": 20,
+    "classified": 28,
+    "suspected": 49,
+    "invalid": 0,
+    "unprocessed": 2,
+    "reported": 79,
+    "value": 28.57,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 28.57,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[266]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-SON": {
+    "areaId": "MX-SON",
+    "areaName": "Sonora",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 3,
+    "negative": 3,
+    "classified": 6,
+    "suspected": 6,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 12,
+    "value": 50,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 50,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[267]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-SON": {
+    "areaId": "MX-SON",
+    "areaName": "Sonora",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 2,
+    "negative": 23,
+    "classified": 25,
+    "suspected": 1,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 27,
+    "value": 8,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 8,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[268]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-SON": {
+    "areaId": "MX-SON",
+    "areaName": "Sonora",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 5,
+    "negative": 26,
+    "classified": 31,
+    "suspected": 7,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 39,
+    "value": 16.13,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 16.13,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[269]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-TAB": {
+    "areaId": "MX-TAB",
+    "areaName": "Tabasco",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 0,
+    "negative": 0,
+    "classified": 0,
+    "suspected": 3,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 3,
+    "value": null,
+    "status": "no_classified_cases",
+    "smallSample": false,
+    "shared": {
+      "value": null,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[270]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "no_classified_cases",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-TAB": {
+    "areaId": "MX-TAB",
+    "areaName": "Tabasco",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 0,
+    "negative": 34,
+    "classified": 34,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 34,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[271]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-TAB": {
+    "areaId": "MX-TAB",
+    "areaName": "Tabasco",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 0,
+    "negative": 34,
+    "classified": 34,
+    "suspected": 3,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 37,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[272]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-TAM": {
+    "areaId": "MX-TAM",
+    "areaName": "Tamaulipas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 0,
+    "negative": 2,
+    "classified": 2,
+    "suspected": 6,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 8,
+    "value": 0,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 0,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[273]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-TAM": {
+    "areaId": "MX-TAM",
+    "areaName": "Tamaulipas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 2,
+    "negative": 27,
+    "classified": 29,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 29,
+    "value": 6.9,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 6.9,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[274]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-TAM": {
+    "areaId": "MX-TAM",
+    "areaName": "Tamaulipas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 2,
+    "negative": 29,
+    "classified": 31,
+    "suspected": 6,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 37,
+    "value": 6.45,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 6.45,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[275]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-TLA": {
+    "areaId": "MX-TLA",
+    "areaName": "Tlaxcala",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 7,
+    "negative": 9,
+    "classified": 16,
+    "suspected": 28,
+    "invalid": 0,
+    "unprocessed": 6,
+    "reported": 50,
+    "value": 43.75,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 43.75,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[276]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-TLA": {
+    "areaId": "MX-TLA",
+    "areaName": "Tlaxcala",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 7,
+    "negative": 34,
+    "classified": 41,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 42,
+    "value": 17.07,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 17.07,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[277]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-TLA": {
+    "areaId": "MX-TLA",
+    "areaName": "Tlaxcala",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 14,
+    "negative": 43,
+    "classified": 57,
+    "suspected": 28,
+    "invalid": 0,
+    "unprocessed": 7,
+    "reported": 92,
+    "value": 24.56,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 24.56,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[278]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-VER": {
+    "areaId": "MX-VER",
+    "areaName": "Veracruz",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 18,
+    "negative": 12,
+    "classified": 30,
+    "suspected": 73,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 103,
+    "value": 60,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 60,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[279]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-VER": {
+    "areaId": "MX-VER",
+    "areaName": "Veracruz",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 8,
+    "negative": 42,
+    "classified": 50,
+    "suspected": 23,
+    "invalid": 0,
+    "unprocessed": 4,
+    "reported": 77,
+    "value": 16,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 16,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[280]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-VER": {
+    "areaId": "MX-VER",
+    "areaName": "Veracruz",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 26,
+    "negative": 54,
+    "classified": 80,
+    "suspected": 96,
+    "invalid": 0,
+    "unprocessed": 4,
+    "reported": 180,
+    "value": 32.5,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 32.5,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[281]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-YUC": {
+    "areaId": "MX-YUC",
+    "areaName": "Yucatán",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 1,
+    "negative": 15,
+    "classified": 16,
+    "suspected": 64,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 80,
+    "value": 6.25,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 6.25,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[282]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-YUC": {
+    "areaId": "MX-YUC",
+    "areaName": "Yucatán",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 2,
+    "negative": 11,
+    "classified": 13,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 13,
+    "value": 15.38,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 15.38,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[283]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-YUC": {
+    "areaId": "MX-YUC",
+    "areaName": "Yucatán",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 3,
+    "negative": 26,
+    "classified": 29,
+    "suspected": 64,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 93,
+    "value": 10.34,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 10.34,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[284]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:outpatient:MX-ZAC": {
+    "areaId": "MX-ZAC",
+    "areaName": "Zacatecas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "outpatient",
+    "confirmed": 8,
+    "negative": 21,
+    "classified": 29,
+    "suspected": 13,
+    "invalid": 0,
+    "unprocessed": 0,
+    "reported": 42,
+    "value": 27.59,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 27.59,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[285]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:hospitalized:MX-ZAC": {
+    "areaId": "MX-ZAC",
+    "areaName": "Zacatecas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "hospitalized",
+    "confirmed": 10,
+    "negative": 77,
+    "classified": 87,
+    "suspected": 0,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 88,
+    "value": 11.49,
+    "status": "valid",
+    "smallSample": true,
+    "shared": {
+      "value": 11.49,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[286]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  },
+  "2026-01-17:pooled:MX-ZAC": {
+    "areaId": "MX-ZAC",
+    "areaName": "Zacatecas",
+    "countryCode": "MEX",
+    "periodStart": "2026-01-11",
+    "periodEnd": "2026-01-17",
+    "patientSetting": "pooled",
+    "confirmed": 18,
+    "negative": 98,
+    "classified": 116,
+    "suspected": 13,
+    "invalid": 0,
+    "unprocessed": 1,
+    "reported": 130,
+    "value": 15.52,
+    "status": "valid",
+    "smallSample": false,
+    "shared": {
+      "value": 15.52,
+      "provenance": {
+        "ingestionRunId": "dge-usmer:legacy-c3ef7c8719631d19:adapter-1",
+        "sourceRecordLocator": "observations[287]",
+        "valueOrigin": "legacy_snapshot",
+        "calculationVersion": null,
+        "legacyStatus": "valid",
+        "reportedValue": null
+      }
+    }
+  }
+}

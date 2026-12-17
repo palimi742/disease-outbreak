@@ -1,9 +1,12 @@
+import useDataset from "./hooks/useDataset.js";
 import useDengueData from "./hooks/useDengueData";
 import {
   dengueMetric,
   dengueForArea,
   dengueAreaColor,
   dengueAreaDescription,
+  dengueCardExplanation,
+  dengueFreshness,
 } from "./lib/surveillance/dengueView";
 import { formatValue } from "./lib/surveillance/catalog";
 import { Analytics } from "@vercel/analytics/react";
@@ -27,7 +30,7 @@ import "./components/explorer/Explorer.css";
 
 function App() {
   const globeRef = useRef(null);
-  const [selectedDisease, setSelectedDisease] = useState("Influenza");
+  const [selectedDisease, setSelectedDisease] = useState("");
   const [selectedRegion, setSelectedRegion] = useState(null);
   const [metric, setMetric] = useState("positivity");
   const [learnMoreOpen, setLearnMoreOpen] = useState(false);
@@ -37,8 +40,8 @@ function App() {
   const dengue = useDengueData(dengueMode);
   const activeDengueMetric = dengue.metric ?? dengueMetric;
   const dengueObservation = dengueForArea(selectedRegion, dengue.observations);
-  const mexico = useMexicoInfluenzaData(selectedRegion);
   const mexicoMode = enabled && metric === "mexico_classified_share";
+  const mexico = useMexicoInfluenzaData(selectedRegion, mexicoMode);
   const selectedObservation = observationForArea(
     selectedRegion,
     data.observations,
@@ -58,8 +61,46 @@ function App() {
       : hasPositivity(selectedObservation)
         ? selectedObservation.shared.value
         : null;
+  const activeData = dengueMode ? dengue : mexicoMode ? mexico : data;
+  const details = useDataset(
+    dengueMode
+      ? "dengueDetails"
+      : mexicoMode
+        ? mexico.periodEnd
+          ? `mexicoDetails:${mexico.periodEnd}`
+          : null
+        : "influenzaDetails",
+    learnMoreOpen && activeData.ready && (enabled || dengueMode),
+  );
+  const detailRow = (row) =>
+    row?.detailId
+      ? dengueMode
+        ? details.data?.observations[row.detailId]
+        : details.data?.[row.detailId]
+      : row;
+  const detailedDengue =
+    details.data && dengueMode
+      ? { ...dengue, sourceProfiles: details.data.sourceProfiles }
+      : dengue;
+  const detailedMexico =
+    details.data && mexicoMode
+      ? {
+          ...mexico,
+          selectedObservation: detailRow(mexico.selectedObservation),
+          breakdown: mexico.breakdown.map(detailRow),
+        }
+      : mexico;
+  const loadingMessage = activeData.error
+    ? "Could not load this dataset. Open Learn more to retry."
+    : !activeData.ready
+      ? `Loading ${dengueMode ? "dengue" : mexicoMode ? "Mexico" : "influenza"} data…`
+      : null;
   const explanation = dengueMode
-    ? `${dengue.description}${dengueObservation ? ` ${dengueObservation.period.granularity === "month" ? "Monthly" : "Weekly"} report: ${dengueObservation.period.start} to ${dengueObservation.period.end}.` : ""}`
+    ? dengueCardExplanation(
+        dengueObservation,
+        dengue.description,
+        selectedRegion,
+      )
     : Number.isFinite(value)
       ? mexicoMode
         ? "The share of confirmed-or-negative USMER cases classified as influenza, for the selected patient setting and onset week. This is not the share of residents infected."
@@ -75,7 +116,12 @@ function App() {
           setLearnMoreOpen(false);
         }}
       />
-      <main aria-label="Disease globe explorer">
+      <main
+        aria-label="Disease globe explorer"
+        aria-busy={
+          (enabled || dengueMode) && !activeData.ready && !activeData.error
+        }
+      >
         <Globe
           ref={globeRef}
           selectedRegion={selectedRegion}
@@ -118,13 +164,25 @@ function App() {
               name={selectedRegion?.properties.name}
               value={value}
               formattedValue={
-                dengueMode ? formatValue(value, activeDengueMetric) : undefined
+                !activeData.ready
+                  ? activeData.error
+                    ? "Unavailable"
+                    : "Loading…"
+                  : dengueMode
+                    ? formatValue(value, activeDengueMetric)
+                    : undefined
               }
               explanation={explanation}
               status={
-                dengueMode && !dengue.ready
-                  ? "Dengue data is not available yet. See Learn more for source details."
-                  : undefined
+                loadingMessage ??
+                (dengueMode
+                  ? dengueFreshness(
+                      dengueObservation,
+                      dengue.sourceProfiles,
+                      selectedRegion,
+                      dengue.coverage,
+                    )
+                  : undefined)
               }
               onLearnMore={() => setLearnMoreOpen(true)}
             />
@@ -134,7 +192,7 @@ function App() {
               metricColor={dengueMode ? dengue.color : undefined}
               reportingNote={
                 dengueMode
-                  ? "Latest reported counts. Reporting periods vary by country."
+                  ? "2026 reports only. Reporting periods vary: weekly, monthly and year-to-date counts."
                   : undefined
               }
             />
@@ -142,23 +200,32 @@ function App() {
         ) : (
           <SelectionCard
             name={selectedRegion?.properties.name}
-            status={`${selectedDisease} data is not available yet.`}
+            status={
+              selectedDisease
+                ? `${selectedDisease} data is not available yet.`
+                : "Choose a disease to view reported data."
+            }
           />
         )}
       </main>
       <Analytics />
       <LearnMoreDialog
         open={learnMoreOpen}
-        dengue={dengueMode ? dengue : null}
-        dengueObservation={dengueObservation}
+        loadState={{
+          loading: !activeData.ready || details.status !== "ready",
+          error: activeData.error ?? details.error,
+          retry: activeData.error ? activeData.retry : details.retry,
+        }}
+        dengue={dengueMode ? detailedDengue : null}
+        dengueObservation={detailRow(dengueObservation)}
         onClose={() => setLearnMoreOpen(false)}
         metric={metric}
         onMetricChange={setMetric}
         mexicoMode={mexicoMode}
-        mexico={mexico}
+        mexico={detailedMexico}
         data={data}
         selectedRegion={selectedRegion}
-        selectedObservation={selectedObservation}
+        selectedObservation={detailRow(selectedObservation)}
         isRegionalData={isRegionalData}
         nationalFallback={nationalFallback}
       />

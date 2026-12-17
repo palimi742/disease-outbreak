@@ -1,17 +1,28 @@
 # Project status
 
-Updated: 2026-12-16.
+Updated: 2026-12-17.
 
 ## Current goal
 
-Prove reliable disease switching between influenza and dengue using a shared observation model.
+The two-disease snapshot milestone is complete: influenza and worldwide dengue use shared observation contracts, with the targeted interactive switching sequence verified. Next, improve loading performance and build the persistence and refresh pipeline.
+
+## Current Canadian coverage and year policy (2026-12-17)
+
+The user selected **2026 data for the current view**, with older years reserved for a future timeline. This supersedes the historical Canadian count described in earlier checkpoints below.
+
+- No usable official 2026 province-level dengue case-count dataset was verified. All 13 Canadian province/territory selections show unavailable, with the December 17 source-review date. No national value or invented zero is substituted.
+- The 2025 PHAC/NML national study is excluded from current map selection. Canadian national WHO records remain missing in the 2026 snapshot. Alberta's verified 2024 case count (173) and PEI's verified 2025 zero are archived research only, not connected to the current map.
+- The official Alberta catalog lists 2024 as its newest annual summary; the linked IHDA host was unreachable, so newer interactive data was not verified. BC's live dashboard dropdown did not list dengue. Reviewed Ontario guidance did not supply case counts; Québec positive-test and subprovincial figures were not accepted as 2026 province-wide cases. Reviewed NS, SK and NL exports/reports did not provide a usable 2026 dengue count. The research scope and remaining gaps are in [Canadian review](../data/raw/canada/dengue/README.md).
+- Selection filters observation reporting year, not publication or retrieval year. Earlier observations remain in source artifacts for future historical work. The current map now has 162 reported country/territory values, 32 missing, and 44 separately counted US state/DC values. The 2026 rule does not harmonize weekly/monthly/year-to-date periods.
+- Browser verification confirmed Ontario shows No data with the December 17 provincial review and no national substitution; Canada no longer shows the 2025 count. Learn more and the legend explicitly identify the 2026 policy. All 60 JavaScript tests, lint and production build pass; the existing bundle-size warning remains.
+- A timeline is future work. No year slider, scheduled retrieval or claim of complete Canadian coverage is added.
 
 ## Completed
 
 - Influenza globe and source-specific WHO, CDC, PHAC, and Mexico preparation.
 - Executable shared contracts, four influenza adapters, and full-row parity and fallback checks. See [contract implementation](surveillance-contracts.md).
 - Dengue adapter and manually transcribed official PAHO EW 44 country table. Its 18 country/territory rows reconcile to both printed totals; missing countries are not zeros.
-- Metric-specific dengue count presentation and source details. Switching to dengue clears influenza percentages, controls, dates, and sources; the accepted dengue snapshot now supplies 18 country/territory values.
+- Metric-specific dengue count presentation and source details. Switching to dengue clears influenza percentages, controls, dates, and sources; the accepted PAHO snapshot supplies 18 country/territory values within the combined worldwide display.
 - Reporting-period review: PAHO EW 44, 2026 is November 1–7; cumulative EW 1–44 is January 4–November 7. These are calendar-derived reporting windows, not harmonized event dates or a completeness guarantee. Primary calendar and national bulletin evidence, the conflicting secondary date, and the source-priority decision are recorded in [PAHO notes](../data/raw/paho/dengue/README.md#reporting-period-resolution-2026-12-16).
 - Adapter v2 propagates period evidence and validates PAHO year/week dates, including epidemiological-year boundaries.
 - Reuse review: PAHO's post-2019 publication policy supports the user's confirmed personal/noncommercial use. Source license, adaptation license, attribution, changes, and disclaimer are recorded in the [data notice](../data/raw/paho/dengue/NOTICE.md), the snapshot, shared output, and app source panel. Commercial use is not cleared.
@@ -27,12 +38,55 @@ Prove reliable disease switching between influenza and dengue using a shared obs
 - Added repeatable local preparation (`npm run prepare:who-dengue`), atomic serving output, checksum/period/count validation, and runtime/rendered tests. Retrieval is not scheduled.
 - Dot separators were removed from the interface.
 
-## Next task
+## US and Canadian dengue connection (2026-12-17)
 
-Check the combined worldwide display interactively: select India (33,864 monthly cases), Viet Nam (8,898 weekly cases), Brazil (18,756 PAHO weekly cases), a missing place, and a reported zero. Confirm dates and the selected country's source under Learn more, then return to influenza. Native Chrome loaded the local globe, but later UI calls timed out before the full sequence was verified. Automated runtime and rendered checks cover these cases.
+- Added official CDC ArboNET CSV exports, linked dashboard configuration and PHAC CCDR HTML artifacts with pinned SHA-256 provenance and repeatable preparation (`npm run prepare:north-america-dengue`). Both sources validate before atomic serving output replacement.
+- US: 1,814 provisional confirmed/probable cases among residents of 50 states and DC, January 1–December 15, 2026. Includes 712 locally acquired and 1,102 travel-associated cases. The app sums mutually exclusive jurisdiction rows, reconciles all travel strata with the official all-jurisdiction summary, and excludes 1,464 territorial cases. Source update December 16 is separate from the December 15 data cutoff.
+- Canada: 48 travel-related laboratory cases among 325 persons tested at NML in 2025. This historical pilot study has partial testing coverage and is not a complete Canadian total or a local-transmission measure. The card and source panel identify these limits and the annual dates.
+- Separate metrics, definitions, period aggregation and source terms are retained. No cumulative-to-weekly conversion is performed. State/province selections use labeled national reports; no subnational dengue observations were created.
+- The combined map now has 163 reported values: 90 weekly, 71 monthly, one year-to-date and one historical annual report, with 31 missing among 194 locations. WHO/PAHO reports and their original values are unchanged. Earlier coverage counts below describe the preceding checkpoint.
+- Browser verification completed for the USA card, CDC cutoff/travel breakdown/attribution, Canada historical annual card and NML/CC BY 4.0 details, Texas national fallback labeling, and return to influenza (Texas 30.29%). Source and rendered checks pass alongside the full JavaScript suite (56 tests), lint and production build.
+- No current weekly national Canadian feed was verified. Improving comparable reporting-period coverage and obtaining provincial/state dengue observations remain future source work. Downloads are not scheduled.
 
-Database/API, durable revisions, unattended retrieval, and scheduled refreshes follow the two-disease proof. AI product features remain later work.
+## US state-level dengue extension (2026-12-17)
+
+- CDC's official current jurisdiction and summary files were re-downloaded and their hashes matched the accepted snapshot. Latest provided cutoff remains December 15, 2026; check timestamps/results are retained separately from retrieval and publication dates.
+- Added adapter v2 state/DC locations, series and observations with an explicit parent USA location. All 51 state/DC codes map to existing globe geometry; 44 have explicit counts and seven remain unavailable. Missing states do not receive the national total, and missing travel strata are labeled rather than invented as reported zeros.
+- Texas now displays 49 provisional cases, January 1–December 15, 2026, with 49 travel-associated cases. Source details identify Texas as a state observation. Selecting the whole USA still displays the 1,814-case national aggregate. Country coverage remains 163; state reports are counted separately.
+- Browser verification confirmed Texas at 49 cases with the latest-snapshot cutoff/check-date note and state-specific source details. Alaska shows No data and an explicit unlisted-state explanation. All 57 JavaScript tests, lint and production build passed; the existing large-bundle warning remains.
+- Country and state colors, tooltips, cards and Learn more resolve the same selected observation. Other countries' province/state fallbacks are preserved. Cards identify the most recent usable data in the saved source snapshot, the source-check date and supplied data cutoff; this does not imply automatic refresh.
+
+## Interface improvements
+
+- The header identifies the selected disease with “Currently viewing:” and a 0.9-second text scramble. Reduced-motion preferences show the name immediately.
+- Country and region fills transition over 600 milliseconds when their colors change; reduced-motion preferences disable the transition.
+- Interface text has no dot separators. Run Prettier at the end of changes.
+
+## Interactive verification completed 2026-12-17
+
+Verified the local app at `http://localhost:5173/` through browser search, selection, and Learn more controls:
+
+| Selection                             | Observed value | Reporting window                | Source/details                                                           |
+| ------------------------------------- | -------------- | ------------------------------- | ------------------------------------------------------------------------ |
+| India                                 | 33,864 cases   | October 1–31, 2026              | WHO monthly report; definition and WHO terms displayed                   |
+| Viet Nam (Vietnam in location search) | 8,898 cases    | November 2–8, 2026              | WHO weekly report; ISO calendar and source details displayed             |
+| Brazil                                | 18,756 cases   | November 1–7, 2026              | PAHO weekly report; source/adaptation licenses and attribution displayed |
+| Antarctica                            | No data        | No observation                  | No fabricated zero or country-specific observation                       |
+| Niger                                 | 0 cases        | October 25–31, 2026             | WHO weekly report; zero retained with dates and source                   |
+| Niger after returning to influenza    | 24.24%         | Week starting November 16, 2026 | WHO FluNet Sentinel; 24 positive / 99 positive plus negative results     |
+
+Returning to influenza restored the percentage legend, influenza explanation, metric selector, source dates, and WHO details. Dengue counts and source controls were replaced. The browser also confirmed the computed country-fill transition is `fill 0.6s ease-in-out`; a final screenshot showed the influenza globe. This targeted sequence does not establish full mobile, accessibility, or cross-browser coverage, and reduced-motion behavior was inspected in code rather than exercised through browser preference emulation.
+
+Validation at the initial two-disease verification checkpoint: all 52 JavaScript tests and 3 Mexico Python tests passed, as did lint and production build. Prettier was run on the changed files. The build still warns about the large JavaScript bundle (approximately 11.46 MB minified, 986 KB gzip); loading optimization remains the next task.
+
+## Next tasks
+
+1. Investigate the large production bundle and split or defer surveillance data/code. Verify loading and preserve disease/location selection behavior.
+2. Add PostgreSQL persistence and a backend/API for accepted observations, source metadata, ingestion runs, and durable revisions. Compact JSON remains a serving option.
+3. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
+4. Add historical trends, coverage indicators, and further official disease sources. Introduce comparisons only for compatible definitions and periods; optional bivariate mapping remains later work.
+5. Add optional source-grounded AI features after the data pipeline works.
 
 ## Boundaries
 
-Changes remain local and uncommitted. The source PDF's values and SHA-256 are unchanged by the period review. Regional export acquisition does not establish country coverage or an unattended API. The `.gitignore` rule excluding `docs/shared-data-model.md` is preserved; the draft remains local. Current executable model documentation is in `surveillance-contracts.md`.
+The shared-model/worldwide-dengue milestone is committed as `227d115`. This documentation and color-transition update is local until committed; deployment was not verified. The source PDF's values and SHA-256 are unchanged by the period review. Regional export acquisition does not establish country coverage or an unattended API. The `.gitignore` rule excluding `docs/shared-data-model.md` is preserved; the draft remains local. Current executable model documentation is in `surveillance-contracts.md`.

@@ -1,0 +1,33 @@
+{
+  "retrievedAt": "2026-12-17T06:19:11.744933+00:00",
+  "retrievedOn": "2026-12-17",
+  "artifacts": [
+    {
+      "path": "data/raw/cdc/dengue/dashboard-2026-12-17.json",
+      "sha256": "dd6817f45dee153b1540ce1652747847b17086cce08df3303530f6ba929c0ef4"
+    },
+    {
+      "path": "data/raw/cdc/dengue/jurisdictions-2026-12-17.csv",
+      "sha256": "6d824741c96cc8a2f937a4ec57484c14b410d50c66b4460965e6b7328b08d719"
+    },
+    {
+      "path": "data/raw/cdc/dengue/page-2026-12-17.html",
+      "sha256": "fb5e40577e31f3ff8096176e62e177f53d7226563b94f28a84721d66acded4c8"
+    },
+    {
+      "path": "data/raw/cdc/dengue/summary-2026-12-17.csv",
+      "sha256": "5f2338a5322fa807efa30daaceb91bbe9b355eb3ea88d76d924083f7982a1043"
+    }
+  ],
+  "sourceDataAsOf": "2026-12-15",
+  "sourcePublishedAt": "2026-12-16",
+  "landingUrl": "https://www.cdc.gov/dengue/data-research/facts-stats/current-data.html",
+  "downloadUrls": [
+    "https://www.cdc.gov/wcms/vizdata/live/ncezid_dvbd/DEN/Cases_by_Jurisdiction_Current.csv",
+    "https://www.cdc.gov/wcms/vizdata/live/ncezid_dvbd/DEN/Data_Bites_Current.csv"
+  ],
+  "periodEvidence": "Year=2026 in jurisdiction and summary CSVs; Cutoff=December 15 2026 in summary CSV. January 1 is the calendar-year accumulation start, not a verified onset date for every case. Page update December 16 is not the data cutoff.",
+  "lastCheckedOn": "2026-12-17",
+  "lastCheckedAt": "2026-12-17T06:29:18.865663+00:00",
+  "lastCheckResult": "Official current jurisdiction and summary CSVs re-downloaded; SHA-256 hashes unchanged. Cutoff remains December 15 2026."
+}

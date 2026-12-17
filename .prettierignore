@@ -1,2 +1,11 @@
 # Byte-for-byte official source artifact; its SHA-256 is part of provenance.
 data/raw/who/dengue/global-2026-retrieved-2026-12-16.json
+
+# Preserve downloaded CDC dashboard bytes and PHAC publication evidence.
+data/raw/cdc/dengue/dashboard-2026-12-17.json
+data/raw/cdc/dengue/page-2026-12-17.html
+data/raw/phac/dengue/report-2025-retrieved-2026-12-17.html
+
+# Preserve provincial source catalog and license bytes for SHA-256 provenance.
+data/raw/canada/dengue/alberta-catalog-2026-12-17.json
+data/raw/canada/dengue/alberta-licence.html

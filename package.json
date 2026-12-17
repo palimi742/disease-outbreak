@@ -17,7 +17,10 @@
     "test:mexico": "python3 -m unittest discover -s scripts -p test_prepare_mexico.py",
     "test:shared": "node --test scripts/shared-data-model.test.js scripts/disease-presentation.test.js",
     "prepare:who-dengue": "node scripts/prepare-who-dengue.js",
-    "test:dengue": "node --test scripts/who-dengue.test.js scripts/disease-presentation.test.js"
+    "test:dengue": "node --test scripts/who-dengue.test.js scripts/north-america-dengue.test.js scripts/canada-dengue-coverage.test.js scripts/disease-presentation.test.js",
+    "prepare:north-america-dengue": "node scripts/prepare-north-america-dengue.js",
+    "prepare:maps": "node scripts/prepare-map-snapshots.js",
+    "prebuild": "npm run prepare:maps"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

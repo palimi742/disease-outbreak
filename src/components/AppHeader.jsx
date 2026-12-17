@@ -8,8 +8,14 @@ export default function AppHeader({ onDiseaseSelect, selectedDisease }) {
       <div className="brand">
         <h1>Outbreak Tracker</h1>
         <p className="active-disease" role="status" aria-live="polite">
-          <span>Currently viewing:</span>
-          <ScrambleText key={selectedDisease} text={selectedDisease} />
+          {selectedDisease ? (
+            <>
+              <span>Currently viewing:</span>
+              <ScrambleText key={selectedDisease} text={selectedDisease} />
+            </>
+          ) : (
+            "Choose a disease to begin"
+          )}
         </p>
       </div>
       <DiseaseSearch

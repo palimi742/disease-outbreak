@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "retrievedAt": "2026-12-17T06:37:38.486600+00:00",
+  "retrievedOn": "2026-12-17",
+  "lastCheckedOn": "2026-12-17",
+  "artifacts": [
+    {
+      "path": "data/raw/canada/dengue/alberta-catalog-2026-12-17.json",
+      "sha256": "92483b37be55f235a7d9288f5244260e439e8ecac0d3d645742cc86e046c17e1"
+    },
+    {
+      "path": "data/raw/canada/dengue/alberta-licence.html",
+      "sha256": "50c8ce337a68a3b2d0ad3db29589f864f81e8f675c6055d3e8762c8f13bfb09d"
+    },
+    {
+      "path": "data/raw/canada/dengue/alberta-notifiable-2024-table.txt",
+      "sha256": "d4e7053284030b8af932f037ef7bb17ec2c14e0a85d1c5c385b49cbc5b7c05cf"
+    },
+    {
+      "path": "data/raw/canada/dengue/alberta-notifiable-2024.pdf",
+      "sha256": "bb02528020907e2594fe0a45a98a03b3ce0cec783a91b896ed85d204fe6ef5ea"
+    },
+    {
+      "path": "data/raw/canada/dengue/pei-notifiable-2025-table.txt",
+      "sha256": "3cd2988ebe269ca8041255eef10689e6c6ecdd3e2896024b9d8cae02a7070295"
+    },
+    {
+      "path": "data/raw/canada/dengue/pei-notifiable-2025.pdf",
+      "sha256": "eb8728833a17e142284f41952440e175fe897e75fae849972106e25557433dab"
+    }
+  ],
+  "extraction": "pypdf page.extract_text(): Alberta PDF page 5; PEI PDF page 30. Both complete table pages were rendered and visually reviewed. Extracted text is derived evidence, not original source bytes.",
+  "sources": [
+    {
+      "id": "alberta-dengue",
+      "areaId": "CA-AB",
+      "name": "Alberta",
+      "publisher": "Alberta Health",
+      "landingUrl": "https://open.alberta.ca/dataset/alberta-notifiable-disease-summary",
+      "reportUrl": "https://open.alberta.ca/dataset/f35ea977-a82d-442b-b16f-99ed82560515/resource/c018d231-bddf-4426-b050-065a9cd0a389/download/pphs-alberta-notifiable-diseases-summary-2024.pdf",
+      "artifactReference": "data/raw/canada/dengue/alberta-notifiable-2024.pdf",
+      "tableReference": "data/raw/canada/dengue/alberta-notifiable-2024-table.txt",
+      "year": 2024,
+      "value": 173,
+      "sourcePublishedAt": null,
+      "publicationLabel": "March 2026; publication day not supplied",
+      "latestEvidence": "Official CKAN catalog checked December 17, 2026; newest listed summary covers 2024. The linked IHDA host could not be reached; no newer interactive count was verified.",
+      "dateBasis": "diagnosis",
+      "periodEvidence": "Table 1 count columns 2020–2024, printed page 4 / PDF page 5. Footnotes on printed page 5 identify year by diagnosis date; calendar bounds are derived from the labeled year.",
+      "definition": "Dengue Fever cases reported in Alberta under provincial notifiable communicable disease surveillance. The count table does not separately specify confirmed/probable classifications or travel categories.",
+      "methodology": "Use Table 1 number of cases, not Table 2 rates per 100,000. Source counts may be revised because of data cleaning or delayed reporting. No weekly allocation, travel-status inference or national aggregation is performed.",
+      "attribution": "Contains information licensed under the Open Government Licence – Alberta. Source: Government of Alberta, Primary and Preventative Health Services. Alberta Notifiable Disease Summary 2024, March 2026, Table 1.",
+      "termsUrl": "https://open.alberta.ca/licence",
+      "termsLabel": "Open Government Licence – Alberta",
+      "reuseNotice": "Original count unchanged. Calendar bounds and map presentation added. Government of Alberta does not endorse this app. Source information remains subject to the Open Government Licence – Alberta."
+    },
+    {
+      "id": "pei-dengue",
+      "areaId": "CA-PE",
+      "name": "Prince Edward Island",
+      "publisher": "PEI Chief Public Health Office",
+      "landingUrl": "https://www.princeedwardisland.ca/en/information/health-and-wellness/pei-annual-report-on-notifiable-diseases",
+      "reportUrl": "https://www.princeedwardisland.ca/sites/default/files/b751/PEI%20Annual%20Report-Notifiable%20Diseases%202025.pdf",
+      "artifactReference": "data/raw/canada/dengue/pei-notifiable-2025.pdf",
+      "tableReference": "data/raw/canada/dengue/pei-notifiable-2025-table.txt",
+      "year": 2025,
+      "value": 0,
+      "sourcePublishedAt": null,
+      "publicationLabel": "Publication date not verified; PDF metadata created July 15, 2026",
+      "latestEvidence": "Official report index checked via web on December 17, 2026 lists 2025 as newest annual report. Direct index/terms downloads returned a security-check page and were not retained as source artifacts.",
+      "dateBasis": "unspecified",
+      "periodEvidence": "PDF/printed page 30, Number of Cases per Year columns 2020–2025. Dengue Fever row: 1, 1, 0, 1, 2, 0. Annual calendar bounds derived; no specific case-date assignment supplied. The separate moving-average rate columns are N/A, not case counts.",
+      "definition": "Diagnosed Dengue Fever cases reported under PEI provincial notifiable disease surveillance. Footnote marks dengue reportable since 2020. Count table does not separately specify confirmed/probable classifications or travel categories.",
+      "methodology": "Retain the explicit zero in the 2025 case-count column. Do not interpret the N/A moving-average rate cells as missing counts, or infer unreported years/provinces as zero. No source travel breakdown is supplied.",
+      "attribution": "Source: Government of Prince Edward Island, Chief Public Health Office. Annual PEI Communicable Diseases Report, 2025, page 30.",
+      "termsUrl": "https://www.princeedwardisland.ca/en/information/executive-council-office/website-disclaimer-and-copyright-policy",
+      "termsLabel": "PEI non-commercial reproduction terms",
+      "reuseNotice": "Original numerical count unchanged and attributed. This is an unofficial visualization, not an official reproduction or endorsement by the Government of Prince Edward Island. Source report retains Crown copyright and the website non-commercial reproduction conditions. Commercial reproduction is not cleared. Only the factual count is displayed; no report graphics are reproduced."
+    }
+  ]
+}

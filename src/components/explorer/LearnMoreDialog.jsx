@@ -9,6 +9,7 @@ import { formatDate } from "../../lib/formatDate";
 
 export default function LearnMoreDialog({
   open,
+  loadState,
   dengue,
   dengueObservation,
   onClose,
@@ -47,8 +48,24 @@ export default function LearnMoreDialog({
         {!dengue && (
           <MetricSelector metric={metric} onMetricChange={onMetricChange} />
         )}
-        {dengue ? (
-          <GlobalDengueDetails data={dengue} observation={dengueObservation} />
+        {loadState?.error ? (
+          <section role="alert">
+            <p>
+              Could not load the selected data. Check your connection and try
+              again.
+            </p>
+            <button type="button" onClick={loadState.retry}>
+              Retry loading data
+            </button>
+          </section>
+        ) : loadState?.loading ? (
+          <p role="status">Loading source details…</p>
+        ) : dengue ? (
+          <GlobalDengueDetails
+            data={dengue}
+            observation={dengueObservation}
+            selectedArea={selectedRegion}
+          />
         ) : mexicoMode ? (
           <>
             <MexicoControls data={mexico} />

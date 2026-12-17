@@ -1,0 +1,3715 @@
+{
+  "schemaVersion": 1,
+  "week": "2026-11-16",
+  "cdcWeek": "2026-11-28",
+  "phacWeek": "2026-12-05",
+  "sourceUrl": "https://www.who.int/teams/global-influenza-programme/surveillance-and-monitoring/influenza-surveillance-outputs",
+  "regionalCountries": ["USA", "CAN"],
+  "observations": [
+    [
+      "AFG",
+      {
+        "countryCode": "AFG",
+        "countryName": "Afghanistan",
+        "status": "valid",
+        "positivity": 34,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 34 },
+        "detailId": "national:AFG"
+      }
+    ],
+    [
+      "ALB",
+      {
+        "countryCode": "ALB",
+        "countryName": "Albania",
+        "status": "valid",
+        "positivity": 5.26,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 5.26 },
+        "detailId": "national:ALB"
+      }
+    ],
+    [
+      "ARE",
+      {
+        "countryCode": "ARE",
+        "countryName": "United Arab Emirates",
+        "status": "valid",
+        "positivity": 15.71,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 15.71 },
+        "detailId": "national:ARE"
+      }
+    ],
+    [
+      "ARG",
+      {
+        "countryCode": "ARG",
+        "countryName": "Argentina",
+        "status": "valid",
+        "positivity": 2.68,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 2.68 },
+        "detailId": "national:ARG"
+      }
+    ],
+    [
+      "ARM",
+      {
+        "countryCode": "ARM",
+        "countryName": "Armenia",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:ARM"
+      }
+    ],
+    [
+      "AUT",
+      {
+        "countryCode": "AUT",
+        "countryName": "Austria",
+        "status": "valid",
+        "positivity": 7.38,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.38 },
+        "detailId": "national:AUT"
+      }
+    ],
+    [
+      "AZE",
+      {
+        "countryCode": "AZE",
+        "countryName": "Azerbaijan",
+        "status": "valid",
+        "positivity": 9.52,
+        "weekStart": "2026-11-02",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 9.52 },
+        "detailId": "national:AZE"
+      }
+    ],
+    [
+      "BEL",
+      {
+        "countryCode": "BEL",
+        "countryName": "Belgium",
+        "status": "valid",
+        "positivity": 11.11,
+        "weekStart": "2026-11-02",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 11.11 },
+        "detailId": "national:BEL"
+      }
+    ],
+    [
+      "BFA",
+      {
+        "countryCode": "BFA",
+        "countryName": "Burkina Faso",
+        "status": "valid",
+        "positivity": 2.94,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 2.94 },
+        "detailId": "national:BFA"
+      }
+    ],
+    [
+      "BGD",
+      {
+        "countryCode": "BGD",
+        "countryName": "Bangladesh",
+        "status": "valid",
+        "positivity": 4.01,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 4.01 },
+        "detailId": "national:BGD"
+      }
+    ],
+    [
+      "BGR",
+      {
+        "countryCode": "BGR",
+        "countryName": "Bulgaria",
+        "status": "valid",
+        "positivity": 7.69,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.69 },
+        "detailId": "national:BGR"
+      }
+    ],
+    [
+      "BHR",
+      {
+        "countryCode": "BHR",
+        "countryName": "Bahrain",
+        "status": "valid",
+        "positivity": 40.58,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 40.58 },
+        "detailId": "national:BHR"
+      }
+    ],
+    [
+      "BIH",
+      {
+        "countryCode": "BIH",
+        "countryName": "Bosnia and Herzegovina",
+        "status": "missing_counts",
+        "positivity": null,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "shared": { "value": null },
+        "detailId": "national:BIH"
+      }
+    ],
+    [
+      "BLR",
+      {
+        "countryCode": "BLR",
+        "countryName": "Belarus",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-10-12",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:BLR"
+      }
+    ],
+    [
+      "BLZ",
+      {
+        "countryCode": "BLZ",
+        "countryName": "Belize",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:BLZ"
+      }
+    ],
+    [
+      "BOL",
+      {
+        "countryCode": "BOL",
+        "countryName": "Bolivia (Plurinational State of)",
+        "status": "valid",
+        "positivity": 29.17,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 29.17 },
+        "detailId": "national:BOL"
+      }
+    ],
+    [
+      "BRA",
+      {
+        "countryCode": "BRA",
+        "countryName": "Brazil",
+        "status": "valid",
+        "positivity": 5.93,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 5.93 },
+        "detailId": "national:BRA"
+      }
+    ],
+    [
+      "BRB",
+      {
+        "countryCode": "BRB",
+        "countryName": "Barbados",
+        "status": "valid",
+        "positivity": 20.41,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 20.41 },
+        "detailId": "national:BRB"
+      }
+    ],
+    [
+      "BRN",
+      {
+        "countryCode": "BRN",
+        "countryName": "Brunei Darussalam",
+        "status": "valid",
+        "positivity": 22,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 22 },
+        "detailId": "national:BRN"
+      }
+    ],
+    [
+      "BTN",
+      {
+        "countryCode": "BTN",
+        "countryName": "Bhutan",
+        "status": "valid",
+        "positivity": 14.58,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 14.58 },
+        "detailId": "national:BTN"
+      }
+    ],
+    [
+      "CHE",
+      {
+        "countryCode": "CHE",
+        "countryName": "Switzerland",
+        "status": "valid",
+        "positivity": 48.48,
+        "weekStart": "2026-01-19",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 48.48 },
+        "detailId": "national:CHE"
+      }
+    ],
+    [
+      "CHL",
+      {
+        "countryCode": "CHL",
+        "countryName": "Chile",
+        "status": "valid",
+        "positivity": 20.38,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 20.38 },
+        "detailId": "national:CHL"
+      }
+    ],
+    [
+      "CMR",
+      {
+        "countryCode": "CMR",
+        "countryName": "Cameroon",
+        "status": "valid",
+        "positivity": 20,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 20 },
+        "detailId": "national:CMR"
+      }
+    ],
+    [
+      "COD",
+      {
+        "countryCode": "COD",
+        "countryName": "Democratic Republic of the Congo",
+        "status": "valid",
+        "positivity": 88.89,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 88.89 },
+        "detailId": "national:COD"
+      }
+    ],
+    [
+      "COL",
+      {
+        "countryCode": "COL",
+        "countryName": "Colombia",
+        "status": "valid",
+        "positivity": 7.2,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.2 },
+        "detailId": "national:COL"
+      }
+    ],
+    [
+      "CUB",
+      {
+        "countryCode": "CUB",
+        "countryName": "Cuba",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:CUB"
+      }
+    ],
+    [
+      "CYM",
+      {
+        "countryCode": "CYM",
+        "countryName": "Cayman Islands",
+        "status": "valid",
+        "positivity": 47,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 47 },
+        "detailId": "national:CYM"
+      }
+    ],
+    [
+      "CYP",
+      {
+        "countryCode": "CYP",
+        "countryName": "Cyprus",
+        "status": "valid",
+        "positivity": 9.09,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 9.09 },
+        "detailId": "national:CYP"
+      }
+    ],
+    [
+      "CZE",
+      {
+        "countryCode": "CZE",
+        "countryName": "Czechia",
+        "status": "valid",
+        "positivity": 2.86,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 2.86 },
+        "detailId": "national:CZE"
+      }
+    ],
+    [
+      "DEU",
+      {
+        "countryCode": "DEU",
+        "countryName": "Germany",
+        "status": "valid",
+        "positivity": 6.67,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 6.67 },
+        "detailId": "national:DEU"
+      }
+    ],
+    [
+      "DNK",
+      {
+        "countryCode": "DNK",
+        "countryName": "Denmark",
+        "status": "valid",
+        "positivity": 6.59,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 6.59 },
+        "detailId": "national:DNK"
+      }
+    ],
+    [
+      "DOM",
+      {
+        "countryCode": "DOM",
+        "countryName": "Dominican Republic",
+        "status": "valid",
+        "positivity": 3.64,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.64 },
+        "detailId": "national:DOM"
+      }
+    ],
+    [
+      "ECU",
+      {
+        "countryCode": "ECU",
+        "countryName": "Ecuador",
+        "status": "valid",
+        "positivity": 36.89,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 36.89 },
+        "detailId": "national:ECU"
+      }
+    ],
+    [
+      "EGY",
+      {
+        "countryCode": "EGY",
+        "countryName": "Egypt",
+        "status": "valid",
+        "positivity": 11.35,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 11.35 },
+        "detailId": "national:EGY"
+      }
+    ],
+    [
+      "ESP",
+      {
+        "countryCode": "ESP",
+        "countryName": "Spain",
+        "status": "valid",
+        "positivity": 8.77,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 8.77 },
+        "detailId": "national:ESP"
+      }
+    ],
+    [
+      "EST",
+      {
+        "countryCode": "EST",
+        "countryName": "Estonia",
+        "status": "valid",
+        "positivity": 5.41,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 5.41 },
+        "detailId": "national:EST"
+      }
+    ],
+    [
+      "FIN",
+      {
+        "countryCode": "FIN",
+        "countryName": "Finland",
+        "status": "missing_counts",
+        "positivity": null,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "shared": { "value": null },
+        "detailId": "national:FIN"
+      }
+    ],
+    [
+      "FJI",
+      {
+        "countryCode": "FJI",
+        "countryName": "Fiji",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:FJI"
+      }
+    ],
+    [
+      "FRA",
+      {
+        "countryCode": "FRA",
+        "countryName": "France",
+        "status": "valid",
+        "positivity": 14.57,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 14.57 },
+        "detailId": "national:FRA"
+      }
+    ],
+    [
+      "GEO",
+      {
+        "countryCode": "GEO",
+        "countryName": "Georgia",
+        "status": "valid",
+        "positivity": 7.69,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.69 },
+        "detailId": "national:GEO"
+      }
+    ],
+    [
+      "GHA",
+      {
+        "countryCode": "GHA",
+        "countryName": "Ghana",
+        "status": "valid",
+        "positivity": 5.52,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 5.52 },
+        "detailId": "national:GHA"
+      }
+    ],
+    [
+      "GRC",
+      {
+        "countryCode": "GRC",
+        "countryName": "Greece",
+        "status": "valid",
+        "positivity": 8.33,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 8.33 },
+        "detailId": "national:GRC"
+      }
+    ],
+    [
+      "GTM",
+      {
+        "countryCode": "GTM",
+        "countryName": "Guatemala",
+        "status": "valid",
+        "positivity": 23.19,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 23.19 },
+        "detailId": "national:GTM"
+      }
+    ],
+    [
+      "GUY",
+      {
+        "countryCode": "GUY",
+        "countryName": "Guyana",
+        "status": "valid",
+        "positivity": 3.45,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.45 },
+        "detailId": "national:GUY"
+      }
+    ],
+    [
+      "HND",
+      {
+        "countryCode": "HND",
+        "countryName": "Honduras",
+        "status": "valid",
+        "positivity": 19.1,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 19.1 },
+        "detailId": "national:HND"
+      }
+    ],
+    [
+      "HRV",
+      {
+        "countryCode": "HRV",
+        "countryName": "Croatia",
+        "status": "valid",
+        "positivity": 4.41,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 4.41 },
+        "detailId": "national:HRV"
+      }
+    ],
+    [
+      "HUN",
+      {
+        "countryCode": "HUN",
+        "countryName": "Hungary",
+        "status": "valid",
+        "positivity": 7.26,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.26 },
+        "detailId": "national:HUN"
+      }
+    ],
+    [
+      "IDN",
+      {
+        "countryCode": "IDN",
+        "countryName": "Indonesia",
+        "status": "valid",
+        "positivity": 20.51,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 20.51 },
+        "detailId": "national:IDN"
+      }
+    ],
+    [
+      "IND",
+      {
+        "countryCode": "IND",
+        "countryName": "India",
+        "status": "valid",
+        "positivity": 3.3,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.3 },
+        "detailId": "national:IND"
+      }
+    ],
+    [
+      "IRL",
+      {
+        "countryCode": "IRL",
+        "countryName": "Ireland",
+        "status": "valid",
+        "positivity": 14.76,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 14.76 },
+        "detailId": "national:IRL"
+      }
+    ],
+    [
+      "IRN",
+      {
+        "countryCode": "IRN",
+        "countryName": "Iran (Islamic Republic of)",
+        "status": "valid",
+        "positivity": 26.72,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 26.72 },
+        "detailId": "national:IRN"
+      }
+    ],
+    [
+      "ISL",
+      {
+        "countryCode": "ISL",
+        "countryName": "Iceland",
+        "status": "valid",
+        "positivity": 13.31,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 13.31 },
+        "detailId": "national:ISL"
+      }
+    ],
+    [
+      "ISR",
+      {
+        "countryCode": "ISR",
+        "countryName": "Israel",
+        "status": "valid",
+        "positivity": 33.33,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 33.33 },
+        "detailId": "national:ISR"
+      }
+    ],
+    [
+      "ITA",
+      {
+        "countryCode": "ITA",
+        "countryName": "Italy",
+        "status": "valid",
+        "positivity": 8.67,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 8.67 },
+        "detailId": "national:ITA"
+      }
+    ],
+    [
+      "JAM",
+      {
+        "countryCode": "JAM",
+        "countryName": "Jamaica",
+        "status": "valid",
+        "positivity": 14.29,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 14.29 },
+        "detailId": "national:JAM"
+      }
+    ],
+    [
+      "JOR",
+      {
+        "countryCode": "JOR",
+        "countryName": "Jordan",
+        "status": "valid",
+        "positivity": 1.79,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 1.79 },
+        "detailId": "national:JOR"
+      }
+    ],
+    [
+      "JPN",
+      {
+        "countryCode": "JPN",
+        "countryName": "Japan",
+        "status": "valid",
+        "positivity": 27.56,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 27.56 },
+        "detailId": "national:JPN"
+      }
+    ],
+    [
+      "KAZ",
+      {
+        "countryCode": "KAZ",
+        "countryName": "Kazakhstan",
+        "status": "valid",
+        "positivity": 31.43,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 31.43 },
+        "detailId": "national:KAZ"
+      }
+    ],
+    [
+      "KEN",
+      {
+        "countryCode": "KEN",
+        "countryName": "Kenya",
+        "status": "valid",
+        "positivity": 15.69,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 15.69 },
+        "detailId": "national:KEN"
+      }
+    ],
+    [
+      "KGZ",
+      {
+        "countryCode": "KGZ",
+        "countryName": "Kyrgyzstan",
+        "status": "valid",
+        "positivity": 34.48,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 34.48 },
+        "detailId": "national:KGZ"
+      }
+    ],
+    [
+      "KOR",
+      {
+        "countryCode": "KOR",
+        "countryName": "Republic of Korea",
+        "status": "valid",
+        "positivity": 37.74,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 37.74 },
+        "detailId": "national:KOR"
+      }
+    ],
+    [
+      "KWT",
+      {
+        "countryCode": "KWT",
+        "countryName": "Kuwait",
+        "status": "valid",
+        "positivity": 30.23,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 30.23 },
+        "detailId": "national:KWT"
+      }
+    ],
+    [
+      "LAO",
+      {
+        "countryCode": "LAO",
+        "countryName": "Lao People's Democratic Republic",
+        "status": "valid",
+        "positivity": 13.33,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 13.33 },
+        "detailId": "national:LAO"
+      }
+    ],
+    [
+      "LBN",
+      {
+        "countryCode": "LBN",
+        "countryName": "Lebanon",
+        "status": "valid",
+        "positivity": 7.14,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.14 },
+        "detailId": "national:LBN"
+      }
+    ],
+    [
+      "LBR",
+      {
+        "countryCode": "LBR",
+        "countryName": "Liberia",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:LBR"
+      }
+    ],
+    [
+      "LCA",
+      {
+        "countryCode": "LCA",
+        "countryName": "Saint Lucia",
+        "status": "valid",
+        "positivity": 20,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 20 },
+        "detailId": "national:LCA"
+      }
+    ],
+    [
+      "LIE",
+      {
+        "countryCode": "LIE",
+        "countryName": "Liechtenstein",
+        "status": "missing_counts",
+        "positivity": null,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "shared": { "value": null },
+        "detailId": "national:LIE"
+      }
+    ],
+    [
+      "LKA",
+      {
+        "countryCode": "LKA",
+        "countryName": "Sri Lanka",
+        "status": "valid",
+        "positivity": 29.41,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 29.41 },
+        "detailId": "national:LKA"
+      }
+    ],
+    [
+      "LTU",
+      {
+        "countryCode": "LTU",
+        "countryName": "Lithuania",
+        "status": "valid",
+        "positivity": 6.57,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 6.57 },
+        "detailId": "national:LTU"
+      }
+    ],
+    [
+      "LUX",
+      {
+        "countryCode": "LUX",
+        "countryName": "Luxembourg",
+        "status": "valid",
+        "positivity": 8.2,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 8.2 },
+        "detailId": "national:LUX"
+      }
+    ],
+    [
+      "LVA",
+      {
+        "countryCode": "LVA",
+        "countryName": "Latvia",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:LVA"
+      }
+    ],
+    [
+      "MAR",
+      {
+        "countryCode": "MAR",
+        "countryName": "Morocco",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:MAR"
+      }
+    ],
+    [
+      "MDA",
+      {
+        "countryCode": "MDA",
+        "countryName": "Republic of Moldova",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:MDA"
+      }
+    ],
+    [
+      "MDG",
+      {
+        "countryCode": "MDG",
+        "countryName": "Madagascar",
+        "status": "valid",
+        "positivity": 20,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 20 },
+        "detailId": "national:MDG"
+      }
+    ],
+    [
+      "MDV",
+      {
+        "countryCode": "MDV",
+        "countryName": "Maldives",
+        "status": "valid",
+        "positivity": 16.92,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 16.92 },
+        "detailId": "national:MDV"
+      }
+    ],
+    [
+      "MEX",
+      {
+        "countryCode": "MEX",
+        "countryName": "Mexico",
+        "status": "valid",
+        "positivity": 16.64,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 16.64 },
+        "detailId": "national:MEX"
+      }
+    ],
+    [
+      "MKD",
+      {
+        "countryCode": "MKD",
+        "countryName": "North Macedonia",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2025-03-31",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:MKD"
+      }
+    ],
+    [
+      "MLT",
+      {
+        "countryCode": "MLT",
+        "countryName": "Malta",
+        "status": "valid",
+        "positivity": 6.88,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 6.88 },
+        "detailId": "national:MLT"
+      }
+    ],
+    [
+      "MMR",
+      {
+        "countryCode": "MMR",
+        "countryName": "Myanmar",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:MMR"
+      }
+    ],
+    [
+      "MNE",
+      {
+        "countryCode": "MNE",
+        "countryName": "Montenegro",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:MNE"
+      }
+    ],
+    [
+      "MNG",
+      {
+        "countryCode": "MNG",
+        "countryName": "Mongolia",
+        "status": "valid",
+        "positivity": 44.13,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 44.13 },
+        "detailId": "national:MNG"
+      }
+    ],
+    [
+      "MOZ",
+      {
+        "countryCode": "MOZ",
+        "countryName": "Mozambique",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:MOZ"
+      }
+    ],
+    [
+      "MRT",
+      {
+        "countryCode": "MRT",
+        "countryName": "Mauritania",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-02",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:MRT"
+      }
+    ],
+    [
+      "MYS",
+      {
+        "countryCode": "MYS",
+        "countryName": "Malaysia",
+        "status": "valid",
+        "positivity": 22.34,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 22.34 },
+        "detailId": "national:MYS"
+      }
+    ],
+    [
+      "NER",
+      {
+        "countryCode": "NER",
+        "countryName": "Niger",
+        "status": "valid",
+        "positivity": 24.24,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 24.24 },
+        "detailId": "national:NER"
+      }
+    ],
+    [
+      "NGA",
+      {
+        "countryCode": "NGA",
+        "countryName": "Nigeria",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-09",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:NGA"
+      }
+    ],
+    [
+      "NIC",
+      {
+        "countryCode": "NIC",
+        "countryName": "Nicaragua",
+        "status": "valid",
+        "positivity": 10.14,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 10.14 },
+        "detailId": "national:NIC"
+      }
+    ],
+    [
+      "NLD",
+      {
+        "countryCode": "NLD",
+        "countryName": "Netherlands (Kingdom of the)",
+        "status": "valid",
+        "positivity": 13.24,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 13.24 },
+        "detailId": "national:NLD"
+      }
+    ],
+    [
+      "NOR",
+      {
+        "countryCode": "NOR",
+        "countryName": "Norway",
+        "status": "valid",
+        "positivity": 7.69,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.69 },
+        "detailId": "national:NOR"
+      }
+    ],
+    [
+      "NPL",
+      {
+        "countryCode": "NPL",
+        "countryName": "Nepal",
+        "status": "valid",
+        "positivity": 12,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 12 },
+        "detailId": "national:NPL"
+      }
+    ],
+    [
+      "NZL",
+      {
+        "countryCode": "NZL",
+        "countryName": "New Zealand",
+        "status": "valid",
+        "positivity": 7.81,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 7.81 },
+        "detailId": "national:NZL"
+      }
+    ],
+    [
+      "PAK",
+      {
+        "countryCode": "PAK",
+        "countryName": "Pakistan",
+        "status": "valid",
+        "positivity": 18.93,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 18.93 },
+        "detailId": "national:PAK"
+      }
+    ],
+    [
+      "PAN",
+      {
+        "countryCode": "PAN",
+        "countryName": "Panama",
+        "status": "valid",
+        "positivity": 29.82,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 29.82 },
+        "detailId": "national:PAN"
+      }
+    ],
+    [
+      "PER",
+      {
+        "countryCode": "PER",
+        "countryName": "Peru",
+        "status": "valid",
+        "positivity": 18.72,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 18.72 },
+        "detailId": "national:PER"
+      }
+    ],
+    [
+      "PHL",
+      {
+        "countryCode": "PHL",
+        "countryName": "Philippines",
+        "status": "valid",
+        "positivity": 21.88,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 21.88 },
+        "detailId": "national:PHL"
+      }
+    ],
+    [
+      "POL",
+      {
+        "countryCode": "POL",
+        "countryName": "Poland",
+        "status": "valid",
+        "positivity": 14.29,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 14.29 },
+        "detailId": "national:POL"
+      }
+    ],
+    [
+      "PRT",
+      {
+        "countryCode": "PRT",
+        "countryName": "Portugal",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:PRT"
+      }
+    ],
+    [
+      "PRY",
+      {
+        "countryCode": "PRY",
+        "countryName": "Paraguay",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:PRY"
+      }
+    ],
+    [
+      "ROU",
+      {
+        "countryCode": "ROU",
+        "countryName": "Romania",
+        "status": "valid",
+        "positivity": 54.05,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 54.05 },
+        "detailId": "national:ROU"
+      }
+    ],
+    [
+      "RUS",
+      {
+        "countryCode": "RUS",
+        "countryName": "Russian Federation",
+        "status": "valid",
+        "positivity": 3.23,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.23 },
+        "detailId": "national:RUS"
+      }
+    ],
+    [
+      "SAU",
+      {
+        "countryCode": "SAU",
+        "countryName": "Saudi Arabia",
+        "status": "valid",
+        "positivity": 15.41,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 15.41 },
+        "detailId": "national:SAU"
+      }
+    ],
+    [
+      "SDN",
+      {
+        "countryCode": "SDN",
+        "countryName": "Sudan",
+        "status": "valid",
+        "positivity": 10.61,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 10.61 },
+        "detailId": "national:SDN"
+      }
+    ],
+    [
+      "SEN",
+      {
+        "countryCode": "SEN",
+        "countryName": "Senegal",
+        "status": "valid",
+        "positivity": 44,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 44 },
+        "detailId": "national:SEN"
+      }
+    ],
+    [
+      "SGP",
+      {
+        "countryCode": "SGP",
+        "countryName": "Singapore",
+        "status": "valid",
+        "positivity": 34.25,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 34.25 },
+        "detailId": "national:SGP"
+      }
+    ],
+    [
+      "SLE",
+      {
+        "countryCode": "SLE",
+        "countryName": "Sierra Leone",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-09",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:SLE"
+      }
+    ],
+    [
+      "SLV",
+      {
+        "countryCode": "SLV",
+        "countryName": "El Salvador",
+        "status": "valid",
+        "positivity": 27.27,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 27.27 },
+        "detailId": "national:SLV"
+      }
+    ],
+    [
+      "SOM",
+      {
+        "countryCode": "SOM",
+        "countryName": "Somalia",
+        "status": "valid",
+        "positivity": 2.27,
+        "weekStart": "2026-07-27",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 2.27 },
+        "detailId": "national:SOM"
+      }
+    ],
+    [
+      "SRB",
+      {
+        "countryCode": "SRB",
+        "countryName": "Serbia",
+        "status": "valid",
+        "positivity": 35.71,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 35.71 },
+        "detailId": "national:SRB"
+      }
+    ],
+    [
+      "SSD",
+      {
+        "countryCode": "SSD",
+        "countryName": "South Sudan",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:SSD"
+      }
+    ],
+    [
+      "SUR",
+      {
+        "countryCode": "SUR",
+        "countryName": "Suriname",
+        "status": "valid",
+        "positivity": 33.33,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 33.33 },
+        "detailId": "national:SUR"
+      }
+    ],
+    [
+      "SVK",
+      {
+        "countryCode": "SVK",
+        "countryName": "Slovakia",
+        "status": "valid",
+        "positivity": 53.85,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 53.85 },
+        "detailId": "national:SVK"
+      }
+    ],
+    [
+      "SVN",
+      {
+        "countryCode": "SVN",
+        "countryName": "Slovenia",
+        "status": "valid",
+        "positivity": 14.29,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 14.29 },
+        "detailId": "national:SVN"
+      }
+    ],
+    [
+      "SWE",
+      {
+        "countryCode": "SWE",
+        "countryName": "Sweden",
+        "status": "valid",
+        "positivity": 9.09,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 9.09 },
+        "detailId": "national:SWE"
+      }
+    ],
+    [
+      "SYR",
+      {
+        "countryCode": "SYR",
+        "countryName": "Syrian Arab Republic",
+        "status": "valid",
+        "positivity": 10,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 10 },
+        "detailId": "national:SYR"
+      }
+    ],
+    [
+      "TGO",
+      {
+        "countryCode": "TGO",
+        "countryName": "Togo",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:TGO"
+      }
+    ],
+    [
+      "TJK",
+      {
+        "countryCode": "TJK",
+        "countryName": "Tajikistan",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:TJK"
+      }
+    ],
+    [
+      "TKM",
+      {
+        "countryCode": "TKM",
+        "countryName": "Turkmenistan",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-07-27",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:TKM"
+      }
+    ],
+    [
+      "TLS",
+      {
+        "countryCode": "TLS",
+        "countryName": "Timor-Leste",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:TLS"
+      }
+    ],
+    [
+      "TUN",
+      {
+        "countryCode": "TUN",
+        "countryName": "Tunisia",
+        "status": "valid",
+        "positivity": 2.04,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 2.04 },
+        "detailId": "national:TUN"
+      }
+    ],
+    [
+      "TUR",
+      {
+        "countryCode": "TUR",
+        "countryName": "Türkiye",
+        "status": "valid",
+        "positivity": 18.64,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 18.64 },
+        "detailId": "national:TUR"
+      }
+    ],
+    [
+      "UGA",
+      {
+        "countryCode": "UGA",
+        "countryName": "Uganda",
+        "status": "valid",
+        "positivity": 4.62,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 4.62 },
+        "detailId": "national:UGA"
+      }
+    ],
+    [
+      "UKR",
+      {
+        "countryCode": "UKR",
+        "countryName": "Ukraine",
+        "status": "valid",
+        "positivity": 6.49,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 6.49 },
+        "detailId": "national:UKR"
+      }
+    ],
+    [
+      "URY",
+      {
+        "countryCode": "URY",
+        "countryName": "Uruguay",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:URY"
+      }
+    ],
+    [
+      "USA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "status": "valid",
+        "positivity": 58.02,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 58.02 },
+        "detailId": "national:USA"
+      }
+    ],
+    [
+      "UZB",
+      {
+        "countryCode": "UZB",
+        "countryName": "Uzbekistan",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-09-21",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:UZB"
+      }
+    ],
+    [
+      "VCT",
+      {
+        "countryCode": "VCT",
+        "countryName": "Saint Vincent and the Grenadines",
+        "status": "valid",
+        "positivity": 12.5,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 12.5 },
+        "detailId": "national:VCT"
+      }
+    ],
+    [
+      "VNM",
+      {
+        "countryCode": "VNM",
+        "countryName": "Viet Nam",
+        "status": "valid",
+        "positivity": 38.46,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 38.46 },
+        "detailId": "national:VNM"
+      }
+    ],
+    [
+      "X09",
+      {
+        "countryCode": "X09",
+        "countryName": "United Kingdom, England",
+        "status": "valid",
+        "positivity": 21.61,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 21.61 },
+        "detailId": "national:X09"
+      }
+    ],
+    [
+      "X10",
+      {
+        "countryCode": "X10",
+        "countryName": "United Kingdom, Wales",
+        "status": "valid",
+        "positivity": 25.11,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 25.11 },
+        "detailId": "national:X10"
+      }
+    ],
+    [
+      "X11",
+      {
+        "countryCode": "X11",
+        "countryName": "United Kingdom, Northern Ireland",
+        "status": "valid",
+        "positivity": 34.72,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 34.72 },
+        "detailId": "national:X11"
+      }
+    ],
+    [
+      "X12",
+      {
+        "countryCode": "X12",
+        "countryName": "United Kingdom, Scotland",
+        "status": "valid",
+        "positivity": 42.93,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 42.93 },
+        "detailId": "national:X12"
+      }
+    ],
+    [
+      "XKX",
+      {
+        "countryCode": "XKX",
+        "countryName": "Kosovo (in accordance with UN Security Council resolution 1244 (1999))",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:XKX"
+      }
+    ],
+    [
+      "YEM",
+      {
+        "countryCode": "YEM",
+        "countryName": "Yemen",
+        "status": "valid",
+        "positivity": 14.29,
+        "weekStart": "2026-10-12",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 14.29 },
+        "detailId": "national:YEM"
+      }
+    ],
+    [
+      "ZAF",
+      {
+        "countryCode": "ZAF",
+        "countryName": "South Africa",
+        "status": "valid",
+        "positivity": 3.76,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": null,
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.76 },
+        "detailId": "national:ZAF"
+      }
+    ],
+    [
+      "AUS",
+      {
+        "countryCode": "AUS",
+        "countryName": "Australia",
+        "status": "valid",
+        "positivity": 10.23,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 10.23 },
+        "detailId": "national:AUS"
+      }
+    ],
+    [
+      "CAN",
+      {
+        "countryCode": "CAN",
+        "countryName": "Canada",
+        "status": "valid",
+        "positivity": 13.85,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 13.85 },
+        "detailId": "national:CAN"
+      }
+    ],
+    [
+      "CHN",
+      {
+        "countryCode": "CHN",
+        "countryName": "China",
+        "status": "valid",
+        "positivity": 22.18,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 22.18 },
+        "detailId": "national:CHN"
+      }
+    ],
+    [
+      "CIV",
+      {
+        "countryCode": "CIV",
+        "countryName": "Côte d’Ivoire",
+        "status": "valid",
+        "positivity": 20.9,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 20.9 },
+        "detailId": "national:CIV"
+      }
+    ],
+    [
+      "DZA",
+      {
+        "countryCode": "DZA",
+        "countryName": "Algeria",
+        "status": "valid",
+        "positivity": 3.13,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.13 },
+        "detailId": "national:DZA"
+      }
+    ],
+    [
+      "ETH",
+      {
+        "countryCode": "ETH",
+        "countryName": "Ethiopia",
+        "status": "valid",
+        "positivity": 11.11,
+        "weekStart": "2026-11-02",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 11.11 },
+        "detailId": "national:ETH"
+      }
+    ],
+    [
+      "GAB",
+      {
+        "countryCode": "GAB",
+        "countryName": "Gabon",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-09-07",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:GAB"
+      }
+    ],
+    [
+      "GIN",
+      {
+        "countryCode": "GIN",
+        "countryName": "Guinea",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-10-26",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:GIN"
+      }
+    ],
+    [
+      "GUF",
+      {
+        "countryCode": "GUF",
+        "countryName": "French Guiana",
+        "status": "valid",
+        "positivity": 100,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 100 },
+        "detailId": "national:GUF"
+      }
+    ],
+    [
+      "HKG",
+      {
+        "countryCode": "HKG",
+        "countryName": "China, Hong Kong SAR",
+        "status": "valid",
+        "positivity": 4.77,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 4.77 },
+        "detailId": "national:HKG"
+      }
+    ],
+    [
+      "HTI",
+      {
+        "countryCode": "HTI",
+        "countryName": "Haiti",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-02",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:HTI"
+      }
+    ],
+    [
+      "IRQ",
+      {
+        "countryCode": "IRQ",
+        "countryName": "Iraq",
+        "status": "valid",
+        "positivity": 8.16,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 8.16 },
+        "detailId": "national:IRQ"
+      }
+    ],
+    [
+      "LBY",
+      {
+        "countryCode": "LBY",
+        "countryName": "Libya",
+        "status": "valid",
+        "positivity": 100,
+        "weekStart": "2025-09-22",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 100 },
+        "detailId": "national:LBY"
+      }
+    ],
+    [
+      "MLI",
+      {
+        "countryCode": "MLI",
+        "countryName": "Mali",
+        "status": "valid",
+        "positivity": 9.09,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 9.09 },
+        "detailId": "national:MLI"
+      }
+    ],
+    [
+      "MUS",
+      {
+        "countryCode": "MUS",
+        "countryName": "Mauritius",
+        "status": "valid",
+        "positivity": 17.39,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 17.39 },
+        "detailId": "national:MUS"
+      }
+    ],
+    [
+      "NCL",
+      {
+        "countryCode": "NCL",
+        "countryName": "New Caledonia",
+        "status": "valid",
+        "positivity": 1.43,
+        "weekStart": "2026-06-01",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 1.43 },
+        "detailId": "national:NCL"
+      }
+    ],
+    [
+      "OMN",
+      {
+        "countryCode": "OMN",
+        "countryName": "Oman",
+        "status": "valid",
+        "positivity": 31.44,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 31.44 },
+        "detailId": "national:OMN"
+      }
+    ],
+    [
+      "PSE",
+      {
+        "countryCode": "PSE",
+        "countryName": "occupied Palestinian territory, including east Jerusalem",
+        "status": "valid",
+        "positivity": 3.85,
+        "weekStart": "2026-03-16",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.85 },
+        "detailId": "national:PSE"
+      }
+    ],
+    [
+      "QAT",
+      {
+        "countryCode": "QAT",
+        "countryName": "Qatar",
+        "status": "valid",
+        "positivity": 19.72,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 19.72 },
+        "detailId": "national:QAT"
+      }
+    ],
+    [
+      "RWA",
+      {
+        "countryCode": "RWA",
+        "countryName": "Rwanda",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2025-12-01",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:RWA"
+      }
+    ],
+    [
+      "THA",
+      {
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "status": "valid",
+        "positivity": 26.6,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 26.6 },
+        "detailId": "national:THA"
+      }
+    ],
+    [
+      "TZA",
+      {
+        "countryCode": "TZA",
+        "countryName": "United Republic of Tanzania",
+        "status": "valid",
+        "positivity": 3.25,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 3.25 },
+        "detailId": "national:TZA"
+      }
+    ],
+    [
+      "VEN",
+      {
+        "countryCode": "VEN",
+        "countryName": "Venezuela (Bolivarian Republic of)",
+        "status": "valid",
+        "positivity": 15.79,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 15.79 },
+        "detailId": "national:VEN"
+      }
+    ],
+    [
+      "ZMB",
+      {
+        "countryCode": "ZMB",
+        "countryName": "Zambia",
+        "status": "valid",
+        "positivity": 1.3,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 1.3 },
+        "detailId": "national:ZMB"
+      }
+    ],
+    [
+      "ZWE",
+      {
+        "countryCode": "ZWE",
+        "countryName": "Zimbabwe",
+        "status": "valid",
+        "positivity": 100,
+        "weekStart": "2026-09-14",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 100 },
+        "detailId": "national:ZWE"
+      }
+    ],
+    [
+      "CRI",
+      {
+        "countryCode": "CRI",
+        "countryName": "Costa Rica",
+        "status": "valid",
+        "positivity": 50,
+        "weekStart": "2026-11-09",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 50 },
+        "detailId": "national:CRI"
+      }
+    ],
+    [
+      "GLP",
+      {
+        "countryCode": "GLP",
+        "countryName": "Guadeloupe",
+        "status": "valid",
+        "positivity": 100,
+        "weekStart": "2026-01-05",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 100 },
+        "detailId": "national:GLP"
+      }
+    ],
+    [
+      "GRD",
+      {
+        "countryCode": "GRD",
+        "countryName": "Grenada",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-05-04",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:GRD"
+      }
+    ],
+    [
+      "KHM",
+      {
+        "countryCode": "KHM",
+        "countryName": "Cambodia",
+        "status": "valid",
+        "positivity": 29.57,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 29.57 },
+        "detailId": "national:KHM"
+      }
+    ],
+    [
+      "MTQ",
+      {
+        "countryCode": "MTQ",
+        "countryName": "Martinique",
+        "status": "valid",
+        "positivity": 33.33,
+        "weekStart": "2025-02-03",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 33.33 },
+        "detailId": "national:MTQ"
+      }
+    ],
+    [
+      "PRK",
+      {
+        "countryCode": "PRK",
+        "countryName": "Democratic People's Republic of Korea",
+        "status": "valid",
+        "positivity": 0.93,
+        "weekStart": "2026-04-27",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0.93 },
+        "detailId": "national:PRK"
+      }
+    ],
+    [
+      "SYC",
+      {
+        "countryCode": "SYC",
+        "countryName": "Seychelles",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-11-16",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "alternate_national_source",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:SYC"
+      }
+    ],
+    [
+      "AGO",
+      {
+        "countryCode": "AGO",
+        "countryName": "Angola",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-05-11",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:AGO"
+      }
+    ],
+    [
+      "TUV",
+      {
+        "countryCode": "TUV",
+        "countryName": "Tuvalu",
+        "status": "valid",
+        "positivity": 63.33,
+        "weekStart": "2026-09-21",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 63.33 },
+        "detailId": "national:TUV"
+      }
+    ],
+    [
+      "LSO",
+      {
+        "countryCode": "LSO",
+        "countryName": "Lesotho",
+        "status": "valid",
+        "positivity": 16.67,
+        "weekStart": "2025-10-13",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 16.67 },
+        "detailId": "national:LSO"
+      }
+    ],
+    [
+      "NAM",
+      {
+        "countryCode": "NAM",
+        "countryName": "Namibia",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2025-06-02",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:NAM"
+      }
+    ],
+    [
+      "CAF",
+      {
+        "countryCode": "CAF",
+        "countryName": "Central African Republic",
+        "status": "valid",
+        "positivity": 16.67,
+        "weekStart": "2026-08-17",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 16.67 },
+        "detailId": "national:CAF"
+      }
+    ],
+    [
+      "PNG",
+      {
+        "countryCode": "PNG",
+        "countryName": "Papua New Guinea",
+        "status": "valid",
+        "positivity": 4.55,
+        "weekStart": "2026-08-17",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 4.55 },
+        "detailId": "national:PNG"
+      }
+    ],
+    [
+      "TON",
+      {
+        "countryCode": "TON",
+        "countryName": "Tonga",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-08-17",
+        "surveillanceSource": "NOTDEFINED",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:TON"
+      }
+    ],
+    [
+      "MWI",
+      {
+        "countryCode": "MWI",
+        "countryName": "Malawi",
+        "status": "valid",
+        "positivity": 6.82,
+        "weekStart": "2025-12-01",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 6.82 },
+        "detailId": "national:MWI"
+      }
+    ],
+    [
+      "DMA",
+      {
+        "countryCode": "DMA",
+        "countryName": "Dominica",
+        "status": "valid",
+        "positivity": 0,
+        "weekStart": "2026-05-25",
+        "surveillanceSource": "SENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 0 },
+        "detailId": "national:DMA"
+      }
+    ],
+    [
+      "PYF",
+      {
+        "countryCode": "PYF",
+        "countryName": "French Polynesia",
+        "status": "valid",
+        "positivity": 13.04,
+        "weekStart": "2025-11-17",
+        "surveillanceSource": "NONSENTINEL",
+        "fallbackReason": "latest_available_national",
+        "requestedWeek": "2026-11-16",
+        "requestedSource": "SENTINEL",
+        "shared": { "value": 13.04 },
+        "detailId": "national:PYF"
+      }
+    ]
+  ],
+  "regionalObservations": [
+    [
+      "US-AL",
+      {
+        "countryCode": "USA",
+        "areaId": "US-AL",
+        "status": "valid",
+        "positivity": 15.05,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 15.05 },
+        "detailId": "regional:US-AL"
+      }
+    ],
+    [
+      "US-AK",
+      {
+        "countryCode": "USA",
+        "areaId": "US-AK",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-AK"
+      }
+    ],
+    [
+      "US-AZ",
+      {
+        "countryCode": "USA",
+        "areaId": "US-AZ",
+        "status": "valid",
+        "positivity": 20.67,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 20.67 },
+        "detailId": "regional:US-AZ"
+      }
+    ],
+    [
+      "US-AR",
+      {
+        "countryCode": "USA",
+        "areaId": "US-AR",
+        "status": "valid",
+        "positivity": 21.16,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 21.16 },
+        "detailId": "regional:US-AR"
+      }
+    ],
+    [
+      "US-CA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-CA",
+        "status": "valid",
+        "positivity": 18.13,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 18.13 },
+        "detailId": "regional:US-CA"
+      }
+    ],
+    [
+      "US-CO",
+      {
+        "countryCode": "USA",
+        "areaId": "US-CO",
+        "status": "valid",
+        "positivity": 21.39,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 21.39 },
+        "detailId": "regional:US-CO"
+      }
+    ],
+    [
+      "US-CT",
+      {
+        "countryCode": "USA",
+        "areaId": "US-CT",
+        "status": "valid",
+        "positivity": 13.79,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 13.79 },
+        "detailId": "regional:US-CT"
+      }
+    ],
+    [
+      "US-DE",
+      {
+        "countryCode": "USA",
+        "areaId": "US-DE",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-DE"
+      }
+    ],
+    [
+      "US-DC",
+      {
+        "countryCode": "USA",
+        "areaId": "US-DC",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-DC"
+      }
+    ],
+    [
+      "US-FL",
+      {
+        "countryCode": "USA",
+        "areaId": "US-FL",
+        "status": "valid",
+        "positivity": 10.22,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 10.22 },
+        "detailId": "regional:US-FL"
+      }
+    ],
+    [
+      "US-GA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-GA",
+        "status": "valid",
+        "positivity": 25.52,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 25.52 },
+        "detailId": "regional:US-GA"
+      }
+    ],
+    [
+      "US-HI",
+      {
+        "countryCode": "USA",
+        "areaId": "US-HI",
+        "status": "valid",
+        "positivity": 7.71,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 7.71 },
+        "detailId": "regional:US-HI"
+      }
+    ],
+    [
+      "US-ID",
+      {
+        "countryCode": "USA",
+        "areaId": "US-ID",
+        "status": "valid",
+        "positivity": 22.43,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 22.43 },
+        "detailId": "regional:US-ID"
+      }
+    ],
+    [
+      "US-IL",
+      {
+        "countryCode": "USA",
+        "areaId": "US-IL",
+        "status": "valid",
+        "positivity": 2.51,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 2.51 },
+        "detailId": "regional:US-IL"
+      }
+    ],
+    [
+      "US-IN",
+      {
+        "countryCode": "USA",
+        "areaId": "US-IN",
+        "status": "valid",
+        "positivity": 9.92,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 9.92 },
+        "detailId": "regional:US-IN"
+      }
+    ],
+    [
+      "US-IA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-IA",
+        "status": "valid",
+        "positivity": 10,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 10 },
+        "detailId": "regional:US-IA"
+      }
+    ],
+    [
+      "US-KS",
+      {
+        "countryCode": "USA",
+        "areaId": "US-KS",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-KS"
+      }
+    ],
+    [
+      "US-KY",
+      {
+        "countryCode": "USA",
+        "areaId": "US-KY",
+        "status": "valid",
+        "positivity": 20.67,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 20.67 },
+        "detailId": "regional:US-KY"
+      }
+    ],
+    [
+      "US-LA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-LA",
+        "status": "valid",
+        "positivity": 14.54,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 14.54 },
+        "detailId": "regional:US-LA"
+      }
+    ],
+    [
+      "US-ME",
+      {
+        "countryCode": "USA",
+        "areaId": "US-ME",
+        "status": "valid",
+        "positivity": 16.33,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 16.33 },
+        "detailId": "regional:US-ME"
+      }
+    ],
+    [
+      "US-MD",
+      {
+        "countryCode": "USA",
+        "areaId": "US-MD",
+        "status": "valid",
+        "positivity": 8.43,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 8.43 },
+        "detailId": "regional:US-MD"
+      }
+    ],
+    [
+      "US-MA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-MA",
+        "status": "valid",
+        "positivity": 22.77,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 22.77 },
+        "detailId": "regional:US-MA"
+      }
+    ],
+    [
+      "US-MI",
+      {
+        "countryCode": "USA",
+        "areaId": "US-MI",
+        "status": "valid",
+        "positivity": 10.83,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 10.83 },
+        "detailId": "regional:US-MI"
+      }
+    ],
+    [
+      "US-MN",
+      {
+        "countryCode": "USA",
+        "areaId": "US-MN",
+        "status": "valid",
+        "positivity": 8.38,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 8.38 },
+        "detailId": "regional:US-MN"
+      }
+    ],
+    [
+      "US-MS",
+      {
+        "countryCode": "USA",
+        "areaId": "US-MS",
+        "status": "valid",
+        "positivity": 20.54,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 20.54 },
+        "detailId": "regional:US-MS"
+      }
+    ],
+    [
+      "US-MO",
+      {
+        "countryCode": "USA",
+        "areaId": "US-MO",
+        "status": "valid",
+        "positivity": 15.65,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 15.65 },
+        "detailId": "regional:US-MO"
+      }
+    ],
+    [
+      "US-MT",
+      {
+        "countryCode": "USA",
+        "areaId": "US-MT",
+        "status": "valid",
+        "positivity": 35.17,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 35.17 },
+        "detailId": "regional:US-MT"
+      }
+    ],
+    [
+      "US-NE",
+      {
+        "countryCode": "USA",
+        "areaId": "US-NE",
+        "status": "valid",
+        "positivity": 16.96,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 16.96 },
+        "detailId": "regional:US-NE"
+      }
+    ],
+    [
+      "US-NV",
+      {
+        "countryCode": "USA",
+        "areaId": "US-NV",
+        "status": "valid",
+        "positivity": 26.36,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 26.36 },
+        "detailId": "regional:US-NV"
+      }
+    ],
+    [
+      "US-NH",
+      {
+        "countryCode": "USA",
+        "areaId": "US-NH",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-NH"
+      }
+    ],
+    [
+      "US-NJ",
+      {
+        "countryCode": "USA",
+        "areaId": "US-NJ",
+        "status": "valid",
+        "positivity": 21.03,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 21.03 },
+        "detailId": "regional:US-NJ"
+      }
+    ],
+    [
+      "US-NM",
+      {
+        "countryCode": "USA",
+        "areaId": "US-NM",
+        "status": "valid",
+        "positivity": 20.41,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 20.41 },
+        "detailId": "regional:US-NM"
+      }
+    ],
+    [
+      "US-NY",
+      {
+        "countryCode": "USA",
+        "areaId": "US-NY",
+        "status": "partial_geography",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-NY"
+      }
+    ],
+    [
+      "US-NC",
+      {
+        "countryCode": "USA",
+        "areaId": "US-NC",
+        "status": "valid",
+        "positivity": 13.45,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 13.45 },
+        "detailId": "regional:US-NC"
+      }
+    ],
+    [
+      "US-ND",
+      {
+        "countryCode": "USA",
+        "areaId": "US-ND",
+        "status": "valid",
+        "positivity": 12.29,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 12.29 },
+        "detailId": "regional:US-ND"
+      }
+    ],
+    [
+      "US-OH",
+      {
+        "countryCode": "USA",
+        "areaId": "US-OH",
+        "status": "valid",
+        "positivity": 14.88,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 14.88 },
+        "detailId": "regional:US-OH"
+      }
+    ],
+    [
+      "US-OK",
+      {
+        "countryCode": "USA",
+        "areaId": "US-OK",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-OK"
+      }
+    ],
+    [
+      "US-OR",
+      {
+        "countryCode": "USA",
+        "areaId": "US-OR",
+        "status": "valid",
+        "positivity": 19.39,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 19.39 },
+        "detailId": "regional:US-OR"
+      }
+    ],
+    [
+      "US-PA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-PA",
+        "status": "valid",
+        "positivity": 14.87,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 14.87 },
+        "detailId": "regional:US-PA"
+      }
+    ],
+    [
+      "US-RI",
+      {
+        "countryCode": "USA",
+        "areaId": "US-RI",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-RI"
+      }
+    ],
+    [
+      "US-SC",
+      {
+        "countryCode": "USA",
+        "areaId": "US-SC",
+        "status": "valid",
+        "positivity": 12.24,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 12.24 },
+        "detailId": "regional:US-SC"
+      }
+    ],
+    [
+      "US-SD",
+      {
+        "countryCode": "USA",
+        "areaId": "US-SD",
+        "status": "valid",
+        "positivity": 0.9,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 0.9 },
+        "detailId": "regional:US-SD"
+      }
+    ],
+    [
+      "US-TN",
+      {
+        "countryCode": "USA",
+        "areaId": "US-TN",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-TN"
+      }
+    ],
+    [
+      "US-TX",
+      {
+        "countryCode": "USA",
+        "areaId": "US-TX",
+        "status": "valid",
+        "positivity": 30.29,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 30.29 },
+        "detailId": "regional:US-TX"
+      }
+    ],
+    [
+      "US-UT",
+      {
+        "countryCode": "USA",
+        "areaId": "US-UT",
+        "status": "unavailable",
+        "positivity": null,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": null },
+        "detailId": "regional:US-UT"
+      }
+    ],
+    [
+      "US-VT",
+      {
+        "countryCode": "USA",
+        "areaId": "US-VT",
+        "status": "valid",
+        "positivity": 9.92,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 9.92 },
+        "detailId": "regional:US-VT"
+      }
+    ],
+    [
+      "US-VA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-VA",
+        "status": "valid",
+        "positivity": 23.92,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 23.92 },
+        "detailId": "regional:US-VA"
+      }
+    ],
+    [
+      "US-WA",
+      {
+        "countryCode": "USA",
+        "areaId": "US-WA",
+        "status": "valid",
+        "positivity": 17.95,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 17.95 },
+        "detailId": "regional:US-WA"
+      }
+    ],
+    [
+      "US-WV",
+      {
+        "countryCode": "USA",
+        "areaId": "US-WV",
+        "status": "valid",
+        "positivity": 6.9,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 6.9 },
+        "detailId": "regional:US-WV"
+      }
+    ],
+    [
+      "US-WI",
+      {
+        "countryCode": "USA",
+        "areaId": "US-WI",
+        "status": "valid",
+        "positivity": 7.73,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 7.73 },
+        "detailId": "regional:US-WI"
+      }
+    ],
+    [
+      "US-WY",
+      {
+        "countryCode": "USA",
+        "areaId": "US-WY",
+        "status": "valid",
+        "positivity": 11.11,
+        "periodStart": "2026-11-22",
+        "periodEnd": "2026-11-28",
+        "sourceName": "CDC clinical laboratories",
+        "shared": { "value": 11.11 },
+        "detailId": "regional:US-WY"
+      }
+    ],
+    [
+      "CA-AB",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-AB",
+        "status": "valid",
+        "positivity": 16.49,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 16.49 },
+        "detailId": "regional:CA-AB"
+      }
+    ],
+    [
+      "CA-BC",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-BC",
+        "status": "valid",
+        "positivity": 12.96,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 12.96 },
+        "detailId": "regional:CA-BC"
+      }
+    ],
+    [
+      "CA-MB",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-MB",
+        "status": "valid",
+        "positivity": 16.6,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 16.6 },
+        "detailId": "regional:CA-MB"
+      }
+    ],
+    [
+      "CA-NB",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-NB",
+        "status": "valid",
+        "positivity": 10.7,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 10.7 },
+        "detailId": "regional:CA-NB"
+      }
+    ],
+    [
+      "CA-NL",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-NL",
+        "status": "valid",
+        "positivity": 12.22,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 12.22 },
+        "detailId": "regional:CA-NL"
+      }
+    ],
+    [
+      "CA-NS",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-NS",
+        "status": "valid",
+        "positivity": 11.62,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 11.62 },
+        "detailId": "regional:CA-NS"
+      }
+    ],
+    [
+      "CA-NT",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-NT",
+        "status": "valid",
+        "positivity": 18.37,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 18.37 },
+        "detailId": "regional:CA-NT"
+      }
+    ],
+    [
+      "CA-NU",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-NU",
+        "status": "valid",
+        "positivity": 12.61,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 12.61 },
+        "detailId": "regional:CA-NU"
+      }
+    ],
+    [
+      "CA-ON",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-ON",
+        "status": "valid",
+        "positivity": 12.72,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 12.72 },
+        "detailId": "regional:CA-ON"
+      }
+    ],
+    [
+      "CA-PE",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-PE",
+        "status": "valid",
+        "positivity": 19.69,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 19.69 },
+        "detailId": "regional:CA-PE"
+      }
+    ],
+    [
+      "CA-QC",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-QC",
+        "status": "valid",
+        "positivity": 15.58,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 15.58 },
+        "detailId": "regional:CA-QC"
+      }
+    ],
+    [
+      "CA-SK",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-SK",
+        "status": "valid",
+        "positivity": 21.18,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 21.18 },
+        "detailId": "regional:CA-SK"
+      }
+    ],
+    [
+      "CA-YT",
+      {
+        "countryCode": "CAN",
+        "areaId": "CA-YT",
+        "status": "valid",
+        "positivity": 25,
+        "periodStart": "2026-11-29",
+        "periodEnd": "2026-12-05",
+        "sourceName": "PHAC FluWatch+",
+        "shared": { "value": 25 },
+        "detailId": "regional:CA-YT"
+      }
+    ]
+  ]
+}

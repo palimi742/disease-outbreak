@@ -1,0 +1,33 @@
+ 
+30 
+Communicable Diseases - Vectorborne and Other Zoonotic Diseases 
+Number of Diagnosed Cases and 5-year Moving Average Rate per 100,000 Population, PEI 2020-2025 
+ 
+*Reportable since May 2023 
+†Reportable since 2020 
+‡Reportable since 2021 
+§Lab-confirmed cases: 2 in 2019, 1 in 2020, 7 in 2021, 3 in 2022, 4 in 2023, 1 in 2024, 4 in 2025 
+¶Probable cases: 4 in 2019, 0 in 2020, 0 in 2021, 4 in 2022, 1 in 2023, 3 in 2024, 2 in 2025 
+Rates were not calculated for 5-year rolling case counts less than 10 
+N/A: not available 
+ 
+ 
+Graphs include: 
+Lyme disease 
+ 
+2020 2021 2022 2023 2024 2025 2020 2021 2022 2023 2024 2025
+Anaplasmosis* N/A N/A N/A 0 0 2 N/A N/A N/A N/A N/A N/A
+Anthrax 0 0 0 0 0 0 − − − − − −
+Babesiosis* N/A N/A N/A 0 0 0 N/A N/A N/A N/A N/A N/A
+Brucellosis 0 0 0 0 0 0 − − − − − −
+Dengue Fever† 1 1 0 1 2 0 N/A N/A N/A N/A N/A N/A
+Malaria 0 1 1 1 2 1 − − − − − −
+Mpox* N/A N/A N/A 0 0 0 N/A N/A N/A N/A N/A N/A
+Plague 0 0 0 0 0 0 − − − − − −
+Q-Fever‡ N/A 1 1 0 0 0 N/A N/A N/A N/A N/A N/A
+Rabies 0 0 0 0 0 0 − − − − − −
+Tularemia 0 0 0 0 0 0 − − − − − −
+West Nile Virus 0 0 0 0 0 0 − − − − − −
+Yellow Fever 0 0 0 0 0 0 − − − − − −
+Lyme Disease§¶ 1 7 7 5 4 6 2.8 3.2 2.9 3.4 3.1 2.8
+Number of Cases per Year 5-year Moving Average Rate

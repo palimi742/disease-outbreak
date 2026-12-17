@@ -1,0 +1,55 @@
+{
+  "checkedOn": "2026-12-17",
+  "reportingYear": 2026,
+  "acceptedProvincialSources": [],
+  "summary": "No usable official 2026 provincial dengue case-count dataset was verified. This is a review result, not evidence of zero cases. Older reports are preserved as historical source evidence only.",
+  "reviewedSources": [
+    {
+      "area": "CA-AB",
+      "url": "https://open.alberta.ca/dataset/alberta-notifiable-disease-summary",
+      "result": "Official CKAN catalog newest summary covers 2024 (173 cases); archive only. Linked IHDA host could not be reached, so no newer interactive count verified."
+    },
+    {
+      "area": "CA-PE",
+      "url": "https://www.princeedwardisland.ca/en/information/health-and-wellness/pei-annual-report-on-notifiable-diseases",
+      "result": "Newest listed annual report covers 2025 and explicitly reports zero. Archive only; not a 2026 observation."
+    },
+    {
+      "area": "CA-BC",
+      "url": "https://reporting.bccdc.ca/communicable_disease_dashboard/",
+      "result": "Live disease dropdown reviewed; dengue not listed. No separate dengue count verified."
+    },
+    {
+      "area": "CA-ON",
+      "url": "https://www.publichealthontario.ca/en/laboratory-services/test-information-index/dengue-virus-serology",
+      "result": "Current diagnostic/testing guidance, not a province-wide 2026 case-count dataset. No usable count verified."
+    },
+    {
+      "area": "CA-QC",
+      "url": "https://www.inspq.qc.ca/sante-voyage/guide/risques/dengue",
+      "result": "Older positive-test counts differ from cases; recent regional MADO reports cover subprovincial geography or older years. No 2026 province-wide case count accepted."
+    },
+    {
+      "area": "CA-SK",
+      "url": "https://publications.saskatchewan.ca/api/v1/products/128976/formats/154759/download",
+      "result": "Newest linked surveillance report covers 2017\u20132025 and no separate dengue row was found. Not a 2026 dengue observation."
+    },
+    {
+      "area": "CA-NS",
+      "url": "https://data.novascotia.ca/Health-and-Wellness/Notifiable-Diseases-Counts-and-Rates/mdfn-jkdg/about_data",
+      "result": "Official export covers through 2024; no dengue row found. No usable 2026 count."
+    },
+    {
+      "area": "CA-NL",
+      "url": "https://www.gov.nl.ca/hcs/files/Communicable-Disease-Annual-Report-2025.pdf",
+      "result": "2025 report groups Arbovirus; not dengue-specific or 2026."
+    },
+    {
+      "area": "CA-MB",
+      "url": "https://www.gov.mb.ca/health/publichealth/surveillance/cds/index.html",
+      "result": "Reviewed annual report index lists through 2017. No current 2026 dengue report verified."
+    }
+  ],
+  "remainingAreas": ["CA-NB", "CA-NT", "CA-NU", "CA-YT"],
+  "remainingAreasNote": "Focused official-source searches did not verify a usable 2026 provincial/territorial case-count dataset; absence is not a claim that no such data exists."
+}

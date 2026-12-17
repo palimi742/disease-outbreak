@@ -1,4 +1,10 @@
 import test from "node:test";
+import fs from "node:fs";
+import { influenzaMapData, dengueMapData } from "../src/lib/mapSnapshots.js";
+const readMap = (name) =>
+  JSON.parse(
+    fs.readFileSync(new URL(`../src/data/maps/${name}.json`, import.meta.url)),
+  );
 import assert from "node:assert/strict";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -20,28 +26,38 @@ test("one worldwide dengue map changes country source details, units and dates w
     const { default: Dialog } = await server.ssrLoadModule(
       "/src/components/explorer/LearnMoreDialog.jsx",
     );
-    const { default: useDengueData } = await server.ssrLoadModule(
-      "/src/hooks/useDengueData.js",
-    );
-    const { default: useInfluenzaData } = await server.ssrLoadModule(
-      "/src/hooks/useAutomaticInfluenzaData.js",
-    );
     const { dengueForArea, dengueAreaColor, dengueAreaDescription } =
       await server.ssrLoadModule("/src/lib/surveillance/dengueView.js");
     const render = (component, props) =>
       renderToStaticMarkup(React.createElement(component, props));
-    const dengue = useDengueData(true);
-    assert.equal(dengue.observations.size, 194);
-    assert.equal(dengue.coverage.reportedLocations, 161);
+    const map = readMap("dengue");
+    const detail = readMap("dengue-details");
+    const dengue = {
+      ...dengueMapData(map),
+      observations: new Map(Object.entries(detail.observations)),
+      sourceProfiles: detail.sourceProfiles,
+    };
+    assert.equal(dengue.observations.size, 245);
+    assert.equal(dengue.coverage.reportedStates, 44);
+    assert.equal(dengue.coverage.reportedLocations, 162);
+    assert.equal(dengue.coverage.reportingYear, 2026);
+    assert.equal(dengue.coverage.reportedProvinces, 0);
+    assert.equal(dengue.coverage.annual, 0);
+    assert.equal(dengue.coverage.yearToDate, 1);
     assert.equal(dengue.observations.get("IND").value, 33864);
     assert.equal(dengue.observations.get("CHN").value, 431);
     assert.equal(dengue.observations.get("VNM").value, 8898);
     assert.equal(dengue.observations.get("BRA").value, 18756);
     assert.equal(dengue.observations.get("IND").period.granularity, "month");
     assert.equal(dengue.observations.get("VNM").period.granularity, "week");
-    assert.equal(useDengueData(false).observations.size, 0);
-    assert.equal(useInfluenzaData(false).observations.size, 0);
-    assert.ok(useInfluenzaData(true).observations.size > 0);
+    assert.equal(dengueMapData(map, false).observations.size, 0);
+    assert.equal(
+      influenzaMapData(readMap("influenza"), false).observations.size,
+      0,
+    );
+    assert.ok(
+      influenzaMapData(readMap("influenza"), true).observations.size > 0,
+    );
     const son = {
       id: "MX-SON",
       properties: { name: "Sonora", adm0_a3: "MEX" },
@@ -53,11 +69,19 @@ test("one worldwide dengue map changes country source details, units and dates w
       dengueAreaDescription(son, dengue.observations),
       /national value, not state/,
     );
-    assert.equal(dengueForArea(tex, dengue.observations).status, "missing");
+    assert.equal(dengueForArea(tex, dengue.observations).value, 49);
+    assert.match(
+      dengueAreaDescription(tex, dengue.observations),
+      /Texas residents/,
+    );
     assert.equal(dengueForArea(vir, dengue.observations).value, 0);
     assert.notEqual(
       dengueAreaColor(vir, dengue.observations, dengue.color),
-      dengueAreaColor(tex, dengue.observations, dengue.color),
+      dengueAreaColor(
+        { properties: { name: "Antarctica" } },
+        dengue.observations,
+        dengue.color,
+      ),
     );
     assert.match(render(Card, { name: "Brazil", value: 25 }), /25.00%/);
     const zero = render(Card, {
@@ -113,8 +137,83 @@ test("one worldwide dengue map changes country source details, units and dates w
     assert.match(brazil, /CC BY-NC-SA 4.0/);
     assert.match(brazil, /This adaptation was not created by PAHO/);
     assert.doesNotMatch(brazil, /WHO data terms|[·•]/);
+    const us = render(Dialog, {
+      ...common,
+      dengue,
+      dengueObservation: dengue.observations.get("USA"),
+    });
+    assert.match(us, /1,814 reported cases/);
+    assert.match(us, /Year-to-date report/);
+    assert.match(us, /Dec 15, 2026/);
+    assert.match(us, /Locally acquired:.*712/);
+    assert.match(us, /Travel associated:.*1,102/);
+    assert.match(us, /territories excluded/i);
+    assert.match(us, /does not imply endorsement by CDC/);
+    assert.doesNotMatch(us, /WHO data terms|CC BY-NC-SA 3.0 IGO|[·•]/);
+    assert.equal(dengue.observations.get("CAN").status, "missing");
+    const ontarioArea = {
+      id: "CA-ON",
+      properties: { name: "Ontario", adm0_a3: "CAN" },
+    };
+    const canada = render(Dialog, {
+      ...common,
+      dengue,
+      selectedRegion: ontarioArea,
+      dengueObservation: dengueForArea(ontarioArea, dengue.observations),
+    });
+    assert.match(
+      canada,
+      /No official 2026 province-level dengue case report was verified for Ontario/,
+    );
+    assert.doesNotMatch(
+      canada,
+      /48 reported cases|Historical annual report|CC BY 4.0|[·•]/,
+    );
+    const texas = render(Dialog, {
+      ...common,
+      dengue,
+      dengueObservation: dengueForArea(tex, dengue.observations),
+    });
+    assert.match(texas, /Texas.*state observation/);
+    assert.match(texas, /49 reported cases/);
+    assert.match(texas, /Travel associated:.*49/);
+    assert.match(texas, /Not separately listed/);
+    assert.doesNotMatch(
+      texas,
+      /1,814 reported cases|Territories excluded from the US total/,
+    );
     assert.equal(render(Key, {}), influenzaKey);
     assert.equal(render(Dialog, common), influenza);
+  } finally {
+    await server.close();
+  }
+});
+
+test("initial render is an empty globe and does not start any disease resource", async () => {
+  const server = await createServer({
+    server: { middlewareMode: true, hmr: false, ws: false },
+    appType: "custom",
+  });
+  try {
+    const { default: App } = await server.ssrLoadModule("/src/App.jsx");
+    const { datasetResource } = await server.ssrLoadModule(
+      "/src/lib/datasetLoaders.js",
+    );
+    const html = renderToStaticMarkup(React.createElement(App));
+    assert.match(html, /Choose a disease to begin/);
+    assert.match(html, /Choose a disease to view reported data/);
+    assert.doesNotMatch(
+      html,
+      /Currently viewing:|Reported dengue cases|Influenza — test positivity/,
+    );
+    for (const key of [
+      "influenza",
+      "dengue",
+      "mexicoCatalog",
+      "influenzaDetails",
+      "dengueDetails",
+    ])
+      assert.equal(datasetResource(key).getSnapshot().status, "idle");
   } finally {
     await server.close();
   }

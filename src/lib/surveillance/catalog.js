@@ -43,6 +43,26 @@ export const metrics = {
       "WHO source-reported total dengue cases, including suspected and confirmed cases; national definitions vary.",
     componentsRequired: false,
   },
+  dengue_confirmed_probable_cases: {
+    id: "dengue_confirmed_probable_cases",
+    name: "Confirmed and probable dengue cases",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 100000],
+    definition:
+      "CDC ArboNET confirmed and probable human cases among residents of an identified US state/DC or the 50-state/DC national aggregate; locally acquired and travel associated, territories excluded.",
+    componentsRequired: false,
+  },
+  dengue_travel_laboratory_cases: {
+    id: "dengue_travel_laboratory_cases",
+    name: "Travel-related dengue laboratory cases (NML only)",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 100000],
+    definition:
+      "PHAC pilot laboratory-based travel-related cases identified at NML; partial Canadian testing coverage, not a complete national total.",
+    componentsRequired: false,
+  },
   dengue_reported_incidence: {
     id: "dengue_reported_incidence",
     name: "Reported dengue incidence",

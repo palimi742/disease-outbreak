@@ -1,0 +1,13 @@
+{
+  "retrievedAt": "2026-12-17T06:19:11.745187+00:00",
+  "retrievedOn": "2026-12-17",
+  "artifacts": [
+    {
+      "path": "data/raw/phac/dengue/report-2025-retrieved-2026-12-17.html",
+      "sha256": "9f0f4af0172a3b54938c0d8024ab8679af6ab27835310d7078cc020fb11dd310"
+    }
+  ],
+  "sourcePublishedAt": "2026-09-03",
+  "landingUrl": "https://www.canada.ca/en/public-health/services/reports-publications/canada-communicable-disease-report-ccdr/monthly-issue/2026-52/issue-9-september-2026/travel-related-dengue-zika-chikungunya-canada-2025.html",
+  "periodEvidence": "Table 1 year 2025; footnote c assigns year by earliest available sample collection, sample receipt or symptom onset date. January 1\u2013December 31 are calendar-derived annual bounds. Page details date is 2026-09-03."
+}

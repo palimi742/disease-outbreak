@@ -1,0 +1,35 @@
+# Canadian provincial dengue source review
+
+Checked December 17, 2026. **No usable official 2026 province-level dengue case-count dataset was verified.** This is a research result, not evidence of no cases. The current map uses 2026 observations only, per the user's preference; all 13 Canadian province/territory selections remain unavailable. The 2025 national PHAC/NML study is not substituted. Older years are reserved for a future timeline, which is not implemented.
+
+`review.json` records the source scope, results and reporting-year policy. A 2026 publication/update can describe 2024 or 2025 observations; it does not meet the 2026 observation requirement. The date on the card is the source-review date, not a measurement date or a claim of live monitoring.
+
+## Reviewed sources and limitations
+
+| Province/territory        | Official source reviewed                                                                                                                       | Result for the 2026 map                                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Alberta                   | [Notifiable disease summary catalog](https://open.alberta.ca/dataset/alberta-notifiable-disease-summary)                                       | Newest listed annual summary is 2024. The report-linked IHDA host was unreachable; no newer interactive count verified. |
+| PEI                       | [Annual report index](https://www.princeedwardisland.ca/en/information/health-and-wellness/pei-annual-report-on-notifiable-diseases)           | Newest listed annual report covers 2025, not 2026.                                                                      |
+| BC                        | [Communicable Disease Dashboard](https://reporting.bccdc.ca/communicable_disease_dashboard/)                                                   | Live disease selector reviewed; dengue not listed.                                                                      |
+| Ontario                   | [PHO dengue laboratory information](https://www.publichealthontario.ca/en/laboratory-services/test-information-index/dengue-virus-serology)    | Current diagnostic guidance, not a province-wide 2026 case-count dataset.                                               |
+| Québec                    | [INSPQ dengue guide](https://www.inspq.qc.ca/sante-voyage/guide/risques/dengue) and regional MADO reports                                      | Older positive-test counts differ from cases; regional reports do not establish a province-wide 2026 case count.        |
+| Saskatchewan              | [Newest linked surveillance report](https://publications.saskatchewan.ca/api/v1/products/128976/formats/154759/download)                       | Covers 2017–2025; no separate dengue row found.                                                                         |
+| Nova Scotia               | [Official notifiable disease export](https://data.novascotia.ca/Health-and-Wellness/Notifiable-Diseases-Counts-and-Rates/mdfn-jkdg/about_data) | Export covers through 2024; no dengue row found.                                                                        |
+| Newfoundland and Labrador | [2025 annual report](https://www.gov.nl.ca/hcs/files/Communicable-Disease-Annual-Report-2025.pdf)                                              | Groups “Arbovirus,” not dengue-specific; not 2026.                                                                      |
+| Manitoba                  | [Annual report index](https://www.gov.mb.ca/health/publichealth/surveillance/cds/index.html)                                                   | Reviewed index lists through 2017; no current dengue count verified.                                                    |
+| NB, NT, NU and Yukon      | Focused official-source searches                                                                                                               | No usable 2026 province/territory case-count dataset verified. Further research may find additional sources.            |
+
+This review is not an exhaustive proof that provincial data do not exist. Additional official sources should be assessed for explicit dengue case counts, geography, period, missing/suppressed values, definitions and terms before connection. Do not substitute laboratory tests, combined arbovirus totals, subprovincial values or old annual counts into a current provincial case layer.
+
+## Historical evidence retained for later work
+
+- **Alberta: 173 cases in 2024.** Official PDF Table 1, printed page 4 / PDF page 5; count columns 2020–2024. Footnotes identify year by diagnosis date and warn that data cleaning/delayed reporting can change counts. March 2026 publication date is not observation year 2026. The original catalog metadata, report and licence are preserved.
+- **PEI: explicitly 0 cases in 2025.** PDF/printed page 30, dengue row, 2025 column under “Number of Cases per Year.” The separate moving-average rate cells are N/A. This zero is a valid historical count, not a 2026 result. The report index lists 2025 as newest; the PDF's July 15, 2026 creation metadata is not treated as a verified publication date. Direct index/terms downloads returned security-check pages and were not saved as original source evidence.
+
+Both complete relevant table pages were extracted with `pypdf`, rendered with Poppler and visually checked against headings/columns/footnotes. `provenance.json` retains original PDF and derived-text SHA-256 hashes. To re-extract, use `PdfReader(path).pages[4].extract_text()` for Alberta and `.pages[29].extract_text()` for PEI, preserving a trailing newline. Derived text is not an official export. There is no provincial preparation/publication command because neither artifact qualifies for the active year.
+
+## Attribution and reuse
+
+Alberta: Contains information licensed under the [Open Government Licence – Alberta](https://open.alberta.ca/licence). Source: Government of Alberta, Primary and Preventative Health Services, Alberta Notifiable Disease Summary 2024, March 2026. Numerical values are unchanged. The government does not endorse this project.
+
+PEI: Source: Government of Prince Edward Island, Chief Public Health Office, Annual PEI Communicable Diseases Report 2025, page 30. The report retains Crown copyright and the [website's non-commercial reproduction conditions](https://www.princeedwardisland.ca/en/information/executive-council-office/website-disclaimer-and-copyright-policy). The original is retained for the confirmed personal/noncommercial research context; it is not relicensed under MIT or claimed to be an official adaptation. No report graphics are displayed in the app. Commercial redistribution is not cleared by this review.
