@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./css/DiseaseSearch.css";
 
-function DiseaseSearch({ diseases, onSelect }) {
+function DiseaseSearch({ diseases, onSelect, selectedDisease }) {
   const [query, setQuery] = useState("");
   const matches = diseases.filter((diseases) =>
     diseases.toLowerCase().includes(query.trim().toLowerCase()),
@@ -17,7 +17,7 @@ function DiseaseSearch({ diseases, onSelect }) {
       <input
         id="disease-search"
         type="search"
-        placeholder="influenza"
+        placeholder="Search diseases to change the map"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -25,8 +25,15 @@ function DiseaseSearch({ diseases, onSelect }) {
         <ul className="search-results">
           {matches.map((disease) => (
             <li key={disease}>
-              <button type="button" onClick={() => selectDisease(disease)}>
-                {disease}
+              <button
+                type="button"
+                aria-pressed={disease === selectedDisease}
+                onClick={() => selectDisease(disease)}
+              >
+                <span>{disease}</span>
+                {disease === selectedDisease && (
+                  <span className="disease-selected-label">Selected</span>
+                )}
               </button>
             </li>
           ))}

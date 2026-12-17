@@ -1,9 +1,12 @@
+import { withSharedInfluenza } from "../lib/surveillance/influenzaAdapters.js";
 import { useMemo, useState } from "react";
-import influenza from "../data/surveillance/influenza.json";
+import influenzaSnapshot from "../data/surveillance/influenza.json";
 import {
   hasPositivity,
   nationalObservationsWithFallback,
 } from "../lib/influenza";
+
+const influenza = withSharedInfluenza(influenzaSnapshot, "who");
 
 const weeks = [...influenza.coverageByWeek].reverse();
 

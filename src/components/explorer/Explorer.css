@@ -299,3 +299,23 @@
   outline: 2px solid #dcebcf;
   outline-offset: 3px;
 }
+
+.selection-card.selection-card-with-status {
+  width: 14rem;
+}
+.selection-status {
+  margin: 0.75rem 0 0;
+  color: #dedfdb;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.selection-card-empty .selection-status {
+  margin: 0;
+}
+
+.key-reporting-note {
+  margin: 0.5rem 0 0;
+  color: #dedfdb;
+  line-height: 1.5;
+}

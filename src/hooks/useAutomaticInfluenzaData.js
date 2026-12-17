@@ -1,11 +1,16 @@
-import influenza from "../data/surveillance/influenza.json";
-import cdc from "../data/surveillance/cdc-influenza.json";
-import phac from "../data/surveillance/phac-influenza.json";
+import { withSharedInfluenza } from "../lib/surveillance/influenzaAdapters.js";
+import influenzaSnapshot from "../data/surveillance/influenza.json";
+import cdcSnapshot from "../data/surveillance/cdc-influenza.json";
+import phacSnapshot from "../data/surveillance/phac-influenza.json";
 import {
   hasPositivity,
   nationalObservationsWithFallback,
 } from "../lib/influenza";
 import { latestReliablePeriod } from "../lib/latestData";
+
+const influenza = withSharedInfluenza(influenzaSnapshot, "who");
+const cdc = withSharedInfluenza(cdcSnapshot, "cdc");
+const phac = withSharedInfluenza(phacSnapshot, "phac");
 
 // Downloaded snapshots are immutable: prepare lookups once, not on every drag.
 const week = latestReliablePeriod(

@@ -93,7 +93,7 @@ Built with React, D3, TopoJSON, Codex, and Vite. The GitHub mark comes from [Git
 The goal is a multi-disease tracker where users can search for a disease and explore verified observations with clear units, dates, coverage, and sources. Influenza is currently connected; dengue is the next disease to validate switching.
 
 1. **Implement the shared data model.** Turn the [design draft](docs/shared-data-model.md) into machine-readable disease, metric, location, source, and observation contracts. Adapt the four influenza formats while preserving current values, selection behavior, and fallback labels.
-2. **Connect dengue and verify disease switching.** Obtain country-level PAHO observations with explicit reporting periods and definitions, then add an adapter and validation. The [official export sample and source notes](data/raw/paho/dengue/README.md) currently cover regional aggregates only. Switching diseases must update data, units, legends, formatting, dates, and source details together. Preserve missing data separately from zero; do not apply influenza percentage scales to counts or incidence.
+2. **Connect dengue and verify disease switching.** Obtain country-level PAHO observations with explicit reporting periods and definitions, then add an adapter and validation. The [source notes](data/raw/paho/dengue/README.md) now include an accepted country table for personal/noncommercial use; the initial Tableau exports remain regional aggregates. Switching diseases must update data, units, legends, formatting, dates, and source details together. Preserve missing data separately from zero; do not apply influenza percentage scales to counts or incidence.
 3. **Add a database and API.** Store accepted observations, source metadata, ingestion runs, historical values, and revisions in PostgreSQL. Serve compact map responses or JSON snapshots.
 4. **Automate data updates.** Add repeatable retrieval and source-specific validation, publish accepted updates, expose freshness and failures, and keep the last valid snapshot when an update fails.
 5. **Expand coverage and trends.** Add official sources and diseases, historical views, coverage indicators, and comparisons where measurement definitions are compatible. Recognizing a disease in search does not imply data is available.
@@ -107,6 +107,8 @@ Original project code and documentation are licensed under the [MIT License](LIC
 
 The project MIT license does not relicense third-party data, assets, or dependencies. These retain their respective copyright notices, licenses, terms of use, and attribution requirements, including when bundled with this project:
 
+- WHO global dengue records are displayed under the [WHO data terms and notice](data/raw/who/dengue/NOTICE.md), with reporting-country attribution. They are not MIT-licensed.
+- PAHO dengue report-derived data uses CC BY-NC-SA 4.0, with the original PAHO publication under CC BY-NC-SA 3.0 IGO. This data is not MIT-licensed; see the [PAHO data notice](data/raw/paho/dengue/NOTICE.md).
 - Surveillance data from WHO, CDC, PHAC, and Mexico DGE/SISVER, including prepared snapshots and aggregates, remain subject to the applicable source terms. See [Data sources](#data-sources) and the source and provenance notes under `data/raw/`. The project MIT license grants no additional rights to these datasets.
 - Map boundaries and other external geographic data retain their original source terms.
 - The country-code lookup is derived from mledoze/countries under the ODbL; see its [attribution](src/data/geography/country-codes-README.md) and [license](src/data/geography/country-codes-LICENSE.txt).
@@ -115,3 +117,14 @@ The project MIT license does not relicense third-party data, assets, or dependen
 - Third-party software dependencies retain their own licenses and notices.
 
 Preserve the applicable third-party notices and check the original source terms before redistributing data or assets.
+
+Shared model progress: executable contracts and all four influenza adapters are implemented.
+Dengue now displays WHO and PAHO country reports together on one worldwide map.
+There are 161 country/territory values available at once; places without a usable
+report stay gray. The card shows each country's actual weekly or monthly reporting
+period, and **Learn more** identifies its source, definition and license. Counts
+are not rescaled or added together; reporting periods vary, so colors are not a
+synchronized comparison of risk. This is a downloaded snapshot, not a live feed.
+See the [WHO source notes](data/raw/who/dengue/README.md), [PAHO source notes](data/raw/paho/dengue/README.md),
+and [implementation status](docs/surveillance-contracts.md).
+Run `npm run test:dengue` and `npm run test:shared` for validation.

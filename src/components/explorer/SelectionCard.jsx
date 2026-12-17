@@ -1,12 +1,14 @@
 export default function SelectionCard({
   name,
   value,
+  formattedValue,
   explanation,
+  status,
   onLearnMore,
 }) {
   return (
     <section
-      className={`selection-card${name ? "" : " selection-card-empty"}`}
+      className={`selection-card${name ? "" : " selection-card-empty"}${status ? " selection-card-with-status" : ""}`}
       aria-label="Selected area"
       aria-live="polite"
     >
@@ -14,7 +16,8 @@ export default function SelectionCard({
         <>
           <h2>{name}</h2>
           <p className="selection-percentage">
-            {Number.isFinite(value) ? `${value.toFixed(2)}%` : "No data"}
+            {formattedValue ??
+              (Number.isFinite(value) ? `${value.toFixed(2)}%` : "No data")}
           </p>
           {explanation && (
             <p className="selection-explanation">{explanation}</p>
@@ -22,9 +25,12 @@ export default function SelectionCard({
         </>
       )}
       {!name && <p className="selection-hint">Select a country or state</p>}
-      <button type="button" onClick={onLearnMore}>
-        Learn more
-      </button>
+      {status && <p className="selection-status">{status}</p>}
+      {onLearnMore && (
+        <button type="button" onClick={onLearnMore}>
+          Learn more
+        </button>
+      )}
     </section>
   );
 }

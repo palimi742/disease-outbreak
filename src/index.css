@@ -52,6 +52,38 @@ input {
   line-height: 1.5;
 }
 
+.brand .active-disease {
+  margin-top: 0.375rem;
+}
+
+.active-disease strong {
+  margin-left: 0.35em;
+  color: var(--ice);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.scramble-text {
+  position: relative;
+  display: inline-grid;
+  vertical-align: bottom;
+}
+
+.scramble-text-size,
+.scramble-text-output {
+  grid-area: 1 / 1;
+}
+
+.scramble-text-size {
+  visibility: hidden;
+}
+
+.scramble-text-output {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
 /* Main content */
 main {
   flex: 1;
@@ -82,14 +114,6 @@ main p {
   display: block;
   width: 100%;
   height: 100%;
-}
-.disease-status {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 1;
-  margin: 0;
-  pointer-events: none;
 }
 
 @media (max-width: 40rem) {

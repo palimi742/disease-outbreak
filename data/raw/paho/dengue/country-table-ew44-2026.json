@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "id": "paho-dengue",
+    "publisher": "PAHO",
+    "landingUrl": "https://www.paho.org/sites/default/files/2026/11/2026-cde-dengue-sitrep-americas-epi-week-44-nov.pdf",
+    "attribution": "PAHO / PLISA; ministries and institutes of health of reporting countries and territories",
+    "termsUrl": "https://www.paho.org/en/publications/permissions-and-licensing",
+    "license": {
+      "id": "CC-BY-NC-SA-3.0-IGO",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "evidenceBasis": "PAHO publication policy for works published since 2019-12-06; not a license statement printed in this report."
+    }
+  },
+  "retrievedOn": "2026-12-15",
+  "sourcePublishedAt": "2026-11-25T12:53:00-05:00",
+  "artifactHash": "be9cc63b0fac4edb9fc7a3f130bfdb6ee0aa59d0068083c22e2b1011d25b12bd",
+  "artifactReference": "https://www.paho.org/sites/default/files/2026/11/2026-cde-dengue-sitrep-americas-epi-week-44-nov.pdf",
+  "reportingYear": 2026,
+  "reportingWeek": 44,
+  "periodStart": "2026-11-01",
+  "periodEnd": "2026-11-07",
+  "accepted": true,
+  "publicationBlockers": [],
+  "definition": "Source-reported suspected dengue cases, including laboratory-confirmed cases. National case definitions and surveillance practices vary; this report does not harmonize them.",
+  "observations": [
+    {
+      "countryCode": "ARG",
+      "countryName": "Argentina",
+      "cumulativeCases": 66,
+      "weeklyCases": 2
+    },
+    {
+      "countryCode": "BOL",
+      "countryName": "Bolivia",
+      "cumulativeCases": 61219,
+      "weeklyCases": 345
+    },
+    {
+      "countryCode": "BRA",
+      "countryName": "Brazil",
+      "cumulativeCases": 1446892,
+      "weeklyCases": 18756
+    },
+    {
+      "countryCode": "COL",
+      "countryName": "Colombia",
+      "cumulativeCases": 102164,
+      "weeklyCases": 4270
+    },
+    {
+      "countryCode": "CRI",
+      "countryName": "Costa Rica",
+      "cumulativeCases": 7509,
+      "weeklyCases": 525
+    },
+    {
+      "countryCode": "DOM",
+      "countryName": "Dominican Republic",
+      "cumulativeCases": 1801,
+      "weeklyCases": 122
+    },
+    {
+      "countryCode": "ECU",
+      "countryName": "Ecuador",
+      "cumulativeCases": 46441,
+      "weeklyCases": 1457
+    },
+    {
+      "countryCode": "SLV",
+      "countryName": "El Salvador",
+      "cumulativeCases": 7276,
+      "weeklyCases": 368
+    },
+    {
+      "countryCode": "GUF",
+      "countryName": "French Guiana",
+      "cumulativeCases": 12,
+      "weeklyCases": 0
+    },
+    {
+      "countryCode": "GRD",
+      "countryName": "Grenada",
+      "cumulativeCases": 279,
+      "weeklyCases": 8
+    },
+    {
+      "countryCode": "HND",
+      "countryName": "Honduras",
+      "cumulativeCases": 13549,
+      "weeklyCases": 1286
+    },
+    {
+      "countryCode": "MEX",
+      "countryName": "Mexico",
+      "cumulativeCases": 76775,
+      "weeklyCases": 3649
+    },
+    {
+      "countryCode": "PRY",
+      "countryName": "Paraguay",
+      "cumulativeCases": 11871,
+      "weeklyCases": 257
+    },
+    {
+      "countryCode": "PER",
+      "countryName": "Peru",
+      "cumulativeCases": 100644,
+      "weeklyCases": 8609
+    },
+    {
+      "countryCode": "LCA",
+      "countryName": "Saint Lucia",
+      "cumulativeCases": 12,
+      "weeklyCases": 1
+    },
+    {
+      "countryCode": "VCT",
+      "countryName": "Saint Vincent and the Grenadines",
+      "cumulativeCases": 6,
+      "weeklyCases": 2
+    },
+    {
+      "countryCode": "VEN",
+      "countryName": "Venezuela",
+      "cumulativeCases": 14555,
+      "weeklyCases": 424
+    },
+    {
+      "countryCode": "VIR",
+      "countryName": "Virgin Islands (US)",
+      "cumulativeCases": 0,
+      "weeklyCases": 0
+    }
+  ],
+  "calendar": "PAHO",
+  "accumulationStartWeek": 1,
+  "accumulationStart": "2026-01-04",
+  "periodResolution": {
+    "reviewedOn": "2026-12-16",
+    "status": "resolved_reporting_calendar",
+    "dateOrigin": "calendar_derived",
+    "weeklyLabel": "EW 44, 2026",
+    "cumulativeLabel": "Weeks 1–44, 2026",
+    "scope": "Nominal PAHO reporting windows; not harmonized case onset or notification dates and not a completeness guarantee.",
+    "sources": [
+      {
+        "url": "https://www3.paho.org/hq/dmdocuments/2016/2016-cha-epidemiological-calendar.pdf",
+        "locator": "page 1, calendar convention",
+        "supports": "Weeks run Sunday–Saturday; first week ends on first January Saturday at least four days into the month."
+      },
+      {
+        "url": "https://www.paho.org/sites/default/files/2026/11/2026-cde-dengue-sitrep-americas-epi-week-44-nov.pdf",
+        "locator": "page 1, EW 44 indicator, weeks 1–44 indicator, Table 1",
+        "supports": "Separate weekly and cumulative reporting labels. Table 1 includes only places reporting in EW 44."
+      },
+      {
+        "url": "https://www.portalsinan.saude.gov.br/calendario-epidemiologico/",
+        "locator": "2026 calendar, rows 1 and 44",
+        "supports": "2026 EW 1: January 4–10; EW 44: November 1–7."
+      },
+      {
+        "url": "https://www.ins.gov.co/buscador-eventos/BoletinEpidemiologico/2026_Boletin_epidemiologico_semana_44.pdf",
+        "locator": "page 28, dengue section and footer",
+        "supports": "EW 44 dates November 1–7 and cumulative 102,164, matching PAHO Colombia. Weekly counts differ; national data do not replace PAHO values."
+      }
+    ],
+    "conflictingSecondarySource": {
+      "url": "https://www.ecdc.europa.eu/en/public-health-events/2017-eip-00005/2026-12-11",
+      "reportedEnd": "2026-11-01",
+      "decision": "Do not use the secondary summary to override PAHO calendar labels. Its date matches ISO EW 44, a different calendar. No claim that ECDC has issued a correction."
+    }
+  },
+  "adaptation": {
+    "license": {
+      "id": "CC-BY-NC-SA-4.0",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "citation": "Pan American Health Organization. Report on the epidemiological situation of dengue in endemic countries of the Americas, EW 44, 2026. Washington, D.C.: PAHO; 2026. Source license: CC BY-NC-SA 3.0 IGO.",
+    "changes": "Table 1 transcribed into JSON; country identifiers and calendar-derived reporting bounds added; weekly counts mapped with an app-defined color scale. Source numeric values unchanged.",
+    "disclaimer": "This adaptation was not created by PAHO. PAHO is not responsible for the content or accuracy of this adaptation.",
+    "officialEdition": "Only the original PAHO report is the official edition. PAHO does not endorse this app.",
+    "noticeReference": "data/raw/paho/dengue/NOTICE.md"
+  },
+  "reuseReview": {
+    "reviewedOn": "2026-12-16",
+    "status": "cleared_noncommercial",
+    "confirmedUseContext": "personal_noncommercial",
+    "confirmationBasis": "User confirmed personal/noncommercial use in this conversation on 2026-12-16.",
+    "policyUrl": "https://www.paho.org/en/publications/permissions-and-licensing",
+    "policyScope": "PAHO publications issued since 2019-12-06; noncommercial reuse with attribution and share-alike; PAHO lists CC BY-NC-SA 4.0 as a similar license for adaptations.",
+    "reviewedMaterial": "Only Table 1 numerical country aggregates in the PAHO EW 44, 2026 report. No report artwork, maps, logos, or third-party illustrations are reproduced.",
+    "thirdPartyReview": "Table 1 credits PLISA and reporting ministries/institutes, rather than an independently published external table. Attribution to these data contributors is retained. This review does not extend to other report graphics or the earlier Tableau export samples.",
+    "commercialUse": "Not cleared. Obtain separate permission from PAHO before commercial reuse.",
+    "requirements": [
+      "Retain source citation, license links, modification description, and adaptation disclaimer.",
+      "License the report-derived data adaptation under CC BY-NC-SA 4.0; do not label it MIT.",
+      "Retain attribution to PAHO/PLISA and reporting ministries/institutes.",
+      "Do not imply PAHO endorsement or reproduce the PAHO logo."
+    ]
+  },
+  "acceptedAt": "2026-12-17T05:14:27Z"
+}

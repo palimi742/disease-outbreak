@@ -1,6 +1,9 @@
+import { withSharedInfluenza } from "../lib/surveillance/influenzaAdapters.js";
 import { useMemo, useState } from "react";
-import dataset from "../data/surveillance/mexico-influenza.json";
+import datasetSnapshot from "../data/surveillance/mexico-influenza.json";
 import { hasClassifiedShare } from "../lib/mexicoInfluenza";
+
+const dataset = withSharedInfluenza(datasetSnapshot, "mexico");
 
 export default function useMexicoInfluenzaData(selectedRegion) {
   const [periodEnd, setPeriodEnd] = useState(dataset.defaultPeriodEnd);

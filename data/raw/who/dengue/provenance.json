@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "who-global-dengue",
+  "retrievedAt": "2026-12-17T05:21:05Z",
+  "reviewedOn": "2026-12-16",
+  "sourcePublishedAt": null,
+  "sourceDataAsOf": "2026-11-23",
+  "sourceDataAsOfBasis": "WHO dashboard footer observed on retrieval; publication timestamp is not supplied by the API.",
+  "artifactReference": "data/raw/who/dengue/global-2026-retrieved-2026-12-16.json",
+  "artifactHash": "153d21575c1c2a92bc71d78357208284f46807c5e4767b6d4ff6675f98b86bbc",
+  "apiUrl": "https://xmart-api-public.who.int/ARBOV/V_DENGUE_GLOBAL_VALIDATED_PUBLIC?$filter=YEAR%20eq%202026&$top=100000&excludeSysColumns=0",
+  "recordCount": 5832,
+  "year": 2026,
+  "source": {
+    "id": "who-global-dengue",
+    "publisher": "WHO",
+    "landingUrl": "https://worldhealthorg.shinyapps.io/dengue_global/",
+    "attribution": "WHO Global dengue surveillance, 2026; accessed December 16, 2026 (America/Chicago). Underlying data provided by the reporting countries, areas and territories identified in each source record.",
+    "termsUrl": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions",
+    "license": {
+      "id": "WHO-DATA-TERMS",
+      "url": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions"
+    }
+  },
+  "definition": "Source-reported total dengue cases (CASES), including suspected and confirmed cases. National case definitions and surveillance sensitivity vary; CASES is not replaced by CONFIRMED_CASES. Calendar dates describe the reported interval, not verified onset or notification dates.",
+  "periodEvidence": {
+    "start": "API START_DATE is retained exactly; DATE_TYPE identifies month, isoweek or epiweek.",
+    "end": "Inclusive end is calendar-derived: START_DATE plus six days for weekly intervals, or the last day of the source month.",
+    "aggregation": "Interval case counts, not cumulative totals. The dashboard labels total cases by month and publishes week/month rows in its surveillance API.",
+    "definitionLocator": "Dashboard Country and region data tab, Total cases help text; Metadata and API Access tabs.",
+    "apiDiscovery": "Dashboard API Access tab explicitly links the xmart endpoint.",
+    "dashboardHtmlSha256": "dbc8a088cc20e8cf5c9d591b268b439b57e631090fd814aa7fe24f2749c740e7"
+  },
+  "reuseReview": {
+    "status": "cleared_public_health_display",
+    "useContext": "personal_noncommercial_public_health",
+    "basis": "WHO data terms sections 1 and 3 permit extraction, display and inclusion in public-health products with WHO and reporting-country attribution. Original values and records are retained; formatting, lookup and view selection do not alter reported figures. No new estimates or republished artwork.",
+    "policyUrl": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions",
+    "scope": "The WHO-owned official surveillance dataset; original source values are retained without numerical modification. No assertion that CC BY 4.0 terms for data.who.int apply to this separate endpoint.",
+    "disclaimer": "WHO does not endorse this app. The original WHO dashboard and source records remain authoritative. The data are provided without warranty and may be revised."
+  },
+  "accepted": true,
+  "acceptedAt": "2026-12-17T05:21:05Z",
+  "retrievedOn": "2026-12-16"
+}

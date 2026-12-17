@@ -14,11 +14,15 @@
     "prepare:cdc": "node scripts/prepare-cdc.js",
     "prepare:phac": "node scripts/prepare-phac.js",
     "prepare:mexico": "python3 scripts/prepare-mexico.py",
-    "test:mexico": "python3 -m unittest discover -s scripts -p test_prepare_mexico.py"
+    "test:mexico": "python3 -m unittest discover -s scripts -p test_prepare_mexico.py",
+    "test:shared": "node --test scripts/shared-data-model.test.js scripts/disease-presentation.test.js",
+    "prepare:who-dengue": "node scripts/prepare-who-dengue.js",
+    "test:dengue": "node --test scripts/who-dengue.test.js scripts/disease-presentation.test.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "d3": "^7.9.2",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "topojson-client": "^3.1.0"
@@ -35,6 +39,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "prettier": "^3.10.3",
     "vite": "^8.4.0"
   }
 }

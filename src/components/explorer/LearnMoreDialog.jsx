@@ -1,3 +1,4 @@
+import GlobalDengueDetails from "../dengue/GlobalDengueDetails.jsx";
 import "../influenza/DataControls.css";
 import { useEffect, useRef } from "react";
 import MetricSelector from "../influenza/MetricSelector";
@@ -8,6 +9,8 @@ import { formatDate } from "../../lib/formatDate";
 
 export default function LearnMoreDialog({
   open,
+  dengue,
+  dengueObservation,
   onClose,
   metric,
   onMetricChange,
@@ -41,8 +44,12 @@ export default function LearnMoreDialog({
         </button>
       </header>
       <div className="learn-more-body">
-        <MetricSelector metric={metric} onMetricChange={onMetricChange} />
-        {mexicoMode ? (
+        {!dengue && (
+          <MetricSelector metric={metric} onMetricChange={onMetricChange} />
+        )}
+        {dengue ? (
+          <GlobalDengueDetails data={dengue} observation={dengueObservation} />
+        ) : mexicoMode ? (
           <>
             <MexicoControls data={mexico} />
             <MexicoPanel data={mexico} selectedRegion={selectedRegion} />

@@ -1,0 +1,62 @@
+export const diseases = {
+  influenza: { id: "influenza", name: "Influenza", aliases: ["flu"] },
+  dengue: { id: "dengue", name: "Dengue", aliases: ["dengue fever"] },
+};
+export const metrics = {
+  influenza_test_positivity: {
+    id: "influenza_test_positivity",
+    name: "Influenza test positivity",
+    kind: "proportion",
+    unit: "percent",
+    scale: [0, 100],
+    definition:
+      "Positive influenza surveillance specimens divided by tested specimens; surveillance populations differ by source.",
+    componentsRequired: true,
+  },
+  influenza_confirmed_share_classified_usmer: {
+    id: "influenza_confirmed_share_classified_usmer",
+    name: "Influenza-confirmed share of classified USMER cases",
+    kind: "proportion",
+    unit: "percent",
+    scale: [0, 100],
+    definition:
+      "Classification 3 divided by classifications 3 plus 7, USMER only.",
+    componentsRequired: true,
+  },
+  dengue_suspected_cases: {
+    id: "dengue_suspected_cases",
+    name: "Reported suspected dengue cases",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 20000],
+    definition:
+      "Source-reported suspected cases, including laboratory-confirmed cases; national definitions vary.",
+    componentsRequired: false,
+  },
+  dengue_reported_cases: {
+    id: "dengue_reported_cases",
+    name: "Reported dengue cases",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 20000],
+    definition:
+      "WHO source-reported total dengue cases, including suspected and confirmed cases; national definitions vary.",
+    componentsRequired: false,
+  },
+  dengue_reported_incidence: {
+    id: "dengue_reported_incidence",
+    name: "Reported dengue incidence",
+    kind: "rate",
+    unit: "cases_per_100000",
+    scale: [0, 1000],
+    definition:
+      "Source-reported suspected cases per 100,000 population for the specified period.",
+    componentsRequired: false,
+  },
+};
+export function formatValue(value, metric) {
+  if (!Number.isFinite(value)) return "No data";
+  if (metric.unit === "percent") return `${value.toFixed(2)}%`;
+  if (metric.unit === "cases") return `${value.toLocaleString("en-US")} cases`;
+  return `${value.toLocaleString("en-US")} per 100,000`;
+}
