@@ -4,7 +4,7 @@ Updated: 2026-12-17.
 
 ## Current goal
 
-The two-disease snapshot milestone is complete: influenza and worldwide dengue use shared observation contracts, with the targeted interactive switching sequence verified. Next, improve loading performance and build the persistence and refresh pipeline.
+The two-disease snapshot milestone is complete: influenza and worldwide dengue use shared observation contracts, with the targeted interactive switching sequence verified before the loading refactor. Loading optimization has also been implemented in `86ad84d`. The next major milestone is PostgreSQL persistence and the backend API, followed by the automated refresh pipeline.
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -77,16 +77,23 @@ Verified the local app at `http://localhost:5173/` through browser search, selec
 
 Returning to influenza restored the percentage legend, influenza explanation, metric selector, source dates, and WHO details. Dengue counts and source controls were replaced. The browser also confirmed the computed country-fill transition is `fill 0.6s ease-in-out`; a final screenshot showed the influenza globe. This targeted sequence does not establish full mobile, accessibility, or cross-browser coverage, and reduced-motion behavior was inspected in code rather than exercised through browser preference emulation.
 
-Validation at the initial two-disease verification checkpoint: all 52 JavaScript tests and 3 Mexico Python tests passed, as did lint and production build. Prettier was run on the changed files. The build still warns about the large JavaScript bundle (approximately 11.46 MB minified, 986 KB gzip); loading optimization remains the next task.
+Validation at the initial two-disease verification checkpoint: all 52 JavaScript tests and 3 Mexico Python tests passed, as did lint and production build. Prettier was run on the changed files. At that checkpoint the build warned about a large JavaScript bundle (approximately 11.46 MB minified, 986 KB gzip).
+
+## Loading performance milestone (2026-12-17)
+
+- `prepare:maps` generates compact disease map snapshots and separate detailed records from the prepared source data. The production build regenerates these snapshots automatically.
+- Disease datasets are loaded on selection, source details when Learn more opens, and Mexico data by selected reporting week. Shared data resources cache successful loads within the session and expose loading, error, and retry states.
+- The existing production build has approximately 663 KB of initial JavaScript (225 KB gzip), compared with the earlier 11.46 MB initial bundle. The production manifest test verifies that disease datasets are not statically imported into the entry and that initial JavaScript remains below 750 KB.
+- The loading implementation is committed in `86ad84d`. The earlier interactive verification predates this refactor; a fresh full browser regression and deployment verification have not been performed in this documentation review.
+- Repository review: 67 of 68 JavaScript tests passed, including the production loading-budget test against the existing build. All three Mexico Python tests and lint passed. The lone failure concerns the locally modified `data/raw/canada/dengue/alberta-licence.html` checksum; its original committed artifact matches the recorded hash.
 
 ## Next tasks
 
-1. Investigate the large production bundle and split or defer surveillance data/code. Verify loading and preserve disease/location selection behavior.
-2. Add PostgreSQL persistence and a backend/API for accepted observations, source metadata, ingestion runs, and durable revisions. Compact JSON remains a serving option.
-3. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
-4. Add historical trends, coverage indicators, and further official disease sources. Introduce comparisons only for compatible definitions and periods; optional bivariate mapping remains later work.
-5. Add optional source-grounded AI features after the data pipeline works.
+1. Add PostgreSQL persistence and a backend/API for accepted observations, source metadata, ingestion runs, and durable revisions. Verify parity with existing selections and preserve compact map responses and on-demand details.
+2. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
+3. Add historical trends, coverage indicators, and further official disease sources. Introduce comparisons only for compatible definitions and periods; optional bivariate mapping remains later work.
+4. Add optional source-grounded AI features after the data pipeline works.
 
 ## Boundaries
 
-The shared-model/worldwide-dengue milestone is committed as `227d115`. This documentation and color-transition update is local until committed; deployment was not verified. The source PDF's values and SHA-256 are unchanged by the period review. Regional export acquisition does not establish country coverage or an unattended API. The `.gitignore` rule excluding `docs/shared-data-model.md` is preserved; the draft remains local. Current executable model documentation is in `surveillance-contracts.md`.
+The shared-model/worldwide-dengue milestone is committed as `227d115`, and the loading refactor is committed as `86ad84d`; deployment was not verified. The source PDF's values and SHA-256 are unchanged by the period review. Regional export acquisition does not establish country coverage or an unattended API. The `.gitignore` rule excluding `docs/shared-data-model.md` is preserved; the draft remains local. Current executable model documentation is in `surveillance-contracts.md`.

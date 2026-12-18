@@ -2,6 +2,8 @@
 
 Explore influenza and dengue surveillance around the world on an interactive globe. Search for a disease and a country, state, or province, inspect its reported value, and open **Learn more** for dates, sources, definitions, and context. This app serves downloaded snapshots; it does not fetch live updates automatically.
 
+The long-term goal is a full-stack global disease surveillance platform backed by PostgreSQL, a validated automated data pipeline, and a backend API. The globe will support historical trends and additional diseases, while keeping every displayed measurement traceable to its reporting source, period, definition, and applicable reuse terms.
+
 ## Using the globe
 
 - Drag to rotate and scroll or double-click to zoom.
@@ -12,7 +14,7 @@ Explore influenza and dengue surveillance around the world on an interactive glo
 - The bottom-left key explains the colors. Gray means no usable data; reported zero is a valid result.
 - Open **Learn more** for observation dates, reporting sources, denominator details, and the separate Mexico metric.
 
-Influenza and dengue are connected. Other disease-search entries do not yet have data. Switching diseases updates the values, units, legend, controls, dates, and source details together.
+Influenza and dengue are connected. Measles, cholera, and COVID-19 are listed in disease search but do not yet have data. Switching diseases updates the values, units, legend, controls, dates, and source details together.
 
 ## Influenza percentages
 
@@ -82,6 +84,14 @@ npm run test:dengue
 
 The Mexico preparation tests require Python 3.
 
+### Loading performance
+
+The app now loads compact, precomputed map snapshots only when their disease is selected. Detailed source records load separately when **Learn more** opens. Mexico's catalog and individual weekly snapshots are also loaded on demand. Loaded resources are cached for reuse within the session, with loading and retry states available in the interface.
+
+The initial production JavaScript bundle decreased from approximately 11.46 MB to 0.66 MB (uncompressed, about a 94% reduction). The production manifest test enforces a 750 KB initial JavaScript budget and checks that surveillance datasets are not statically included in the entry's dependency graph. Deferred datasets still have their own download costs.
+
+`npm run build` automatically regenerates the map snapshots before bundling. To verify the production loading budget, run `node --test scripts/loading-build.test.js` after a build.
+
 ## Refreshing datasets
 
 Follow each source's notes under `data/raw/` before replacing a snapshot, then run the matching preparation command:
@@ -93,9 +103,10 @@ npm run prepare:phac
 npm run prepare:mexico
 npm run prepare:who-dengue
 npm run prepare:north-america-dengue
+npm run prepare:maps
 ```
 
-These scripts validate and transform local downloads; they are not live data-fetch commands. Preserve source attribution and download dates, inspect the output, and run the relevant tests before publishing. Mexico preparation emits aggregates rather than patient-level records. The accepted PAHO table is manually transcribed and validated; no unattended PAHO retrieval is implemented.
+These scripts validate and transform local downloads; they are not live data-fetch commands. Run `prepare:maps` after the relevant source preparation commands to regenerate the snapshots used by the frontend, including when testing refreshed data locally. Preserve original source artifacts byte-for-byte when their checksums are recorded, along with source attribution and download dates. Inspect the output and run the relevant tests before publishing. Mexico preparation emits aggregates rather than patient-level records. The accepted PAHO table is manually transcribed and validated; no unattended PAHO retrieval is implemented.
 
 ## Project structure
 
@@ -106,23 +117,39 @@ These scripts validate and transform local downloads; they are not live data-fet
 - `src/lib/`: geographic features, observation matching, formatting, and metric helpers.
 - `src/lib/surveillance/`: executable shared contracts, catalogs, source adapters, and dengue selection policy.
 - `src/data/geography/`: map boundaries, country codes, and geographic attribution.
-- `src/data/surveillance/`: prepared surveillance snapshots consumed by the app.
+- `src/data/surveillance/`: prepared surveillance snapshots used as inputs to map preparation.
+- `src/data/maps/`: generated compact map snapshots, deferred source details, and weekly Mexico data loaded by the app.
 - `data/raw/`: source downloads, samples, and provider-specific provenance notes.
 - `docs/`: [project status](docs/project-status.md) and [implemented surveillance contracts](docs/surveillance-contracts.md). The ignored local shared-model design draft is historical planning material.
 - `scripts/`: preparation scripts and validation tests.
 
 Built with React, D3, TopoJSON, Codex, and Vite. The GitHub mark comes from [GitHub's Octicons](https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg), licensed under [MIT](https://github.com/primer/octicons/blob/main/LICENSE). GitHub's mark identifies the repository link and remains a GitHub trademark.
 
-## Completed milestone and next steps
+## Project status and roadmap
 
-The shared observation contracts and all four influenza adapters are implemented. Worldwide dengue is connected, and the interactive two-disease check was completed on December 17, 2026: India monthly data, Viet Nam weekly data, Brazil's PAHO report, Antarctica without data, Niger's reported zero, and a return to influenza with its percentage legend and source controls. Exact observations and verification scope are recorded in [project status](docs/project-status.md).
+### Completed milestones
 
-The next steps are:
+- Interactive globe, disease/location search, map legends, and source-specific details.
+- Worldwide influenza surveillance with WHO, CDC, PHAC, and Mexico integrations.
+- Shared observation contracts, source adapters, and validation scripts.
+- Worldwide dengue surveillance with 162 reported country/territory values and 44 additional US state/DC values for 2026.
+- Source attribution, reporting-period evidence, and explicit handling of missing results versus reported zero.
+- Loading optimization through compact map snapshots, deferred disease and detail loading, and a production JavaScript budget test.
 
-1. **Improve loading performance.** Investigate the large production JavaScript bundle and split or defer data and code while preserving selection behavior.
-2. **Add a database and API.** Store accepted observations, source metadata, ingestion runs, historical values, and revisions in PostgreSQL. Serve compact map responses or JSON snapshots.
-3. **Automate data updates.** Add repeatable retrieval and source-specific validation, publish accepted updates atomically, expose freshness and failures, and keep the last valid snapshot when an update fails.
-4. **Expand coverage and trends.** Add official sources and diseases, a timeline to explore prior years, coverage indicators, and comparisons where units, periods, and definitions are compatible. Side-by-side comparisons and an optional bivariate map remain future work.
+The targeted interactive two-disease check was completed on December 17, 2026, before the loading optimization. Exact observations, verification scope, and the remaining coverage gaps are recorded in [project status](docs/project-status.md).
+
+### Next milestone: database and backend API
+
+1. Design a PostgreSQL schema that preserves the shared observation contracts, disease and series identities, locations, source metadata, observation periods, ingestion runs, and revisions.
+2. Import the existing accepted snapshots and verify that database-backed selections match the current map values, source details, and fallback behavior.
+3. Build a backend API serving compact map responses and on-demand details, then connect the frontend while retaining its loading and error handling.
+
+### Future milestones
+
+1. **Automate data updates.** Add repeatable retrieval and source-specific validation, publish accepted updates atomically, expose freshness and failures, and keep the last valid snapshot when an update fails.
+2. **Add historical trends.** Introduce a timeline for prior years, time-series charts, and coverage indicators using stored historical observations.
+3. **Expand disease and regional coverage.** Add official sources for measles, cholera, COVID-19, and remaining geographic gaps as suitable data and reuse terms are verified.
+4. **Add compatible comparisons.** Compare observations only where units, periods, and definitions support the comparison. Side-by-side comparisons and optional bivariate mapping remain future work.
 5. **Add optional AI features last.** Introduce natural-language filtering and source-grounded explanations after the data pipeline works. Published measurements must remain traceable to validated evidence.
 
 Run Prettier after changes. Keep interface text free of dot separators.
