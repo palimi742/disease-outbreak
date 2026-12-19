@@ -4,7 +4,7 @@ Updated: 2026-12-17.
 
 ## Current goal
 
-The two-disease snapshot milestone is complete: influenza and worldwide dengue use shared observation contracts, with the targeted interactive switching sequence verified before the loading refactor. Loading optimization has also been implemented in `86ad84d`. The next major milestone is PostgreSQL persistence and the backend API, followed by the automated refresh pipeline.
+The two-disease snapshot milestone is complete: influenza and worldwide dengue use shared observation contracts, with the targeted interactive switching sequence verified before the loading refactor. Loading optimization has also been implemented in `86ad84d`. Local PostgreSQL persistence and an opt-in development API are available. See the [database guide](../database/README.md). Production deployment and automated refresh are pending.
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -89,7 +89,7 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 
 ## Next tasks
 
-1. Add PostgreSQL persistence and a backend/API for accepted observations, source metadata, ingestion runs, and durable revisions. Verify parity with existing selections and preserve compact map responses and on-demand details.
+1. Plan production database hosting and deployment of the read API. Keep static hosting available.
 2. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
 3. Add historical trends, coverage indicators, and further official disease sources. Introduce comparisons only for compatible definitions and periods; optional bivariate mapping remains later work.
 4. Add optional source-grounded AI features after the data pipeline works.

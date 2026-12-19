@@ -15,11 +15,30 @@ const loaders = {
     import("../data/maps/mexico-catalog.json").then((module) => module.default),
   ...mexicoLoaders,
 };
+async function loadDatabase(key) {
+  const [dataset, week] = key.split(":");
+  const path = dataset
+    .replace("Details", "-details")
+    .replace("Catalog", "-catalog");
+  const response = await fetch(
+    `/api/maps/${path}${week ? "/" + week : ""}.json`,
+  );
+  if (!response.ok)
+    throw new Error(`Unable to load ${key} (HTTP ${response.status})`);
+  return response.json();
+}
 const resources = new Map();
 export function datasetResource(key) {
   if (!resources.has(key)) {
     if (!loaders[key]) throw new Error(`Unknown dataset: ${key}`);
-    resources.set(key, createDataResource(loaders[key]));
+    resources.set(
+      key,
+      createDataResource(
+        import.meta.env?.MODE === "database"
+          ? () => loadDatabase(key)
+          : loaders[key],
+      ),
+    );
   }
   return resources.get(key);
 }

@@ -20,12 +20,16 @@
     "test:dengue": "node --test scripts/who-dengue.test.js scripts/north-america-dengue.test.js scripts/canada-dengue-coverage.test.js scripts/disease-presentation.test.js",
     "prepare:north-america-dengue": "node scripts/prepare-north-america-dengue.js",
     "prepare:maps": "node scripts/prepare-map-snapshots.js",
-    "prebuild": "npm run prepare:maps"
+    "prebuild": "npm run prepare:maps",
+    "db:sync": "node database/sync.js",
+    "dev:db": "vite --mode database",
+    "test:db": "node --test database/import.test.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "d3": "^7.9.2",
     "motion": "^15.0.3",
+    "postgres": "3.4.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "topojson-client": "^3.1.0"

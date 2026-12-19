@@ -138,11 +138,9 @@ Built with React, D3, TopoJSON, Codex, and Vite. The GitHub mark comes from [Git
 
 The targeted interactive two-disease check was completed on December 17, 2026, before the loading optimization. Exact observations, verification scope, and the remaining coverage gaps are recorded in [project status](docs/project-status.md).
 
-### Next milestone: database and backend API
+### Local PostgreSQL and map API
 
-1. Design a PostgreSQL schema that preserves the shared observation contracts, disease and series identities, locations, source metadata, observation periods, ingestion runs, and revisions.
-2. Import the existing accepted snapshots and verify that database-backed selections match the current map values, source details, and fallback behavior.
-3. Build a backend API serving compact map responses and on-demand details, then connect the frontend while retaining its loading and error handling.
+See the [database guide](database/README.md) for setup, the relationship diagram and example queries. Run `npm run db:sync` to apply migrations and import validated snapshots, then `npm run dev:db` for the database-backed globe. The standard dev server and production build retain the static workflow.
 
 ### Future milestones
 

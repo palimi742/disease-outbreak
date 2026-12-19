@@ -1,0 +1,59 @@
+# Disease Tracker on PostgreSQL
+
+The globe has two local modes. `npm run dev` uses files. `npm run dev:db` starts Vite with a read-only map API backed by PostgreSQL. Both use the same selectors in [build-snapshots.js](../scripts/build-snapshots.js). The production build still uses files.
+
+## Local workflow
+
+Run shell commands from the project root. If the terminal shows `disease_tracker=#`, use `\q` to leave psql first.
+
+1. Start PostgreSQL if stopped with `brew services run postgresql@17`. To disable a previous automatic startup, use `brew services stop postgresql@17` first.
+2. On a fresh Mac, install dependencies with `npm ci` and create the database once with `createdb disease_tracker`.
+3. Run `npm run db:sync` to apply new migrations and load the prepared surveillance data.
+4. Run `npm run dev:db` and open the printed local URL. Try `/api/maps/dengue.json` on that same server.
+5. Stop Vite with Control-C. Stop the shared PostgreSQL server with `brew services stop postgresql@17` when no projects need it.
+
+The server uses 127.0.0.1 port 5432 and your local account by default. To use another database, set DATABASE_URL in the server shell. Keep credentials out of frontend variables and source control.
+
+## Explore in psql
+
+Connect with `psql -d disease_tracker`. List tables with `\dt`, views with `\dv`, and inspect a table with `\d series`.
+
+```sql
+SELECT disease_id, count(*) AS measurements
+FROM observations
+GROUP BY disease_id;
+
+SELECT location_name, period_start, period_end, value, status
+FROM observations
+WHERE dataset_id = 'cdc-arbonet-dengue'
+  AND location_id IN ('US-TX', 'country:USA')
+ORDER BY period_end DESC, location_id;
+```
+
+## How the tables fit together
+
+```mermaid
+flowchart TD
+  D["Diseases"] --> A["Datasets"]
+  S["Sources"] --> A
+  A --> M["Dataset metrics"]
+  K["Metrics"] --> M
+  M --> X["Series"]
+  L["Locations"] --> X
+  F["Definitions"] --> X
+  A --> R["Ingestion runs"]
+  X --> O["Observation revisions"]
+  R --> O
+```
+
+Each arrow goes from a parent to its children. A disease can appear in many locations and each location can report multiple diseases. A series ties a location to a dataset, metric, definition and reporting dimensions. For example, Texas has separate series for influenza positivity and dengue case counts. Full state codes can be shared across datasets. Partial coverage such as New York excluding NYC retains a separate ID.
+
+One series can have many periods. An ingestion run identifies which snapshot supplied each revision. The observations view selects the last locally imported revision for each series and full reporting period. This may include historical or missing records. Check status before interpreting a value. A reported zero and a missing NULL have different meanings.
+
+## Refresh and verification
+
+After preparing new source files, run `npm run prepare:maps` for static files and `npm run db:sync` for PostgreSQL. Reload the browser to clear its resource cache. Imports validate entire bundles and use one transaction. Replaying a run with different content requires a new run ID. Add future numbered SQL files under migrations instead of editing applied migrations.
+
+The map_snapshots table stores precomputed responses for compact maps and deferred details. The API reads these responses directly. Editing a revision by hand will not recompute the map. Only prepared observations are imported, so earlier raw records excluded by source preparation are outside this history. Refreshes are manual.
+
+Run `npm run test:db` with permission to create a temporary schema. The test checks the migrations, repeated imports, snapshot parity, rollback and synthetic corrections in isolation, then removes its own schema.

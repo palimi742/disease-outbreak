@@ -2,8 +2,12 @@ import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import { defineConfig } from "vite";
 
-// https://vite.dev/config/
-export default defineConfig({
+import { mapApi } from "./backend/maps.js";
+export default defineConfig(({ mode }) => ({
   build: { manifest: true },
-  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
-});
+  plugins: [
+    mode === "database" && mapApi(),
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
+  ],
+}));
