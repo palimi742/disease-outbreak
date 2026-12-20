@@ -26,7 +26,8 @@
     "test:db": "node --test database/import.test.js",
     "db:sync:neon": "node --env-file=.env.local database/neon-run.js sync",
     "test:db:neon": "node --env-file=.env.local database/neon-run.js test",
-    "dev:neon": "node --env-file=.env.local database/neon-run.js dev"
+    "dev:neon": "node --env-file=.env.local database/neon-run.js dev",
+    "test:api": "node --test backend/map-snapshots.test.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

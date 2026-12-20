@@ -24,6 +24,12 @@ After linking the intended Neon project, run `neon env pull --service postgres -
 
 The ordinary local commands are unchanged. These explicit cloud commands reject missing or non-Neon connection strings instead of silently using local PostgreSQL. The production frontend still uses static snapshots until a hosted read API is deployed.
 
+## Hosted map API (Vercel)
+
+`api/maps.js` is a Vercel Node.js function that shares the local API's snapshot query and validation. It accepts `GET /api/maps?path=dengue.json` and the other published snapshot names, including `mexico/2026-12-12.json`. Other methods return 405; an invalid path returns 400, a missing snapshot 404, and a database failure 503. Responses do not expose credentials or SQL errors.
+
+The function requires a server-only, pooled `DATABASE_URL`. Before deploying, provision a dedicated read-only database role with access to `map_snapshots`, and configure separate production and preview credentials through Vercel. Never use `VITE_DATABASE_URL` or commit a connection string. The local Vite endpoint (`/api/maps/dengue.json`) remains unchanged; the hosted endpoint is not yet selected by the frontend. Run `npm run test:api` to exercise its request/response contract without accessing PostgreSQL.
+
 ## Explore in psql
 
 Connect with `psql -d disease_tracker`. List tables with `\dt`, views with `\dv`, and inspect a table with `\d series`.
