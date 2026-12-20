@@ -14,6 +14,16 @@ Run shell commands from the project root. If the terminal shows `disease_tracker
 
 The server uses 127.0.0.1 port 5432 and your local account by default. To use another database, set DATABASE_URL in the server shell. Keep credentials out of frontend variables and source control.
 
+## Neon development
+
+After linking the intended Neon project, run `neon env pull --service postgres --file .env.local`. The file is ignored by Git. Keep both connection strings private. Test migrations on a development branch before syncing production; check which branch is linked before running any cloud commands.
+
+- `npm run test:db:neon` runs the database integration test in an isolated temporary schema using the direct connection.
+- `npm run db:sync:neon` applies migrations and imports snapshots into the linked cloud database using the direct connection.
+- `npm run dev:neon` uses the pooled connection for the local read API.
+
+The ordinary local commands are unchanged. These explicit cloud commands reject missing or non-Neon connection strings instead of silently using local PostgreSQL. The production frontend still uses static snapshots until a hosted read API is deployed.
+
 ## Explore in psql
 
 Connect with `psql -d disease_tracker`. List tables with `\dt`, views with `\dv`, and inspect a table with `\d series`.

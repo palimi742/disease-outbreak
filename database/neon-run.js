@@ -1,0 +1,35 @@
+import { spawnSync } from "node:child_process";
+import process from "node:process";
+
+// Keep cloud operations explicit; the ordinary local scripts remain unchanged.
+const commands = {
+  sync: ["database/sync.js"],
+  test: ["--test", "database/import.test.js"],
+  dev: ["node_modules/vite/bin/vite.js", "--mode", "database"],
+};
+const task = process.argv[2];
+if (!Object.hasOwn(commands, task))
+  throw new Error("Expected sync, test or dev");
+
+// Migrations and tests need a direct connection; API reads use the pooled URL.
+const variable = task === "dev" ? "DATABASE_URL" : "DATABASE_URL_UNPOOLED";
+const url = process.env[variable];
+if (!url)
+  throw new Error(`Missing ${variable}; pull Neon Postgres variables first`);
+const parsed = new URL(url);
+if (
+  !["postgres:", "postgresql:"].includes(parsed.protocol) ||
+  !parsed.hostname.endsWith(".neon.tech") ||
+  (task !== "dev" && parsed.hostname.includes("-pooler."))
+) {
+  throw new Error(
+    `Expected a ${task === "dev" ? "Neon" : "direct Neon"} connection`,
+  );
+}
+
+const result = spawnSync(process.execPath, commands[task], {
+  env: { ...process.env, DATABASE_URL: url },
+  stdio: "inherit",
+});
+if (result.error) throw result.error;
+process.exitCode = result.status ?? 1;

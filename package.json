@@ -23,7 +23,10 @@
     "prebuild": "npm run prepare:maps",
     "db:sync": "node database/sync.js",
     "dev:db": "vite --mode database",
-    "test:db": "node --test database/import.test.js"
+    "test:db": "node --test database/import.test.js",
+    "db:sync:neon": "node --env-file=.env.local database/neon-run.js sync",
+    "test:db:neon": "node --env-file=.env.local database/neon-run.js test",
+    "dev:neon": "node --env-file=.env.local database/neon-run.js dev"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

@@ -65,19 +65,42 @@ async function loadBundle(sql, b) {
   }
   return observations.length;
 }
-export async function sync(db, { bundles, files }) {
+export async function sync(
+  db,
+  { bundles, files },
+  { schema, onProgress } = {},
+) {
   return db.begin(async (sql) => {
+    if (schema !== undefined) {
+      // Set the path inside each transaction, rather than relying on connection
+      // startup settings that a managed database proxy may ignore.
+      await sql`SET LOCAL search_path TO ${sql(schema)}`;
+      const [{ current_schema }] = await sql`SELECT current_schema()`;
+      if (current_schema !== schema)
+        throw new Error("Unable to select requested import schema");
+    }
     await sql`SELECT pg_advisory_xact_lock(7850091)`;
     await migrate(sql);
+    onProgress?.("Migrations complete");
     for (const d of Object.values(diseases))
       await sql`INSERT INTO diseases VALUES (${d.id},${d.name},${d.aliases}) ON CONFLICT DO NOTHING`;
     for (const m of Object.values(metrics))
       await sql`INSERT INTO metrics VALUES (${m.id},${m.name},${m.kind},${m.unit},${m.definition}) ON CONFLICT DO NOTHING`;
     let inserted = 0;
-    for (const b of bundles) inserted += await loadBundle(sql, b);
+    for (const b of bundles) {
+      const count = await loadBundle(sql, b);
+      inserted += count;
+      onProgress?.(`${b.datasets[0].id}: ${count} new observations`);
+    }
     await sql`DELETE FROM map_snapshots WHERE path NOT IN ${sql(Object.keys(files))}`;
-    for (const [path, data] of Object.entries(files))
+    const entries = Object.entries(files);
+    let published = 0;
+    for (const [path, data] of entries) {
       await sql`INSERT INTO map_snapshots VALUES (${path},${sql.json(data)}) ON CONFLICT(path) DO UPDATE SET payload=excluded.payload WHERE map_snapshots.payload <> excluded.payload`;
+      published++;
+      if (published % 25 === 0 || published === entries.length)
+        onProgress?.(`Snapshots processed: ${published}/${entries.length}`);
+    }
     return { inserted, snapshots: Object.keys(files).length };
   });
 }

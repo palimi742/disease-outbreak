@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Local database and service credentials
+.env
+.env.*
+!.env.example
+
 # Original WHO FluNet dataset
 /data/raw/who/flunet/VIW_FNT.csv
 
@@ -34,3 +39,4 @@ __pycache__/
 *.pyc
 
 /docs/shared-data-model.md
+.neon
