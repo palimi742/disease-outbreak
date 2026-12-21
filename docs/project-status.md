@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-20 (local date).
+Updated: 2026-12-21 (local date).
 
 ## Current goal
 
@@ -94,9 +94,17 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - User-provided Chrome Network screenshots verified HTTP 200 responses for dengue, influenza, and influenza detail requests initiated by the deployed frontend. This verifies the production data path for those requests, not all endpoints or browser scenarios. Production Mexico weekly requests and dengue detail requests still need browser verification.
 - A blocked script and repeated `loyalty` requests were also observed. No corresponding `loyalty` reference was found in the application source; an extension or injected script is suspected but not confirmed. Full browser regression and accessibility testing remain outstanding.
 
+## Dynamic disease catalog contract (Phase 5.1, 2026-12-21)
+
+- Defined a versioned public disease catalog response and executable structural validator in `src/lib/surveillance/diseaseCatalog.js`. It describes disease IDs, names, aliases, metric definitions, map/detail snapshot references and optional period collections such as Mexico's influenza history.
+- Catalog membership means a disease is available for map selection. An empty catalog is valid; future disease IDs need not be hardcoded into the validator. Publication must verify actual snapshot availability and metric coverage separately.
+- Contract tests exercise the existing snapshot layout, future IDs, missing/duplicate metadata, unsupported versions and unsafe resource references. Run `npm run test:catalog`.
+- Verification: four catalog tests, ten API tests, three Mexico Python tests, formatting, lint and production build pass. The full JavaScript scripts suite passes 76 of 77 tests; the existing Alberta license artifact checksum mismatch remains unresolved. The existing bundle-size warning also remains.
+- Phase 5.1 does not change search, publish a catalog, expose an endpoint, modify the database or deploy anything. Next: generate the catalog from validated published snapshots (Phase 5.2). See [catalog contract](disease-catalog.md).
+
 ## Next tasks
 
-1. Build a dynamic catalog of published diseases. Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
+1. Generate and serve the dynamic catalog of published diseases using the Phase 5.1 contract. Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
 2. Refactor disease visualization into reusable metric-aware loaders and components while preserving influenza, dengue, and Mexico-specific behavior.
 3. Add verified official datasets for further diseases and geographic gaps, one at a time.
 4. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.

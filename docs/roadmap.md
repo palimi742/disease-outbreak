@@ -22,12 +22,12 @@ See [project status](project-status.md) for evidence and limitations. Full produ
 
 The search currently uses a hardcoded frontend list, including diseases without published map data. The database already has disease identities, names and aliases, and the map API serves a fixed set of published snapshots.
 
-- [ ] Define a catalog response using stable disease IDs, names, aliases, supported metrics and available map/detail resources.
-- [ ] Generate the catalog from validated published data rather than an independent list of disease names. Decide how catalog metadata will be published alongside snapshots.
-- [ ] Expose a read-only endpoint (proposed `GET /api/diseases`) through the hosted and local APIs; provide an equivalent static catalog for offline development.
-- [ ] Search names and aliases, handle empty results and loading/retry states, and use stable IDs for selection.
+- [x] **5.1 — Define the catalog contract:** stable disease IDs, names, aliases, supported metrics and available map/detail resources. See [disease catalog contract](disease-catalog.md).
+- [ ] **5.2 — Generate the catalog** from validated published data rather than an independent list of disease names. Decide how catalog metadata will be published alongside snapshots.
+- [ ] **5.3 — Expose a read-only endpoint** (proposed `GET /api/diseases`) through the hosted and local APIs; provide an equivalent static catalog for offline development.
+- [ ] **5.4 — Connect disease search:** search names and aliases, handle empty results and loading/retry states, and use stable IDs for selection.
 - [ ] Make diseases without published data unavailable for map selection rather than displaying a misleading empty map. Initially, only influenza and dengue are supported.
-- [ ] Preserve the dedicated read-only database role, validate public requests, and avoid exposing internal source files or credentials.
+- [ ] **5.5 — Verify all data modes:** preserve the dedicated read-only database role, validate public requests, and avoid exposing internal source files or credentials.
 
 **Done when:** the frontend discovers supported diseases from the catalog, search works in all three data modes, published map resources and catalog entries agree, and automated tests cover missing/unpublished entries, errors and existing disease selection.
 
