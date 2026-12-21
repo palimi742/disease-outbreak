@@ -40,6 +40,17 @@ After deployment, verify `/api/maps?path=dengue.json` and `/api/maps?path=influe
 
 **Deployment order:** run the validated snapshot sync on the intended database before deploying the new frontend/API. First verify on the Neon development branch (`npm run db:sync:neon`, then `npm run dev:neon`); only after verification repeat the approved production sync and deploy. Check `/api/diseases` returns the catalog containing influenza and dengue. The previously deployed frontend can continue reading its map snapshots during the sync.
 
+### Verify published responses
+
+After synchronization, run the live endpoint parity check against the intended server. The script reads all generated catalog, map and detail resources, verifies their response status and contents, and confirms arbitrary snapshot paths are rejected. It makes only GET requests and does not need a database connection string.
+
+```sh
+# While the local database-backed Vite server is running:
+npm run verify:api -- http://localhost:5173 local
+# After a hosted deployment (run from the matching snapshot build):
+npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted
+```
+
 ## Explore in psql
 
 Connect with `psql -d disease_tracker`. List tables with `\dt`, views with `\dv`, and inspect a table with `\d series`.

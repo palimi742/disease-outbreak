@@ -20,14 +20,14 @@ See [project status](project-status.md) for evidence and limitations. Full produ
 
 ## Phase 5 — Dynamic disease catalog (next)
 
-The catalog is generated from published map data and is now the source of disease search in all data modes. The map API still serves a fixed set of published snapshots; generic visualization is Phase 6. Live end-to-end verification remains outstanding.
+The catalog is generated from published map data and is now the source of disease search in all data modes. The map API still serves a fixed set of published snapshots; generic visualization is Phase 6. All three code paths have been exercised locally, including real PostgreSQL and the hosted handlers in a production-style preview; Neon development integration, API parity and browser checks passed, and production snapshot parity and read-only-role permissions are verified after sync; live deployed verification remains outstanding.
 
 - [x] **5.1 — Define the catalog contract:** stable disease IDs, names, aliases, supported metrics and available map/detail resources. See [disease catalog contract](disease-catalog.md).
 - [x] **5.2 — Generate the catalog** from validated published snapshots. The static build and database import candidate share `disease-catalog.json`; see [catalog publication](disease-catalog.md#catalog-generation-and-publication-phase-52).
 - [x] **5.3 — Expose a read-only endpoint** `GET /api/diseases` in hosted and local API code, with the generated static catalog for offline development.
 - [x] **5.4 — Connect disease search:** search names and aliases, handle empty results and loading/retry states, and use stable IDs for selection.
 - [x] Make diseases without published data unavailable for map selection rather than displaying a misleading empty map. Initially, only influenza and dengue are supported.
-- [ ] **5.5 — Verify all data modes:** preserve the dedicated read-only database role, validate public requests, and avoid exposing internal source files or credentials.
+- [ ] **5.5 — Verify all data modes:** static, local PostgreSQL, hosted-mode local preview and Neon development passed. Production sync passed; complete live Vercel verification; preserve the dedicated read-only database role, validate public requests, and avoid exposing internal source files or credentials.
 
 **Done when:** the frontend discovers supported diseases from the catalog, search works in all three data modes, published map resources and catalog entries agree, and automated tests cover missing/unpublished entries, errors and existing disease selection.
 

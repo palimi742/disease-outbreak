@@ -34,12 +34,16 @@ function DiseaseSearch({ catalog, onSelect, selectedDiseaseId }) {
         placeholder="Search diseases to change the map"
         value={query}
         onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
         onChange={(event) => {
           setQuery(event.target.value);
           setOpen(true);
         }}
         onKeyDown={(event) => {
-          if (event.key === "Escape") setOpen(false);
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false);
+          }
           if (event.key === "Enter" && open && matches[0]) {
             event.preventDefault();
             selectDisease(matches[0].id);
