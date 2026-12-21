@@ -27,8 +27,8 @@ function unique(value, seen, label) {
 }
 
 // Accept JSON-compatible public metadata, not raw data, internal file paths, or
-// arbitrary URLs. Availability and resource contents are checked by the future
-// publication step, not by this structural validator.
+// arbitrary URLs. Availability and resource contents are checked during
+// snapshot generation, not by this structural validator.
 export function validateDiseaseCatalog(catalog) {
   requireValid(
     hasFields(catalog, ["schemaVersion", "diseases"]) &&

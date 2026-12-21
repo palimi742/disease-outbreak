@@ -4,16 +4,23 @@ import process from "node:process";
 import hostedApi from "../api/maps.js";
 import { createMapFetch, readSnapshot } from "./map-snapshots.js";
 import { buildSnapshots } from "../scripts/build-snapshots.js";
+import { DISEASE_CATALOG_PATH } from "../scripts/build-disease-catalog.js";
 
 const request = (path, method = "GET") =>
   new Request(`https://example.com/api/maps?path=${encodeURIComponent(path)}`, {
     method,
   });
 
-test("hosted map endpoint returns every published snapshot unchanged", async () => {
+test("hosted map endpoint returns every map snapshot unchanged without exposing the catalog", async () => {
   const { files } = buildSnapshots();
   const fetch = createMapFetch(async (path) => JSON.stringify(files[path]));
   for (const [path, expected] of Object.entries(files)) {
+    if (path === DISEASE_CATALOG_PATH) {
+      // The catalog is stored with the snapshot set, but its dedicated public
+      // endpoint is a separate milestone (Phase 5.3).
+      assert.equal((await fetch(request(path))).status, 400);
+      continue;
+    }
     const response = await fetch(request(path));
     assert.equal(response.status, 200, path);
     assert.match(response.headers.get("content-type"), /application\/json/);

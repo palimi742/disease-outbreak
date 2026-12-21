@@ -100,11 +100,18 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Catalog membership means a disease is available for map selection. An empty catalog is valid; future disease IDs need not be hardcoded into the validator. Publication must verify actual snapshot availability and metric coverage separately.
 - Contract tests exercise the existing snapshot layout, future IDs, missing/duplicate metadata, unsupported versions and unsafe resource references. Run `npm run test:catalog`.
 - Verification: four catalog tests, ten API tests, three Mexico Python tests, formatting, lint and production build pass. The full JavaScript scripts suite passes 76 of 77 tests; the existing Alberta license artifact checksum mismatch remains unresolved. The existing bundle-size warning also remains.
-- Phase 5.1 does not change search, publish a catalog, expose an endpoint, modify the database or deploy anything. Next: generate the catalog from validated published snapshots (Phase 5.2). See [catalog contract](disease-catalog.md).
+- Phase 5.1 does not change search, publish a catalog, expose an endpoint, modify the database or deploy anything. The subsequent Phase 5.2 milestone implements generation. See [catalog contract](disease-catalog.md).
+
+## Generated disease catalog (Phase 5.2, 2026-12-21)
+
+- The common snapshot builder now generates `disease-catalog.json` automatically from registered map/detail resources and validated selected observations. Current output includes dengue (three metrics) and influenza (two metrics, including Mexico's weekly period collection). Registry entries without usable published observations do not qualify; reported zero does qualify.
+- Catalog generation checks map/detail references, accepted observation identities and indexed weekly resources before returning a complete candidate. The generated JSON is saved alongside the static maps and included in the existing transactional database sync candidate (108 total resources). No database migration, live sync, endpoint exposure or frontend search changes were performed.
+- Verification: nine catalog tests, ten API tests, three Mexico Python tests, lint, formatting and production build pass. The full JavaScript scripts suite passes 81 of 82 tests; the documented Alberta checksum mismatch and existing build chunk-size warning remain. Database integration was not rerun against Neon.
+- Next: expose the stored catalog through the read-only local and hosted API (Phase 5.3).
 
 ## Next tasks
 
-1. Generate and serve the dynamic catalog of published diseases using the Phase 5.1 contract. Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
+1. Serve the generated dynamic catalog of published diseases and connect search. Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
 2. Refactor disease visualization into reusable metric-aware loaders and components while preserving influenza, dengue, and Mexico-specific behavior.
 3. Add verified official datasets for further diseases and geographic gaps, one at a time.
 4. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.

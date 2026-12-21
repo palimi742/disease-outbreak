@@ -1,4 +1,8 @@
 import fs from "node:fs";
+import {
+  buildDiseaseCatalog,
+  DISEASE_CATALOG_PATH,
+} from "./build-disease-catalog.js";
 import { withSharedInfluenza } from "../src/lib/surveillance/influenzaAdapters.js";
 import {
   hasPositivity,
@@ -236,35 +240,57 @@ export function buildSnapshots() {
     }),
   };
   const { observations: mexicoRows, ...mexicoCatalog } = mexicoMap;
-  const files = {
-    "influenza.json": fluMap,
-    "influenza-details.json": influenzaDetails,
-    "dengue.json": dengueMap,
-    "dengue-details.json": dengueDetails,
-    "mexico-catalog.json": mexicoCatalog,
+  const files = {};
+  const publications = [];
+  // Register each map/detail pair as it is emitted, not in a separate disease list.
+  const publishMap = (id, map, details, periodCollections = []) => {
+    const resources = {
+      map: `${id}.json`,
+      details: `${id}-details.json`,
+      periodCollections,
+    };
+    files[resources.map] = map;
+    files[resources.details] = details;
+    publications.push({ id, resources });
   };
+  const mexicoCollection = {
+    id: "mexico",
+    index: "mexico-catalog.json",
+    mapDirectory: "mexico",
+    detailDirectory: "mexico-details",
+  };
+  publishMap(influenza.shared.datasets[0].diseaseId, fluMap, influenzaDetails, [
+    mexicoCollection,
+  ]);
+  publishMap(who.datasets[0].diseaseId, dengueMap, dengueDetails);
+  files[mexicoCollection.index] = mexicoCatalog;
   const mexicoLoaders = {};
   for (const period of mexico.periods) {
     const end = period.periodEnd;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(end))
       throw new Error("Invalid Mexico period filename");
     const rows = mexicoRows.filter((row) => row.periodEnd === end);
-    files[`mexico/${end}.json`] = rows;
-    files[`mexico-details/${end}.json`] = Object.fromEntries(
-      rows.map((row) => [row.detailId, mexicoDetails[row.detailId]]),
-    );
-    mexicoLoaders[`mexico:${end}`] = `mexico/${end}.json`;
-    mexicoLoaders[`mexicoDetails:${end}`] = `mexico-details/${end}.json`;
+    files[`${mexicoCollection.mapDirectory}/${end}.json`] = rows;
+    files[`${mexicoCollection.detailDirectory}/${end}.json`] =
+      Object.fromEntries(
+        rows.map((row) => [row.detailId, mexicoDetails[row.detailId]]),
+      );
+    mexicoLoaders[`mexico:${end}`] =
+      `${mexicoCollection.mapDirectory}/${end}.json`;
+    mexicoLoaders[`mexicoDetails:${end}`] =
+      `${mexicoCollection.detailDirectory}/${end}.json`;
   }
-  return {
+  const bundles = [
+    influenza.shared,
+    cdc.shared,
+    phac.shared,
+    mexico.shared,
+    ...dengueBundles,
+  ];
+  files[DISEASE_CATALOG_PATH] = buildDiseaseCatalog(
     files,
-    mexicoLoaders,
-    bundles: [
-      influenza.shared,
-      cdc.shared,
-      phac.shared,
-      mexico.shared,
-      ...dengueBundles,
-    ],
-  };
+    publications,
+    bundles,
+  );
+  return { files, mexicoLoaders, bundles };
 }

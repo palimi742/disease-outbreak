@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "diseases": [
+    {
+      "id": "dengue",
+      "name": "Dengue",
+      "aliases": ["dengue fever"],
+      "metrics": [
+        {
+          "id": "dengue_confirmed_probable_cases",
+          "name": "Confirmed and probable dengue cases",
+          "kind": "count",
+          "unit": "cases",
+          "definition": "CDC ArboNET confirmed and probable human cases among residents of an identified US state/DC or the 50-state/DC national aggregate; locally acquired and travel associated, territories excluded."
+        },
+        {
+          "id": "dengue_reported_cases",
+          "name": "Reported dengue cases",
+          "kind": "count",
+          "unit": "cases",
+          "definition": "WHO source-reported total dengue cases, including suspected and confirmed cases; national definitions vary."
+        },
+        {
+          "id": "dengue_suspected_cases",
+          "name": "Reported suspected dengue cases",
+          "kind": "count",
+          "unit": "cases",
+          "definition": "Source-reported suspected cases, including laboratory-confirmed cases; national definitions vary."
+        }
+      ],
+      "resources": {
+        "map": "dengue.json",
+        "details": "dengue-details.json",
+        "periodCollections": []
+      }
+    },
+    {
+      "id": "influenza",
+      "name": "Influenza",
+      "aliases": ["flu"],
+      "metrics": [
+        {
+          "id": "influenza_confirmed_share_classified_usmer",
+          "name": "Influenza-confirmed share of classified USMER cases",
+          "kind": "proportion",
+          "unit": "percent",
+          "definition": "Classification 3 divided by classifications 3 plus 7, USMER only."
+        },
+        {
+          "id": "influenza_test_positivity",
+          "name": "Influenza test positivity",
+          "kind": "proportion",
+          "unit": "percent",
+          "definition": "Positive influenza surveillance specimens divided by tested specimens; surveillance populations differ by source."
+        }
+      ],
+      "resources": {
+        "map": "influenza.json",
+        "details": "influenza-details.json",
+        "periodCollections": [
+          {
+            "id": "mexico",
+            "index": "mexico-catalog.json",
+            "mapDirectory": "mexico",
+            "detailDirectory": "mexico-details"
+          }
+        ]
+      }
+    }
+  ]
+}
