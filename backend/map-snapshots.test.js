@@ -16,8 +16,7 @@ test("hosted map endpoint returns every map snapshot unchanged without exposing 
   const fetch = createMapFetch(async (path) => JSON.stringify(files[path]));
   for (const [path, expected] of Object.entries(files)) {
     if (path === DISEASE_CATALOG_PATH) {
-      // The catalog is stored with the snapshot set, but its dedicated public
-      // endpoint is a separate milestone (Phase 5.3).
+      // Catalog access is isolated to the dedicated /api/diseases endpoint.
       assert.equal((await fetch(request(path))).status, 400);
       continue;
     }

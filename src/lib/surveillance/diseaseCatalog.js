@@ -1,6 +1,7 @@
 // The public discovery contract is intentionally separate from the ingestion
 // registry. A known disease or metric is not necessarily published on the map.
 export const DISEASE_CATALOG_VERSION = 1;
+export const DISEASE_CATALOG_PATH = "disease-catalog.json";
 
 const stableId = /^[a-z][a-z0-9_-]*$/;
 const snapshotFile = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_-]*\.json$/;

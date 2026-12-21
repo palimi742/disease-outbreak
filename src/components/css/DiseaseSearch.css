@@ -95,3 +95,27 @@
     flex: auto;
   }
 }
+
+.disease-search-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--blue-gray);
+}
+
+.disease-search-status button {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--blue-gray);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ice);
+  cursor: pointer;
+}
+
+.disease-search-status button:focus-visible {
+  outline: 2px solid var(--pale-blue);
+  outline-offset: 2px;
+}

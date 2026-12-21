@@ -30,13 +30,17 @@ import "./components/explorer/Explorer.css";
 
 function App() {
   const globeRef = useRef(null);
-  const [selectedDisease, setSelectedDisease] = useState("");
+  const catalog = useDataset("diseaseCatalog");
+  const [selectedDiseaseId, setSelectedDiseaseId] = useState(null);
+  const selectedDisease = catalog.data?.diseases.find(
+    ({ id }) => id === selectedDiseaseId,
+  );
   const [selectedRegion, setSelectedRegion] = useState(null);
   const [metric, setMetric] = useState("positivity");
   const [learnMoreOpen, setLearnMoreOpen] = useState(false);
-  const enabled = selectedDisease === "Influenza";
+  const enabled = selectedDisease?.id === "influenza";
   const data = useAutomaticInfluenzaData(enabled);
-  const dengueMode = selectedDisease === "Dengue";
+  const dengueMode = selectedDisease?.id === "dengue";
   const dengue = useDengueData(dengueMode);
   const activeDengueMetric = dengue.metric ?? dengueMetric;
   const dengueObservation = dengueForArea(selectedRegion, dengue.observations);
@@ -110,9 +114,11 @@ function App() {
   return (
     <div className="app">
       <AppHeader
+        catalog={catalog}
         selectedDisease={selectedDisease}
-        onDiseaseSelect={(disease) => {
-          setSelectedDisease(disease);
+        onDiseaseSelect={(id) => {
+          if (!catalog.data?.diseases.some((entry) => entry.id === id)) return;
+          setSelectedDiseaseId(id);
           setLearnMoreOpen(false);
         }}
       />
@@ -202,7 +208,7 @@ function App() {
             name={selectedRegion?.properties.name}
             status={
               selectedDisease
-                ? `${selectedDisease} data is not available yet.`
+                ? `A map view for ${selectedDisease.name} is not available in this version.`
                 : "Choose a disease to view reported data."
             }
           />

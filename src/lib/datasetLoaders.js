@@ -1,4 +1,5 @@
 import { createDataResource } from "./dataResource.js";
+import { loadDiseaseCatalog } from "./diseaseCatalogData.js";
 import { mexicoLoaders } from "../data/maps/mexico-loaders.js";
 import {
   loadMapDataset,
@@ -25,8 +26,16 @@ const source = mapDataSource({
   production: import.meta.env?.PROD,
   hosted: import.meta.env?.VITE_MAP_API,
 });
+const catalogResource = createDataResource(() =>
+  loadDiseaseCatalog(source, undefined, () =>
+    import("../data/maps/disease-catalog.json").then(
+      (module) => module.default,
+    ),
+  ),
+);
 const resources = new Map();
 export function datasetResource(key) {
+  if (key === "diseaseCatalog") return catalogResource;
   if (!resources.has(key)) {
     snapshotPath(key);
     if (source === "static" && !Object.hasOwn(loaders, key)) {

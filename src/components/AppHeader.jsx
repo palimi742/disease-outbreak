@@ -1,8 +1,11 @@
 import DiseaseSearch from "./DiseaseSearch";
 import ScrambleText from "./ScrambleText";
-import { diseases } from "../config/diseases";
 
-export default function AppHeader({ onDiseaseSelect, selectedDisease }) {
+export default function AppHeader({
+  catalog,
+  onDiseaseSelect,
+  selectedDisease,
+}) {
   return (
     <header className="top-bar">
       <div className="brand">
@@ -11,7 +14,10 @@ export default function AppHeader({ onDiseaseSelect, selectedDisease }) {
           {selectedDisease ? (
             <>
               <span>Currently viewing:</span>
-              <ScrambleText key={selectedDisease} text={selectedDisease} />
+              <ScrambleText
+                key={selectedDisease.id}
+                text={selectedDisease.name}
+              />
             </>
           ) : (
             "Choose a disease to begin"
@@ -19,8 +25,8 @@ export default function AppHeader({ onDiseaseSelect, selectedDisease }) {
         </p>
       </div>
       <DiseaseSearch
-        diseases={diseases}
-        selectedDisease={selectedDisease}
+        catalog={catalog}
+        selectedDiseaseId={selectedDisease?.id}
         onSelect={onDiseaseSelect}
       />
     </header>

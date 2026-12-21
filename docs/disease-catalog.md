@@ -1,10 +1,10 @@
-# Public disease catalog (Phases 5.1–5.2)
+# Public disease catalog (Phases 5.1–5.4)
 
 The existing surveillance registry (`src/lib/surveillance/catalog.js`) defines disease and metric identities for ingestion and storage. The public discovery catalog describes the subset actually available to explore on the globe. Knowing a disease's name or storing a historical observation does not establish map availability.
 
 ## Version 1 response
 
-The executable validator is `validateDiseaseCatalog` in `src/lib/surveillance/diseaseCatalog.js`. The same JSON response will be used by the future `GET /api/diseases` endpoint and offline static development. The following is an abbreviated example of a valid catalog containing only influenza; it illustrates the contract, not the generated production response.
+The executable validator is `validateDiseaseCatalog` in `src/lib/surveillance/diseaseCatalog.js`. The same JSON response is used by the `GET /api/diseases` endpoint and offline static development. The following is an abbreviated example of a valid catalog containing only influenza; it illustrates the contract, not the generated production response.
 
 ```json
 {
@@ -75,8 +75,16 @@ For period collections the index supplies valid period-end dates; the current Me
 
 `npm run prepare:maps` writes the resulting `src/data/maps/disease-catalog.json` along with the other snapshots. The production build runs the same preparation automatically. The database sync consumes the same `buildSnapshots()` result and stores the catalog under the `disease-catalog.json` key in `map_snapshots`, in the existing transaction with the map and detail snapshots. No new database migration is required. Static output is staged before replacement, with the generated catalog written last; the filesystem replacements are not a single atomic transaction.
 
-The current generated catalog contains influenza and dengue, with two and three published metrics respectively. Mexico's weekly resources are represented as an influenza period collection. The historical Canadian NML dengue metric and incidence are excluded. The public API allowlist and React search remain unchanged; the next step is the dedicated catalog endpoint in Phase 5.3. Deployment and database sync remain explicit operations. Visualization configuration and generic map decoding belong to Phase 6.
+The current generated catalog contains influenza and dengue, with two and three published metrics respectively. Mexico's weekly resources are represented as an influenza period collection. The historical Canadian NML dengue metric and incidence are excluded. The map API allowlist remains unchanged; the catalog uses its own endpoint. Deployment and database sync remain explicit operations. Visualization configuration and generic map decoding belong to Phase 6.
+
+## API and search (Phases 5.3–5.4)
+
+`GET /api/diseases` reads the fixed catalog snapshot through the existing parameterized, read-only `map_snapshots` query. It rejects write methods (405) and unexpected paths or query parameters (400). A missing catalog returns 404; a database error or invalid stored catalog returns a sanitized 503. Responses use `Cache-Control: no-store`. The map endpoint continues to reject catalog and arbitrary resource paths. The same endpoint is available through local Vite database mode and the hosted Vercel function. Static mode loads the generated JSON without a network API request.
+
+React loads the catalog once per session using the same data-source configuration and resource cache as the map snapshots. Search uses display names and aliases, case-insensitively; the selected state uses stable disease IDs. Focusing the search input lists available diseases, typing filters them, Enter selects the first match, and Escape closes the list. Loading, unavailable catalog, retry, empty catalog and no matching diseases are distinct states. API failure never silently falls back to a bundled catalog. The globe's current two disease-specific rendering paths remain intact; a future disease's renderer is Phase 6.
+
+Before deploying this version in database mode, synchronize the catalog-bearing snapshot set to the intended database first (development before production). An older database without `disease-catalog.json` returns 404 and search will show retry rather than the old hardcoded names. See the [database guide](../database/README.md). Static local development needs no sync. No live sync or deployment has been performed for these milestones.
 
 ## Verification
 
-Run `npm run test:catalog`. The tests verify the contract, generated catalog parity with static snapshots, actual published metrics, reported-zero versus unavailable values, missing map/detail/index resources, mismatched observations, malformed payloads and unsafe resource references. Synthetic fixtures do not become production data. The existing database integration test checks parity for every snapshot, including the catalog after generation.
+Run `npm run test:catalog`. The tests verify the contract, generated catalog parity with static snapshots, actual published metrics, reported-zero versus unavailable values, missing map/detail/index resources, mismatched observations, malformed payloads and unsafe resource references. Synthetic fixtures do not become production data. The existing database integration test checks parity for every snapshot, including the catalog after generation. Run `npm run test:api` and `npm run test:search` for endpoint contract, returned catalog parity, search behavior and loader state checks. Phase 5.5 covers live database and browser verification.

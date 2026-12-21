@@ -24,7 +24,7 @@ export async function readSnapshot(db, path) {
   return row?.body;
 }
 
-function jsonResponse(status, body, headers = {}) {
+export function jsonResponse(status, body, headers = {}) {
   return new Response(body, {
     status,
     headers: {

@@ -2,10 +2,11 @@ import { diseases, metrics } from "../src/lib/surveillance/catalog.js";
 import { canonical } from "../src/lib/surveillance/contracts.js";
 import {
   DISEASE_CATALOG_VERSION,
+  DISEASE_CATALOG_PATH,
   validateDiseaseCatalog,
 } from "../src/lib/surveillance/diseaseCatalog.js";
 
-export const DISEASE_CATALOG_PATH = "disease-catalog.json";
+export { DISEASE_CATALOG_PATH };
 
 function requireValid(condition, message) {
   if (!condition) throw new Error(`Cannot publish disease catalog: ${message}`);

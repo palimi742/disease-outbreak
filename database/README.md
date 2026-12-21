@@ -9,7 +9,7 @@ Run shell commands from the project root. If the terminal shows `disease_tracker
 1. Start PostgreSQL if stopped with `brew services run postgresql@17`. To disable a previous automatic startup, use `brew services stop postgresql@17` first.
 2. On a fresh Mac, install dependencies with `npm ci` and create the database once with `createdb disease_tracker`.
 3. Run `npm run db:sync` to apply new migrations and load the prepared surveillance data.
-4. Run `npm run dev:db` and open the printed local URL. Try `/api/maps/dengue.json` on that same server.
+4. Run `npm run dev:db` and open the printed local URL. Try `/api/maps/dengue.json` and `/api/diseases` on that same server.
 5. Stop Vite with Control-C. Stop the shared PostgreSQL server with `brew services stop postgresql@17` when no projects need it.
 
 The server uses 127.0.0.1 port 5432 and your local account by default. To use another database, set DATABASE_URL in the server shell. Keep credentials out of frontend variables and source control.
@@ -33,6 +33,12 @@ The function requires a server-only, pooled `DATABASE_URL`. Before deploying, pr
 To enable the hosted API in a production build, set the public build variable `VITE_MAP_API` to `true` in the same Vercel environment as its server-only `DATABASE_URL`. Redeploy for the build flag to take effect. Without the flag, static loading is preserved; with the flag, API errors are surfaced rather than silently showing potentially stale static data. Keep the preview flag disabled until preview-specific database credentials are ready.
 
 After deployment, verify `/api/maps?path=dengue.json` and `/api/maps?path=influenza.json` return JSON, then use the browser Network panel to confirm the globe requests both endpoints and their detail snapshots. Mexico weeks are resolved from the catalog served by the API, not restricted to weeks available at build time.
+
+## Disease catalog endpoint
+
+`GET /api/diseases` returns the generated disease catalog from `map_snapshots` in both local and hosted database modes. It uses the same read-only database permissions as the map API; no new table or migration is needed. The static mode reads the equivalent generated JSON. The endpoint accepts only GET with no extra path or query parameters. Missing catalog data returns 404 and search displays a retry state; an invalid catalog or database failure returns 503.
+
+**Deployment order:** run the validated snapshot sync on the intended database before deploying the new frontend/API. First verify on the Neon development branch (`npm run db:sync:neon`, then `npm run dev:neon`); only after verification repeat the approved production sync and deploy. Check `/api/diseases` returns the catalog containing influenza and dengue. The previously deployed frontend can continue reading its map snapshots during the sync.
 
 ## Explore in psql
 

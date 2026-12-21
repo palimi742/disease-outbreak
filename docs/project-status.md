@@ -109,9 +109,16 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Verification: nine catalog tests, ten API tests, three Mexico Python tests, lint, formatting and production build pass. The full JavaScript scripts suite passes 81 of 82 tests; the documented Alberta checksum mismatch and existing build chunk-size warning remain. Database integration was not rerun against Neon.
 - Next: expose the stored catalog through the read-only local and hosted API (Phase 5.3).
 
+## Catalog endpoint and dynamic search (Phases 5.3–5.4, 2026-12-21)
+
+- Implemented read-only `GET /api/diseases` for local Vite database mode and Vercel using the fixed generated snapshot and shared parameterized read query. Requests with alternate paths, query parameters or write methods are rejected; missing or invalid snapshots and database failures return safe JSON errors. Static mode loads the same generated JSON.
+- React uses the cached catalog instead of the hardcoded search list. Search recognizes disease names and aliases, selects by stable ID, handles loading/retry, empty and no-match states, and preserves current influenza/dengue visualization logic. The generic renderer remains Phase 6.
+- Verification: 15 API tests, four search tests, nine catalog tests, three Mexico Python tests, lint, formatting and production build pass. Local Vite endpoint returned HTTP 200 and rejected invalid requests over loopback with a mocked database. The full JavaScript scripts suite passed 85 of 86 tests; the existing Alberta artifact checksum failure and build chunk-size warning remain.
+- No live Neon sync, live database integration test, interactive browser regression or deployment was performed. Before deploying, sync the catalog-bearing snapshots to the intended database; an older database returns 404 for the catalog and the UI offers retry. Phase 5.5 remains open for live verification.
+
 ## Next tasks
 
-1. Serve the generated dynamic catalog of published diseases and connect search. Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
+1. Verify catalog and search end to end across static, local database and hosted deployment modes (Phase 5.5). Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
 2. Refactor disease visualization into reusable metric-aware loaders and components while preserving influenza, dengue, and Mexico-specific behavior.
 3. Add verified official datasets for further diseases and geographic gaps, one at a time.
 4. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.

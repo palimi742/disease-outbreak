@@ -23,6 +23,7 @@ test(
       "influenza-details",
       "dengue-details",
       "mexico-catalog",
+      "disease-catalog",
     ])
       assert.equal(manifest[`src/data/maps/${name}.json`].isDynamicEntry, true);
     assert.ok(
