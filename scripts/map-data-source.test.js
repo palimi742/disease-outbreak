@@ -28,6 +28,21 @@ test("hosted loading is opt-in and the local database mode takes priority", () =
   );
 });
 
+test("hosted flag accepts different capitalization and surrounding whitespace", () => {
+  for (const hosted of ["true", "TRUE", "True", " true\n"]) {
+    assert.equal(
+      mapDataSource({ mode: "production", production: true, hosted }),
+      "hosted-api",
+    );
+  }
+  for (const hosted of ["false", "FALSE", "", "1", undefined]) {
+    assert.equal(
+      mapDataSource({ mode: "production", production: true, hosted }),
+      "static",
+    );
+  }
+});
+
 test("every dataset is routed to the correct hosted endpoint and returns its snapshot", async () => {
   const { files, mexicoLoaders } = buildSnapshots();
   const paths = {

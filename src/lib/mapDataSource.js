@@ -8,7 +8,9 @@ const snapshotPaths = {
 
 export function mapDataSource({ mode, production, hosted }) {
   if (mode === "database") return "local-api";
-  if (production && hosted === "true") return "hosted-api";
+  if (production && hosted?.trim().toLowerCase() === "true") {
+    return "hosted-api";
+  }
   return "static";
 }
 
