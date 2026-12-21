@@ -33,12 +33,12 @@ The catalog is generated from published map data and is now the source of diseas
 
 ## Phase 6 — Reusable disease visualization (next)
 
-- [ ] Introduce a shared disease view contract for observation lookup, metric definitions, units, legends, color scales, freshness, details and geographic coverage.
-- [ ] Make the main React application select a view by disease ID and published metric configuration instead of hardcoded disease conditionals.
-- [ ] Preserve source-specific rules through adapters or specialized controls where genuinely needed, including Mexico's influenza history and patient-setting controls.
-- [ ] Generalize compact map and detail snapshot loading, validation and publication. Ensure API access remains restricted to explicitly published resources.
-- [ ] Preserve lazy loading, session caching, retry behavior and the initial JavaScript budget.
-- [ ] Test disease switching, missing versus zero, national fallback labeling, source details and different metric types. Test narrow layouts and keyboard interaction.
+- [x] **6.1 — Shared visualization contract:** define observation lookup, metric identity and unit, color/description callbacks, selection state, legend configuration, source details and loading/retry. See [disease view contract](disease-view.md).
+- [x] **6.2 — Disease adapters:** extract influenza (including Mexico) and dengue decisions into view adapters and select the active view by stable ID. Keep the existing components and data loaders compatible.
+- [ ] **6.3 — Generic visualization:** remove disease-specific presentation branches from shared globe, legend and detail components; preserve source definitions, missing/zero handling, dates and geographic scope.
+- [ ] **6.4 — Generic data loading:** generalize compact map and detail snapshot loading, validation and publication from explicitly published resources. Preserve lazy loading, session caching, retry behavior and the initial JavaScript budget.
+- [ ] **6.5 — Specialized features:** preserve necessary source-specific controls and adapter behavior, including Mexico's influenza history and patient settings, within the generic architecture.
+- [ ] **6.6 — Testing and deployment:** test disease switching, missing versus zero, national fallback labeling, source details, metric types, narrow layouts and keyboard interaction across all data modes before deployment.
 
 **Done when:** a new compatible disease can be registered with a validated adapter, catalog metadata and published snapshots without modifying the main application or adding a separate globe implementation. Existing influenza and dengue behavior must remain intact.
 
