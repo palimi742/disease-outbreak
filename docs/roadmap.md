@@ -1,0 +1,102 @@
+# Disease Tracker development roadmap
+
+Updated: 2026-12-20 (local date).
+
+## Product goal
+
+A user can search for a supported disease, choose a location on the interactive globe, and see available surveillance measurements with their actual reporting dates, definitions and sources. The application should support new diseases through reusable data contracts and visualization components rather than requiring a rewrite of the globe.
+
+The map is a surveillance explorer, not a real-time estimate of infection risk. Publication depends on verified source coverage and reuse terms. Missing, suppressed and invalid observations must never be presented as reported zero.
+
+## Completed foundation (phases 1–4)
+
+- [x] Interactive globe, disease and location search, legends and source details.
+- [x] Influenza and dengue map datasets, shared surveillance contracts, and compact on-demand snapshots.
+- [x] PostgreSQL storage for diseases, metrics, sources, locations, observations and revisions.
+- [x] Neon development and production branches and read-only hosted Vercel map API.
+- [x] Targeted production browser verification for dengue, influenza and influenza details.
+
+See [project status](project-status.md) for evidence and limitations. Full production regression testing, including Mexico weekly and dengue detail requests, is still outstanding.
+
+## Phase 5 — Dynamic disease catalog (next)
+
+The search currently uses a hardcoded frontend list, including diseases without published map data. The database already has disease identities, names and aliases, and the map API serves a fixed set of published snapshots.
+
+- [ ] Define a catalog response using stable disease IDs, names, aliases, supported metrics and available map/detail resources.
+- [ ] Generate the catalog from validated published data rather than an independent list of disease names. Decide how catalog metadata will be published alongside snapshots.
+- [ ] Expose a read-only endpoint (proposed `GET /api/diseases`) through the hosted and local APIs; provide an equivalent static catalog for offline development.
+- [ ] Search names and aliases, handle empty results and loading/retry states, and use stable IDs for selection.
+- [ ] Make diseases without published data unavailable for map selection rather than displaying a misleading empty map. Initially, only influenza and dengue are supported.
+- [ ] Preserve the dedicated read-only database role, validate public requests, and avoid exposing internal source files or credentials.
+
+**Done when:** the frontend discovers supported diseases from the catalog, search works in all three data modes, published map resources and catalog entries agree, and automated tests cover missing/unpublished entries, errors and existing disease selection.
+
+## Phase 6 — Reusable disease visualization
+
+- [ ] Introduce a shared disease view contract for observation lookup, metric definitions, units, legends, color scales, freshness, details and geographic coverage.
+- [ ] Make the main React application select a view by disease ID and published metric configuration instead of hardcoded disease conditionals.
+- [ ] Preserve source-specific rules through adapters or specialized controls where genuinely needed, including Mexico's influenza history and patient-setting controls.
+- [ ] Generalize compact map and detail snapshot loading, validation and publication. Ensure API access remains restricted to explicitly published resources.
+- [ ] Preserve lazy loading, session caching, retry behavior and the initial JavaScript budget.
+- [ ] Test disease switching, missing versus zero, national fallback labeling, source details and different metric types. Test narrow layouts and keyboard interaction.
+
+**Done when:** a new compatible disease can be registered with a validated adapter, catalog metadata and published snapshots without modifying the main application or adding a separate globe implementation. Existing influenza and dengue behavior must remain intact.
+
+## Phase 7 — Expand disease coverage
+
+Candidate diseases are measles, cholera, COVID-19, malaria, RSV and mpox. These are research candidates, not claims that suitable datasets exist or are ready to publish. Select the third disease only after reviewing source availability and fitness.
+
+For each disease:
+
+- [ ] Identify official sources and review reuse terms, machine-readable access, geographic coverage, update cadence and reporting definitions.
+- [ ] Record provenance and retain original source evidence as permitted by the source terms.
+- [ ] Define the appropriate metric, unit, date basis, reporting period and geographic matching rules. Do not mix incomparable counts, rates or positivity measurements.
+- [ ] Implement a source adapter, validate observations and build catalog/map/detail resources. Verify representative observations against the source.
+- [ ] Import to Neon development, verify the globe and details, then publish to production through the validated workflow.
+- [ ] Record limitations and remaining coverage gaps. Continue regional coverage research for the existing diseases as appropriate.
+
+**Done when:** each accepted addition is searchable and renders validated observations on the globe with source, unit, reporting dates and explicit missing coverage. Repeat the same workflow for later diseases; do not set a target disease count at the expense of data quality.
+
+## Phase 8 — Automated ingestion and operational monitoring
+
+- [ ] Make retrieval repeatable per source, including authentication, licensing constraints and safe handling of manual-only sources.
+- [ ] Introduce scheduled GitHub Actions with manual dispatch and a development-first validation workflow. Set schedules according to each source's actual publication cadence.
+- [ ] Stage and validate complete inputs before publication; use transactional import and preserve the last valid snapshots when acquisition or validation fails.
+- [ ] Provide narrowly scoped ingestion credentials separate from the public read API. Prevent overlapping runs, credential leakage and unnecessary database consumption.
+- [ ] Record run status, source check time, data cutoff, publication time, failures and revision history. Show appropriate freshness in the application and establish alerts or review procedures.
+- [ ] Add CI checks for formatting, lint, tests, builds and database migration/import checks. Document recovery and rollback procedures.
+
+**Done when:** at least one suitable source is retrieved, validated and published on schedule without manual intervention, replay is safe, a simulated failure leaves the last accepted snapshot available, and other sources can be added incrementally.
+
+## Phase 9 — Historical timelines and charts
+
+- [ ] Design date-range and reporting-period queries using the stored historical observations and revisions.
+- [ ] Provide a timeline and location-specific time series with coverage indicators and explicit reporting gaps.
+- [ ] Distinguish historical observations from latest observations and revision dates. Preserve the existing current-view selection policies until deliberately changed.
+- [ ] Add indexed, bounded queries and lazy chart loading where required.
+
+**Done when:** users can explore previous periods without treating absent measurements as zero or silently combining incompatible reporting periods.
+
+## Phase 10 — Compatible comparisons
+
+- [ ] Define which observations can be compared based on their units, case definitions, geographic coverage and periods.
+- [ ] Introduce side-by-side comparisons with clearly labeled metrics and dates; consider bivariate visualization only if the meaning remains interpretable.
+- [ ] Prevent or clearly explain unsupported comparisons. Do not rank locations by disease risk using incomparable surveillance measurements.
+
+**Done when:** supported comparisons preserve their original measurement context and incompatible comparisons are identified rather than misrepresented.
+
+## Phase 11 — Optional AI features
+
+- [ ] Consider natural-language search and filtering after the data pipeline is reliable.
+- [ ] Ground generated explanations in published surveillance records, definitions and source links. Keep generated text visibly distinct from validated measurements.
+- [ ] Evaluate usefulness, reliability, privacy and cost before enabling any AI service. Keep conventional search available.
+
+**Done when:** optional AI features demonstrably improve exploration without inventing observations or being required to use the globe.
+
+## Working agreement
+
+- Keep local static, local database and hosted production modes working until a deliberate migration changes that policy.
+- Use Neon development for migration and import testing before production; keep secrets out of Git and all frontend variables. See the [database guide](../database/README.md).
+- Run Prettier on all changed files, relevant tests, lint and the production build before proposing a code commit. For documentation-only changes, check formatting, links and the diff.
+- Use small commits with descriptive conventional commit messages. Tell the project owner when a commit is ready or made; do not silently commit or push.
+- Update milestone checklists and [project status](project-status.md) when completion criteria are met. Distinguish implemented behavior from planned or unverified behavior.

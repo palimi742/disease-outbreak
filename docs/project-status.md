@@ -1,10 +1,10 @@
 # Project status
 
-Updated: 2026-12-17.
+Updated: 2026-12-20 (local date).
 
 ## Current goal
 
-The two-disease snapshot milestone is complete: influenza and worldwide dengue use shared observation contracts, with the targeted interactive switching sequence verified before the loading refactor. Loading optimization has also been implemented in `86ad84d`. Local PostgreSQL persistence and an opt-in development API are available. See the [database guide](../database/README.md). Production deployment and automated refresh are pending.
+Influenza and worldwide dengue use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. The next goal is scalable disease search and visualization before adding more datasets. Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -87,13 +87,23 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - The loading implementation is committed in `86ad84d`. The earlier interactive verification predates this refactor; a fresh full browser regression and deployment verification have not been performed in this documentation review.
 - Repository review: 67 of 68 JavaScript tests passed, including the production loading-budget test against the existing build. All three Mexico Python tests and lint passed. The lone failure concerns the locally modified `data/raw/canada/dengue/alberta-licence.html` checksum; its original committed artifact matches the recorded hash.
 
+## Hosted production milestone (2026-12-20)
+
+- Neon development and production branches were populated using the validated import workflow. The development integration test passed, including schema isolation, snapshot parity, replay, rollback and revision history. The initial sync imported 31,877 observations and generated 107 snapshots.
+- The production Vercel function uses a dedicated read-only PostgreSQL role. The frontend selects the hosted API through `VITE_MAP_API`; local static and database modes remain available. The flag accepts different capitalization and surrounding whitespace (`e5e33f4`).
+- User-provided Chrome Network screenshots verified HTTP 200 responses for dengue, influenza, and influenza detail requests initiated by the deployed frontend. This verifies the production data path for those requests, not all endpoints or browser scenarios. Production Mexico weekly requests and dengue detail requests still need browser verification.
+- A blocked script and repeated `loyalty` requests were also observed. No corresponding `loyalty` reference was found in the application source; an extension or injected script is suspected but not confirmed. Full browser regression and accessibility testing remain outstanding.
+
 ## Next tasks
 
-1. Plan production database hosting and deployment of the read API. Keep static hosting available.
-2. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
-3. Add historical trends, coverage indicators, and further official disease sources. Introduce comparisons only for compatible definitions and periods; optional bivariate mapping remains later work.
-4. Add optional source-grounded AI features after the data pipeline works.
+1. Build a dynamic catalog of published diseases. Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
+2. Refactor disease visualization into reusable metric-aware loaders and components while preserving influenza, dengue, and Mexico-specific behavior.
+3. Add verified official datasets for further diseases and geographic gaps, one at a time.
+4. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
+5. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.
+
+See [roadmap](roadmap.md) for completion criteria and development workflow.
 
 ## Boundaries
 
-The shared-model/worldwide-dengue milestone is committed as `227d115`, and the loading refactor is committed as `86ad84d`; deployment was not verified. The source PDF's values and SHA-256 are unchanged by the period review. Regional export acquisition does not establish country coverage or an unattended API. The `.gitignore` rule excluding `docs/shared-data-model.md` is preserved; the draft remains local. Current executable model documentation is in `surveillance-contracts.md`.
+The shared-model/worldwide-dengue milestone is committed as `227d115`, and the loading refactor is committed as `86ad84d`. Targeted production verification is recorded above. The source PDF's values and SHA-256 are unchanged by the period review. Regional export acquisition does not establish country coverage or an unattended API. The `.gitignore` rule excluding `docs/shared-data-model.md` is preserved; the draft remains local. Current executable model documentation is in `surveillance-contracts.md`.
