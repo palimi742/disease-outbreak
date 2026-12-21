@@ -4,7 +4,7 @@ Updated: 2026-12-21 (local date).
 
 ## Current goal
 
-Influenza and worldwide dengue use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. The next goal is scalable disease search and visualization before adding more datasets. Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza and worldwide dengue use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) are complete and deployed. The next goal is reusable disease visualization (Phase 6) before adding more datasets. Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -116,7 +116,7 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Verification: 15 API tests, four search tests, nine catalog tests, three Mexico Python tests, lint, formatting and production build pass. Local Vite endpoint returned HTTP 200 and rejected invalid requests over loopback with a mocked database. The full JavaScript scripts suite passed 85 of 86 tests; the existing Alberta artifact checksum failure and build chunk-size warning remain.
 - No live Neon sync, live database integration test, interactive browser regression or deployment was performed. Before deploying, sync the catalog-bearing snapshots to the intended database; an older database returns 404 for the catalog and the UI offers retry. Phase 5.5 remains open for live verification.
 
-## Phase 5.5 verification (2026-12-21, in progress)
+## Phase 5.5 verification (2026-12-21, complete)
 
 - Local PostgreSQL integration test passed (isolated schema, migrations, replay, rollback and revision history). Local sync published 108 snapshots and inserted no duplicate observations. All 108 responses from the live local API matched the generated snapshots; invalid paths and writes were rejected.
 - Static production preview and database-backed development browser checks passed for alias search, unpublished disease exclusion, keyboard selection and dengue/influenza switching. Texas showed 30.29% influenza positivity and 49 dengue cases. Dengue detail source records loaded; Mexico/Sonora weekly influenza details changed from 50.00% (week ending Dec 5) to 58.82% (week ending Nov 28), and returning to dengue correctly showed the labeled national report. A native search Escape interaction reopened the dropdown; prevented that default behavior and verified Escape closes it and clicking reopens it.
@@ -124,15 +124,14 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Added `npm run verify:api -- <base-url> <local|hosted>` to compare actual endpoint payloads against the complete generated snapshot set. Verified it against both local API modes and Neon-backed development. The full JavaScript scripts suite passed 85 of 86 tests; the known Alberta artifact checksum failure persists. Relevant API, catalog and search tests, Python tests, lint and build passed; the existing build-size warning remains.
 - Confirmed the Neon development compute in the console and verified both local connection strings now target it. Execution environment DNS/network access to Neon was blocked. The owner ran the development integration test in Terminal; the connection closed during the large isolated import. The owner then ran the validated development sync successfully (`inserted: 0, snapshots: 108`). A read-only Neon SQL query confirmed all 108 development snapshot payloads match local PostgreSQL by aggregate digest and the catalog lists dengue and influenza.
 - The owner retried the Neon development integration test successfully (1 passed, 0 failed), including all 31,877 observations, 108 snapshots, idempotent replay, rollback and revision history. The running Neon-backed development API independently passed the 108-resource parity check and three rejected requests; browser alias search, Texas influenza (30.29%) and dengue (49 cases), dengue details, unavailable disease exclusion and Escape dismissal passed.
-- The owner synchronized the verified production branch (`inserted: 0, snapshots: 108`). A read-only production SQL query confirmed that all 108 snapshot payloads match the verified development and local snapshots by aggregate digest. The dedicated `tracker_api` role can select `map_snapshots` but cannot insert/update/delete/truncate them, read raw observation revisions or create objects in `public`, as reverified after sync. The previously deployed website still uses its hardcoded search; live Vercel deployment verification remains pending. Do not mark Phase 5.5 complete yet.
+- The owner synchronized the verified production branch (`inserted: 0, snapshots: 108`). A read-only production SQL query confirmed that all 108 snapshot payloads match the verified development and local snapshots by aggregate digest. The dedicated `tracker_api` role can select `map_snapshots` but cannot insert/update/delete/truncate them, read raw observation revisions or create objects in `public`, as reverified after sync. The owner deployed commit `ffeaddb` and ran the hosted API verification command successfully: all 108 catalog/map/detail resources matched and three invalid requests were rejected. The owner also confirmed the manual live-site checklist passed (alias search, unpublished disease exclusion, Texas influenza and dengue values, switching, details, Escape and refresh). Phase 5 is complete; the existing Alberta artifact checksum issue and build chunk-size warning remain.
 
 ## Next tasks
 
-1. Verify catalog and search end to end across static, local database and hosted deployment modes (Phase 5.5). Search should use stable disease identities and aliases, and should not imply coverage for unavailable diseases.
-2. Refactor disease visualization into reusable metric-aware loaders and components while preserving influenza, dengue, and Mexico-specific behavior.
-3. Add verified official datasets for further diseases and geographic gaps, one at a time.
-4. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
-5. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.
+1. Refactor disease visualization into reusable metric-aware loaders and components while preserving influenza, dengue, and Mexico-specific behavior (Phase 6).
+2. Add verified official datasets for further diseases and geographic gaps, one at a time.
+3. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
+4. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.
 
 See [roadmap](roadmap.md) for completion criteria and development workflow.
 
