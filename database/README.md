@@ -1,6 +1,6 @@
 # Disease Tracker on PostgreSQL
 
-The globe has two local modes. `npm run dev` uses files. `npm run dev:db` starts Vite with a read-only map API backed by PostgreSQL. Both use the same selectors in [build-snapshots.js](../scripts/build-snapshots.js). The production build still uses files.
+The globe has two local data modes. `npm run dev` uses files. `npm run dev:db` starts Vite with a read-only map API backed by PostgreSQL. Both use the same selectors in [build-snapshots.js](../scripts/build-snapshots.js). Production uses files by default, or the hosted API when explicitly enabled.
 
 ## Local workflow
 
@@ -22,13 +22,17 @@ After linking the intended Neon project, run `neon env pull --service postgres -
 - `npm run db:sync:neon` applies migrations and imports snapshots into the linked cloud database using the direct connection.
 - `npm run dev:neon` uses the pooled connection for the local read API.
 
-The ordinary local commands are unchanged. These explicit cloud commands reject missing or non-Neon connection strings instead of silently using local PostgreSQL. The production frontend still uses static snapshots until a hosted read API is deployed.
+The ordinary local commands are unchanged. These explicit cloud commands reject missing or non-Neon connection strings instead of silently using local PostgreSQL.
 
 ## Hosted map API (Vercel)
 
 `api/maps.js` is a Vercel Node.js function that shares the local API's snapshot query and validation. It accepts `GET /api/maps?path=dengue.json` and the other published snapshot names, including `mexico/2026-12-12.json`. Other methods return 405; an invalid path returns 400, a missing snapshot 404, and a database failure 503. Responses do not expose credentials or SQL errors.
 
-The function requires a server-only, pooled `DATABASE_URL`. Before deploying, provision a dedicated read-only database role with access to `map_snapshots`, and configure separate production and preview credentials through Vercel. Never use `VITE_DATABASE_URL` or commit a connection string. The local Vite endpoint (`/api/maps/dengue.json`) remains unchanged; the hosted endpoint is not yet selected by the frontend. Run `npm run test:api` to exercise its request/response contract without accessing PostgreSQL.
+The function requires a server-only, pooled `DATABASE_URL`. Before deploying, provision a dedicated read-only database role with access to `map_snapshots`, and configure separate production and preview credentials through Vercel. Never use `VITE_DATABASE_URL` or commit a connection string. The local Vite endpoint (`/api/maps/dengue.json`) remains unchanged. Run `npm run test:api` to exercise the request/response contract without accessing PostgreSQL.
+
+To enable the hosted API in a production build, set the public build variable `VITE_MAP_API` to `true` in the same Vercel environment as its server-only `DATABASE_URL`. Redeploy for the build flag to take effect. Without the flag, static loading is preserved; with the flag, API errors are surfaced rather than silently showing potentially stale static data. Keep the preview flag disabled until preview-specific database credentials are ready.
+
+After deployment, verify `/api/maps?path=dengue.json` and `/api/maps?path=influenza.json` return JSON, then use the browser Network panel to confirm the globe requests both endpoints and their detail snapshots. Mexico weeks are resolved from the catalog served by the API, not restricted to weeks available at build time.
 
 ## Explore in psql
 

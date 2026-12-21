@@ -140,7 +140,7 @@ The targeted interactive two-disease check was completed on December 17, 2026, b
 
 ### Local PostgreSQL and map API
 
-See the [database guide](database/README.md) for setup, the relationship diagram and example queries. Run `npm run db:sync` to apply migrations and import validated snapshots, then `npm run dev:db` for the database-backed globe. The standard dev server and production build retain the static workflow.
+See the [database guide](database/README.md) for setup, the relationship diagram and example queries. Run `npm run db:sync` to apply migrations and import validated snapshots, then `npm run dev:db` for the database-backed globe. Use `npm run dev:neon` for the Neon-backed local API. The standard dev server and production build retain the static workflow by default; set `VITE_MAP_API=true` in Vercel with a server-only database connection to enable the hosted read API.
 
 ### Future milestones
 

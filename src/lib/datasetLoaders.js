@@ -1,5 +1,10 @@
 import { createDataResource } from "./dataResource.js";
 import { mexicoLoaders } from "../data/maps/mexico-loaders.js";
+import {
+  loadMapDataset,
+  mapDataSource,
+  snapshotPath,
+} from "./mapDataSource.js";
 const loaders = {
   influenza: () =>
     import("../data/maps/influenza.json").then((module) => module.default),
@@ -15,30 +20,21 @@ const loaders = {
     import("../data/maps/mexico-catalog.json").then((module) => module.default),
   ...mexicoLoaders,
 };
-async function loadDatabase(key) {
-  const [dataset, week] = key.split(":");
-  const path = dataset
-    .replace("Details", "-details")
-    .replace("Catalog", "-catalog");
-  const response = await fetch(
-    `/api/maps/${path}${week ? "/" + week : ""}.json`,
-  );
-  if (!response.ok)
-    throw new Error(`Unable to load ${key} (HTTP ${response.status})`);
-  return response.json();
-}
+const source = mapDataSource({
+  mode: import.meta.env?.MODE,
+  production: import.meta.env?.PROD,
+  hosted: import.meta.env?.VITE_MAP_API,
+});
 const resources = new Map();
 export function datasetResource(key) {
   if (!resources.has(key)) {
-    if (!loaders[key]) throw new Error(`Unknown dataset: ${key}`);
-    resources.set(
-      key,
-      createDataResource(
-        import.meta.env?.MODE === "database"
-          ? () => loadDatabase(key)
-          : loaders[key],
-      ),
-    );
+    snapshotPath(key);
+    if (source === "static" && !Object.hasOwn(loaders, key)) {
+      throw new Error(`Unknown dataset: ${key}`);
+    }
+    const loader =
+      source === "static" ? loaders[key] : () => loadMapDataset(key, source);
+    resources.set(key, createDataResource(loader));
   }
   return resources.get(key);
 }
