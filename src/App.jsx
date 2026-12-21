@@ -80,7 +80,6 @@ function App() {
         <LearnMoreDialog
           open={learnMoreOpen}
           onClose={() => setLearnMoreOpen(false)}
-          selectedRegion={selectedRegion}
           {...view.details}
         />
       )}

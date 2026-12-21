@@ -26,6 +26,14 @@ test("one worldwide dengue map changes country source details, units and dates w
     const { default: Dialog } = await server.ssrLoadModule(
       "/src/components/explorer/LearnMoreDialog.jsx",
     );
+    const { presentInfluenzaDetails, presentDengueDetails } =
+      await server.ssrLoadModule("/src/lib/views/detailPresentation.js");
+    const { buildInfluenzaView } = await server.ssrLoadModule(
+      "/src/lib/views/influenzaView.js",
+    );
+    const { buildDengueView } = await server.ssrLoadModule(
+      "/src/lib/views/dengueView.js",
+    );
     const { dengueForArea, dengueAreaColor, dengueAreaDescription } =
       await server.ssrLoadModule("/src/lib/surveillance/dengueView.js");
     const render = (component, props) =>
@@ -83,20 +91,30 @@ test("one worldwide dengue map changes country source details, units and dates w
         dengue.color,
       ),
     );
-    assert.match(render(Card, { name: "Brazil", value: 25 }), /25.00%/);
+    assert.match(
+      render(Card, { name: "Brazil", formattedValue: "25.00%" }),
+      /25.00%/,
+    );
+    assert.match(render(Card, { name: "Brazil" }), /No data/);
     const zero = render(Card, {
       name: "Virgin Islands",
-      value: 0,
       formattedValue: formatValue(0, dengue.metric),
     });
     assert.match(zero, /0 cases/);
     assert.doesNotMatch(zero, /%/);
-    const influenzaKey = render(Key, {});
-    const dengueKey = render(Key, {
-      metric: dengue.metric,
-      metricColor: dengue.color,
-      reportingNote: "Reporting periods vary by country.",
-    });
+    const idle = { status: "idle", data: null };
+    const influenzaLegend = buildInfluenzaView({
+      data: influenzaMapData(readMap("influenza")),
+      mexico: {},
+      details: idle,
+      metric: "positivity",
+    }).legend;
+    const dengueLegend = buildDengueView({
+      dengue,
+      details: idle,
+    }).legend;
+    const influenzaKey = render(Key, influenzaLegend);
+    const dengueKey = render(Key, dengueLegend);
     assert.match(influenzaKey, /100%/);
     assert.match(dengueKey, /100,000\+/);
     assert.match(dengueKey, /Reporting periods vary/);
@@ -111,10 +129,19 @@ test("one worldwide dengue map changes country source details, units and dates w
         phacWeek: "2026-12-05",
       },
     };
-    const influenza = render(Dialog, common);
+    const renderInfluenza = () =>
+      render(Dialog, {
+        open: false,
+        ...presentInfluenzaDetails(common),
+      });
+    const renderDengue = (model) =>
+      render(Dialog, {
+        open: false,
+        ...presentDengueDetails(model, model.selectedRegion),
+      });
+    const influenza = renderInfluenza();
     assert.match(influenza, /WHO reporting week starting/);
-    const india = render(Dialog, {
-      ...common,
+    const india = renderDengue({
       dengue,
       dengueObservation: dengue.observations.get("IND"),
     });
@@ -126,8 +153,7 @@ test("one worldwide dengue map changes country source details, units and dates w
       india,
       /CC BY-NC-SA 3.0 IGO|WHO reporting week|CDC week|PHAC week|[·•]/,
     );
-    const brazil = render(Dialog, {
-      ...common,
+    const brazil = renderDengue({
       dengue,
       dengueObservation: dengue.observations.get("BRA"),
     });
@@ -137,8 +163,7 @@ test("one worldwide dengue map changes country source details, units and dates w
     assert.match(brazil, /CC BY-NC-SA 4.0/);
     assert.match(brazil, /This adaptation was not created by PAHO/);
     assert.doesNotMatch(brazil, /WHO data terms|[·•]/);
-    const us = render(Dialog, {
-      ...common,
+    const us = renderDengue({
       dengue,
       dengueObservation: dengue.observations.get("USA"),
     });
@@ -155,8 +180,7 @@ test("one worldwide dengue map changes country source details, units and dates w
       id: "CA-ON",
       properties: { name: "Ontario", adm0_a3: "CAN" },
     };
-    const canada = render(Dialog, {
-      ...common,
+    const canada = renderDengue({
       dengue,
       selectedRegion: ontarioArea,
       dengueObservation: dengueForArea(ontarioArea, dengue.observations),
@@ -169,8 +193,7 @@ test("one worldwide dengue map changes country source details, units and dates w
       canada,
       /48 reported cases|Historical annual report|CC BY 4.0|[·•]/,
     );
-    const texas = render(Dialog, {
-      ...common,
+    const texas = renderDengue({
       dengue,
       dengueObservation: dengueForArea(tex, dengue.observations),
     });
@@ -182,8 +205,41 @@ test("one worldwide dengue map changes country source details, units and dates w
       texas,
       /1,814 reported cases|Territories excluded from the US total/,
     );
-    assert.equal(render(Key, {}), influenzaKey);
-    assert.equal(render(Dialog, common), influenza);
+    assert.equal(render(Key, influenzaLegend), influenzaKey);
+    assert.equal(renderInfluenza(), influenza);
+    const genericKey = render(Key, {
+      title: "Custom rate",
+      unitLabel: "per 100,000",
+      scale: [20, 80],
+      metricColor: () => "#fff",
+      unavailableLabel: "Not reported",
+    });
+    assert.match(genericKey, /Custom rate/);
+    assert.match(genericKey, />20</);
+    assert.match(genericKey, />50</);
+    assert.match(genericKey, />80</);
+    assert.match(genericKey, /Not reported/);
+    const genericSlots = {
+      open: false,
+      controls: React.createElement("p", null, "Custom controls"),
+      content: React.createElement("p", null, "Custom details"),
+    };
+    const genericDialog = render(Dialog, genericSlots);
+    assert.match(genericDialog, /Custom controls/);
+    assert.match(genericDialog, /Custom details/);
+    const loading = render(Dialog, {
+      ...genericSlots,
+      loadState: { loading: true },
+    });
+    assert.match(loading, /Custom controls/);
+    assert.match(loading, /Loading source details/);
+    assert.doesNotMatch(loading, /Custom details/);
+    const error = render(Dialog, {
+      ...genericSlots,
+      loadState: { error: new Error("unavailable") },
+    });
+    assert.match(error, /Retry loading data/);
+    assert.doesNotMatch(error, /Custom details/);
   } finally {
     await server.close();
   }

@@ -11,6 +11,10 @@ import {
 } from "../lib/views/influenzaView.js";
 import { buildDengueView, DENGUE_VIEW_ID } from "../lib/views/dengueView.js";
 import { selectDiseaseView } from "../lib/views/diseaseView.js";
+import {
+  presentInfluenzaDetails,
+  presentDengueDetails,
+} from "../lib/views/detailPresentation.js";
 
 function useInfluenzaView(enabled, selectedRegion, detailsOpen) {
   const [metric, setMetric] = useState("positivity");
@@ -22,7 +26,7 @@ function useInfluenzaView(enabled, selectedRegion, detailsOpen) {
     influenzaDetailKey(mexicoMode, mexico.periodEnd),
     enabled && detailsOpen && activeData.ready,
   );
-  return buildInfluenzaView({
+  const view = buildInfluenzaView({
     data,
     mexico,
     details,
@@ -30,6 +34,10 @@ function useInfluenzaView(enabled, selectedRegion, detailsOpen) {
     metric,
     onMetricChange: setMetric,
   });
+  return {
+    ...view,
+    details: presentInfluenzaDetails(view.details, selectedRegion),
+  };
 }
 
 function useDengueView(enabled, selectedRegion, detailsOpen) {
@@ -38,7 +46,11 @@ function useDengueView(enabled, selectedRegion, detailsOpen) {
     "dengueDetails",
     enabled && detailsOpen && dengue.ready,
   );
-  return buildDengueView({ dengue, details, selectedRegion });
+  const view = buildDengueView({ dengue, details, selectedRegion });
+  return {
+    ...view,
+    details: presentDengueDetails(view.details, selectedRegion),
+  };
 }
 
 // Keep hooks in a fixed order and gate network requests by selected ID. This

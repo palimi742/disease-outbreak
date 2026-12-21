@@ -1,4 +1,4 @@
-# Disease visualization contract (Phase 6.1–6.2)
+# Disease visualization contract (Phase 6.1–6.3)
 
 The published [disease catalog](disease-catalog.md) declares what data is available. A disease view is the frontend adapter that turns those published observations into presentation-ready information. It does not register new diseases, ingest surveillance data or change public snapshot permissions.
 
@@ -6,17 +6,17 @@ The published [disease catalog](disease-catalog.md) declares what data is availa
 
 `src/lib/views/diseaseView.js` assembles the common view from an adapter's resolved map and detail resources. The view is a JavaScript object (not an additional database table or API response).
 
-| Field                            | Meaning                                                                                                                                           |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`                             | Stable disease ID matching the published catalog, not its display name or alias.                                                                  |
-| `metric`                         | Display metric with ID, definition, kind, unit and scale. The display scale does not make unlike source-specific case definitions comparable.     |
-| `ready`, `error`                 | Active map resource readiness and error. A detail failure must not hide an already loaded map.                                                    |
-| `getObservation(area)`           | Resolve the original observation for a geographic feature (or no observation). Retain the row's status, source, period and geographic coverage.   |
-| `globe.getAreaColor(area)`       | Color the resolved observation; missing values use the existing no-data color.                                                                    |
-| `globe.getAreaDescription(area)` | Accessible description with the measurement, source/period and national-versus-regional scope where relevant.                                     |
-| `selection`                      | Value (finite number or null), formatted value, explanation and status/freshness for the selected-area card. Zero is a valid reported value.      |
-| `legend`                         | Legend color function and presentation configuration (currently compatible with the existing MapKey props). Use the view metric's unit and scale. |
-| `details`                        | Detail panel props, including load state and retry for the resource that failed. Actual source details remain deferred until requested.           |
+| Field                            | Meaning                                                                                                                                                                           |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                             | Stable disease ID matching the published catalog, not its display name or alias.                                                                                                  |
+| `metric`                         | Display metric with ID, definition, kind, unit and scale. The display scale does not make unlike source-specific case definitions comparable.                                     |
+| `ready`, `error`                 | Active map resource readiness and error. A detail failure must not hide an already loaded map.                                                                                    |
+| `getObservation(area)`           | Resolve the original observation for a geographic feature (or no observation). Retain the row's status, source, period and geographic coverage.                                   |
+| `globe.getAreaColor(area)`       | Color the resolved observation; missing values use the existing no-data color.                                                                                                    |
+| `globe.getAreaDescription(area)` | Accessible description with the measurement, source/period and national-versus-regional scope where relevant.                                                                     |
+| `selection`                      | Value (finite number or null), formatted value, explanation and status/freshness for the selected-area card. Zero is a valid reported value.                                      |
+| `legend`                         | Title, unit label, numeric scale, color function, maximum suffix, reporting note and unavailable label supplied to the generic MapKey.                                            |
+| `details`                        | Pure adapter detail model with load state and retry, converted by the presentation layer into generic controls and content slots. Source details remain deferred until requested. |
 
 Adapters provide the lookup and presentation rules. The common builder formats counts and percentages and handles loading, unavailable values and map/detail retry selection. The inactive globe uses neutral colors and location names, with no map data request.
 
@@ -31,6 +31,6 @@ The metric used for the dengue map is the existing reported-case display metric 
 
 ## Migration boundary
 
-Phases 6.1–6.2 establish the contract and extract disease-specific data/presentation decisions. `Globe`, `MapKey` and `LearnMoreDialog` retain their existing component interfaces for now; the adapter's legend and detail properties bridge those interfaces. Phase 6.3 will generalize those reusable components, Phase 6.4 will generalize the explicitly published resource loaders and validation, and Phase 6.5 will review specialized controls against that architecture. Registering another disease still requires a compatible adapter and resource support. No catalog schema, database, ingestion or hosted API change is required for this extraction.
+Phases 6.1–6.3 establish the contract, extract disease-specific decisions and generalize the shared UI. `Globe` consumes only area color/description callbacks, `MapKey` consumes legend configuration, and `SelectionCard` displays a formatted value without assuming percentages. `LearnMoreDialog` owns dialog, loading and retry behavior; `detailPresentation.js` supplies disease-specific React controls and content. The influenza-specific panel owns the existing Mexico/global choice. Phase 6.4 will generalize the explicitly published resource loaders and validation, and Phase 6.5 will review specialized controls against that architecture. Registering another disease still requires a compatible adapter and resource support. No catalog schema, database, ingestion or hosted API change is required for this extraction.
 
 Tests in `scripts/disease-view.test.js` exercise the pure view contract against published snapshots, including zero versus missing values, regional and national fallback, Mexico weeks/settings, metric units, details and resource error/retry behavior. Existing presentation and loading tests guard the current UI and lazy-loading behavior.

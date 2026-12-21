@@ -133,9 +133,15 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Existing explorer components and explicitly published data loaders are retained; generic component rendering and resource registration remain Phase 6.3–6.4. No new diseases, database/schema changes, published dataset changes or production deployment.
 - Verification: five new adapter tests passed. The combined JavaScript scripts/backend suite passed 100 of 101 tests (the existing Alberta artifact checksum mismatch remains). Three Mexico Python tests, lint, formatting, build and the static entry/lazy-loading budget test passed; the existing bundle-size warning remains. Production-build browser preview passed Texas influenza (30.29%), dengue (49 cases) and deferred dengue details, Mexico Sonora default week (50.00%) and previous week (58.82%), switching to dengue (3,649 national cases) then returning to the same Mexico week with no browser errors. Live hosted/Neon regression remains Phase 6.6.
 
+## Phase 6.3 — Generic visualization (2026-12-21)
+
+- Removed influenza-specific fallback logic from `Globe`, percentage assumptions from `SelectionCard`, and disease branches from `MapKey` and `LearnMoreDialog`. The shared components consume adapter callbacks, formatted values, legend configuration and generic dialog slots.
+- Moved the existing influenza/Mexico detail composition to its disease panel and composed both disease panels through `detailPresentation.js`. Existing data load/retry behavior and specialized controls are retained; no schema, dataset, API or production changes.
+- Updated presentation test cases for the new component props and generic slots. At the owner's request no automated tests or builds were run for this milestone. The owner confirmed all nine manual browser regression checks passed, including both disease legends and details, missing data, Mexico metric and week selection, disease switching and globe interaction. Automated and live multi-mode verification remains Phase 6.6.
+
 ## Next tasks
 
-1. Generalize the shared visualization components and resource loaders around the disease-view contract, while preserving influenza, dengue, and Mexico-specific behavior (Phase 6.3–6.6).
+1. Generalize the resource loaders and preserve specialized influenza, dengue and Mexico behavior (Phase 6.4–6.6).
 2. Add verified official datasets for further diseases and geographic gaps, one at a time.
 3. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
 4. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.

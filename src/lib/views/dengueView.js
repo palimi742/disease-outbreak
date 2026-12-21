@@ -37,7 +37,9 @@ export function buildDengueView({ dengue, details, selectedRegion }) {
       ),
     loadingName: "dengue",
     legend: {
-      metric: dengue.metric,
+      title: dengue.metric.name,
+      unitLabel: dengue.metric.unit,
+      maxSuffix: "+",
       metricColor: dengue.color,
       reportingNote:
         "2026 reports only. Reporting periods vary: weekly, monthly and year-to-date counts.",

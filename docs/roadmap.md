@@ -35,7 +35,7 @@ The catalog is generated from published map data and is now the source of diseas
 
 - [x] **6.1 — Shared visualization contract:** define observation lookup, metric identity and unit, color/description callbacks, selection state, legend configuration, source details and loading/retry. See [disease view contract](disease-view.md).
 - [x] **6.2 — Disease adapters:** extract influenza (including Mexico) and dengue decisions into view adapters and select the active view by stable ID. Keep the existing components and data loaders compatible.
-- [ ] **6.3 — Generic visualization:** remove disease-specific presentation branches from shared globe, legend and detail components; preserve source definitions, missing/zero handling, dates and geographic scope.
+- [x] **6.3 — Generic visualization:** shared globe, legend, selection card and dialog consume adapter-provided presentation inputs. Existing disease panels retain source definitions, missing/zero handling, dates and geographic scope. Implementation complete; owner confirmed the nine-item manual regression checklist passed.
 - [ ] **6.4 — Generic data loading:** generalize compact map and detail snapshot loading, validation and publication from explicitly published resources. Preserve lazy loading, session caching, retry behavior and the initial JavaScript budget.
 - [ ] **6.5 — Specialized features:** preserve necessary source-specific controls and adapter behavior, including Mexico's influenza history and patient settings, within the generic architecture.
 - [ ] **6.6 — Testing and deployment:** test disease switching, missing versus zero, national fallback labeling, source details, metric types, narrow layouts and keyboard interaction across all data modes before deployment.

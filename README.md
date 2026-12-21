@@ -45,8 +45,8 @@ For database-backed development, migrations and deployment configuration, see th
 | 2     | Influenza and dengue data integration                | Complete                         |
 | 3     | PostgreSQL persistence and shared data contracts     | Complete                         |
 | 4     | Neon and Vercel production deployment                | Complete (targeted verification) |
-| 5     | Dynamic disease catalog and search                   | Next                             |
-| 6     | Reusable disease visualization architecture          | Planned                          |
+| 5     | Dynamic disease catalog and search                   | Complete                         |
+| 6     | Reusable disease visualization architecture          | Working                          |
 | 7     | Expand disease and regional coverage                 | Planned                          |
 | 8     | Automated ingestion, validation and monitoring       | Planned                          |
 | 9     | Historical timelines, charts and coverage indicators | Planned                          |

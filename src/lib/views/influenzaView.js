@@ -107,7 +107,12 @@ export function buildInfluenzaView({
           : `The share of reported surveillance specimens positive for influenza${!isRegionalData && selectedRegion?.properties.adm0_a3 ? `, using national data for ${row.countryName}` : ""}. This is not the share of residents infected.`,
     loadingName: mexicoMode ? "Mexico" : "influenza",
     legend: {
-      mexicoMode,
+      title: mexicoMode
+        ? "Mexico — classified-case share"
+        : "Influenza — test positivity",
+      unitLabel: "%",
+      maxSuffix: "%",
+      unavailableLabel: mexicoMode ? "No data / outside Mexico" : "No data",
       metricColor: mexicoMode ? mexicoColor : positivityColor,
     },
     detailProps: {

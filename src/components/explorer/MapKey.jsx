@@ -1,41 +1,38 @@
-import { positivityColor } from "../../lib/influenza";
-import { mexicoColor } from "../../lib/mexicoInfluenza";
-
 export default function MapKey({
-  mexicoMode,
-  metric,
+  title,
+  unitLabel,
+  scale,
   metricColor,
+  maxSuffix = "",
   reportingNote,
+  unavailableLabel = "No data",
 }) {
-  const color = metricColor ?? (mexicoMode ? mexicoColor : positivityColor);
-  const maximum = metric?.scale[1] ?? 100;
+  const [minimum, maximum] = scale;
+  const span = maximum - minimum;
+  const formatTick = (value) => value.toLocaleString("en-US");
+
   return (
     <aside className="map-key" aria-label="Map key">
       <strong>
-        {metric
-          ? metric.name
-          : mexicoMode
-            ? "Mexico — classified-case share"
-            : "Influenza — test positivity"}{" "}
-        ({metric?.unit ?? "%"})
+        {title} ({unitLabel})
       </strong>
       <div
         className="key-gradient"
         style={{
-          background: `linear-gradient(to right,${[0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => color(t * maximum)).join(",")})`,
+          background: `linear-gradient(to right,${[0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => metricColor(minimum + t * span)).join(",")})`,
         }}
       />
       <div className="key-ticks">
-        <span>0</span>
-        <span>{(maximum / 2).toLocaleString("en-US")}</span>
+        <span>{formatTick(minimum)}</span>
+        <span>{formatTick(minimum + span / 2)}</span>
         <span>
-          {maximum.toLocaleString("en-US")}
-          {metric ? "+" : "%"}
+          {formatTick(maximum)}
+          {maxSuffix}
         </span>
       </div>
       {reportingNote && <p className="key-reporting-note">{reportingNote}</p>}
       <span className="key-unavailable">
-        <i /> {mexicoMode ? "No data / outside Mexico" : "No data"}
+        <i /> {unavailableLabel}
       </span>
     </aside>
   );

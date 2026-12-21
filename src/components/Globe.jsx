@@ -3,7 +3,6 @@ import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { focusForArea } from "../lib/globeFocus";
 import useGlobeLabelSize from "../hooks/useGlobeLabelSize";
 import GlobeLabels from "./GlobeLabels";
-import { areaColor, areaDescription } from "../lib/influenza";
 
 import { allCountries, countries, regions } from "../lib/globeAreas";
 
@@ -16,10 +15,6 @@ function Globe({
   ref,
   selectedRegion,
   onRegionSelect,
-  observations,
-  influenzaEnabled,
-  regionalObservations,
-  regionalEnabled,
   getAreaColor,
   getAreaDescription,
 }) {
@@ -243,30 +238,11 @@ function Globe({
           key={country.id}
           data-region-id={country.id}
           d={path(country)}
-          fill={
-            getAreaColor
-              ? getAreaColor(country)
-              : areaColor(
-                  country,
-                  observations,
-                  regionalObservations,
-                  regionalEnabled,
-                )
-          }
+          fill={getAreaColor(country)}
           stroke={selectedRegion?.id === country.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === country.id ? 2 : 0.5}
         >
-          <title>
-            {getAreaDescription
-              ? getAreaDescription(country)
-              : areaDescription(
-                  country,
-                  observations,
-                  influenzaEnabled,
-                  regionalObservations,
-                  regionalEnabled,
-                )}
-          </title>
+          <title>{getAreaDescription(country)}</title>
         </path>
       ))}
       {regions.map((region) => (
@@ -274,30 +250,11 @@ function Globe({
           key={region.id}
           data-region-id={region.id}
           d={path(region)}
-          fill={
-            getAreaColor
-              ? getAreaColor(region)
-              : areaColor(
-                  region,
-                  observations,
-                  regionalObservations,
-                  regionalEnabled,
-                )
-          }
+          fill={getAreaColor(region)}
           stroke={selectedRegion?.id === region.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === region.id ? 2 : 0.5}
         >
-          <title>
-            {getAreaDescription
-              ? getAreaDescription(region)
-              : areaDescription(
-                  region,
-                  observations,
-                  influenzaEnabled,
-                  regionalObservations,
-                  regionalEnabled,
-                )}
-          </title>
+          <title>{getAreaDescription(region)}</title>
         </path>
       ))}
       <GlobeLabels

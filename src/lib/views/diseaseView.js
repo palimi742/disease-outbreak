@@ -1,9 +1,8 @@
 import { formatValue } from "../surveillance/catalog.js";
 import { NO_DATA_COLOR } from "../influenza.js";
 
-// Transitional view contract: adapters own surveillance semantics; App owns
-// selection and layout. MapKey/LearnMoreDialog still use their existing props
-// until the generic components are introduced in Phase 6.3.
+// Adapters own surveillance semantics; App owns selection and layout.
+// The presentation layer supplies generic dialog slots from adapter detail models.
 export const emptyGlobe = {
   getAreaColor: () => NO_DATA_COLOR,
   getAreaDescription: (area) => area.properties.name,
@@ -56,7 +55,7 @@ export function createDiseaseView({
           ? `Loading ${loadingName} data…`
           : getFreshness?.(observation),
     },
-    legend,
+    legend: { ...legend, scale: metric.scale },
     details: {
       ...detailProps,
       loadState: {

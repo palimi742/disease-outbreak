@@ -1,7 +1,6 @@
 export default function SelectionCard({
   name,
-  value,
-  formattedValue,
+  formattedValue = "No data",
   explanation,
   status,
   onLearnMore,
@@ -15,10 +14,7 @@ export default function SelectionCard({
       {name && (
         <>
           <h2>{name}</h2>
-          <p className="selection-percentage">
-            {formattedValue ??
-              (Number.isFinite(value) ? `${value.toFixed(2)}%` : "No data")}
-          </p>
+          <p className="selection-percentage">{formattedValue}</p>
           {explanation && (
             <p className="selection-explanation">{explanation}</p>
           )}
