@@ -1,11 +1,10 @@
 import { useState } from "react";
 import useDataset from "./useDataset.js";
-import useAutomaticInfluenzaData from "./useAutomaticInfluenzaData.js";
+import useMapData from "./useMapData.js";
+import { influenzaMapData, dengueMapData } from "../lib/mapSnapshots.js";
 import useMexicoInfluenzaData from "./useMexicoInfluenzaData.js";
-import useDengueData from "./useDengueData.js";
 import {
   buildInfluenzaView,
-  influenzaDetailKey,
   INFLUENZA_VIEW_ID,
   MEXICO_METRIC,
 } from "../lib/views/influenzaView.js";
@@ -16,14 +15,23 @@ import {
   presentDengueDetails,
 } from "../lib/views/detailPresentation.js";
 
-function useInfluenzaView(enabled, selectedRegion, detailsOpen) {
-  const [metric, setMetric] = useState("positivity");
-  const mexicoMode = metric === MEXICO_METRIC;
-  const data = useAutomaticInfluenzaData(enabled);
-  const mexico = useMexicoInfluenzaData(selectedRegion, enabled && mexicoMode);
+function useInfluenzaView(disease, selectedRegion, detailsOpen) {
+  const enabled = Boolean(disease);
+  const [selectedMetric, setMetric] = useState("positivity");
+  const collection = disease?.resources.periodCollections.find(
+    ({ id }) => id === "mexico",
+  );
+  const mexicoMode = selectedMetric === MEXICO_METRIC && Boolean(collection);
+  const metric = mexicoMode ? MEXICO_METRIC : "positivity";
+  const data = useMapData(disease?.resources.map, enabled, influenzaMapData);
+  const mexico = useMexicoInfluenzaData(
+    selectedRegion,
+    collection,
+    enabled && mexicoMode,
+  );
   const activeData = mexicoMode ? mexico : data;
   const details = useDataset(
-    influenzaDetailKey(mexicoMode, mexico.periodEnd),
+    mexicoMode ? mexico.detailPath : disease?.resources.details,
     enabled && detailsOpen && activeData.ready,
   );
   const view = buildInfluenzaView({
@@ -33,6 +41,7 @@ function useInfluenzaView(enabled, selectedRegion, detailsOpen) {
     selectedRegion,
     metric,
     onMetricChange: setMetric,
+    mexicoAvailable: Boolean(collection),
   });
   return {
     ...view,
@@ -40,10 +49,11 @@ function useInfluenzaView(enabled, selectedRegion, detailsOpen) {
   };
 }
 
-function useDengueView(enabled, selectedRegion, detailsOpen) {
-  const dengue = useDengueData(enabled);
+function useDengueView(disease, selectedRegion, detailsOpen) {
+  const enabled = Boolean(disease);
+  const dengue = useMapData(disease?.resources.map, enabled, dengueMapData);
   const details = useDataset(
-    "dengueDetails",
+    disease?.resources.details,
     enabled && detailsOpen && dengue.ready,
   );
   const view = buildDengueView({ dengue, details, selectedRegion });
@@ -55,15 +65,16 @@ function useDengueView(enabled, selectedRegion, detailsOpen) {
 
 // Keep hooks in a fixed order and gate network requests by selected ID. This
 // preserves influenza's metric/week/settings when switching to another disease.
-// Phase 6.4 will generalize resource registration; never call a hook dynamically.
-export default function useDiseaseView(id, selectedRegion, detailsOpen) {
+// The selected catalog entry supplies the resource paths. Never call a hook dynamically.
+export default function useDiseaseView(disease, selectedRegion, detailsOpen) {
+  const id = disease?.id;
   const influenza = useInfluenzaView(
-    id === INFLUENZA_VIEW_ID,
+    id === INFLUENZA_VIEW_ID ? disease : null,
     selectedRegion,
     detailsOpen,
   );
   const dengue = useDengueView(
-    id === DENGUE_VIEW_ID,
+    id === DENGUE_VIEW_ID ? disease : null,
     selectedRegion,
     detailsOpen,
   );

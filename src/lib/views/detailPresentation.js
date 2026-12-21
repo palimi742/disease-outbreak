@@ -11,6 +11,7 @@ export function presentInfluenzaDetails(model, selectedRegion) {
     controls: createElement(MetricSelector, {
       metric: model.metric,
       onMetricChange: model.onMetricChange,
+      mexicoAvailable: model.mexicoAvailable,
     }),
     content: createElement(InfluenzaDetails, {
       ...model,

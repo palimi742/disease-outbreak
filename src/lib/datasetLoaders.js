@@ -1,49 +1,48 @@
 import { createDataResource } from "./dataResource.js";
 import { loadDiseaseCatalog } from "./diseaseCatalogData.js";
-import { mexicoLoaders } from "../data/maps/mexico-loaders.js";
+import { snapshotLoaders } from "../data/maps/snapshot-loaders.js";
+import { loadMapDataset, mapDataSource } from "./mapDataSource.js";
 import {
-  loadMapDataset,
-  mapDataSource,
-  snapshotPath,
-} from "./mapDataSource.js";
-const loaders = {
-  influenza: () =>
-    import("../data/maps/influenza.json").then((module) => module.default),
-  influenzaDetails: () =>
-    import("../data/maps/influenza-details.json").then(
-      (module) => module.default,
-    ),
-  dengue: () =>
-    import("../data/maps/dengue.json").then((module) => module.default),
-  dengueDetails: () =>
-    import("../data/maps/dengue-details.json").then((module) => module.default),
-  mexicoCatalog: () =>
-    import("../data/maps/mexico-catalog.json").then((module) => module.default),
-  ...mexicoLoaders,
-};
+  DISEASE_CATALOG_PATH,
+  isSnapshotPath,
+} from "./surveillance/diseaseCatalog.js";
+import { validatePeriodIndex } from "./surveillance/publishedResources.js";
+
 const source = mapDataSource({
   mode: import.meta.env?.MODE,
   production: import.meta.env?.PROD,
   hosted: import.meta.env?.VITE_MAP_API,
 });
 const catalogResource = createDataResource(() =>
-  loadDiseaseCatalog(source, undefined, () =>
-    import("../data/maps/disease-catalog.json").then(
-      (module) => module.default,
-    ),
-  ),
+  loadDiseaseCatalog(source, undefined, snapshotLoaders[DISEASE_CATALOG_PATH]),
 );
 const resources = new Map();
-export function datasetResource(key) {
-  if (key === "diseaseCatalog") return catalogResource;
+
+// Logical snapshot paths come from the validated published catalog or index.
+// Static imports are generated from the exact publication set, and the API
+// independently checks authorization against the database catalog and index.
+export function datasetResource(path, kind = "snapshot") {
+  if (path === "diseaseCatalog") return catalogResource;
+  if (!isSnapshotPath(path) || path === DISEASE_CATALOG_PATH)
+    throw new Error("Invalid map snapshot path");
+  if (!["snapshot", "period-index"].includes(kind))
+    throw new Error("Invalid map resource kind");
+  const key = `${kind}:${path}`;
   if (!resources.has(key)) {
-    snapshotPath(key);
-    if (source === "static" && !Object.hasOwn(loaders, key)) {
-      throw new Error(`Unknown dataset: ${key}`);
-    }
-    const loader =
-      source === "static" ? loaders[key] : () => loadMapDataset(key, source);
-    resources.set(key, createDataResource(loader));
+    resources.set(
+      key,
+      createDataResource(async () => {
+        let data;
+        if (source === "static") {
+          if (!Object.hasOwn(snapshotLoaders, path))
+            throw new Error("Unpublished static resource");
+          data = await snapshotLoaders[path]();
+        } else {
+          data = await loadMapDataset(path, source);
+        }
+        return kind === "period-index" ? validatePeriodIndex(data) : data;
+      }),
+    );
   }
   return resources.get(key);
 }

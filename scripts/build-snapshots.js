@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { publishedSnapshotPaths } from "../src/lib/surveillance/publishedResources.js";
 import {
   buildDiseaseCatalog,
   DISEASE_CATALOG_PATH,
@@ -264,7 +265,6 @@ export function buildSnapshots() {
   ]);
   publishMap(who.datasets[0].diseaseId, dengueMap, dengueDetails);
   files[mexicoCollection.index] = mexicoCatalog;
-  const mexicoLoaders = {};
   for (const period of mexico.periods) {
     const end = period.periodEnd;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(end))
@@ -275,10 +275,6 @@ export function buildSnapshots() {
       Object.fromEntries(
         rows.map((row) => [row.detailId, mexicoDetails[row.detailId]]),
       );
-    mexicoLoaders[`mexico:${end}`] =
-      `${mexicoCollection.mapDirectory}/${end}.json`;
-    mexicoLoaders[`mexicoDetails:${end}`] =
-      `${mexicoCollection.detailDirectory}/${end}.json`;
   }
   const bundles = [
     influenza.shared,
@@ -292,5 +288,9 @@ export function buildSnapshots() {
     publications,
     bundles,
   );
-  return { files, mexicoLoaders, bundles };
+  const paths = publishedSnapshotPaths(files[DISEASE_CATALOG_PATH], files);
+  return {
+    files: Object.fromEntries(paths.map((path) => [path, files[path]])),
+    bundles,
+  };
 }

@@ -21,11 +21,7 @@ function App() {
   );
   const [selectedRegion, setSelectedRegion] = useState(null);
   const [learnMoreOpen, setLearnMoreOpen] = useState(false);
-  const view = useDiseaseView(
-    selectedDisease?.id,
-    selectedRegion,
-    learnMoreOpen,
-  );
+  const view = useDiseaseView(selectedDisease, selectedRegion, learnMoreOpen);
 
   return (
     <div className="app">

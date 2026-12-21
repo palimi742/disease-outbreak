@@ -5,7 +5,6 @@ import { influenzaMapData, dengueMapData } from "../src/lib/mapSnapshots.js";
 import { NO_DATA_COLOR } from "../src/lib/influenza.js";
 import {
   buildInfluenzaView,
-  influenzaDetailKey,
   MEXICO_METRIC,
 } from "../src/lib/views/influenzaView.js";
 import { buildDengueView } from "../src/lib/views/dengueView.js";
@@ -176,12 +175,6 @@ test("Mexico influenza uses its own metric, week, coverage and detail rows", () 
     hospitalized.getObservation(sonora).patientSetting,
     "hospitalized",
   );
-  assert.equal(influenzaDetailKey(true, undefined), null);
-  assert.equal(
-    influenzaDetailKey(true, "2026-12-05"),
-    "mexicoDetails:2026-12-05",
-  );
-  assert.equal(influenzaDetailKey(false), "influenzaDetails");
 });
 
 test("shared load state keeps map errors separate from detail errors and retries the correct resource", () => {

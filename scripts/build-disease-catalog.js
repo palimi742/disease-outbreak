@@ -6,6 +6,8 @@ import {
   validateDiseaseCatalog,
 } from "../src/lib/surveillance/diseaseCatalog.js";
 
+import { isPeriodEnd } from "../src/lib/surveillance/publishedResources.js";
+
 export { DISEASE_CATALOG_PATH };
 
 function requireValid(condition, message) {
@@ -143,12 +145,6 @@ function pairMetrics(files, entry, mapPath, detailPath, resolve, periodEnd) {
   return found;
 }
 
-const validDate = (date) =>
-  typeof date === "string" &&
-  /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-  Number.isFinite(Date.parse(date)) &&
-  new Date(date).toISOString().slice(0, 10) === date;
-
 export function buildDiseaseCatalog(files, publications, bundles) {
   const resolve = observationIndex(bundles);
   const result = [];
@@ -178,7 +174,7 @@ export function buildDiseaseCatalog(files, publications, bundles) {
       const collectionMetrics = new Set();
       for (const { periodEnd } of index.periods) {
         requireValid(
-          validDate(periodEnd) && !dates.has(periodEnd),
+          isPeriodEnd(periodEnd) && !dates.has(periodEnd),
           `invalid or duplicate period ${collection.index}:${periodEnd}`,
         );
         dates.add(periodEnd);

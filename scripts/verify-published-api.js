@@ -50,14 +50,27 @@ for (const [path, expected] of Object.entries(files)) {
   }
   verified++;
 }
-for (const path of [
+const rejected = [
   "/api/diseases?path=other.json",
   mapRoute(DISEASE_CATALOG_PATH),
   mapRoute("unknown.json"),
-]) {
+];
+for (const { resources } of files[DISEASE_CATALOG_PATH].diseases) {
+  for (const collection of resources.periodCollections) {
+    // Choose a syntactically valid date absent from the published index.
+    const dates = new Set(
+      files[collection.index].periods.map(({ periodEnd }) => periodEnd),
+    );
+    let year = 1900;
+    while (dates.has(`${year}-01-01`)) year++;
+    rejected.push(mapRoute(`${collection.mapDirectory}/${year}-01-01.json`));
+    rejected.push(mapRoute(`${collection.detailDirectory}/${year}-01-01.json`));
+  }
+}
+for (const path of rejected) {
   const response = await fetchRoute(path);
   assert.equal(response.status, 400, `Unexpectedly accessible route: ${path}`);
 }
 console.log(
-  `Verified ${verified} ${mode} catalog/map/detail resources and three rejected requests.`,
+  `Verified ${verified} ${mode} catalog/map/detail resources and ${rejected.length} rejected requests.`,
 );

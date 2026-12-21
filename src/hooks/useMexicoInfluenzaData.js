@@ -1,16 +1,15 @@
 import { useMemo, useState } from "react";
-import useDataset from "./useDataset.js";
+import usePeriodCollection from "./usePeriodCollection.js";
 import { hasClassifiedShare } from "../lib/mexicoInfluenza.js";
-export default function useMexicoInfluenzaData(selectedRegion, enabled = true) {
-  const catalog = useDataset("mexicoCatalog", enabled);
+export default function useMexicoInfluenzaData(
+  selectedRegion,
+  collection,
+  enabled = true,
+) {
   const [selectedPeriod, setPeriodEnd] = useState(null);
   const [patientSetting, setPatientSetting] = useState("outpatient");
-  const periodEnd = selectedPeriod ?? catalog.data?.defaultPeriodEnd;
-  const resource = useDataset(
-    periodEnd ? `mexico:${periodEnd}` : null,
-    enabled && Boolean(catalog.data),
-  );
-  const weekRows = useMemo(() => resource.data ?? [], [resource.data]);
+  const resource = usePeriodCollection(collection, enabled, selectedPeriod);
+  const weekRows = useMemo(() => resource.rows ?? [], [resource.rows]);
   const observations = useMemo(
     () =>
       new Map(
@@ -21,17 +20,18 @@ export default function useMexicoInfluenzaData(selectedRegion, enabled = true) {
     [weekRows, patientSetting],
   );
   return {
-    ready: Boolean(catalog.data && resource.data),
-    error: catalog.error ?? resource.error,
-    retry: catalog.error ? catalog.retry : resource.retry,
-    periodEnd,
+    ready: resource.ready,
+    error: resource.error,
+    retry: resource.retry,
+    periodEnd: resource.periodEnd,
+    detailPath: resource.detailPath,
     setPeriodEnd,
     patientSetting,
     setPatientSetting,
     observations,
-    periods: catalog.data?.periods ?? [],
-    source: catalog.data?.source ?? {},
-    metricName: catalog.data?.metricName,
+    periods: resource.index?.periods ?? [],
+    source: resource.index?.source ?? {},
+    metricName: resource.index?.metricName,
     selectedObservation: observations.get(selectedRegion?.id),
     breakdown: weekRows.filter(
       (row) =>

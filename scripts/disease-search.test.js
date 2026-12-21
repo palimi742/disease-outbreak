@@ -130,8 +130,11 @@ test("search renders distinct loading, retry and empty-catalog messages; selecte
     assert.match(html, /Currently viewing:/);
     assert.match(html, /Seasonal flu/);
     assert.doesNotMatch(html, /Measles|Cholera|COVID-19/);
-    assert.equal(datasetResource("influenza").getSnapshot().status, "idle");
-    assert.equal(datasetResource("dengue").getSnapshot().status, "idle");
+    assert.equal(
+      datasetResource("influenza.json").getSnapshot().status,
+      "idle",
+    );
+    assert.equal(datasetResource("dengue.json").getSnapshot().status, "idle");
   } finally {
     await server.close();
   }

@@ -1,4 +1,8 @@
-export default function MetricSelector({ metric, onMetricChange }) {
+export default function MetricSelector({
+  metric,
+  onMetricChange,
+  mexicoAvailable = true,
+}) {
   return (
     <section className="data-controls" aria-label="Influenza metric">
       <label>
@@ -10,9 +14,11 @@ export default function MetricSelector({ metric, onMetricChange }) {
           <option value="positivity">
             Test positivity — worldwide sources
           </option>
-          <option value="mexico_classified_share">
-            Mexico — confirmed share of classified USMER cases
-          </option>
+          {mexicoAvailable && (
+            <option value="mexico_classified_share">
+              Mexico — confirmed share of classified USMER cases
+            </option>
+          )}
         </select>
       </label>
     </section>

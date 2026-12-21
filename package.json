@@ -27,7 +27,7 @@
     "db:sync:neon": "node --env-file=.env.local database/neon-run.js sync",
     "test:db:neon": "node --env-file=.env.local database/neon-run.js test",
     "dev:neon": "node --env-file=.env.local database/neon-run.js dev",
-    "test:catalog": "node --test scripts/disease-catalog.test.js scripts/build-disease-catalog.test.js",
+    "test:catalog": "node --test scripts/disease-catalog.test.js scripts/build-disease-catalog.test.js scripts/published-resources.test.js",
     "test:api": "node --test backend/map-snapshots.test.js backend/disease-catalog.test.js scripts/map-data-source.test.js",
     "test:search": "node --test scripts/disease-search.test.js",
     "verify:api": "node scripts/verify-published-api.js"

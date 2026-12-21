@@ -263,13 +263,17 @@ test("initial render is an empty globe and does not start any disease resource",
       /Currently viewing:|Reported dengue cases|Influenza — test positivity/,
     );
     for (const key of [
-      "influenza",
-      "dengue",
-      "mexicoCatalog",
-      "influenzaDetails",
-      "dengueDetails",
+      "influenza.json",
+      "dengue.json",
+      "influenza-details.json",
+      "dengue-details.json",
     ])
       assert.equal(datasetResource(key).getSnapshot().status, "idle");
+    assert.equal(
+      datasetResource("mexico-catalog.json", "period-index").getSnapshot()
+        .status,
+      "idle",
+    );
   } finally {
     await server.close();
   }

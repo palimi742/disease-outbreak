@@ -32,7 +32,7 @@ The function requires a server-only, pooled `DATABASE_URL`. Before deploying, pr
 
 To enable the hosted API in a production build, set the public build variable `VITE_MAP_API` to `true` in the same Vercel environment as its server-only `DATABASE_URL`. Redeploy for the build flag to take effect. Without the flag, static loading is preserved; with the flag, API errors are surfaced rather than silently showing potentially stale static data. Keep the preview flag disabled until preview-specific database credentials are ready.
 
-After deployment, verify `/api/maps?path=dengue.json` and `/api/maps?path=influenza.json` return JSON, then use the browser Network panel to confirm the globe requests both endpoints and their detail snapshots. Mexico weeks are resolved from the catalog served by the API, not restricted to weeks available at build time.
+After deployment, verify `/api/maps?path=dengue.json` and `/api/maps?path=influenza.json` return JSON, then use the browser Network panel to confirm the globe requests both endpoints and their detail snapshots. Published weeks are resolved from the catalog and period index served by the API, not restricted to weeks available at build time. The map API checks the stored catalog and exact indexed date before reading the target snapshot. No schema migration is needed; a catalog-bearing database is required.
 
 ## Disease catalog endpoint
 
@@ -42,7 +42,7 @@ After deployment, verify `/api/maps?path=dengue.json` and `/api/maps?path=influe
 
 ### Verify published responses
 
-After synchronization, run the live endpoint parity check against the intended server. The script reads all generated catalog, map and detail resources, verifies their response status and contents, and confirms arbitrary snapshot paths are rejected. It makes only GET requests and does not need a database connection string.
+After synchronization, run the live endpoint parity check against the intended server. The script reads all generated catalog, map and detail resources, verifies their response status and contents, and confirms arbitrary snapshot paths and unindexed period dates are rejected. It makes only GET requests and does not need a database connection string.
 
 ```sh
 # While the local database-backed Vite server is running:

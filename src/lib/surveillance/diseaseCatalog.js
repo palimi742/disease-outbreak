@@ -18,6 +18,8 @@ const hasFields = (value, fields) =>
   Object.keys(value).length === fields.length &&
   fields.every((field) => Object.hasOwn(value, field));
 
+export const isSnapshotPath = (value) => matches(value, snapshotFile);
+
 function requireValid(condition, label) {
   if (!condition) throw new Error(`Invalid disease catalog: ${label}`);
 }
@@ -38,6 +40,8 @@ export function validateDiseaseCatalog(catalog) {
     "schema version or envelope",
   );
   const diseaseIds = new Set();
+  const directPaths = new Set([DISEASE_CATALOG_PATH]);
+  const directories = new Set();
   for (const disease of catalog.diseases) {
     requireValid(
       hasFields(disease, ["id", "name", "aliases", "metrics", "resources"]) &&
@@ -76,6 +80,8 @@ export function validateDiseaseCatalog(catalog) {
         Array.isArray(resources.periodCollections),
       "map or detail resources",
     );
+    unique(resources.map, directPaths, "resource path");
+    unique(resources.details, directPaths, "resource path");
     const collectionIds = new Set();
     for (const collection of resources.periodCollections) {
       requireValid(
@@ -95,7 +101,18 @@ export function validateDiseaseCatalog(catalog) {
         "period collection resources",
       );
       unique(collection.id, collectionIds, "period collection ID");
+      unique(collection.index, directPaths, "resource path");
+      unique(collection.mapDirectory, directories, "period directory");
+      unique(collection.detailDirectory, directories, "period directory");
     }
+  }
+  // A direct resource may not bypass a collection's indexed-date check.
+  for (const path of directPaths) {
+    const directory = path.slice(0, path.lastIndexOf("/"));
+    requireValid(
+      !directories.has(directory),
+      "direct resource in period directory",
+    );
   }
   return catalog;
 }

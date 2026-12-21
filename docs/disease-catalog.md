@@ -59,7 +59,7 @@ The executable validator is `validateDiseaseCatalog` in `src/lib/surveillance/di
 | `resources.map`, `resources.details` | Relative logical snapshot paths, not arbitrary URLs or filesystem locations. Both are required in v1, matching the current serving model.                         |
 | `resources.periodCollections`        | Optional additional period-based data represented by an array (empty when unused). Each collection has an ID, index path and directories for the map and details. |
 
-For period collections the index supplies valid period-end dates; the current Mexico format uses `<directory>/<periodEnd>.json`. The client must not accept arbitrary period values as resource authorization. Existing static and API map loaders continue to resolve the actual paths. The catalog does not replace the map API allowlist or its read-only database permissions.
+For period collections the index supplies valid period-end dates; the current Mexico format uses `<directory>/<periodEnd>.json`. The client must not accept arbitrary period values as resource authorization. Phase 6.4 resolves paths using the catalog and validated period indexes. Server-side authorization independently confirms publication; read-only database permissions remain required.
 
 ## Publication rules
 
@@ -75,7 +75,7 @@ For period collections the index supplies valid period-end dates; the current Me
 
 `npm run prepare:maps` writes the resulting `src/data/maps/disease-catalog.json` along with the other snapshots. The production build runs the same preparation automatically. The database sync consumes the same `buildSnapshots()` result and stores the catalog under the `disease-catalog.json` key in `map_snapshots`, in the existing transaction with the map and detail snapshots. No new database migration is required. Static output is staged before replacement, with the generated catalog written last; the filesystem replacements are not a single atomic transaction.
 
-The current generated catalog contains influenza and dengue, with two and three published metrics respectively. Mexico's weekly resources are represented as an influenza period collection. The historical Canadian NML dengue metric and incidence are excluded. The map API allowlist remains unchanged; the catalog uses its own endpoint. Deployment and database sync remain explicit operations. Visualization configuration and generic map decoding belong to Phase 6.
+The current generated catalog contains influenza and dengue, with two and three published metrics respectively. Mexico's weekly resources are represented as an influenza period collection. The historical Canadian NML dengue metric and incidence are excluded. The catalog uses its own endpoint; Phase 6.4 replaces the original disease-specific map allowlist with catalog/index-based authorization. Deployment and database sync remain explicit operations. Visualization configuration and generic map decoding belong to Phase 6.
 
 ## API and search (Phases 5.3–5.4)
 
@@ -88,3 +88,11 @@ Before deploying this version in database mode, synchronize the catalog-bearing 
 ## Verification
 
 Run `npm run test:catalog`. The tests verify the contract, generated catalog parity with static snapshots, actual published metrics, reported-zero versus unavailable values, missing map/detail/index resources, mismatched observations, malformed payloads and unsafe resource references. Synthetic fixtures do not become production data. The existing database integration test checks parity for every snapshot, including the catalog after generation. Run `npm run test:api` and `npm run test:search` for endpoint contract, returned catalog parity, search behavior and loader state checks. Phase 5.5 covers live database and browser verification.
+
+## Catalog-driven resource loading (Phase 6.4)
+
+The selected disease entry supplies `resources.map` and `resources.details`. For a period collection, the shared loader validates the index's unique real calendar dates and default date, and resolves map/details only for listed periods. Data remains lazy and cached by resource path in the browser. Dataset-specific decoding remains in the disease adapters.
+
+`publishedSnapshotPaths` derives the exact set for database sync and generated static import registration from the validated catalog and its period indexes. Duplicate, missing and reserved resource references are rejected. Unadvertised candidates are excluded; static imports are generated from the approved set, not arbitrary filesystem glob matches. Compact/detail content is still checked against accepted observations during publication. The current catalog schema and existing 108 snapshot payloads are unchanged.
+
+Both map API routes authorize against the stored catalog and, for dated resources, the stored period index before querying the target row. Invalid syntax, the reserved catalog path, unadvertised paths and unlisted period dates return 400; a published but missing target returns 404; missing or invalid authorization metadata and database failures return sanitized 503. This introduces additional catalog/index reads per request in exchange for using the database's current publication rather than a deployment-time list. Read-only SQL permissions and transactional snapshot sync are retained. New published weeks in API mode do not require a frontend build, and static mode needs the normal snapshot preparation/build.

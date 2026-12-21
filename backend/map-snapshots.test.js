@@ -6,14 +6,17 @@ import { createMapFetch, readSnapshot } from "./map-snapshots.js";
 import { buildSnapshots } from "../scripts/build-snapshots.js";
 import { DISEASE_CATALOG_PATH } from "../scripts/build-disease-catalog.js";
 
+const { files } = buildSnapshots();
+const readPublished = async (path) =>
+  Object.hasOwn(files, path) ? JSON.stringify(files[path]) : undefined;
+
 const request = (path, method = "GET") =>
   new Request(`https://example.com/api/maps?path=${encodeURIComponent(path)}`, {
     method,
   });
 
 test("hosted map endpoint returns every map snapshot unchanged without exposing the catalog", async () => {
-  const { files } = buildSnapshots();
-  const fetch = createMapFetch(async (path) => JSON.stringify(files[path]));
+  const fetch = createMapFetch(readPublished);
   for (const [path, expected] of Object.entries(files)) {
     if (path === DISEASE_CATALOG_PATH) {
       // Catalog access is isolated to the dedicated /api/diseases endpoint.
@@ -37,13 +40,17 @@ test("invalid and write requests are rejected before database access", async () 
   for (const path of [
     "",
     "../../.env.local",
-    "secrets.json",
     "dengue.json/",
-    "mexico/invalid.json",
     "dengue.json\n",
   ]) {
     assert.equal((await fetch(request(path))).status, 400);
   }
+  const guarded = createMapFetch(async (path) => {
+    assert.equal(path, DISEASE_CATALOG_PATH);
+    return readPublished(path);
+  });
+  for (const path of ["secrets.json", "mexico/invalid.json"])
+    assert.equal((await guarded(request(path))).status, 400);
   const duplicate = new Request(
     "https://example.com/api/maps?path=dengue.json&path=influenza.json",
   );
@@ -65,9 +72,9 @@ test("hosted API fails safely without server credentials", async () => {
 });
 
 test("missing snapshots and database failures have safe JSON responses", async () => {
-  const missing = await createMapFetch(async () => undefined)(
-    request("dengue.json"),
-  );
+  const missing = await createMapFetch(async (path) =>
+    path === DISEASE_CATALOG_PATH ? readPublished(path) : undefined,
+  )(request("dengue.json"));
   assert.equal(missing.status, 404);
   const failing = await createMapFetch(async () => {
     throw new Error("private database connection info");
@@ -77,6 +84,51 @@ test("missing snapshots and database failures have safe JSON responses", async (
   assert.deepEqual(await failing.json(), {
     error: "Surveillance data temporarily unavailable",
   });
+});
+
+test("published paths and indexed dates authorize new resources without disease-specific rules", async () => {
+  const catalog = structuredClone(files[DISEASE_CATALOG_PATH]);
+  const entry = catalog.diseases[0];
+  entry.id = "synthetic";
+  entry.resources = {
+    map: "synthetic/map.json",
+    details: "synthetic/details.json",
+    periodCollections: [
+      {
+        id: "history",
+        index: "synthetic/index.json",
+        mapDirectory: "history/maps",
+        detailDirectory: "history/details",
+      },
+    ],
+  };
+  catalog.diseases = [entry];
+  const index = {
+    periods: [{ periodEnd: "2027-01-02" }],
+    defaultPeriodEnd: "2027-01-02",
+  };
+  const lookedUp = [];
+  const handler = createMapFetch(async (path) => {
+    lookedUp.push(path);
+    if (path === DISEASE_CATALOG_PATH) return JSON.stringify(catalog);
+    if (path === entry.resources.periodCollections[0].index)
+      return JSON.stringify(index);
+    return '{"value":0}';
+  });
+  assert.equal((await handler(request(entry.resources.map))).status, 200);
+  assert.equal(
+    (await handler(request("history/details/2027-01-02.json"))).status,
+    200,
+  );
+  assert.equal(
+    (await handler(request("history/details/2027-01-09.json"))).status,
+    400,
+  );
+  assert.equal((await handler(request("dengue.json"))).status, 400);
+  assert.equal((await handler(request("secrets.json"))).status, 400);
+  assert.ok(!lookedUp.includes("history/details/2027-01-09.json"));
+  assert.ok(!lookedUp.includes("dengue.json"));
+  assert.ok(!lookedUp.includes("secrets.json"));
 });
 
 test("snapshot query binds the path as a SQL parameter", async () => {

@@ -139,9 +139,16 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Moved the existing influenza/Mexico detail composition to its disease panel and composed both disease panels through `detailPresentation.js`. Existing data load/retry behavior and specialized controls are retained; no schema, dataset, API or production changes.
 - Updated presentation test cases for the new component props and generic slots. At the owner's request no automated tests or builds were run for this milestone. The owner confirmed all nine manual browser regression checks passed, including both disease legends and details, missing data, Mexico metric and week selection, disease switching and globe interaction. Automated and live multi-mode verification remains Phase 6.6.
 
+## Phase 6.4 — Generic data loading (2026-12-21)
+
+- The selected published catalog entry supplies the map/detail resource paths to shared loading hooks. A reusable period-collection loader validates the index, resolves only listed dates and preserves Mexico weekly controls and deferred details. The Mexico metric is unavailable if its period collection is not published.
+- Snapshot generation derives an exact publication set from the validated catalog and period indexes; unadvertised candidates are excluded from database sync and generated static imports. The generated `snapshot-loaders.js` replaces the earlier Mexico-only import list. Generated the 108 loader entries from the existing published JSON without changing any snapshot payload.
+- Local and hosted map APIs authorize requests using the database's validated catalog and, when applicable, the exact indexed date. Malformed requests and writes are rejected up front; valid-looking unpublished paths are rejected without reading their target row. The dedicated catalog endpoint and read-only SQL permissions remain unchanged. This adds a catalog read per map request and an index read for dated snapshots; no performance measurement has been made.
+- Updated regression test cases and the live parity script (now also rejects two unindexed date paths for each collection). At the owner's request, no tests, build, browser or live API verification were run. No schema migration, database synchronization or deployment was performed. Manual static and database API checks are pending.
+
 ## Next tasks
 
-1. Generalize the resource loaders and preserve specialized influenza, dengue and Mexico behavior (Phase 6.4–6.6).
+1. Verify catalog-driven resource loading, then preserve specialized influenza, dengue and Mexico behavior and complete deployment verification (Phase 6.5–6.6).
 2. Add verified official datasets for further diseases and geographic gaps, one at a time.
 3. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
 4. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.

@@ -17,14 +17,6 @@ import { createDiseaseView, resolveDetail } from "./diseaseView.js";
 export const INFLUENZA_VIEW_ID = "influenza";
 export const MEXICO_METRIC = "mexico_classified_share";
 
-export function influenzaDetailKey(mexicoMode, periodEnd) {
-  return mexicoMode
-    ? periodEnd
-      ? `mexicoDetails:${periodEnd}`
-      : null
-    : "influenzaDetails";
-}
-
 export function buildInfluenzaView({
   data,
   mexico,
@@ -32,6 +24,7 @@ export function buildInfluenzaView({
   selectedRegion,
   metric,
   onMetricChange,
+  mexicoAvailable = true,
 }) {
   const mexicoMode = metric === MEXICO_METRIC;
   const getPositivity = (area) =>
@@ -118,6 +111,7 @@ export function buildInfluenzaView({
     detailProps: {
       metric,
       onMetricChange,
+      mexicoAvailable,
       mexicoMode,
       mexico: detailedMexico,
       data,
