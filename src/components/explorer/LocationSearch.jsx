@@ -1,21 +1,12 @@
 import { useState } from "react";
 import { searchAreas } from "../../lib/globeAreas";
 
-const normalize = (value) =>
-  value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
+import { searchLocations } from "../../lib/locationSearch";
 
 export default function LocationSearch({ onSelect }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const term = normalize(query.trim());
-  const matches = term
-    ? searchAreas
-        .filter((area) => normalize(area.properties.name).includes(term))
-        .slice(0, 8)
-    : [];
+  const matches = searchLocations(searchAreas, query);
   function select(area) {
     onSelect(area);
     setQuery(area.properties.name);
@@ -41,14 +32,17 @@ export default function LocationSearch({ onSelect }) {
           setOpen(true);
         }}
         onKeyDown={(event) => {
-          if (event.key === "Escape") setOpen(false);
+          if (event.key === "Escape") {
+            event.preventDefault();
+            setOpen(false);
+          }
           if (event.key === "Enter" && open && matches[0]) {
             event.preventDefault();
             select(matches[0]);
           }
         }}
       />
-      {open && term && (
+      {open && query.trim() && (
         <ul className="location-results">
           {matches.map((area) => (
             <li key={area.id}>

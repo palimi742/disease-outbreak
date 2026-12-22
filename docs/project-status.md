@@ -152,6 +152,11 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Mexico's DGE/SISVER classified-case share remains available in Learn more for Mexican states, with its existing onset weeks, patient settings, denominators, sampling limitations and source attribution. Changing the report controls cannot change the globe, legend or selection card. Report resources load only when requested and have independent loading/error/retry behavior.
 - Retained the published catalog, all 108 snapshots and database/API contracts unchanged. Updated view and presentation regression test cases; no automated tests, builds or browser testing run at the owner's request. Manual verification is pending. No database synchronization or deployment was performed.
 
+## Phase 6.6 — Testing and deployment (in progress)
+
+- During the manual regression checklist, the owner identified that location autocomplete favored dataset order over matching the beginning of a name (e.g. Ontario was below Montenegro and Montana for `ont`). Search now ranks exact names, name prefixes, later word prefixes and internal substrings in that order, with alphabetical tie-breaking before the eight-result limit. Added ranking regression cases; owner verification pending.
+- The simplified world geometry does not include the US Virgin Islands, although its dengue observation exists. Use Norway (a reported zero in the saved snapshot) for the manual missing-versus-zero check instead. No geography or dataset changes were made.
+
 ## Next tasks
 
 1. Verify the Phase 6.5 Mexico report regression checklist, then complete cross-mode testing and deployment verification (Phase 6.6).
