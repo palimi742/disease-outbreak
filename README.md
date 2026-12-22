@@ -46,14 +46,14 @@ For database-backed development, migrations and deployment configuration, see th
 | 3     | PostgreSQL persistence and shared data contracts     | Complete                         |
 | 4     | Neon and Vercel production deployment                | Complete (targeted verification) |
 | 5     | Dynamic disease catalog and search                   | Complete                         |
-| 6     | Reusable disease visualization architecture          | Working                          |
+| 6     | Reusable disease visualization architecture          | Complete                         |
 | 7     | Expand disease and regional coverage                 | Planned                          |
 | 8     | Automated ingestion, validation and monitoring       | Planned                          |
 | 9     | Historical timelines, charts and coverage indicators | Planned                          |
 | 10    | Compatible disease comparisons                       | Planned                          |
 | 11    | Optional source-grounded AI features                 | Planned                          |
 
-The next goal is to let users search for any supported disease and display its available observations on the globe, without adding another disease-specific branch to the main application each time. See the [detailed roadmap](docs/roadmap.md) for implementation steps and completion criteria.
+The next goal is to expand disease and regional coverage by integrating verified surveillance datasets, one at a time, using the reusable disease visualization architecture. See the [detailed roadmap](docs/roadmap.md) for implementation steps and completion criteria.
 
 ## Documentation
 

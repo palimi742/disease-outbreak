@@ -4,7 +4,7 @@ Updated: 2026-12-21 (local date).
 
 ## Current goal
 
-Influenza and worldwide dengue use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) are complete and deployed. The next goal is reusable disease visualization (Phase 6) before adding more datasets. Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza and worldwide dengue use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The next goal is to expand disease and geographic coverage (Phase 7). Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -152,17 +152,20 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Mexico's DGE/SISVER classified-case share remains available in Learn more for Mexican states, with its existing onset weeks, patient settings, denominators, sampling limitations and source attribution. Changing the report controls cannot change the globe, legend or selection card. Report resources load only when requested and have independent loading/error/retry behavior.
 - Retained the published catalog, all 108 snapshots and database/API contracts unchanged. Updated view and presentation regression test cases; no automated tests, builds or browser testing run at the owner's request. Manual verification is pending. No database synchronization or deployment was performed.
 
-## Phase 6.6 — Testing and deployment (in progress)
+## Phase 6.6 — Testing and deployment (2026-12-21)
 
-- During the manual regression checklist, the owner identified that location autocomplete favored dataset order over matching the beginning of a name (e.g. Ontario was below Montenegro and Montana for `ont`). Search now ranks exact names, name prefixes, later word prefixes and internal substrings in that order, with alphabetical tie-breaking before the eight-result limit. Added ranking regression cases; owner verification pending.
+- During the manual regression checklist, the owner identified that location autocomplete favored dataset order over matching the beginning of a name (e.g. Ontario was below Montenegro and Montana for `ont`). Search now ranks exact names, name prefixes, later word prefixes and internal substrings in that order, with alphabetical tie-breaking before the eight-result limit. Added ranking regression cases, both of which passed in the owner's test run.
 - The simplified world geometry does not include the US Virgin Islands, although its dengue observation exists. Use Norway (a reported zero in the saved snapshot) for the manual missing-versus-zero check instead. No geography or dataset changes were made.
+
+- Owner ran lint, the production build (108 snapshots generated), the loading-budget test, the combined scripts/backend test suite (106 passed, one failed, none skipped) and all three Mexico Python tests. The sole failure was the existing historical Alberta artifact SHA-256 mismatch; the existing Vite chunk-size warning remains. Do not replace the expected checksum without verifying the source artifact. The initial JavaScript entry was 671.08 KB, below the 750 KB budget.
+- Owner confirmed local PostgreSQL, Neon development, and live Vercel parity checks each verified all 108 resources and rejected five invalid requests. The tracked main branch was at location-search fix commit `8d36e8a`. The owner confirmed the live application works after deployment; individual browser checklist results were not independently captured. No new database migration or sync was needed because the published snapshot contents were unchanged.
+- Phase 6 is complete. Verification results are based on the owner's terminal output and confirmations, not assistant-run tests.
 
 ## Next tasks
 
-1. Verify the Phase 6.5 Mexico report regression checklist, then complete cross-mode testing and deployment verification (Phase 6.6).
-2. Add verified official datasets for further diseases and geographic gaps, one at a time.
-3. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
-4. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.
+1. Add verified official datasets for further diseases and geographic gaps, one at a time (Phase 7).
+2. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
+3. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.
 
 See [roadmap](roadmap.md) for completion criteria and development workflow.
 
