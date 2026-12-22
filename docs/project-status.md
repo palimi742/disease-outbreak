@@ -146,9 +146,15 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Local and hosted map APIs authorize requests using the database's validated catalog and, when applicable, the exact indexed date. Malformed requests and writes are rejected up front; valid-looking unpublished paths are rejected without reading their target row. The dedicated catalog endpoint and read-only SQL permissions remain unchanged. This adds a catalog read per map request and an index read for dated snapshots; no performance measurement has been made.
 - Updated regression test cases and the live parity script (now also rejects two unindexed date paths for each collection). At the owner's request, no tests, build, browser or live API verification were run. No schema migration, database synchronization or deployment was performed. The owner confirmed the local database-backed API parity command passed (108 published resources, five rejected requests). Manual static browser and build-budget verification are not independently confirmed.
 
+## Phase 6.5 — Specialized features (2026-12-21)
+
+- At the owner's request, removed the Mexico-only globe metric selector to avoid presenting two different influenza percentages as interchangeable. Influenza now always displays worldwide specimen test positivity with explicitly labeled national fallback.
+- Mexico's DGE/SISVER classified-case share remains available in Learn more for Mexican states, with its existing onset weeks, patient settings, denominators, sampling limitations and source attribution. Changing the report controls cannot change the globe, legend or selection card. Report resources load only when requested and have independent loading/error/retry behavior.
+- Retained the published catalog, all 108 snapshots and database/API contracts unchanged. Updated view and presentation regression test cases; no automated tests, builds or browser testing run at the owner's request. Manual verification is pending. No database synchronization or deployment was performed.
+
 ## Next tasks
 
-1. Verify catalog-driven resource loading, then preserve specialized influenza, dengue and Mexico behavior and complete deployment verification (Phase 6.5–6.6).
+1. Verify the Phase 6.5 Mexico report regression checklist, then complete cross-mode testing and deployment verification (Phase 6.6).
 2. Add verified official datasets for further diseases and geographic gaps, one at a time.
 3. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
 4. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.

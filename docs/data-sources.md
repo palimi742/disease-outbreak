@@ -14,7 +14,7 @@ WHO positivity uses positive plus negative results as the preferred denominator,
 
 ### Mexico's separate metric
 
-In **Learn more**, select **Mexico confirmed share of classified USMER cases**. This view covers Mexican states and uses a separate blue scale. Choose outpatient, hospitalized, or pooled cases and a symptom-onset week.
+Select a Mexican state on the influenza globe and open **Learn more** to find the **Additional Mexico state report** below the test-positivity details. Choose outpatient, hospitalized, or pooled cases and a symptom-onset week. These controls affect only the report; the globe continues showing national test positivity for Mexico. The report is not available at country level or outside Mexico.
 
 The percentage is confirmed influenza cases divided by confirmed plus negative classifications in the USMER surveillance data. Suspected, invalid, and unprocessed classifications are excluded. This is a case-classification share, not verified specimen test positivity or population prevalence. Patient settings have different sampling practices, so pooling them changes the population being measured. National positivity is never substituted into this metric. Recent records are provisional.
 

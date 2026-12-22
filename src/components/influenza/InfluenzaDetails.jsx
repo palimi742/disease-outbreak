@@ -1,26 +1,14 @@
 import InfluenzaPanel from "./InfluenzaPanel";
-import MexicoControls from "../mexico/MexicoControls";
-import MexicoPanel from "../mexico/MexicoPanel";
 import { formatDate } from "../../lib/formatDate";
 import "./DataControls.css";
 
 export default function InfluenzaDetails({
-  mexicoMode,
-  mexico,
   data,
   selectedRegion,
   selectedObservation,
   isRegionalData,
   nationalFallback,
 }) {
-  if (mexicoMode) {
-    return (
-      <>
-        <MexicoControls data={mexico} />
-        <MexicoPanel data={mexico} selectedRegion={selectedRegion} />
-      </>
-    );
-  }
   return (
     <>
       <section className="automatic-data-notes">

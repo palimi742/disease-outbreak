@@ -105,9 +105,7 @@ test("one worldwide dengue map changes country source details, units and dates w
     const idle = { status: "idle", data: null };
     const influenzaLegend = buildInfluenzaView({
       data: influenzaMapData(readMap("influenza")),
-      mexico: {},
       details: idle,
-      metric: "positivity",
     }).legend;
     const dengueLegend = buildDengueView({
       dengue,
@@ -121,8 +119,6 @@ test("one worldwide dengue map changes country source details, units and dates w
     assert.doesNotMatch(dengueKey, /<select|%|Influenza|[·•]/);
     const common = {
       open: false,
-      metric: "positivity",
-      mexicoMode: false,
       data: {
         week: "2026-11-16",
         cdcWeek: "2026-12-05",
@@ -141,6 +137,62 @@ test("one worldwide dengue map changes country source details, units and dates w
       });
     const influenza = renderInfluenza();
     assert.match(influenza, /WHO reporting week starting/);
+    assert.doesNotMatch(influenza, /<select|Additional Mexico state report/);
+    const mexicoMap = readMap("mexico/2026-12-05");
+    const mexicoIndex = readMap("mexico-catalog");
+    const mexico = {
+      ready: true,
+      selectedObservation: mexicoMap.find(
+        (row) => row.areaId === son.id && row.patientSetting === "outpatient",
+      ),
+      breakdown: mexicoMap.filter(
+        (row) => row.areaId === son.id && row.patientSetting !== "pooled",
+      ),
+      periods: mexicoIndex.periods,
+      periodEnd: "2026-12-05",
+      source: mexicoIndex.source,
+      patientSetting: "outpatient",
+      validCount: 32,
+    };
+    const mexicoView = buildInfluenzaView({
+      data: influenzaMapData(readMap("influenza")),
+      selectedRegion: son,
+      details: { status: "ready", data: readMap("influenza-details") },
+      mexico,
+      mexicoDetails: {
+        status: "ready",
+        data: readMap("mexico-details/2026-12-05"),
+      },
+    });
+    const mexicoDialog = render(Dialog, {
+      open: false,
+      ...presentInfluenzaDetails(mexicoView.details, son),
+    });
+    assert.match(mexicoDialog, /16.64%/);
+    assert.match(mexicoDialog, /Additional Mexico state report/);
+    assert.match(mexicoDialog, /50.00%/);
+    assert.match(mexicoDialog, /Symptom-onset week/);
+    assert.match(mexicoDialog, /Patient setting/);
+    assert.match(mexicoDialog, /Mexico DGE/);
+    assert.doesNotMatch(
+      mexicoDialog,
+      /mexico_classified_share|outside Mexico|Gray: no classified cases/,
+    );
+    const mexicoError = render(Dialog, {
+      open: false,
+      ...presentInfluenzaDetails(
+        {
+          ...mexicoView.details,
+          mexicoReport: {
+            ...mexicoView.details.mexicoReport,
+            loadState: { error: new Error("unavailable") },
+          },
+        },
+        son,
+      ),
+    });
+    assert.match(mexicoError, /16.64%/);
+    assert.match(mexicoError, /Retry Mexico report/);
     const india = renderDengue({
       dengue,
       dengueObservation: dengue.observations.get("IND"),

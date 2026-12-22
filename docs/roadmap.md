@@ -37,10 +37,10 @@ The catalog is generated from published map data and is now the source of diseas
 - [x] **6.2 — Disease adapters:** extract influenza (including Mexico) and dengue decisions into view adapters and select the active view by stable ID. Keep the existing components and data loaders compatible.
 - [x] **6.3 — Generic visualization:** shared globe, legend, selection card and dialog consume adapter-provided presentation inputs. Existing disease panels retain source definitions, missing/zero handling, dates and geographic scope. Implementation complete; owner confirmed the nine-item manual regression checklist passed.
 - [x] **6.4 — Generic data loading:** resolve map/detail paths from the catalog, validate period indexes and authorize only published paths on the API. Generate lazy static imports from the same validated publication set; retain session caching and retry behavior. Implementation complete; owner confirmed full local API parity (108 resources, five rejected requests). Build-budget and live hosted verification remain pending.
-- [ ] **6.5 — Specialized features:** preserve necessary source-specific controls and adapter behavior, including Mexico's influenza history and patient settings, within the generic architecture.
+- [x] **6.5 — Specialized features:** keep one worldwide influenza test-positivity map and present Mexico's classified-case share, weekly history and patient settings as a separately labeled report in Learn more for Mexican states. Implementation complete; manual regression verification pending.
 - [ ] **6.6 — Testing and deployment:** test disease switching, missing versus zero, national fallback labeling, source details, metric types, narrow layouts and keyboard interaction across all data modes before deployment.
 
-**Done when:** a new compatible disease can be registered with a validated adapter, catalog metadata and published snapshots without modifying the main application or adding a separate globe implementation. Existing influenza and dengue behavior must remain intact.
+**Done when:** a new compatible disease can be registered with a validated adapter, catalog metadata and published snapshots without modifying the main application or adding a separate globe implementation. Existing influenza and dengue data, source interpretations and specialized controls must remain intact, with Mexico's distinct report kept separate from the globe.
 
 ## Phase 7 — Expand disease coverage
 

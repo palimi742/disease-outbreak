@@ -3,10 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { influenzaMapData, dengueMapData } from "../src/lib/mapSnapshots.js";
 import { NO_DATA_COLOR } from "../src/lib/influenza.js";
-import {
-  buildInfluenzaView,
-  MEXICO_METRIC,
-} from "../src/lib/views/influenzaView.js";
+import { buildInfluenzaView } from "../src/lib/views/influenzaView.js";
 import { buildDengueView } from "../src/lib/views/dengueView.js";
 import { emptyGlobe, selectDiseaseView } from "../src/lib/views/diseaseView.js";
 
@@ -27,7 +24,6 @@ const unknown = area("unknown", "Unknown");
 const idle = { status: "idle", data: null, error: null };
 const fluData = influenzaMapData(readMap("influenza"));
 const dengueData = dengueMapData(readMap("dengue"));
-const onMetricChange = () => {};
 function mexicoData(periodEnd, patientSetting = "outpatient") {
   const rows = readMap(`mexico/${periodEnd}`);
   const observations = new Map(
@@ -53,8 +49,7 @@ const flu = (selectedRegion, options = {}) =>
     mexico: mexicoData("2026-12-05"),
     selectedRegion,
     details: idle,
-    metric: "positivity",
-    onMetricChange,
+    mexicoDetails: idle,
     ...options,
   });
 const dengue = (selectedRegion, options = {}) =>
@@ -100,6 +95,7 @@ test("influenza adapter preserves regional observations, national fallback and m
   assert.equal(view.details.selectedObservation.areaId, "US-TX");
   assert.equal(view.details.isRegionalData, true);
   assert.equal(view.details.nationalFallback, false);
+  assert.equal(view.details.mexicoReport, null);
   assert.equal(view.details.loadState.loading, false);
   const fallback = flu(tennessee);
   assert.equal(fallback.selection.formattedValue, "58.02%");
@@ -147,34 +143,76 @@ test("dengue adapter preserves case counts, explicit zero, regional gaps and det
   );
 });
 
-test("Mexico influenza uses its own metric, week, coverage and detail rows", () => {
+test("Mexico report has independent weeks and settings without replacing worldwide positivity", () => {
   const current = flu(sonora, {
-    metric: MEXICO_METRIC,
-    details: { status: "ready", data: readMap("mexico-details/2026-12-05") },
+    details: { status: "ready", data: readMap("influenza-details") },
+    mexicoDetails: {
+      status: "ready",
+      data: readMap("mexico-details/2026-12-05"),
+    },
   });
-  assert.equal(current.metric.id, "influenza_confirmed_share_classified_usmer");
-  assert.equal(current.selection.formattedValue, "50.00%");
-  assert.match(current.selection.explanation, /USMER/);
-  assert.equal(current.details.mexicoMode, true);
-  assert.equal(current.details.mexico.selectedObservation.areaId, sonora.id);
-  assert.equal(current.details.mexico.breakdown.length, 2);
-  assert.equal(current.globe.getAreaColor(texas), NO_DATA_COLOR);
-  assert.match(current.globe.getAreaDescription(texas), /outside Mexico/);
+  assert.equal(current.metric.id, "influenza_test_positivity");
+  assert.equal(current.selection.formattedValue, "16.64%");
+  assert.match(current.selection.explanation, /national data for Mexico/);
+  assert.equal(current.legend.title, "Influenza — test positivity");
   assert.equal(
-    flu(sonora, {
-      metric: MEXICO_METRIC,
-      mexico: mexicoData("2026-11-28"),
-    }).selection.formattedValue,
-    "58.82%",
+    current.globe.getAreaColor(texas),
+    flu(texas).globe.getAreaColor(texas),
+  );
+  assert.equal(
+    current.globe.getAreaColor(sonora),
+    current.legend.metricColor(current.selection.value),
+  );
+  const report = current.details.mexicoReport;
+  assert.equal(report.loadState.loading, false);
+  assert.equal(report.data.selectedObservation.areaId, sonora.id);
+  assert.equal(report.data.selectedObservation.value, 50);
+  assert.equal(report.data.breakdown.length, 2);
+  const previous = flu(sonora, {
+    mexico: mexicoData("2026-11-28"),
+    mexicoDetails: {
+      status: "ready",
+      data: readMap("mexico-details/2026-11-28"),
+    },
+  });
+  assert.equal(
+    previous.details.mexicoReport.data.selectedObservation.value.toFixed(2),
+    "58.82",
+  );
+  assert.equal(
+    previous.selection.formattedValue,
+    current.selection.formattedValue,
   );
   const hospitalized = flu(sonora, {
-    metric: MEXICO_METRIC,
     mexico: mexicoData("2026-12-05", "hospitalized"),
+    mexicoDetails: {
+      status: "ready",
+      data: readMap("mexico-details/2026-12-05"),
+    },
   });
   assert.equal(
-    hospitalized.getObservation(sonora).patientSetting,
+    hospitalized.details.mexicoReport.data.selectedObservation.patientSetting,
     "hospitalized",
   );
+  assert.equal(
+    hospitalized.selection.formattedValue,
+    current.selection.formattedValue,
+  );
+  assert.equal(flu(area("MEX", "Mexico")).details.mexicoReport, null);
+  assert.equal(flu(sonora, { mexico: null }).details.mexicoReport, null);
+});
+
+test("Mexico report failure does not block main details or change the map", () => {
+  const error = new Error("Mexico details unavailable");
+  const retry = () => {};
+  const view = flu(sonora, {
+    details: { status: "ready", data: readMap("influenza-details") },
+    mexicoDetails: { status: "error", error, retry },
+  });
+  assert.equal(view.selection.formattedValue, "16.64%");
+  assert.equal(view.details.loadState.loading, false);
+  assert.equal(view.details.mexicoReport.loadState.error, error);
+  assert.equal(view.details.mexicoReport.loadState.retry, retry);
 });
 
 test("shared load state keeps map errors separate from detail errors and retries the correct resource", () => {

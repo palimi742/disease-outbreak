@@ -5,7 +5,7 @@ export default function MexicoControls({ data }) {
   return (
     <section
       className="data-controls"
-      aria-label="Mexico classification metric controls"
+      aria-label="Mexico state report controls"
     >
       <label>
         Symptom-onset week{" "}
@@ -35,8 +35,8 @@ export default function MexicoControls({ data }) {
         </select>
       </label>
       <span aria-live="polite">
-        {data.validCount} states with classified cases — USMER only — snapshot{" "}
-        {formatDate(data.source.snapshotDate)}
+        {data.ready && `${data.validCount} states with classified cases — `}
+        USMER only — snapshot {formatDate(data.source.snapshotDate)}
       </span>
     </section>
   );

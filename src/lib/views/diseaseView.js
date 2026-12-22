@@ -58,12 +58,17 @@ export function createDiseaseView({
     legend: { ...legend, scale: metric.scale },
     details: {
       ...detailProps,
-      loadState: {
-        loading: !data.ready || details.status !== "ready",
-        error: data.error ?? details.error,
-        retry: data.error ? data.retry : details.retry,
-      },
+      loadState: detailLoadState(data, details),
     },
+  };
+}
+
+// Supplementary reports can fail and retry independently of the main view.
+export function detailLoadState(data, details) {
+  return {
+    loading: !data.ready || details.status !== "ready",
+    error: data.error ?? details.error,
+    retry: data.error ? data.retry : details.retry,
   };
 }
 

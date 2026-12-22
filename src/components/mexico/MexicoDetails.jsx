@@ -7,15 +7,6 @@ export default function MexicoDetails({
   breakdown,
   patientSetting,
 }) {
-  if (!area)
-    return <p>Click a Mexican state to inspect its classified-case share.</p>;
-  if (area.properties.adm0_a3 !== "MEX")
-    return (
-      <p>
-        {area.properties.name}: this metric covers Mexican states only. Select
-        test positivity to return to worldwide data.
-      </p>
-    );
   return (
     <section aria-live="polite">
       <h2>{area.properties.name}</h2>

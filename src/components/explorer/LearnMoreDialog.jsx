@@ -6,6 +6,7 @@ export default function LearnMoreDialog({
   onClose,
   controls,
   content,
+  supplement,
 }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -45,6 +46,7 @@ export default function LearnMoreDialog({
         ) : (
           content
         )}
+        {supplement}
       </div>
     </dialog>
   );

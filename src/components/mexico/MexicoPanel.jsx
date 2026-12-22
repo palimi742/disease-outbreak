@@ -1,15 +1,18 @@
 import "../influenza/InfluenzaPanel.css";
-import MexicoLegend from "./MexicoLegend";
 import MexicoDetails from "./MexicoDetails";
 import { formatDate } from "../../lib/formatDate";
 
 export default function MexicoPanel({ data, selectedRegion }) {
   return (
-    <aside
+    <div
       className="data-panel"
       aria-label="Mexico classified-case metric details"
     >
-      <MexicoLegend />
+      <strong>Influenza-confirmed share of classified USMER cases (%)</strong>
+      <p>
+        Confirmed ÷ (confirmed + negative classifications). This is not specimen
+        test positivity or the share of residents infected.
+      </p>
       <MexicoDetails
         area={selectedRegion}
         observation={data.selectedObservation}
@@ -28,6 +31,6 @@ export default function MexicoPanel({ data, selectedRegion }) {
       <a href={data.source.url} target="_blank" rel="noreferrer">
         Source: Mexico DGE / SISVER
       </a>
-    </aside>
+    </div>
   );
 }

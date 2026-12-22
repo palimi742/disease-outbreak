@@ -16,7 +16,7 @@ export default function CountryDetails({
         <p>
           National data for{" "}
           {selected?.countryName ?? countryCodeFor(selectedRegion)};
-          state/province figures unavailable.
+          state/province test positivity unavailable.
         </p>
       )}
       {hasPositivity(selected) ? (
