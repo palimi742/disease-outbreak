@@ -55,6 +55,11 @@ const rejected = [
   mapRoute(DISEASE_CATALOG_PATH),
   mapRoute("unknown.json"),
 ];
+// The private candidate is not an authorized public resource. Once a future
+// accepted release publishes one of these paths, parity checks it instead.
+for (const path of ["measles.json", "measles-details.json"]) {
+  if (!Object.hasOwn(files, path)) rejected.push(mapRoute(path));
+}
 for (const { resources } of files[DISEASE_CATALOG_PATH].diseases) {
   for (const collection of resources.periodCollections) {
     // Choose a syntactically valid date absent from the published index.

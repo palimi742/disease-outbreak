@@ -13,6 +13,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "preview:hosted:local": "node scripts/preview-hosted-local.js",
     "prepare:cdc": "node scripts/prepare-cdc.js",
     "prepare:phac": "node scripts/prepare-phac.js",
     "prepare:mexico": "python3 scripts/prepare-mexico.py",

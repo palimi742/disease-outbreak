@@ -49,7 +49,12 @@ test("invalid and write requests are rejected before database access", async () 
     assert.equal(path, DISEASE_CATALOG_PATH);
     return readPublished(path);
   });
-  for (const path of ["secrets.json", "mexico/invalid.json"])
+  for (const path of [
+    "secrets.json",
+    "mexico/invalid.json",
+    "measles.json",
+    "measles-details.json",
+  ])
     assert.equal((await guarded(request(path))).status, 400);
   const duplicate = new Request(
     "https://example.com/api/maps?path=dengue.json&path=influenza.json",

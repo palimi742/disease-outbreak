@@ -32,6 +32,12 @@ The card shows actual reporting dates, the most recent usable data in the saved 
 
 **Learn more** identifies the source, case definition, attribution and terms. See the [WHO notes](../data/raw/who/dengue/README.md) and [PAHO notes](../data/raw/paho/dengue/README.md). PAHO reuse remains accepted for the confirmed personal/noncommercial use under its documented conditions; commercial use is not cleared.
 
+## Measles (private local preview, not published)
+
+The candidate uses the original provisional WHO country-level monthly reported total, including clinically compatible cases (temporarily including pending cases), epidemiologically linked cases and laboratory-confirmed cases. The chosen common onset month is August 2026, based on the documented application coverage threshold; the source cutoff and download date are separate. Counts are not incidence, a measure of individual risk or a guarantee of complete reporting. A source-reported zero is qualified by unknown completeness; absent or missing observations remain unavailable. Country-level overview coloring does not assign the national count to subdivisions, and historical observations are retained separately.
+
+See the [official WHO source portal](https://immunizationdata.who.int/global?topic=Provisional-measles-and-rubella-data), [source review and provenance](../data/raw/who/measles/README.md), and [private visualization workflow](disease-view.md). No candidate source data are included in the public build or database sync.
+
 ## Data sources
 
 | Coverage                                                   | Source                                                                                                                                                                                                                                     |

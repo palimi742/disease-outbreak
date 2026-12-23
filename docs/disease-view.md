@@ -56,4 +56,4 @@ Owner verification:
 - Open DevTools Network; only the catalog is requested at initial discovery, the Measles map when selected, and Measles details when Learn more is opened. Check source link, definition, dates, and zero caveat. With request blocking/offline, force a detail request failure after a fresh page load; unblock then Retry loading data. The map should remain visible. Switch among Influenza, Dengue and Measles.
 - In ordinary `npm run dev`, confirm only Influenza/Dengue appear, and no private endpoint serves the Measles data. Direct raw candidate paths must not expose files in either mode. Do not deploy or use a public URL for the private preview.
 
-Phase 7.5 implementation is complete; owner verification remains pending. Phase 7.6 broader testing and database/production release work are separate.
+Phase 7.5 owner confirmed the requested automated checks and corrected national globe behavior and committed `6757dd3`. Broader testing and private preview network/retry verification are tracked in [Phase 7.6](phase-7-verification.md). Public database publication and production release are separate.

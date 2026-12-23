@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { snapshotLoaders } from "../src/data/maps/snapshot-loaders.js";
 const root = new URL("../dist/", import.meta.url);
 const manifestPath = new URL(".vite/manifest.json", root);
 test(
@@ -37,5 +38,57 @@ test(
       initialBytes < 750000,
       `Initial JavaScript budget exceeded: ${initialBytes}`,
     );
+  },
+);
+
+// Private candidate snapshots are deliberately absent from normal production
+// builds. The adapter code may ship, but source-derived assets may not.
+test(
+  "production build contains only the 108 published resources and two published diseases",
+  { skip: !fs.existsSync(manifestPath) },
+  async () => {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath));
+    const keys = Object.keys(manifest);
+    const expected = Object.keys(snapshotLoaders)
+      .map((path) => `src/data/maps/${path}`)
+      .sort();
+    assert.equal(expected.length, 108);
+    assert.deepEqual(
+      keys
+        .filter(
+          (key) => key.startsWith("src/data/maps/") && key.endsWith(".json"),
+        )
+        .sort(),
+      expected,
+    );
+    for (const path of expected)
+      assert.equal(manifest[path].isDynamicEntry, true);
+    assert.ok(keys.every((key) => !key.includes("data/raw/who/measles/")));
+    assert.ok(
+      keys.every(
+        (key) => !/^src\/data\/maps\/measles(?:-details)?\.json$/.test(key),
+      ),
+    );
+    const assetFiles = fs.readdirSync(root, { recursive: true });
+    for (const path of assetFiles) {
+      assert.doesNotMatch(
+        path,
+        /(?:^|\/)(?:LOCAL-ONLY\.json|who-measles-local\.json|404-table-web-epi-curve-data\.xlsx|403-table-web-reporting-data\.xlsx|global-mr-update\.pptx|measles(?:-details)?\.json)$/,
+      );
+    }
+    const catalogEntry = manifest["src/data/maps/disease-catalog.json"];
+    const { default: builtCatalog } = await import(
+      new URL(catalogEntry.file, root).href
+    );
+    const sourceCatalog = JSON.parse(
+      fs.readFileSync(
+        new URL("../src/data/maps/disease-catalog.json", import.meta.url),
+      ),
+    );
+    assert.deepEqual(builtCatalog, sourceCatalog);
+    assert.deepEqual(builtCatalog.diseases.map(({ id }) => id).sort(), [
+      "dengue",
+      "influenza",
+    ]);
   },
 );

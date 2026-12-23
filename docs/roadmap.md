@@ -77,16 +77,16 @@ Public reuse review remains a prerequisite for any tracked/static or API publica
 - [x] Validate candidate map/detail/selected observation parity and catalog membership via source checks and existing catalog validator. No source history, fake observations or regional estimates in the candidate.
 - [x] Owner confirmed all four requested checks passed and committed `8783310`. Phase 7.4 is complete for private use; this is not a cloud deployment.
 
-### 7.5 — Connect the reusable visualization (in progress)
+### 7.5 — Connect the reusable visualization (complete, local only)
 
 - [x] Register the Measles adapter in the fixed-order `useDiseaseView` hook; reuse shared selection, legend, formatting, detail loading and retry. Keep `App.jsx` unchanged; use an optional generic geography mode so national-only overviews render country outlines without changing existing regional disease behavior. Opt-in loopback-only `dev:measles` serves three validated private candidate resources; normal static, database and hosted modes remain on the existing catalog.
 - [x] Use the source-confirmed provisional reported-case metric, onset month, units and dates. National outlines show national reports at overview zoom; close zoom displays strict no-data for unsupported subdivisions (including Mexican states). Country search returns to the national outline. Literal zeros retain a qualified zero value.
-- [ ] Owner runs the new synthetic view tests, regression checks and private browser verification (see [disease view](disease-view.md)); confirm alias, values, zero vs absence, country vs region, lazy detail requests, retry and switching. No release until separate publication approval.
+- [x] Owner confirmed all seven requested automated checks passed and committed `6757dd3`. Browser screenshots and owner confirmation verified discovery, national/region scope, source details, and corrected globe colors. Broader browser and network/retry checks remain in 7.6. No release until separate publication approval.
 
-### 7.6 — Verify global integration in all data modes
+### 7.6 — Verify global integration in all data modes (in progress)
 
-- [ ] Owner runs lint, relevant and full test suites, production build and loading-budget check, then the static preview manual checklist. Record actual results including known Alberta checksum failure and chunk-size warning; do not hide new failures.
-- [ ] Owner verifies local PostgreSQL import/replay/rollback and full API parity, then checks the Neon development branch, runs integration test/sync and verifies parity there. No production writes. Test the hosted-mode preview using development read-only credentials.
+- [ ] Owner runs lint, full test suites, production build and loading-budget/isolation checks, then normal static and private preview manual checklists. Production still has 108 resources; the private candidate has 110. Record actual results including known Alberta checksum failure and chunk-size warning; do not hide new failures. See [Phase 7.6 verification](phase-7-verification.md).
+- [ ] Owner verifies local PostgreSQL import/replay/rollback and full API parity, then checks the Neon development branch and verifies existing published parity there. No production writes and no private Measles DB sync. Reuse current 108-resource baseline without an unnecessary sync if parity matches. Test the hosted-mode preview using read-only local development database sessions; separately verify Neon development parity.
 - [ ] Update source notices, methodology, status and checklist; stop at a commit checkpoint with a proposed message and summary.
 
 ### 7.7 — Approve, publish and verify the third disease
@@ -116,7 +116,7 @@ npm run test:mexico
 npm run preview
 ```
 
-Expect the new adapter and contract tests to pass, all existing tests to remain green except the documented Alberta artifact mismatch, all three Mexico Python tests to pass, and the initial JavaScript to remain below 750 KB with disease resources lazy-loaded. Update loading tests to cover the new map/detail pair. The existing build-size warning is not a waiver for new regressions.
+Expect the new adapter and contract tests to pass, all existing tests to remain green except the documented Alberta artifact mismatch, all three Mexico Python tests to pass, and the initial JavaScript to remain below 750 KB with disease resources lazy-loaded. The normal build isolation test must exclude the private Measles map/detail pair; verify their deferred loading in the private preview. The existing build-size warning is not a waiver for new regressions.
 
 Manual checklist: search by name/alias, choose a source-verified country with a nonzero count and an explicit zero if supplied, choose a missing country and unsupported subdivision, compare dates/definitions/source details, check lazy loading and error/retry, switch to influenza and dengue and back, verify Texas and Mexico supplementary-report behavior using the saved Phase 6 baseline, and confirm unpublished diseases are excluded.
 
@@ -140,7 +140,7 @@ npm run dev:neon
 npm run verify:api -- http://localhost:5173 local
 ```
 
-Expect isolated integration/replay/rollback success and full candidate parity (110 resources and five rejected requests for the proposed minimal scope). After explicit release approval and deployment, run `npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted` against the matching build. No commit, push or deployment without owner approval.
+Expect isolated integration/replay/rollback success and full published baseline parity (108 resources and seven rejected requests, including the two unpublished Measles paths). Full 110-resource database parity is deferred until public reuse and publication are approved. During Phase 7.6, prefer read-only parity before syncing an unchanged dev database; never sync private candidate files. After explicit release approval and deployment, run `npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted` against the matching build. No commit, push or deployment without owner approval.
 
 **Done when:** each accepted disease is searchable and displays validated observations with actual units, reporting periods, definitions and sources, clearly distinguishes missing and zero, passes regression and multi-mode verification, and has documented coverage/licensing limitations. Expand one disease at a time; no numerical disease-count target overrides source fitness.
 
