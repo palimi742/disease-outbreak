@@ -18,6 +18,8 @@
     "test:shared": "node --test scripts/shared-data-model.test.js scripts/disease-presentation.test.js scripts/disease-view.test.js",
     "prepare:measles": "node scripts/prepare-measles.js",
     "test:measles": "node --test scripts/who-measles.test.js",
+    "prepare:measles-maps": "npm run prepare:measles && node scripts/prepare-measles-maps.js",
+    "test:measles-maps": "node --test scripts/build-measles-candidate.test.js",
     "prepare:who-dengue": "node scripts/prepare-who-dengue.js",
     "test:dengue": "node --test scripts/who-dengue.test.js scripts/north-america-dengue.test.js scripts/canada-dengue-coverage.test.js scripts/disease-presentation.test.js",
     "prepare:north-america-dengue": "node scripts/prepare-north-america-dengue.js",

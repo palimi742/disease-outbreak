@@ -61,20 +61,21 @@ In progress; the owner acquired all three official files, and 2025–2026 source
 - [x] Quantify country/month coverage, mapped countries, absent rows and literal zeros; inspect unknown codes, duplicates, classification overlap and provisional/revision methodology. Reconcile 2025–2026 classifications across official artifacts. Formal zero-reporting and negative-count interpretation remain qualified; do not infer completeness or correct the source values.
 - [ ] Agree on the precise source-reported metric (proposed provisional reported measles cases, not definitively confirmed), period/date basis, current year and adequate-coverage selection rule. Prefer a common closed month with adequate coverage; don't fill missing countries from older periods without an explicit approved policy. If the source or reuse terms fail, stop and revisit 7.1.
 
-### 7.3 — Prepare and validate observations (in progress, local only)
+### 7.3 — Prepare and validate observations (complete, local only)
 
 - [x] Add stable disease/metric identities and one source adapter using the existing surveillance registry and `acceptBundle` contract. Map source codes to existing geographic IDs and preserve original source fields, periods, status and provenance. Add a repeatable preparation command that stages the private output and refuses invalid input.
 - [x] Keep null/missing and invalid records distinct from explicit zero; reject duplicate identities, unexpected values/dates and classification inconsistencies. No suppression code was found in this pinned release. Preserve all original historical records in the archive, including quarantined negative values, separately from the proposed 2026 current-month selection.
 - [x] Add fixture-based adapter tests, pinned artifact parity, reporting-period and geography checks; local preparation completed successfully. Synthetic fixtures never become source observations.
-- [ ] Owner runs `npm run test:measles` and relevant regression tests, reviews proposed August selection, and confirms Phase 7.3. No published catalog/visualization changes until a separately reviewed publication gate.
+- [x] Owner confirmed all requested Phase 7.3 tests and lint passed and committed `0babc8a`. Proceed with August 2026 as the proposed private preview month, not a final public-selection decision. No normal published catalog/visualization changes until a separately reviewed publication gate.
 
-### 7.4 — Publish the local candidate snapshots
+### 7.4 — Build and verify private local candidate snapshots (in progress)
 
-Public reuse review remains a prerequisite for any tracked/static or API publication. Phase 7.3 outputs are private, ignored artifacts; do not bypass the gate by importing them into the normal build or database sync.
+Public reuse review remains a prerequisite for any tracked/static or API publication. The isolated `prepare:measles-maps` command builds a private candidate by composing the ordinary two-disease snapshot builder with a Measles map/detail pair and the existing catalog validator. Output is under the ignored WHO downloads directory, not the normal static build. Do not bypass the release gate by importing candidate resources into the normal build or database sync.
 
-- [ ] Extend `scripts/build-snapshots.js` to register the accepted measles bundle and compact map/deferred detail pair. Let the existing catalog builder and generated static loaders advertise only accepted resources.
-- [ ] Keep the API routes, database schema and snapshot path authorization unchanged unless a demonstrated contract gap requires a separately reviewed change. With just one new map/detail pair, expect 110 resources (108 existing paths, including the updated catalog, plus two); compare all 107 other existing payloads unchanged.
-- [ ] Validate map/detail/observation parity and catalog membership; verify an unaccepted disease is not searchable. Local candidate publication is not a cloud deployment.
+- [x] Compose the existing `buildSnapshots()` output with a compact Measles map/deferred detail pair in an isolated builder. Validate the three-disease candidate using the existing catalog and resource validators without registering it in the published builder or loaders.
+- [x] Keep the normal static build, API routes, database schema and snapshot path authorization unchanged. Private candidate generation succeeded with 110 resources (108 baseline paths plus two), and all 107 other existing payloads matched. Normal catalog still advertises only Influenza and Dengue.
+- [x] Validate candidate map/detail/selected observation parity and catalog membership via source checks and existing catalog validator. No source history, fake observations or regional estimates in the candidate.
+- [ ] Owner runs `npm run test:measles-maps`, `npm run test:catalog`, `npm run test:search` and lint; then approves Phase 7.4. A private preview is not a cloud deployment.
 
 ### 7.5 — Connect the reusable visualization
 
