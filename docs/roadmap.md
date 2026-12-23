@@ -44,18 +44,99 @@ The catalog is generated from published map data and is now the source of diseas
 
 ## Phase 7 — Expand disease coverage (next)
 
-Candidate diseases are measles, cholera, COVID-19, malaria, RSV and mpox. These are research candidates, not claims that suitable datasets exist or are ready to publish. Select the third disease only after reviewing source availability and fitness.
+The [candidate source review](phase-7-source-review.md) compares measles, RSV, COVID-19, mpox, cholera and malaria. **Recommended third disease: measles**, subject to source acceptance and owner approval. Start with an official WHO national monthly dataset; introduce US/Canadian coverage only after the global integration is verified. The other candidates remain research targets, not published diseases.
 
-For each disease:
+### 7.1 — Source selection and plan approval
 
-- [ ] Identify official sources and review reuse terms, machine-readable access, geographic coverage, update cadence and reporting definitions.
-- [ ] Record provenance and retain original source evidence as permitted by the source terms.
-- [ ] Define the appropriate metric, unit, date basis, reporting period and geographic matching rules. Do not mix incomparable counts, rates or positivity measurements.
-- [ ] Implement a source adapter, validate observations and build catalog/map/detail resources. Verify representative observations against the source.
-- [ ] Import to Neon development, verify the globe and details, then publish to production through the validated workflow.
-- [ ] Record limitations and remaining coverage gaps. Continue regional coverage research for the existing diseases as appropriate.
+- [x] Compare official sources, reporting cadence, geographic resolution, definitions, accessibility, reuse conditions and potential for automated ingestion.
+- [x] Propose one initial source, disease order and implementation workflow.
+- [ ] Owner approves the initial disease and scope before any new disease implementation.
 
-**Done when:** each accepted addition is searchable and renders validated observations on the globe with source, unit, reporting dates and explicit missing coverage. Repeat the same workflow for later diseases; do not set a target disease count at the expense of data quality.
+### 7.2 — Acquire and accept the source
+
+- [ ] Download the original WHO measles classification workbook and any dictionary/methodology; verify exact release and reporting cutoff, access route and re-download reproducibility.
+- [ ] Document source terms and obtain any necessary permission for transformation, redistribution and publication; preserve allowed original bytes, SHA-256, source URL, retrieval/check dates, country attribution and notices under `data/raw/`.
+- [ ] Quantify reporting countries, mapped countries and missing/explicit-zero records by month; identify unknown codes, partial coverage, duplicate rows, provisional/revised reports and classification overlap. Check representative records and totals directly against the official source.
+- [ ] Agree on the precise confirmed-case definition, period/date basis, current year and adequate-coverage selection rule. Prefer a common closed month with adequate coverage; don't fill missing countries from older periods without an explicit approved policy. If the source or reuse terms fail, stop and revisit 7.1.
+
+### 7.3 — Prepare and validate observations
+
+- [ ] Add stable disease/metric identities and one source adapter using the existing surveillance registry and `acceptBundle` contract. Map source codes to existing geographic IDs and preserve original source fields, periods, status and provenance. Add a repeatable preparation command that stages outputs and refuses invalid input.
+- [ ] Keep null/missing, suppressed and invalid records distinct from explicit zero; reject duplicate identities, impossible counts/dates and classification double-counts. Preserve revisions and eligible historical data separately from the 2026 current view.
+- [ ] Add fixture-based adapter tests, source parity, reporting-period and geography checks. Synthetic fixtures must never become production observations.
+
+### 7.4 — Publish the local candidate snapshots
+
+- [ ] Extend `scripts/build-snapshots.js` to register the accepted measles bundle and compact map/deferred detail pair. Let the existing catalog builder and generated static loaders advertise only accepted resources.
+- [ ] Keep the API routes, database schema and snapshot path authorization unchanged unless a demonstrated contract gap requires a separately reviewed change. With just one new map/detail pair, expect 110 resources (108 existing paths, including the updated catalog, plus two); compare all 107 other existing payloads unchanged.
+- [ ] Validate map/detail/observation parity and catalog membership; verify an unaccepted disease is not searchable. Local candidate publication is not a cloud deployment.
+
+### 7.5 — Connect the reusable visualization
+
+- [ ] Add the measles view adapter and register it in the fixed-order `useDiseaseView` hook. Reuse shared color, selection, legend, details, retry and lazy loading; keep `App.jsx` and generic globe components disease-agnostic. Extract common count presentation only where justified; never reuse dengue-specific definitions.
+- [ ] Use the source-confirmed metric, actual reporting month, units, geographic scope and provisional/freshness notes in every surface. Missing areas show No data, not zero; a national observation is never presented as a state/province record. Initially use labeled national context or strict no-data for unsupported subdivisions, with the policy approved in 7.2.
+- [ ] Confirm the new search entry and alias (proposed: rubeola), representative source values, explicit zero versus absence, lazy detail requests, retry behavior and switching to/from influenza and dengue locally.
+
+### 7.6 — Verify global integration in all data modes
+
+- [ ] Owner runs lint, relevant and full test suites, production build and loading-budget check, then the static preview manual checklist. Record actual results including known Alberta checksum failure and chunk-size warning; do not hide new failures.
+- [ ] Owner verifies local PostgreSQL import/replay/rollback and full API parity, then checks the Neon development branch, runs integration test/sync and verifies parity there. No production writes. Test the hosted-mode preview using development read-only credentials.
+- [ ] Update source notices, methodology, status and checklist; stop at a commit checkpoint with a proposed message and summary.
+
+### 7.7 — Approve, publish and verify the third disease
+
+- [ ] Review the production release sequence before owner approval: the currently deployed frontend has no measles adapter, so coordinate an adapter-compatible frontend release and catalog sync (prefer frontend compatibility first if validated) to avoid advertising an unusable disease. Preserve existing snapshots and read-only API role; prepare rollback to matching prior snapshot set and frontend.
+- [ ] Only with explicit owner approval, sync verified production snapshots and deploy using the existing workflow. Recheck full resource parity, invalid request rejection, read-only role and live manual checklist. Record actual evidence and limitations.
+
+### 7.8 — Extend regional coverage, then repeat
+
+- [ ] Evaluate CDC US jurisdictions, then PHAC provinces/territories individually for confirmed measles definitions, cutoffs, geographic matching and reuse rights. Add one source at a time through 7.2–7.7; keep incompatible period or metric reports separately labeled (for example in Learn more) or defer them. Do not substitute national totals for missing regional observations or combine duplicate streams.
+- [ ] Once measles is stable, review the next candidate with the owner and repeat the same workflow. Continue influenza/dengue coverage research as appropriate. Automated scheduled ingestion remains Phase 8.
+
+### Verification checkpoints
+
+Run commands from the repository root. The owner runs automated tests and browser verification; provide tailored expected results for each subphase. The current commands below are the existing baseline, not a claim that new disease-specific commands already exist.
+
+```sh
+npm run test:shared
+npm run test:catalog
+npm run test:api
+npm run test:search
+npm run lint
+npm run build
+node --test scripts/loading-build.test.js
+node --test scripts/*.test.js backend/*.test.js
+npm run test:mexico
+npm run preview
+```
+
+Expect the new adapter and contract tests to pass, all existing tests to remain green except the documented Alberta artifact mismatch, all three Mexico Python tests to pass, and the initial JavaScript to remain below 750 KB with disease resources lazy-loaded. Update loading tests to cover the new map/detail pair. The existing build-size warning is not a waiver for new regressions.
+
+Manual checklist: search by name/alias, choose a source-verified country with a nonzero count and an explicit zero if supplied, choose a missing country and unsupported subdivision, compare dates/definitions/source details, check lazy loading and error/retry, switch to influenza and dengue and back, verify Texas and Mexico supplementary-report behavior using the saved Phase 6 baseline, and confirm unpublished diseases are excluded.
+
+After local checks, start PostgreSQL if needed and run the following in the local environment (use its actual printed port for parity):
+
+```sh
+npm run test:db
+npm run db:sync
+npm run dev:db
+# Separate terminal:
+npm run verify:api -- http://localhost:5173 local
+```
+
+Then, only after confirming the credentials point to Neon **development**, run:
+
+```sh
+npm run test:db:neon
+npm run db:sync:neon
+npm run dev:neon
+# Separate terminal:
+npm run verify:api -- http://localhost:5173 local
+```
+
+Expect isolated integration/replay/rollback success and full candidate parity (110 resources and five rejected requests for the proposed minimal scope). After explicit release approval and deployment, run `npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted` against the matching build. No commit, push or deployment without owner approval.
+
+**Done when:** each accepted disease is searchable and displays validated observations with actual units, reporting periods, definitions and sources, clearly distinguishes missing and zero, passes regression and multi-mode verification, and has documented coverage/licensing limitations. Expand one disease at a time; no numerical disease-count target overrides source fitness.
 
 ## Phase 8 — Automated ingestion and operational monitoring
 
