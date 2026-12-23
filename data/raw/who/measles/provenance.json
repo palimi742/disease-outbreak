@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "who-monthly-measles",
+  "reviewedOn": "2026-12-23",
+  "retrievedOn": "2026-12-23",
+  "sourceReleaseMonth": "2026-12",
+  "sourceDataAsOf": "2026-12-08",
+  "sourceDataAsOfBasis": "Companion workbook title; matching 2025\u20132026 country/classification totals and monthly update. Primary workbook release month only.",
+  "sourcePublishedAt": null,
+  "recordCount": 25376,
+  "year": 2026,
+  "artifacts": [
+    {
+      "path": "data/raw/who/measles/downloads/2026-12-23/404-table-web-epi-curve-data.xlsx",
+      "url": "https://immunizationdata.who.int/docs/librariesprovider21/measles-and-rubella/404-table-web-epi-curve-data.xlsx",
+      "bytes": 1415617,
+      "sha256": "35277793404c65d12b6e835c35934d37742b9e06383d80787958003c27fc83ae"
+    },
+    {
+      "path": "data/raw/who/measles/downloads/2026-12-23/403-table-web-reporting-data.xlsx",
+      "url": "https://immunizationdata.who.int/docs/librariesprovider21/measles-and-rubella/403-table-web-reporting-data.xlsx",
+      "bytes": 232749,
+      "sha256": "2581daaa0ac763596b2cdce1dd4ffc96383de0d996c9f026af35e31e3f5a3d75"
+    },
+    {
+      "path": "data/raw/who/measles/downloads/2026-12-23/global-mr-update.pptx",
+      "url": "https://immunizationdata.who.int/docs/librariesprovider21/measles-and-rubella/global-mr-update.pptx",
+      "bytes": 8125308,
+      "sha256": "cfad3ba4f9398f652c2f336addeee57ecf85e074f32f6ce51d152c46c53ec977"
+    }
+  ],
+  "source": {
+    "id": "who-monthly-measles",
+    "publisher": "World Health Organization",
+    "landingUrl": "https://immunizationdata.who.int/global?topic=Provisional-measles-and-rubella-data",
+    "attribution": "WHO, Distribution of cases by country, year, month and final classification, December 2026 provisional release, accessed December 23, 2026; underlying data supplied by reporting Member States identified in the source records.",
+    "termsUrl": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions",
+    "license": {
+      "id": "WHO-TERMS-REVIEW-PENDING",
+      "url": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions"
+    }
+  },
+  "reuseReview": {
+    "status": "local_preparation_only",
+    "publicRedistributionCleared": false,
+    "basis": "Owner approved unchanged source values for private local development; read-only inspection and preparation. Public database/API, Git data redistribution and static publication remain pending source-specific terms review. No written authorization obtained.",
+    "disclaimer": "Provisional source observations; WHO does not endorse this app. Completeness is unknown and data may be revised."
+  },
+  "periodEvidence": {
+    "dateBasis": "December 2026 global update slide 75, methodology inherited from slide layout 67: case-based onset date and aggregate month/year of onset.",
+    "calendar": "Gregorian month endpoints derived from source Year and Month. Not a guarantee of full-month reporting.",
+    "revision": "Pending cases may be temporarily classified as clinically compatible and revised. Formal zero reporting is inconsistent."
+  },
+  "previewPolicy": {
+    "status": "proposed_local_only",
+    "minimumMappedCoverage": 0.8,
+    "year": 2026,
+    "expectedMonth": 8
+  },
+  "expectedDiagnostics": {
+    "rawRecords": 25376,
+    "countries": 193,
+    "mappedCountries": 165,
+    "currentYearRecords": 1440,
+    "historicalRecords": 23936,
+    "historicalMissing": 149,
+    "historicalInvalid": 14,
+    "currentYearCountries": 177,
+    "mappedCurrentYearCountries": 157,
+    "selectedMonth": "2026-08-01",
+    "selectedCountryRows": 135,
+    "selectedMappedReports": 129,
+    "selectedMappedZeros": 29
+  },
+  "reconciledAnnualTotals": {
+    "2025": 281947,
+    "2026": 357944
+  }
+}

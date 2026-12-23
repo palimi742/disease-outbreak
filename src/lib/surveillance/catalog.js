@@ -1,8 +1,19 @@
 export const diseases = {
   influenza: { id: "influenza", name: "Influenza", aliases: ["flu"] },
   dengue: { id: "dengue", name: "Dengue", aliases: ["dengue fever"] },
+  measles: { id: "measles", name: "Measles", aliases: ["rubeola"] },
 };
 export const metrics = {
+  measles_provisional_reported_cases: {
+    id: "measles_provisional_reported_cases",
+    name: "Provisional reported measles cases",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 20000],
+    definition:
+      "WHO monthly source-reported measles total, including clinically compatible (temporarily including pending cases), epidemiologically linked and laboratory-confirmed cases. Counts are provisional; reporting completeness is unknown.",
+    componentsRequired: false,
+  },
   influenza_test_positivity: {
     id: "influenza_test_positivity",
     name: "Influenza test positivity",

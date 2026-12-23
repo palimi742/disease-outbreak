@@ -52,22 +52,25 @@ The [candidate source review](phase-7-source-review.md) compares measles, RSV, C
 - [x] Propose one initial source, disease order and implementation workflow.
 - [x] Owner approved measles and the WHO national monthly scope on December 23, 2026; regional coverage is deferred.
 
-### 7.2 — Acquire and accept the source
+### 7.2 — Acquire and accept the source (local preparation approved; public reuse pending)
 
-In progress; acquisition is blocked in the assistant environment and reuse clearance is pending. See the [measles acquisition notes](../data/raw/who/measles/README.md). Do not begin Phase 7.3 until the actual artifacts and source terms pass review and the owner approves acceptance.
+In progress; the owner acquired all three official files, and 2025–2026 source totals reconcile across them. Onset-month basis and provisional classification limitations are documented. Same-day repeat retrieval matched all three original artifacts byte-for-byte and by SHA-256. The owner directed us to preserve source values without alteration. Literal zeros are provisional source counts, not evidence of complete reporting; retain negative historical values unchanged in the archive and quarantine them from the nonnegative serving metric. The owner approved continuing private local preparation on December 23 without contacting WHO at this time; public reuse clearance remains unresolved. The proposed metric and coverage rule are for local preview only and require owner review before publication. See the [measles acquisition notes](../data/raw/who/measles/README.md). Do not commit source-derived artifacts, register public snapshots, synchronize a cloud database or release Measles until public reuse is cleared.
 
-- [ ] Download the original WHO measles classification workbook and any dictionary/methodology; verify exact release and reporting cutoff, access route and re-download reproducibility.
+- [x] Download the original WHO measles classification workbook and companion methodology/reporting artifacts; verify December 2026 release (matched companion cutoff December 8), official access routes and same-day re-download reproducibility.
 - [ ] Document source terms and obtain any necessary permission for transformation, redistribution and publication; preserve allowed original bytes, SHA-256, source URL, retrieval/check dates, country attribution and notices under `data/raw/`.
-- [ ] Quantify reporting countries, mapped countries and missing/explicit-zero records by month; identify unknown codes, partial coverage, duplicate rows, provisional/revised reports and classification overlap. Check representative records and totals directly against the official source.
-- [ ] Agree on the precise confirmed-case definition, period/date basis, current year and adequate-coverage selection rule. Prefer a common closed month with adequate coverage; don't fill missing countries from older periods without an explicit approved policy. If the source or reuse terms fail, stop and revisit 7.1.
+- [x] Quantify country/month coverage, mapped countries, absent rows and literal zeros; inspect unknown codes, duplicates, classification overlap and provisional/revision methodology. Reconcile 2025–2026 classifications across official artifacts. Formal zero-reporting and negative-count interpretation remain qualified; do not infer completeness or correct the source values.
+- [ ] Agree on the precise source-reported metric (proposed provisional reported measles cases, not definitively confirmed), period/date basis, current year and adequate-coverage selection rule. Prefer a common closed month with adequate coverage; don't fill missing countries from older periods without an explicit approved policy. If the source or reuse terms fail, stop and revisit 7.1.
 
-### 7.3 — Prepare and validate observations
+### 7.3 — Prepare and validate observations (in progress, local only)
 
-- [ ] Add stable disease/metric identities and one source adapter using the existing surveillance registry and `acceptBundle` contract. Map source codes to existing geographic IDs and preserve original source fields, periods, status and provenance. Add a repeatable preparation command that stages outputs and refuses invalid input.
-- [ ] Keep null/missing, suppressed and invalid records distinct from explicit zero; reject duplicate identities, impossible counts/dates and classification double-counts. Preserve revisions and eligible historical data separately from the 2026 current view.
-- [ ] Add fixture-based adapter tests, source parity, reporting-period and geography checks. Synthetic fixtures must never become production observations.
+- [x] Add stable disease/metric identities and one source adapter using the existing surveillance registry and `acceptBundle` contract. Map source codes to existing geographic IDs and preserve original source fields, periods, status and provenance. Add a repeatable preparation command that stages the private output and refuses invalid input.
+- [x] Keep null/missing and invalid records distinct from explicit zero; reject duplicate identities, unexpected values/dates and classification inconsistencies. No suppression code was found in this pinned release. Preserve all original historical records in the archive, including quarantined negative values, separately from the proposed 2026 current-month selection.
+- [x] Add fixture-based adapter tests, pinned artifact parity, reporting-period and geography checks; local preparation completed successfully. Synthetic fixtures never become source observations.
+- [ ] Owner runs `npm run test:measles` and relevant regression tests, reviews proposed August selection, and confirms Phase 7.3. No published catalog/visualization changes until a separately reviewed publication gate.
 
 ### 7.4 — Publish the local candidate snapshots
+
+Public reuse review remains a prerequisite for any tracked/static or API publication. Phase 7.3 outputs are private, ignored artifacts; do not bypass the gate by importing them into the normal build or database sync.
 
 - [ ] Extend `scripts/build-snapshots.js` to register the accepted measles bundle and compact map/deferred detail pair. Let the existing catalog builder and generated static loaders advertise only accepted resources.
 - [ ] Keep the API routes, database schema and snapshot path authorization unchanged unless a demonstrated contract gap requires a separately reviewed change. With just one new map/detail pair, expect 110 resources (108 existing paths, including the updated catalog, plus two); compare all 107 other existing payloads unchanged.
