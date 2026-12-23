@@ -1,6 +1,11 @@
+import { loadPrivateMeasles } from "./privateMeaslesSource.js";
 import { validateDiseaseCatalog } from "./surveillance/diseaseCatalog.js";
 
 export async function loadDiseaseCatalog(source, fetcher = fetch, loadStatic) {
+  if (source === "private-measles")
+    return validateDiseaseCatalog(
+      await loadPrivateMeasles("disease-catalog.json", fetcher),
+    );
   if (source === "static") return validateDiseaseCatalog(await loadStatic());
   if (source !== "local-api" && source !== "hosted-api") {
     throw new Error(`Unknown catalog source: ${source}`);

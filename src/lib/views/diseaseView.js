@@ -25,6 +25,7 @@ export function createDiseaseView({
   getValue,
   getAreaColor,
   getAreaDescription,
+  geographyMode,
   getExplanation,
   getFreshness,
   loadingName,
@@ -40,7 +41,7 @@ export function createDiseaseView({
     ready: data.ready,
     error: data.error,
     getObservation,
-    globe: { getAreaColor, getAreaDescription },
+    globe: { getAreaColor, getAreaDescription, geographyMode },
     selection: {
       value,
       formattedValue: !data.ready

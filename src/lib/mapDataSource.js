@@ -1,9 +1,11 @@
+import { PRIVATE_MEASLES_MODE } from "./privateMeaslesSource.js";
 import {
   DISEASE_CATALOG_PATH,
   isSnapshotPath,
 } from "./surveillance/diseaseCatalog.js";
 
 export function mapDataSource({ mode, production, hosted }) {
+  if (mode === PRIVATE_MEASLES_MODE && !production) return "private-measles";
   if (mode === "database") return "local-api";
   if (production && hosted?.trim().toLowerCase() === "true") {
     return "hosted-api";

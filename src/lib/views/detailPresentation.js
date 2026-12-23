@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import MeaslesDetails from "../../components/measles/MeaslesDetails.jsx";
 import GlobalDengueDetails from "../../components/dengue/GlobalDengueDetails.jsx";
 import InfluenzaDetails from "../../components/influenza/InfluenzaDetails.jsx";
 import MexicoRegionalReport from "../../components/mexico/MexicoRegionalReport.jsx";
@@ -27,6 +28,16 @@ export function presentDengueDetails(model, selectedRegion) {
     content: createElement(GlobalDengueDetails, {
       data: model.dengue,
       observation: model.dengueObservation,
+      selectedArea: selectedRegion,
+    }),
+  };
+}
+
+export function presentMeaslesDetails(model, selectedRegion) {
+  return {
+    loadState: model.loadState,
+    content: createElement(MeaslesDetails, {
+      ...model,
       selectedArea: selectedRegion,
     }),
   };

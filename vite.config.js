@@ -1,13 +1,40 @@
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import { defineConfig } from "vite";
-
+import process from "node:process";
+import { privateMeaslesPreview } from "./backend/private-measles.js";
+import { PRIVATE_MEASLES_MODE } from "./src/lib/privateMeaslesSource.js";
 import { mapApi } from "./backend/maps.js";
-export default defineConfig(({ mode }) => ({
-  build: { manifest: true },
-  plugins: [
-    mode === "database" && mapApi(),
-    react(),
-    babel({ presets: [reactCompilerPreset()] }),
-  ],
-}));
+
+export default defineConfig(({ mode, command, isPreview }) => {
+  const privatePreview = mode === PRIVATE_MEASLES_MODE;
+  if (privatePreview && (command !== "serve" || isPreview)) {
+    throw new Error(
+      "Measles local mode is development-only; do not build or publish it.",
+    );
+  }
+  return {
+    build: { manifest: true },
+    server: {
+      // Retain Vite default sensitive-file denies and block direct access to acquisition artifacts in every mode.
+      fs: {
+        deny: [
+          ".env",
+          ".env.*",
+          "*.{crt,pem,key,p12,pfx,cer,der}",
+          ".npmrc",
+          ".yarnrc.yml",
+          "**/.git/**",
+          "**/data/raw/who/measles/downloads/**",
+        ],
+      },
+      ...(privatePreview ? { host: "127.0.0.1", cors: false } : {}),
+    },
+    plugins: [
+      privatePreview && privateMeaslesPreview(process.env.MEASLES_CANDIDATE_ID),
+      mode === "database" && mapApi(),
+      react(),
+      babel({ presets: [reactCompilerPreset()] }),
+    ],
+  };
+});

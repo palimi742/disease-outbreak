@@ -68,20 +68,20 @@ In progress; the owner acquired all three official files, and 2025–2026 source
 - [x] Add fixture-based adapter tests, pinned artifact parity, reporting-period and geography checks; local preparation completed successfully. Synthetic fixtures never become source observations.
 - [x] Owner confirmed all requested Phase 7.3 tests and lint passed and committed `0babc8a`. Proceed with August 2026 as the proposed private preview month, not a final public-selection decision. No normal published catalog/visualization changes until a separately reviewed publication gate.
 
-### 7.4 — Build and verify private local candidate snapshots (in progress)
+### 7.4 — Build and verify private local candidate snapshots (complete, local only)
 
 Public reuse review remains a prerequisite for any tracked/static or API publication. The isolated `prepare:measles-maps` command builds a private candidate by composing the ordinary two-disease snapshot builder with a Measles map/detail pair and the existing catalog validator. Output is under the ignored WHO downloads directory, not the normal static build. Do not bypass the release gate by importing candidate resources into the normal build or database sync.
 
 - [x] Compose the existing `buildSnapshots()` output with a compact Measles map/deferred detail pair in an isolated builder. Validate the three-disease candidate using the existing catalog and resource validators without registering it in the published builder or loaders.
 - [x] Keep the normal static build, API routes, database schema and snapshot path authorization unchanged. Private candidate generation succeeded with 110 resources (108 baseline paths plus two), and all 107 other existing payloads matched. Normal catalog still advertises only Influenza and Dengue.
 - [x] Validate candidate map/detail/selected observation parity and catalog membership via source checks and existing catalog validator. No source history, fake observations or regional estimates in the candidate.
-- [ ] Owner runs `npm run test:measles-maps`, `npm run test:catalog`, `npm run test:search` and lint; then approves Phase 7.4. A private preview is not a cloud deployment.
+- [x] Owner confirmed all four requested checks passed and committed `8783310`. Phase 7.4 is complete for private use; this is not a cloud deployment.
 
-### 7.5 — Connect the reusable visualization
+### 7.5 — Connect the reusable visualization (in progress)
 
-- [ ] Add the measles view adapter and register it in the fixed-order `useDiseaseView` hook. Reuse shared color, selection, legend, details, retry and lazy loading; keep `App.jsx` and generic globe components disease-agnostic. Extract common count presentation only where justified; never reuse dengue-specific definitions.
-- [ ] Use the source-confirmed metric, actual reporting month, units, geographic scope and provisional/freshness notes in every surface. Missing areas show No data, not zero; a national observation is never presented as a state/province record. Initially use labeled national context or strict no-data for unsupported subdivisions, with the policy approved in 7.2.
-- [ ] Confirm the new search entry and alias (proposed: rubeola), representative source values, explicit zero versus absence, lazy detail requests, retry behavior and switching to/from influenza and dengue locally.
+- [x] Register the Measles adapter in the fixed-order `useDiseaseView` hook; reuse shared selection, legend, formatting, detail loading and retry. Keep `App.jsx` unchanged; use an optional generic geography mode so national-only overviews render country outlines without changing existing regional disease behavior. Opt-in loopback-only `dev:measles` serves three validated private candidate resources; normal static, database and hosted modes remain on the existing catalog.
+- [x] Use the source-confirmed provisional reported-case metric, onset month, units and dates. National outlines show national reports at overview zoom; close zoom displays strict no-data for unsupported subdivisions (including Mexican states). Country search returns to the national outline. Literal zeros retain a qualified zero value.
+- [ ] Owner runs the new synthetic view tests, regression checks and private browser verification (see [disease view](disease-view.md)); confirm alias, values, zero vs absence, country vs region, lazy detail requests, retry and switching. No release until separate publication approval.
 
 ### 7.6 — Verify global integration in all data modes
 

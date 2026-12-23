@@ -8,6 +8,8 @@
     "prepare:flunet": "node scripts/prepare-flunet.js",
     "test:flunet": "node --test scripts/prepare-flunet.test.js",
     "dev": "vite",
+    "dev:measles": "vite --mode measles-local",
+    "test:measles-view": "node --test scripts/measles-view.test.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",

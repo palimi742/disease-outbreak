@@ -8,10 +8,16 @@ import {
   isMexicoState,
 } from "../lib/views/influenzaView.js";
 import { buildDengueView, DENGUE_VIEW_ID } from "../lib/views/dengueView.js";
+import {
+  buildMeaslesView,
+  measlesMapData,
+  MEASLES_VIEW_ID,
+} from "../lib/views/measlesView.js";
 import { selectDiseaseView } from "../lib/views/diseaseView.js";
 import {
   presentInfluenzaDetails,
   presentDengueDetails,
+  presentMeaslesDetails,
 } from "../lib/views/detailPresentation.js";
 
 function useInfluenzaView(disease, selectedRegion, detailsOpen) {
@@ -62,6 +68,20 @@ function useDengueView(disease, selectedRegion, detailsOpen) {
   };
 }
 
+function useMeaslesView(disease, selectedRegion, detailsOpen) {
+  const enabled = Boolean(disease);
+  const data = useMapData(disease?.resources.map, enabled, measlesMapData);
+  const details = useDataset(
+    disease?.resources.details,
+    enabled && detailsOpen && data.ready,
+  );
+  const view = buildMeaslesView({ data, details, selectedRegion });
+  return {
+    ...view,
+    details: presentMeaslesDetails(view.details, selectedRegion),
+  };
+}
+
 // Keep hooks in a fixed order and gate network requests by selected ID. This
 // preserves influenza's regional report week/settings when switching to another disease.
 // The selected catalog entry supplies the resource paths. Never call a hook dynamically.
@@ -77,5 +97,10 @@ export default function useDiseaseView(disease, selectedRegion, detailsOpen) {
     selectedRegion,
     detailsOpen,
   );
-  return selectDiseaseView(id, [influenza, dengue]);
+  const measles = useMeaslesView(
+    id === MEASLES_VIEW_ID ? disease : null,
+    selectedRegion,
+    detailsOpen,
+  );
+  return selectDiseaseView(id, [influenza, dengue, measles]);
 }

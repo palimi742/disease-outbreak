@@ -7,6 +7,8 @@ import {
   geoPath,
 } from "d3";
 
+import { REGION_ZOOM_SCALE } from "../lib/globeAreas.js";
+
 // Geographic anchors stay fixed as the globe rotates and zooms.
 const landPositionCache = new WeakMap();
 
@@ -81,7 +83,7 @@ export default function GlobeLabels({
   const viewCenter = projection.invert([width / 2, height / 2]);
 
   const areas =
-    scale >= 850
+    scale >= REGION_ZOOM_SCALE
       ? [
           ...regions,
           ...countries.filter(

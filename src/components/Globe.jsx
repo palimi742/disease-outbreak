@@ -4,9 +4,11 @@ import { focusForArea } from "../lib/globeFocus";
 import useGlobeLabelSize from "../hooks/useGlobeLabelSize";
 import GlobeLabels from "./GlobeLabels";
 
-import { allCountries, countries, regions } from "../lib/globeAreas";
-
-const selectableAreas = [...countries, ...regions];
+import {
+  allCountries,
+  globeAreasFor,
+  focusScaleForGeography,
+} from "../lib/globeAreas";
 
 const MIN_SCALE = 200;
 const MAX_SCALE = 5000;
@@ -17,6 +19,7 @@ function Globe({
   onRegionSelect,
   getAreaColor,
   getAreaDescription,
+  geographyMode,
 }) {
   const width = 850;
   const height = 850;
@@ -30,6 +33,8 @@ function Globe({
   // Remembers the starting position of a drag without triggering a render.
   const dragStart = useRef(null);
   const [scale, setScale] = useState(390);
+  const { countries, regions } = globeAreasFor(geographyMode, scale);
+  const selectableAreas = [...countries, ...regions];
 
   useEffect(() => {
     return () => {
@@ -142,7 +147,11 @@ function Globe({
       selectionTimer.current = null;
       onRegionSelect(region);
       const focus = focusForArea(region, width, height);
-      if (focus) animateTo(focus.rotation, focus.scale);
+      if (focus)
+        animateTo(
+          focus.rotation,
+          focusScaleForGeography(region, focus.scale, geographyMode),
+        );
     }, 300);
   }
 
@@ -207,7 +216,11 @@ function Globe({
     focusArea(area) {
       cancelPendingSelection();
       const focus = focusForArea(area, width, height);
-      if (focus) animateTo(focus.rotation, focus.scale);
+      if (focus)
+        animateTo(
+          focus.rotation,
+          focusScaleForGeography(area, focus.scale, geographyMode),
+        );
     },
   }));
 
