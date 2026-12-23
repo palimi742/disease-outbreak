@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-21 (local date).
+Updated: 2026-12-23 (local date).
 
 ## Current goal
 
@@ -160,6 +160,13 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 - Owner ran lint, the production build (108 snapshots generated), the loading-budget test, the combined scripts/backend test suite (106 passed, one failed, none skipped) and all three Mexico Python tests. The sole failure was the existing historical Alberta artifact SHA-256 mismatch; the existing Vite chunk-size warning remains. Do not replace the expected checksum without verifying the source artifact. The initial JavaScript entry was 671.08 KB, below the 750 KB budget.
 - Owner confirmed local PostgreSQL, Neon development, and live Vercel parity checks each verified all 108 resources and rejected five invalid requests. The tracked main branch was at location-search fix commit `8d36e8a`. The owner confirmed the live application works after deployment; individual browser checklist results were not independently captured. No new database migration or sync was needed because the published snapshot contents were unchanged.
 - Phase 6 is complete. Verification results are based on the owner's terminal output and confirmations, not assistant-run tests.
+
+## Phase 7.1–7.2 — Measles selection and acquisition review (2026-12-23)
+
+- The owner selected measles as the third disease and approved the initial WHO country-level monthly scope, with US and Canadian regional coverage deferred. Phase 7.1 is complete.
+- The official portal still lists the monthly classification workbook, companion reporting workbook and analytical update. The terminal attempt failed at DNS resolution, the research tool could not retrieve the binary files, and the browser download attempt was blocked by the client. No workbook bytes, checksum, release cutoff, coverage counts or source observations have been verified.
+- WHO's general dataset terms permit public-health extraction and distribution subject to conditions, but restrict alterations outside minimal styling. Workbook-specific terms and permission for the proposed transformed/redistributed data remain unresolved. No new data is accepted or published. See [acquisition notes](../data/raw/who/measles/README.md) for owner download instructions and acceptance checks.
+- Phase 7.2 remains open. No application, test, database, snapshot or deployment changes were made; no automated tests or browser app regression checks were run at this checkpoint.
 
 ## Next tasks
 

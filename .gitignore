@@ -17,6 +17,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# WHO measles acquisition artifacts (local-only pending reuse clearance)
+/data/raw/who/measles/downloads/
+
 # Original WHO FluNet dataset
 /data/raw/who/flunet/VIW_FNT.csv
 

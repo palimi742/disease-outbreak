@@ -47,7 +47,7 @@ For database-backed development, migrations and deployment configuration, see th
 | 4     | Neon and Vercel production deployment                | Complete (targeted verification) |
 | 5     | Dynamic disease catalog and search                   | Complete                         |
 | 6     | Reusable disease visualization architecture          | Complete                         |
-| 7     | Expand disease and regional coverage                 | Planned                          |
+| 7     | Expand disease and regional coverage                 | In progress                      |
 | 8     | Automated ingestion, validation and monitoring       | Planned                          |
 | 9     | Historical timelines, charts and coverage indicators | Planned                          |
 | 10    | Compatible disease comparisons                       | Planned                          |

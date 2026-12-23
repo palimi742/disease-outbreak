@@ -1,6 +1,6 @@
 # Disease Tracker development roadmap
 
-Updated: 2026-12-21 (local date).
+Updated: 2026-12-23 (local date).
 
 ## Product goal
 
@@ -42,17 +42,19 @@ The catalog is generated from published map data and is now the source of diseas
 
 **Done when:** a new compatible disease can be registered with a validated adapter, catalog metadata and published snapshots without modifying the main application or adding a separate globe implementation. Existing influenza and dengue data, source interpretations and specialized controls must remain intact, with Mexico's distinct report kept separate from the globe.
 
-## Phase 7 — Expand disease coverage (next)
+## Phase 7 — Expand disease coverage (in progress)
 
-The [candidate source review](phase-7-source-review.md) compares measles, RSV, COVID-19, mpox, cholera and malaria. **Recommended third disease: measles**, subject to source acceptance and owner approval. Start with an official WHO national monthly dataset; introduce US/Canadian coverage only after the global integration is verified. The other candidates remain research targets, not published diseases.
+The [candidate source review](phase-7-source-review.md) compares measles, RSV, COVID-19, mpox, cholera and malaria. **Owner-selected third disease: measles**, subject to source acceptance. Start with an official WHO national monthly dataset; introduce US/Canadian coverage only after the global integration is verified. The other candidates remain research targets, not published diseases.
 
 ### 7.1 — Source selection and plan approval
 
 - [x] Compare official sources, reporting cadence, geographic resolution, definitions, accessibility, reuse conditions and potential for automated ingestion.
 - [x] Propose one initial source, disease order and implementation workflow.
-- [ ] Owner approves the initial disease and scope before any new disease implementation.
+- [x] Owner approved measles and the WHO national monthly scope on December 23, 2026; regional coverage is deferred.
 
 ### 7.2 — Acquire and accept the source
+
+In progress; acquisition is blocked in the assistant environment and reuse clearance is pending. See the [measles acquisition notes](../data/raw/who/measles/README.md). Do not begin Phase 7.3 until the actual artifacts and source terms pass review and the owner approves acceptance.
 
 - [ ] Download the original WHO measles classification workbook and any dictionary/methodology; verify exact release and reporting cutoff, access route and re-download reproducibility.
 - [ ] Document source terms and obtain any necessary permission for transformation, redistribution and publication; preserve allowed original bytes, SHA-256, source URL, retrieval/check dates, country attribution and notices under `data/raw/`.
