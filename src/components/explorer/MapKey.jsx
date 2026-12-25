@@ -1,18 +1,17 @@
-export default function MapKey({
+function LegendScale({
   title,
   unitLabel,
   scale,
   metricColor,
   maxSuffix = "",
   reportingNote,
-  unavailableLabel = "No data",
 }) {
   const [minimum, maximum] = scale;
   const span = maximum - minimum;
   const formatTick = (value) => value.toLocaleString("en-US");
 
   return (
-    <aside className="map-key" aria-label="Map key">
+    <>
       <strong>
         {title} ({unitLabel})
       </strong>
@@ -31,6 +30,23 @@ export default function MapKey({
         </span>
       </div>
       {reportingNote && <p className="key-reporting-note">{reportingNote}</p>}
+    </>
+  );
+}
+
+export default function MapKey({
+  secondary,
+  unavailableLabel = "No data",
+  ...primary
+}) {
+  return (
+    <aside className="map-key" aria-label="Map key">
+      <LegendScale {...primary} />
+      {secondary && (
+        <div className="key-secondary">
+          <LegendScale {...secondary} />
+        </div>
+      )}
       <span className="key-unavailable">
         <i /> {unavailableLabel}
       </span>

@@ -10,6 +10,7 @@ import {
 import { selectDiseaseView } from "../src/lib/views/diseaseView.js";
 import {
   COUNTRY_OVERVIEW,
+  US_REGIONAL_OVERVIEW,
   REGION_ZOOM_SCALE,
   globeAreasFor,
   focusScaleForGeography,
@@ -51,6 +52,7 @@ const usa = area("840", "United States");
 const france = area("250", "France");
 const canada = area("124", "Canada");
 const mexico = area("484", "Mexico");
+const guatemala = area("320", "Guatemala");
 const texas = area("US-TX", "Texas", { adm0_a3: "USA", iso_3166_2: "US-TX" });
 const idle = { status: "idle", data: null };
 const view = (
@@ -220,6 +222,11 @@ const cdcRow = (id, value, areaId = id) => ({
 });
 const regionalSnapshot = {
   ...snapshot,
+  observations: [
+    ...snapshot.observations.filter(([id]) => id !== "CAN"),
+    ["CAN", row("CAN", 4)],
+    ["GTM", row("GTM", 1342)],
+  ],
   regionalCoverage: {
     USA: {
       metricId: cdcMetric,
@@ -270,26 +277,61 @@ test("regional viewport scope follows visible US land and restores national view
   assert.equal(scope(2500, [-140, -35, 0]), null);
 });
 
-test("only one map metric and legend is active; national values are never mixed into CDC colors", () => {
+test("regional zoom preserves national colors with a distinct CDC scale and legend", () => {
   const overview = regionalView(usa, null);
   assert.equal(overview.selection.value, 30);
   assert.deepEqual(overview.legend.scale, [0, 20000]);
   assert.notEqual(overview.globe.getAreaColor(usa), NO_DATA_COLOR);
   assert.equal(overview.globe.getAreaColor(texas), NO_DATA_COLOR);
   const close = regionalView(texas, "USA");
-  assert.deepEqual(close.legend.scale, [0, 3000]);
+  assert.deepEqual(close.legend.scale, [0, 20000]);
+  assert.equal(overview.legend.secondary, undefined);
+  assert.deepEqual(close.legend.secondary.scale, [0, 3000]);
   assert.match(
-    close.legend.reportingNote,
+    close.legend.secondary.reportingNote,
     /2026 year-to-date through 2026-12-17/,
   );
   assert.equal(close.selection.formattedValue, "192 cases");
   assert.match(close.selection.explanation, /CDC confirmed US-resident/);
   assert.match(close.selection.status, /CDC.*2026-12-17/);
-  assert.equal(close.globe.getAreaColor(texas), close.legend.metricColor(192));
-  assert.equal(close.globe.getAreaColor(arkansas), close.legend.metricColor(0));
-  for (const a of [usa, france, ny, ontario])
+  assert.equal(
+    close.globe.getAreaColor(texas),
+    close.legend.secondary.metricColor(192),
+  );
+  assert.equal(
+    close.globe.getAreaColor(arkansas),
+    close.legend.secondary.metricColor(0),
+  );
+  for (const [location, value] of [
+    [usa, 30],
+    [france, 0],
+    [canada, 4],
+    [guatemala, 1342],
+  ]) {
+    assert.equal(
+      close.globe.getAreaColor(location),
+      overview.globe.getAreaColor(location),
+    );
+    assert.equal(
+      close.globe.getAreaColor(location),
+      close.legend.metricColor(value),
+    );
+    assert.notEqual(close.globe.getAreaColor(location), NO_DATA_COLOR);
+  }
+  for (const a of [ny, ontario, mexico])
     assert.equal(close.globe.getAreaColor(a), NO_DATA_COLOR);
-  assert.match(close.globe.getAreaDescription(france), /hidden in CDC/);
+  assert.notEqual(
+    close.legend.metricColor(0),
+    close.legend.secondary.metricColor(0),
+  );
+  assert.notEqual(
+    close.legend.metricColor(192),
+    close.legend.secondary.metricColor(192),
+  );
+  assert.match(
+    close.globe.getAreaDescription(guatemala),
+    /1,342 cases.*WHO provisional national/,
+  );
   assert.match(
     close.globe.getAreaDescription(arkansas),
     /0 cases.*year-to-date/,
@@ -297,7 +339,7 @@ test("only one map metric and legend is active; national values are never mixed 
   // Explicit viewport scope from Globe is used while the parent legend updates.
   assert.equal(
     overview.globe.getAreaColor(texas, "USA"),
-    close.legend.metricColor(192),
+    close.legend.secondary.metricColor(192),
   );
   assert.equal(close.globe.getAreaColor(texas, null), NO_DATA_COLOR);
   assert.equal(regionalView(usa, "USA").selection.value, 30);
@@ -310,6 +352,33 @@ test("only one map metric and legend is active; national values are never mixed 
     /CDC confirmed/,
   );
   assert.equal(view(texas).globe.getRegionalScope, undefined);
+});
+
+test("regional preview splits only the US or explicitly selected unsupported subdivisions", () => {
+  const { globe } = regionalView(texas, "USA");
+  const mode = globe.geographyMode;
+  assert.equal(mode, US_REGIONAL_OVERVIEW);
+  const close = globeAreasFor(mode, REGION_ZOOM_SCALE, texas);
+  assert.ok(close.regions.some((area) => area.id === texas.id));
+  assert.ok(close.regions.every((area) => area.properties.adm0_a3 === "USA"));
+  assert.ok(!close.countries.some((area) => String(area.id) === "840"));
+  for (const id of ["124", "484", "320"])
+    assert.ok(close.countries.some((area) => String(area.id) === id));
+  const selectedOntario = globeAreasFor(mode, 2000, ontario);
+  assert.ok(selectedOntario.regions.some((area) => area.id === ontario.id));
+  assert.ok(
+    !selectedOntario.countries.some((area) => String(area.id) === "124"),
+  );
+  assert.equal(globe.getAreaColor(ontario), NO_DATA_COLOR);
+  assert.ok(
+    globeAreasFor(mode, 2000, canada).countries.some(
+      (area) => String(area.id) === "124",
+    ),
+  );
+  assert.equal(globeAreasFor(mode, 390, texas).regions.length, 0);
+  assert.equal(focusScaleForGeography(usa, 1400, mode), REGION_ZOOM_SCALE - 1);
+  assert.equal(focusScaleForGeography(canada, 1400, mode), 1400);
+  assert.equal(focusScaleForGeography(ontario, 500, mode), REGION_ZOOM_SCALE);
 });
 
 test("partial NY counts stay unmapped but are retained separately in deferred details", () => {

@@ -35,7 +35,7 @@ CDC's general agency-material policy permits reuse of most federal public-domain
 
 ## Integration proposal (owner approved preparation)
 
-Keep the WHO August 2026 national map and the CDC 2026 year-to-date regional reports visibly separate by metric, scope and reporting period. Provide an explicitly labeled US regional view with its own legend, or a regional zoom transition with a clearly changed legend and only compatible state observations colored. Do not present WHO monthly country counts and CDC year-to-date state counts as comparable on one scale. Preserve the WHO national US record. Keep unsupported subdivisions gray and never treat missing data as zero. Do not modify Influenza or Dengue.
+Keep the WHO August 2026 national map and the CDC 2026 year-to-date regional reports visibly separate by metric, scope and reporting period. Provide an explicitly labeled US regional view with its own legend, or a regional zoom transition that adds a distinctly colored CDC legend for compatible state observations while retaining WHO national colors on their separate scale. Do not present WHO monthly country counts and CDC year-to-date state counts as comparable on one scale. Preserve the WHO national US record. Keep unsupported subdivisions gray and never treat missing data as zero. Do not modify Influenza or Dengue.
 
 The owner approved continuing with the proposed distinct CDC year-to-date metric. The initial regional adapter uses January 4, 2026 (start of the epidemiological year described by the source FAQ) through the December 17 notification cutoff; it does not establish complete onset coverage. The proposed map display scale of 0–3,000 cases is application presentation metadata, not a change to observations.
 

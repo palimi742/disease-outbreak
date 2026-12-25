@@ -83,14 +83,7 @@ export default function GlobeLabels({
   const viewCenter = projection.invert([width / 2, height / 2]);
 
   const areas =
-    scale >= REGION_ZOOM_SCALE
-      ? [
-          ...regions,
-          ...countries.filter(
-            (area) => !["840", "124", "484"].includes(String(area.id)),
-          ),
-        ]
-      : countries;
+    scale >= REGION_ZOOM_SCALE ? [...regions, ...countries] : countries;
   const occupiedLabels = [];
 
   const labels = areas.flatMap((area) => {

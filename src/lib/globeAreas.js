@@ -21,9 +21,28 @@ export const searchAreas = [...allCountries, ...regions];
 // can opt into whole-country shapes until the regional label zoom threshold.
 export const REGION_ZOOM_SCALE = 850;
 export const COUNTRY_OVERVIEW = "country-overview";
+export const US_REGIONAL_OVERVIEW = "us-regional-overview";
+const subdivisionCountryIds = { USA: "840", CAN: "124", MEX: "484" };
 const nationalOverview = { countries: nationalAreas, regions: [] };
 const regionalView = { countries, regions };
-export function globeAreasFor(mode, scale) {
+export function globeAreasFor(mode, scale, selectedRegion) {
+  if (mode === US_REGIONAL_OVERVIEW) {
+    if (scale < REGION_ZOOM_SCALE) return nationalOverview;
+    // Only split countries with regional coverage, or explicitly selected
+    // subdivisions. A national report must never color a subdivision.
+    const split = new Set(["840"]);
+    const selectedSubdivision = regions.find(
+      (region) => region.id === selectedRegion?.id,
+    );
+    if (selectedSubdivision)
+      split.add(subdivisionCountryIds[selectedSubdivision.properties.adm0_a3]);
+    return {
+      countries: nationalAreas.filter((area) => !split.has(String(area.id))),
+      regions: regions.filter((area) =>
+        split.has(subdivisionCountryIds[area.properties.adm0_a3]),
+      ),
+    };
+  }
   return mode === COUNTRY_OVERVIEW && scale < REGION_ZOOM_SCALE
     ? nationalOverview
     : regionalView;
@@ -32,8 +51,12 @@ export function globeAreasFor(mode, scale) {
 // Selecting a country must not automatically zoom into its unavailable
 // subdivisions. Searching for a region must reveal its actual geometry.
 export function focusScaleForGeography(area, scale, mode) {
-  if (mode !== COUNTRY_OVERVIEW) return scale;
-  if (splitCountryIds.has(String(area.id)))
+  if (mode !== COUNTRY_OVERVIEW && mode !== US_REGIONAL_OVERVIEW) return scale;
+  if (
+    mode === COUNTRY_OVERVIEW
+      ? splitCountryIds.has(String(area.id))
+      : String(area.id) === "840"
+  )
     return Math.min(scale, REGION_ZOOM_SCALE - 1);
   if (regions.some((region) => region.id === area.id))
     return Math.max(scale, REGION_ZOOM_SCALE);

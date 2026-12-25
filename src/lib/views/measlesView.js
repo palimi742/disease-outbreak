@@ -1,14 +1,16 @@
 import {
   scaleSequential,
   interpolateYlOrRd,
+  interpolateBlues,
   geoOrthographic,
   geoPath,
 } from "d3";
 import { metrics, formatValue } from "../surveillance/catalog.js";
 import { countryCodeFor, NO_DATA_COLOR } from "../influenza.js";
 import {
-  allCountries,
+  regions,
   COUNTRY_OVERVIEW,
+  US_REGIONAL_OVERVIEW,
   REGION_ZOOM_SCALE,
 } from "../globeAreas.js";
 import { formatDateRange } from "../formatDate.js";
@@ -17,15 +19,14 @@ import { createDiseaseView, resolveDetail } from "./diseaseView.js";
 export const MEASLES_VIEW_ID = "measles";
 const nationalMetric = metrics.measles_provisional_reported_cases;
 const regionalMetric = metrics.measles_cdc_confirmed_resident_cases;
-const makeColor = (metric) =>
-  scaleSequential(interpolateYlOrRd).domain(metric.scale).clamp(true);
-const nationalColor = makeColor(nationalMetric);
-const regionalColor = makeColor(regionalMetric);
-const usaGeometry = allCountries.find((area) => String(area.id) === "840");
+const makeColor = (metric, palette) =>
+  scaleSequential(palette).domain(metric.scale).clamp(true);
+const nationalColor = makeColor(nationalMetric, interpolateYlOrRd);
+const regionalColor = makeColor(regionalMetric, interpolateBlues);
+const usRegions = regions.filter((area) => area.properties.adm0_a3 === "USA");
 
-// Switch only when US geography is visible at subdivision zoom. A clipped
-// projection checks the actual viewport, including edges and the back of the
-// globe. Zoomed views elsewhere keep the WHO legend and country colors.
+// Add the regional legend only when rendered US subdivisions are visible.
+// Check the actual regional geometry, not a coarser national outline.
 export function measlesRegionalScope(projection, width, height) {
   if (projection.scale() < REGION_ZOOM_SCALE) return null;
   const clipped = geoOrthographic()
@@ -36,7 +37,10 @@ export function measlesRegionalScope(projection, width, height) {
       [0, 0],
       [width, height],
     ]);
-  return geoPath(clipped).bounds(usaGeometry).flat().every(Number.isFinite)
+  const path = geoPath(clipped);
+  return usRegions.some((area) =>
+    path.bounds(area).flat().every(Number.isFinite),
+  )
     ? "USA"
     : null;
 }
@@ -104,8 +108,7 @@ export function buildMeaslesView({
 }) {
   const regionalEnabled = Boolean(data.regionalCoverage);
   const activeRegional = regionalEnabled && regionalScope === "USA";
-  const metric = activeRegional ? regionalMetric : nationalMetric;
-  const color = activeRegional ? regionalColor : nationalColor;
+
   const selectedRegional =
     regionalEnabled &&
     (selectedRegion ? isUsSubdivision(selectedRegion) : activeRegional);
@@ -136,8 +139,8 @@ export function buildMeaslesView({
   };
 
   const rowForMap = (area, scope) => {
-    const useRegional = regionalEnabled && scope === "USA";
-    return useRegional === isSubdivision(area)
+    if (!isSubdivision(area)) return getObservation(area);
+    return regionalEnabled && scope === "USA" && isUsSubdivision(area)
       ? getObservation(area)
       : undefined;
   };
@@ -148,29 +151,31 @@ export function buildMeaslesView({
       );
   const view = createDiseaseView({
     id: MEASLES_VIEW_ID,
-    metric,
+    metric: nationalMetric,
     data,
     details,
     selectedRegion,
     getObservation,
-    geographyMode: COUNTRY_OVERVIEW,
+    geographyMode: regionalEnabled ? US_REGIONAL_OVERVIEW : COUNTRY_OVERVIEW,
     getValue: reportedValue,
     getAreaColor: (area, scope = regionalScope) => {
       const value = reportedValue(rowForMap(area, scope));
       const areaColor =
-        regionalEnabled && scope === "USA" ? regionalColor : nationalColor;
+        regionalEnabled && isUsSubdivision(area)
+          ? regionalColor
+          : nationalColor;
       return Number.isFinite(value) ? areaColor(value) : NO_DATA_COLOR;
     },
     getAreaDescription: (area, scope = regionalScope) => {
-      const useRegional = regionalEnabled && scope === "USA";
       const row = rowForMap(area, scope);
-      const shownMetric = useRegional ? regionalMetric : nationalMetric;
+      const shownMetric =
+        regionalEnabled && isUsSubdivision(area)
+          ? regionalMetric
+          : nationalMetric;
       const hidden =
-        useRegional && !isSubdivision(area)
-          ? "WHO monthly country count hidden in CDC regional view."
-          : !useRegional && regionalEnabled && isUsSubdivision(area)
-            ? "CDC regional count hidden in WHO national view."
-            : null;
+        regionalEnabled && isUsSubdivision(area) && scope !== "USA"
+          ? "CDC regional count available at US subdivision zoom."
+          : null;
       return `${area.properties.name}: ${formatValue(reportedValue(row), shownMetric)} — ${hidden ?? description(area, row)}`;
     },
     getExplanation: (row) => description(selectedRegion, row),
@@ -182,18 +187,25 @@ export function buildMeaslesView({
     },
     loadingName: "measles",
     legend: {
-      title: metric.name,
-      unitLabel: metric.unit,
-      metricColor: color,
+      title: regionalEnabled
+        ? "WHO provisional national measles cases"
+        : nationalMetric.name,
+      unitLabel: nationalMetric.unit,
+      metricColor: nationalColor,
       maxSuffix: "+",
+      reportingNote: `${data.localOnly ? "Private preview. " : ""}${periodLabel(data.period)} (month of onset). ${regionalEnabled ? (activeRegional ? "National reports. Missing is not zero." : "National reports; zoom into the US for separate CDC reports. Missing is not zero.") : "National reports; zoom in for unavailable subdivisions. Missing is not zero."}`,
       ...(activeRegional
-        ? { unavailableLabel: "No data / outside scope" }
+        ? {
+            secondary: {
+              title: "CDC confirmed US-resident measles cases",
+              unitLabel: regionalMetric.unit,
+              scale: regionalMetric.scale,
+              metricColor: regionalColor,
+              maxSuffix: "+",
+              reportingNote: `US jurisdictions only; 2026 year-to-date through ${data.regionalCoverage.period.end} (notification cutoff). Not comparable to WHO monthly counts.`,
+            },
+          }
         : {}),
-      reportingNote: `${data.localOnly ? "Private preview. " : ""}${
-        activeRegional
-          ? `US jurisdictions only; 2026 year-to-date through ${data.regionalCoverage.period.end} (CDC notification cutoff). WHO monthly counts hidden. Missing is not zero.`
-          : `${periodLabel(data.period)} (month of onset). National reports; ${regionalEnabled ? "zoom into the US for separate CDC regional reports." : "zoom in for unavailable subdivisions."} Missing is not zero.`
-      }`,
     },
     detailProps: {
       data: {

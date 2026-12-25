@@ -121,6 +121,15 @@
   justify-content: space-between;
   margin-top: 0.2rem;
 }
+.key-secondary {
+  border-top: 1px solid #ffffff24;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+}
+.map-key:has(.key-secondary) {
+  max-height: 55%;
+  overflow-y: auto;
+}
 .key-unavailable {
   display: flex;
   gap: 0.4rem;

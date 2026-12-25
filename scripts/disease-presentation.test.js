@@ -117,6 +117,30 @@ test("one worldwide dengue map changes country source details, units and dates w
     assert.match(dengueKey, /100,000\+/);
     assert.match(dengueKey, /Reporting periods vary/);
     assert.doesNotMatch(dengueKey, /<select|%|Influenza|[·•]/);
+    // The optional second scale must render independently without changing
+    // the existing single-legend views.
+    assert.doesNotMatch(influenzaKey, /key-secondary/);
+    assert.doesNotMatch(dengueKey, /key-secondary/);
+    const dualKey = render(Key, {
+      ...dengueLegend,
+      title: "Synthetic national monthly reports",
+      secondary: {
+        title: "Synthetic regional year-to-date reports",
+        unitLabel: "cases",
+        scale: [0, 3000],
+        metricColor: () => "#154e9e",
+        maxSuffix: "+",
+        reportingNote: "Separate reporting period.",
+      },
+    });
+    assert.match(dualKey, /Synthetic national monthly reports/);
+    assert.match(dualKey, /Synthetic regional year-to-date reports/);
+    assert.match(dualKey, /3,000\+/);
+    assert.match(dualKey, /100,000\+/);
+    assert.match(dualKey, /#154e9e/);
+    assert.match(dualKey, /Separate reporting period/);
+    assert.equal((dualKey.match(/class="key-gradient"/g) ?? []).length, 2);
+
     const common = {
       open: false,
       data: {

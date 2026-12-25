@@ -12,6 +12,7 @@ import GlobeLabels from "./GlobeLabels";
 
 import {
   allCountries,
+  REGION_ZOOM_SCALE,
   globeAreasFor,
   focusScaleForGeography,
 } from "../lib/globeAreas";
@@ -41,7 +42,11 @@ function Globe({
   // Remembers the starting position of a drag without triggering a render.
   const dragStart = useRef(null);
   const [scale, setScale] = useState(390);
-  const { countries, regions } = globeAreasFor(geographyMode, scale);
+  const { countries, regions } = globeAreasFor(
+    geographyMode,
+    scale,
+    selectedRegion,
+  );
   const selectableAreas = [...countries, ...regions];
 
   useEffect(() => {
@@ -286,7 +291,7 @@ function Globe({
       ))}
       <GlobeLabels
         fontSize={labelFontSize}
-        countries={allCountries}
+        countries={scale >= REGION_ZOOM_SCALE ? countries : allCountries}
         regions={regions}
         projection={projection}
         scale={scale}
