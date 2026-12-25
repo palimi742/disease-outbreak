@@ -109,6 +109,6 @@ The normal local builder now uses the selected Measles extract and emits its map
 
 At Phase 7.8.3 the normal 110-resource, three-disease release remained national-only for Measles. `buildCdcMeaslesCandidate` composes an isolated candidate using the normal builder and existing catalog validation, with no schema or resource path change. The private candidate advertises both WHO monthly and CDC year-to-date confirmed resident metrics on the same Measles entry. Its national `observations`, national period, coverage and details remain unchanged; `regionalObservations` and `regionalCoverage.USA` describe a separate source, metric, date and scope. Two NY jurisdiction records have null `areaId` and must not color a polygon. All 52 have referenced details; only 50 have compatible map geometry. The candidate is not a public catalog or normal build input. `npm run prepare:cdc-measles-maps` stages it under ignored CDC downloads. The local visualization/transport extension follows in Phase 7.8.4.
 
-## Phase 7.8.6 — Regional release preparation
+## Phase 7.8.6 — Regional release
 
-The normal local build now uses the selected CDC extract and the same regional fields, catalog validation and 110 resource paths. No schema or loader changes are required. The private candidate still uses the national-only baseline, and owner confirmed the regional production database sync; live verification remains pending.
+The normal local build now uses the selected CDC extract and the same regional fields, catalog validation and 110 resource paths. No schema or loader changes are required. The private candidate still uses the national-only baseline, and owner confirmed the regional production database sync and hosted parity.

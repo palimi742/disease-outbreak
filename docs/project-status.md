@@ -1,10 +1,10 @@
 # Project status
 
-Updated: 2026-12-23 (local date).
+Updated: 2026-12-24 (local date).
 
 ## Current goal
 
-Influenza and worldwide dengue use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The next goal is to expand disease and geographic coverage (Phase 7). Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza, worldwide dengue, national WHO measles and US regional CDC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The next goal is to expand disease and geographic coverage (Phase 7). Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -242,4 +242,6 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 
 - Phase 7.8.6 verification: owner provided terminal evidence of the successful local PostgreSQL import/replay/rollback/revision test (one passed). The separate Neon development isolated-schema test was interrupted by `CONNECTION_CLOSED` after about 103 seconds; this is a connection failure, not a passing test. Owner subsequently confirmed the development transactional sync returned 52 inserted observations and 110 snapshots and the Neon-backed local API parity check passed (110 verified resources, seven rejected requests). At that checkpoint production was still national-only.
 
-- Phase 7.8.6 production synchronization: owner reported the expected result from the separate production sync command (52 inserted observations, 110 snapshots). The matching code release, hosted API parity and live regional browser verification remain pending; production was not independently inspected by the assistant.
+- Phase 7.8.6 production synchronization: owner reported the expected result from the separate production sync command (52 inserted observations, 110 snapshots). At the time of sync, the matching code release, hosted API parity and live regional browser verification were pending; production was not independently inspected by the assistant.
+
+- Phase 7.8.6 complete: release commit `d788b2c` is present in the repository. Owner confirmed hosted API parity (110 resources, five rejected requests) and live regional Texas observation (192 cases). US regional Measles release verified by the owner; assistant did not independently repeat tests or inspect the deployment. Canadian regional source evaluation is next. The Neon development isolated-schema connection failure and the existing Alberta checksum and Vite chunk-size warnings remain documented.
