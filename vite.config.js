@@ -32,7 +32,11 @@ export default defineConfig(({ mode, command, isPreview }) => {
       ...(privatePreview ? { host: "127.0.0.1", cors: false } : {}),
     },
     plugins: [
-      privatePreview && privateMeaslesPreview(process.env.MEASLES_CANDIDATE_ID),
+      privatePreview &&
+        privateMeaslesPreview(
+          process.env.MEASLES_CANDIDATE_ID,
+          process.env.MEASLES_CANDIDATE_SOURCE,
+        ),
       mode === "database" && mapApi(),
       react(),
       babel({ presets: [reactCompilerPreset()] }),

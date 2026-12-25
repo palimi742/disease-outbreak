@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { geoOrthographic } from "d3";
+import { privateMeaslesPreview } from "../backend/private-measles.js";
 import {
   buildMeaslesView,
   measlesMapData,
+  measlesRegionalScope,
 } from "../src/lib/views/measlesView.js";
 import { selectDiseaseView } from "../src/lib/views/diseaseView.js";
 import {
@@ -190,5 +193,156 @@ test("private resource transport is opt-in and allows exactly the three candidat
       () => new Response(null, { status: 503 }),
     ),
     /HTTP 503/,
+  );
+});
+
+// Synthetic regional fixture: these values are not CDC surveillance records.
+const cdcMetric = "measles_cdc_confirmed_resident_cases";
+const cdcPeriod = {
+  start: "2026-01-04",
+  end: "2026-12-17",
+  aggregation: "year_to_date",
+  year: 2026,
+};
+const cdcRow = (id, value, areaId = id) => ({
+  id,
+  countryCode: "USA",
+  areaId,
+  observedLocationId: id,
+  observedLocationLevel: "subnational",
+  locationName: id,
+  metricId: cdcMetric,
+  period: cdcPeriod,
+  sourceId: "cdc-fixture",
+  detailId: `regional:${id}`,
+  value,
+  status: "reported",
+});
+const regionalSnapshot = {
+  ...snapshot,
+  regionalCoverage: {
+    USA: {
+      metricId: cdcMetric,
+      period: cdcPeriod,
+      sourceId: "cdc-fixture",
+      mappedReports: 2,
+      mappedZeros: 1,
+    },
+  },
+  regionalObservations: [
+    ["US-TX", cdcRow("US-TX", 192)],
+    ["US-AR", cdcRow("US-AR", 0)],
+    [
+      "cdc-measles:ny-excluding-nyc",
+      cdcRow("cdc-measles:ny-excluding-nyc", 11, null),
+    ],
+    ["cdc-measles:nyc", cdcRow("cdc-measles:nyc", 5, null)],
+    // Even if a malformed snapshot claims the NY polygon, don't color it.
+    ["US-NY", cdcRow("US-NY", 11)],
+  ],
+  sourceProfiles: {
+    ...snapshot.sourceProfiles,
+    "cdc-fixture": { sourceDataAsOf: "2026-12-17", retrievedOn: "2026-12-24" },
+  },
+};
+const regionalView = (selectedRegion, regionalScope, details = idle) =>
+  buildMeaslesView({
+    data: measlesMapData(regionalSnapshot),
+    details,
+    selectedRegion,
+    regionalScope,
+  });
+const arkansas = area("US-AR", "Arkansas", { adm0_a3: "USA" });
+const ny = area("US-NY", "New York", { adm0_a3: "USA" });
+const ontario = area("CA-ON", "Ontario", { adm0_a3: "CAN" });
+
+test("regional viewport scope follows visible US land and restores national view elsewhere", () => {
+  const scope = (scale, rotation) =>
+    measlesRegionalScope(
+      geoOrthographic().scale(scale).translate([425, 425]).rotate(rotation),
+      850,
+      850,
+    );
+  assert.equal(scope(390, [100, -30, 0]), null);
+  assert.equal(scope(850, [100, -30, 0]), "USA");
+  assert.equal(scope(2500, [99, -31, 0]), "USA");
+  assert.equal(scope(2500, [0, -48, 0]), null);
+  assert.equal(scope(2500, [-140, -35, 0]), null);
+});
+
+test("only one map metric and legend is active; national values are never mixed into CDC colors", () => {
+  const overview = regionalView(usa, null);
+  assert.equal(overview.selection.value, 30);
+  assert.deepEqual(overview.legend.scale, [0, 20000]);
+  assert.notEqual(overview.globe.getAreaColor(usa), NO_DATA_COLOR);
+  assert.equal(overview.globe.getAreaColor(texas), NO_DATA_COLOR);
+  const close = regionalView(texas, "USA");
+  assert.deepEqual(close.legend.scale, [0, 3000]);
+  assert.match(
+    close.legend.reportingNote,
+    /2026 year-to-date through 2026-12-17/,
+  );
+  assert.equal(close.selection.formattedValue, "192 cases");
+  assert.match(close.selection.explanation, /CDC confirmed US-resident/);
+  assert.match(close.selection.status, /CDC.*2026-12-17/);
+  assert.equal(close.globe.getAreaColor(texas), close.legend.metricColor(192));
+  assert.equal(close.globe.getAreaColor(arkansas), close.legend.metricColor(0));
+  for (const a of [usa, france, ny, ontario])
+    assert.equal(close.globe.getAreaColor(a), NO_DATA_COLOR);
+  assert.match(close.globe.getAreaDescription(france), /hidden in CDC/);
+  assert.match(
+    close.globe.getAreaDescription(arkansas),
+    /0 cases.*year-to-date/,
+  );
+  // Explicit viewport scope from Globe is used while the parent legend updates.
+  assert.equal(
+    overview.globe.getAreaColor(texas, "USA"),
+    close.legend.metricColor(192),
+  );
+  assert.equal(close.globe.getAreaColor(texas, null), NO_DATA_COLOR);
+  assert.equal(regionalView(usa, "USA").selection.value, 30);
+  assert.match(
+    regionalView(usa, "USA").selection.explanation,
+    /WHO provisional national/,
+  );
+  assert.match(
+    regionalView(texas, null).selection.explanation,
+    /CDC confirmed/,
+  );
+  assert.equal(view(texas).globe.getRegionalScope, undefined);
+});
+
+test("partial NY counts stay unmapped but are retained separately in deferred details", () => {
+  const observations = Object.fromEntries(
+    regionalSnapshot.regionalObservations.map(([, row]) => [row.detailId, row]),
+  );
+  const details = { status: "ready", data: { observations } };
+  const nyView = regionalView(ny, "USA", details);
+  assert.equal(nyView.selection.formattedValue, "No data");
+  assert.match(nyView.selection.explanation, /separately/);
+  assert.equal(nyView.details.observation, undefined);
+  assert.deepEqual(
+    nyView.details.unmappedNewYorkDetails.map((row) => row.value),
+    [11, 5],
+  );
+  assert.equal(
+    regionalView(texas, "USA", details).details.observation,
+    observations["regional:US-TX"],
+  );
+  assert.equal(
+    regionalView(ontario, "USA", details).selection.formattedValue,
+    "No data",
+  );
+  assert.equal(
+    measlesMapData(regionalSnapshot, false).regionalObservations.size,
+    0,
+  );
+  assert.throws(
+    () => privateMeaslesPreview("invalid", "../cdc"),
+    /Invalid private Measles candidate source/,
+  );
+  assert.throws(
+    () => privateMeaslesPreview("invalid", "cdc"),
+    /MEASLES_CANDIDATE_ID/,
   );
 });

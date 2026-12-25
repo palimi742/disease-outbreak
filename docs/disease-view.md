@@ -57,3 +57,17 @@ Owner verification:
 - At Phase 7.5 ordinary `npm run dev` listed only Influenza/Dengue. At Phase 7.7 the normal local release candidate lists all three diseases; the private transport remains opt-in and raw candidate paths remain blocked. Direct raw candidate paths must not expose files in either mode. Do not deploy or use a public URL for the private preview.
 
 Phase 7.5 owner confirmed the requested automated checks and corrected national globe behavior and committed `6757dd3`. Broader testing and private preview network/retry verification are tracked in [Phase 7.6](phase-7-verification.md). Public database publication and production release are separate.
+
+## Phase 7.8.4 — Private CDC regional visualization
+
+The Measles adapter accepts the separate CDC `regionalObservations` and `regionalCoverage.USA` fields when present. It indexes only compatible state/DC map IDs, never NY partial or NYC values. At the existing subdivision zoom threshold (850), the Globe checks US land against the clipped viewport. When visible, its regional scope selects the CDC year-to-date legend (0–3,000+ cases), colors only compatible US jurisdictions and hides WHO monthly country colors; gray includes out-of-scope areas. Zoom out or rotate away from visible US land to restore the national WHO metric/legend. A selected location's card and deferred details always use that location's own labeled metric, even if the viewport changes. NY has no full-state observation; its two unchanged source counts appear separately in Learn more. Other countries, states/provinces, Influenza and Dengue are not given substitute counts.
+
+Start the explicit loopback-only CDC preview, after stopping other dev servers:
+
+```sh
+MEASLES_CANDIDATE_SOURCE=cdc MEASLES_CANDIDATE_ID="YOUR_CDC_RUN_ID" npm run dev:measles
+```
+
+Use the ID printed by `npm run prepare:cdc-measles-maps`. Only the existing three private resource paths can override static loading; raw downloads remain blocked. The ordinary national release and production build do not contain CDC data.
+
+Owner verification: run `npm run test:measles-view` (nine tests), `npm run test:shared`, `npm run test:api`, `npm run lint`, `npm run build` and `node --test scripts/loading-build.test.js`. In the private preview, select Measles, search United States (700 WHO August cases), zoom in or search Texas (192 CDC confirmed resident cases through December 17), Wisconsin (2,614), Arkansas (0; colored, not gray), and New York (gray, two separate jurisdiction counts in Learn more). Confirm Canada/Mexico subdivisions remain unavailable, other countries are gray while the CDC scale is active, and zoom out/rotate away restores WHO colors/legend. Confirm source labels and reporting dates in cards, hover text and Learn more, and switch among all three diseases. Ordinary `npm run dev` should still show only national Measles coverage. No regional publication until owner verification and release approval.

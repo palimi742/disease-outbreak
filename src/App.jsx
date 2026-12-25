@@ -21,7 +21,13 @@ function App() {
   );
   const [selectedRegion, setSelectedRegion] = useState(null);
   const [learnMoreOpen, setLearnMoreOpen] = useState(false);
-  const view = useDiseaseView(selectedDisease, selectedRegion, learnMoreOpen);
+  const [regionalScope, setRegionalScope] = useState(null);
+  const view = useDiseaseView(
+    selectedDisease,
+    selectedRegion,
+    learnMoreOpen,
+    regionalScope,
+  );
 
   return (
     <div className="app">
@@ -42,6 +48,7 @@ function App() {
           ref={globeRef}
           selectedRegion={selectedRegion}
           onRegionSelect={setSelectedRegion}
+          onRegionalScopeChange={setRegionalScope}
           {...(view?.globe ?? emptyGlobe)}
         />
         <LocationSearch

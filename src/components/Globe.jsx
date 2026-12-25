@@ -1,5 +1,11 @@
 import { geoOrthographic, geoPath, pointer } from "d3";
-import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import {
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { focusForArea } from "../lib/globeFocus";
 import useGlobeLabelSize from "../hooks/useGlobeLabelSize";
 import GlobeLabels from "./GlobeLabels";
@@ -20,6 +26,8 @@ function Globe({
   getAreaColor,
   getAreaDescription,
   geographyMode,
+  getRegionalScope,
+  onRegionalScopeChange,
 }) {
   const width = 850;
   const height = 850;
@@ -57,6 +65,12 @@ function Globe({
     .translate([width / 2, height / 2])
     .scale(scale)
     .rotate(rotation);
+
+  const regionalScope = getRegionalScope?.(projection, width, height) ?? null;
+  // Synchronize the legend with the map scope before the browser paints.
+  useLayoutEffect(() => {
+    onRegionalScopeChange?.(regionalScope);
+  }, [regionalScope, onRegionalScopeChange]);
 
   const path = geoPath(projection);
   // Converts geographic data into SVG drawing instructions using our projection.
@@ -251,11 +265,11 @@ function Globe({
           key={country.id}
           data-region-id={country.id}
           d={path(country)}
-          fill={getAreaColor(country)}
+          fill={getAreaColor(country, regionalScope)}
           stroke={selectedRegion?.id === country.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === country.id ? 2 : 0.5}
         >
-          <title>{getAreaDescription(country)}</title>
+          <title>{getAreaDescription(country, regionalScope)}</title>
         </path>
       ))}
       {regions.map((region) => (
@@ -263,11 +277,11 @@ function Globe({
           key={region.id}
           data-region-id={region.id}
           d={path(region)}
-          fill={getAreaColor(region)}
+          fill={getAreaColor(region, regionalScope)}
           stroke={selectedRegion?.id === region.id ? "#f5b942" : "#242424"}
           strokeWidth={selectedRegion?.id === region.id ? 2 : 0.5}
         >
-          <title>{getAreaDescription(region)}</title>
+          <title>{getAreaDescription(region, regionalScope)}</title>
         </path>
       ))}
       <GlobeLabels
