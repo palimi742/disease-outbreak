@@ -26,6 +26,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
           ".yarnrc.yml",
           "**/.git/**",
           "**/data/raw/who/measles/downloads/**",
+          "**/data/raw/cdc/measles/downloads/**",
         ],
       },
       ...(privatePreview ? { host: "127.0.0.1", cors: false } : {}),

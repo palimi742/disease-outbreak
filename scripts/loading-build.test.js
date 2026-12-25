@@ -64,12 +64,18 @@ test(
     );
     for (const path of expected)
       assert.equal(manifest[path].isDynamicEntry, true);
-    assert.ok(keys.every((key) => !key.includes("data/raw/who/measles/")));
+    assert.ok(
+      keys.every(
+        (key) =>
+          !key.includes("data/raw/who/measles/") &&
+          !key.includes("data/raw/cdc/measles/"),
+      ),
+    );
     const assetFiles = fs.readdirSync(root, { recursive: true });
     for (const path of assetFiles) {
       assert.doesNotMatch(
         path,
-        /(?:^|\/)(?:LOCAL-ONLY\.json|who-measles-local\.json|404-table-web-epi-curve-data\.xlsx|403-table-web-reporting-data\.xlsx|global-mr-update\.pptx)$/,
+        /(?:^|\/)(?:LOCAL-ONLY\.json|who-measles-local\.json|cdc-measles-local\.json|state-with-active\.json|404-table-web-epi-curve-data\.xlsx|403-table-web-reporting-data\.xlsx|global-mr-update\.pptx)$/,
       );
     }
     const catalogEntry = manifest["src/data/maps/disease-catalog.json"];
@@ -82,6 +88,12 @@ test(
       ),
     );
     assert.deepEqual(builtCatalog, sourceCatalog);
+    assert.deepEqual(
+      builtCatalog.diseases
+        .find(({ id }) => id === "measles")
+        .metrics.map(({ id }) => id),
+      ["measles_provisional_reported_cases"],
+    );
     assert.deepEqual(builtCatalog.diseases.map(({ id }) => id).sort(), [
       "dengue",
       "influenza",
