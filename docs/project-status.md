@@ -206,6 +206,14 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 
 - Local release candidate prepared December 24: pinned acquisition revalidation and selected extract generation succeeded (135 national August rows, 129 mapped reports, 29 mapped zeros). Normal snapshot generation emitted 110 resources; Git showed no changes to the 107 baseline non-catalog payloads. Only the selected month and necessary source metadata enter the normal build and import; private historical archive and workbook stay ignored. Added release, build, API, search and database rollback checks; owner verification pending. No commits, pushes, cloud synchronization or deployment. See [release verification](phase-7-release.md#local-release-verification-owner-runs).
 
+## Phase 7.8 — Regional source evaluation (2026-12-24, in progress)
+
+- Found owner commit `21d32b2` with the local Phase 7.7 release candidate and a clean working tree before acquisition. Final local, Neon and live release verification remains unconfirmed in the documentation.
+- Acquired the official CDC Measles page and its linked jurisdiction map JSON. Both files matched repeat downloads byte-for-byte. The current-year selection has 52 jurisdiction records, five explicit zeros, no blanks and 9,191 confirmed US-resident cases, reconciling with CDC's published summary. The cut-off is December 17, 2026; figures are year-to-date, not WHO's August onset month. NYC is a separate reporting jurisdiction without matching map geometry; the New York record must not be treated as full-state coverage.
+- [CDC regional measles acquisition review](../data/raw/cdc/measles/README.md) documents provenance, checksums, definitions, geometry gaps, reuse conditions and the proposed separate regional metric/legend. At acquisition, owner approval of the proposed view and data selection was pending; no changes to application code, published snapshots, database or deployment. Canadian data evaluation follows US integration.
+
+- Owner approved proceeding with the separate CDC year-to-date regional metric. Added the private preparation adapter, pinned provenance, distinct internal count metric, preparation script and synthetic tests. The 52 original jurisdiction observations are selected without any aggregated national observation; NY/NYC retain distinct unmapped identities, and the 50 other subdivision records use existing geography IDs. The CDC reporting-year start is January 4 and source cutoff December 17. Owner preparation, automated tests and lint pending. No public catalog, snapshot, database or visualization integration yet.
+
 ## Next tasks
 
 1. Add verified official datasets for further diseases and geographic gaps, one at a time (Phase 7).

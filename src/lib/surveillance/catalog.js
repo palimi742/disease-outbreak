@@ -14,6 +14,16 @@ export const metrics = {
       "WHO monthly source-reported measles total, including clinically compatible (temporarily including pending cases), epidemiologically linked and laboratory-confirmed cases. Counts are provisional; reporting completeness is unknown.",
     componentsRequired: false,
   },
+  measles_cdc_confirmed_resident_cases: {
+    id: "measles_cdc_confirmed_resident_cases",
+    name: "CDC confirmed measles cases among US residents",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 3000],
+    definition:
+      "CDC jurisdiction-reported confirmed measles cases among US residents, excluding international visitors and probable cases; preliminary year-to-date counts.",
+    componentsRequired: false,
+  },
   influenza_test_positivity: {
     id: "influenza_test_positivity",
     name: "Influenza test positivity",

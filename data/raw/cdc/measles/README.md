@@ -1,0 +1,44 @@
+# CDC regional measles acquisition review
+
+Reviewed and acquired December 24, 2026. This is Phase 7.8 source evaluation, not publication approval.
+
+## Official source
+
+- [CDC Measles Cases and Outbreaks](https://www.cdc.gov/measles/data-research/index.html), section "Map of measles cases among U.S. residents."
+- [Map configuration with embedded source rows](https://www.cdc.gov/measles/test/state-with-active.json), linked directly by that page.
+- [CDC use of agency materials](https://www.cdc.gov/other/agencymaterials.html).
+
+Both files were downloaded twice on December 24 and matched byte-for-byte. Original files are retained unchanged in the ignored `downloads/2026-12-24/` directory. No response headers were collected.
+
+| File                     | SHA-256                                                            |
+| ------------------------ | ------------------------------------------------------------------ |
+| `page.html`              | `810099e1cf262dd6af6a5fbd9579791a9e19a13955abf49c8376ab767520c394` |
+| `state-with-active.json` | `1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d` |
+
+The official map reports data as of December 17, 2026. Its JSON contains 208 rows, partitioned by the `year` field into four 52-row groups: 2024, 2025, 2026 and Cases in the last 4 weeks. The groups repeat geographic metadata and several count columns. Select just the intended group, never sum repeated columns or groups.
+
+## Proposed initial regional metric
+
+Use the 2026 group (`year === "2026"`) and preserve its original `cases_calendar_year` values; all match the accompanying `cases_2026` column. These are preliminary confirmed cases in US residents notified to CDC, not probable cases or international visitors. CDC assigns case years using rash-onset epidemiological weeks. The source cutoff is December 17, not a complete calendar year or a monthly period. CDC's normal notification cutoff is Thursday noon Eastern; holiday schedules may differ. Do not imply that state reporting is complete or real time.
+
+Acquisition diagnostics:
+
+- 52 unique jurisdictions: 50 states, District of Columbia and separately reported New York City.
+- Every 2026 selected count is a nonnegative integer string; there are five literal zeros and no blank values. The 47 positive records sum to 9,191, consistent with the resident figure on CDC's page. The all-US total of 9,210 includes 19 international visitors and is not the same metric.
+- The existing North America geometry has 51 US subdivision names, all found in the source. New York City has no separate map geometry. The New York State record excludes separately reported NYC; retain both original records and leave the full-state polygon uncolored unless a separately approved valid full-state observation is acquired. Both jurisdiction figures can be presented with explicit scopes in details. Do not silently add them together or represent the state-only value as full-state coverage.
+- Examples for validation: Texas (192), Wisconsin (2,614), Pennsylvania (1,967), Arkansas (0); all use the same source cutoff and resident definition.
+- The last-four-weeks group is a separate recent-report measure, not an onset-month equivalent. The official rendered map describes its dates as November 22–December 17, 2026. The 52 rows match the `4weeks` column and include 31 explicit zeros. Keep this group and the 2024–2025 groups in the original archive; defer serving them in the initial YTD proposal.
+
+## Reuse review
+
+CDC's general agency-material policy permits reuse of most federal public-domain material with attribution, a prominent nonendorsement notice, unchanged substantive content and a statement that the original material is freely available on the agency website. It excludes certain third-party, contractor, grantee and state/local materials. The selected counts are CDC's published aggregate surveillance figures; no separate restriction was identified on the reviewed map, but the policy is not a blanket license for every linked resource. Proposed reuse is limited to faithful numeric values and necessary metadata, with attribution and the required notices; no CDC logos, graphics, linked third-party materials or original dashboard configuration would be published.
+
+## Integration proposal (owner approved preparation)
+
+Keep the WHO August 2026 national map and the CDC 2026 year-to-date regional reports visibly separate by metric, scope and reporting period. Provide an explicitly labeled US regional view with its own legend, or a regional zoom transition with a clearly changed legend and only compatible state observations colored. Do not present WHO monthly country counts and CDC year-to-date state counts as comparable on one scale. Preserve the WHO national US record. Keep unsupported subdivisions gray and never treat missing data as zero. Do not modify Influenza or Dengue.
+
+The owner approved continuing with the proposed distinct CDC year-to-date metric. The initial regional adapter uses January 4, 2026 (start of the epidemiological year described by the source FAQ) through the December 17 notification cutoff; it does not establish complete onset coverage. The proposed map display scale of 0–3,000 cases is application presentation metadata, not a change to observations.
+
+Run `npm run prepare:cdc-measles` to validate pinned artifacts, selected records, crosswalk, source count parity and reviewed totals; the command writes only the ignored `downloads/prepared/cdc-measles-local.json` candidate. Expect 52 jurisdictions, 47 positive reports, five zeros, resident reconciliation total 9,191, 50 mapped reports, five mapped zeros and two unmapped reports. Missing/malformed or incomplete selected exports fail validation rather than being coerced or published. Run `npm run test:cdc-measles`, `npm run test:shared` and `npm run lint` before the next snapshot step. The tests are synthetic and do not require the ignored acquisition files.
+
+Next: verify preparation, then build and verify one US regional candidate through the existing snapshot/catalog/visualization workflow. Evaluate PHAC separately after the CDC integration. No application, database, production snapshot or deployment changes were made during acquisition.

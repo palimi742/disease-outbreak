@@ -38,7 +38,9 @@
     "test:api": "node --test backend/map-snapshots.test.js backend/disease-catalog.test.js scripts/map-data-source.test.js",
     "test:search": "node --test scripts/disease-search.test.js",
     "verify:api": "node scripts/verify-published-api.js",
-    "prepare:measles-release": "npm run prepare:measles && node scripts/prepare-measles-release.js"
+    "prepare:measles-release": "npm run prepare:measles && node scripts/prepare-measles-release.js",
+    "prepare:cdc-measles": "node scripts/prepare-cdc-measles.js",
+    "test:cdc-measles": "node --test scripts/cdc-measles.test.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

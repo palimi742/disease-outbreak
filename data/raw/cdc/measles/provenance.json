@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "cdc-resident-measles",
+  "retrievedOn": "2026-12-24",
+  "year": 2026,
+  "sourceDataAsOf": "2026-12-17",
+  "cutoffLabel": "As of December 17, 2026",
+  "dataFileName": "Measles Case with Active- Dec 2026.csv",
+  "artifacts": [
+    {
+      "path": "data/raw/cdc/measles/downloads/2026-12-24/state-with-active.json",
+      "url": "https://www.cdc.gov/measles/test/state-with-active.json",
+      "bytes": 98791,
+      "sha256": "1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d"
+    },
+    {
+      "path": "data/raw/cdc/measles/downloads/2026-12-24/page.html",
+      "url": "https://www.cdc.gov/measles/data-research/index.html",
+      "bytes": 107041,
+      "sha256": "810099e1cf262dd6af6a5fbd9579791a9e19a13955abf49c8376ab767520c394"
+    }
+  ],
+  "source": {
+    "id": "cdc-resident-measles",
+    "publisher": "Centers for Disease Control and Prevention",
+    "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+    "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+    "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+    "license": {
+      "id": "CDC-AGENCY-MATERIALS-REVIEW",
+      "url": "https://www.cdc.gov/other/agencymaterials.html"
+    }
+  },
+  "reuseReview": {
+    "status": "local_preparation_only",
+    "publicRedistributionCleared": false,
+    "basis": "Owner approved regional YTD preparation; CDC agency-material conditions reviewed, regional publication not approved at this checkpoint.",
+    "disclaimer": "Outbreak Tracker is independent and is not endorsed by CDC, HHS or the US government."
+  },
+  "periodEvidence": {
+    "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+    "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+    "revision": "Preliminary counts subject to change."
+  },
+  "expectedDiagnostics": {
+    "jurisdictions": 52,
+    "positiveReports": 47,
+    "explicitZeros": 5,
+    "residentTotal": 9191,
+    "mappedReports": 50,
+    "mappedZeros": 5,
+    "unmappedReports": 2
+  }
+}

@@ -104,3 +104,7 @@ Run `npm run prepare:measles` after acquiring the pinned official artifacts. Out
 ## Phase 7.7: Selected Measles release extract
 
 The normal local snapshot and import builder receives a separately validated selected-month bundle with only the 135 national observations and their matching locations, definitions and series. It retains the original source total and row locator, uses a selection-specific ingestion run identity and records the owner-accepted WHO terms interpretation without asserting written authorization. The original private archive is not imported. See [release review](phase-7-release.md).
+
+## Phase 7.8: CDC regional measles preparation (private candidate)
+
+`cdcMeasles.js` adapts the pinned CDC map's 2026 group into a distinct `measles_cdc_confirmed_resident_cases` count series. It retains the original numeric fields and source locators, provisional status and epidemiological year-to-date period, excluding other map time groups and international visitors. The existing 50 compatible subdivision geometries are mapped; New York excluding NYC and NYC remain distinct unmapped jurisdictions. No national observation is derived. The private preparation command verifies artifact hashes and reconciles the resident total as a diagnostic only. The source metric is not comparable to the WHO monthly map. No published resources or catalog entries change at this step. See [CDC source notes](../data/raw/cdc/measles/README.md) for preparation and verification commands.

@@ -98,6 +98,9 @@ Public reuse review remains a prerequisite for any tracked/static or API publica
 
 ### 7.8 — Extend regional coverage, then repeat
 
+- [x] Acquire and inspect the official CDC Measles jurisdiction map; repeated downloads matched and 2026 resident counts reconcile. See [CDC regional measles acquisition review](../data/raw/cdc/measles/README.md). Owner approved continuing with a separate 2026 year-to-date confirmed resident metric. Phase 7.7 release verification remains open until confirmed.
+
+- [ ] Prepare and verify the private CDC candidate using the shared surveillance contract; retain separate partial New York/NYC observations, reject invalid rows, and keep the WHO national snapshot unchanged. Owner runs the preparation and tests before snapshot integration.
 - [ ] Evaluate CDC US jurisdictions, then PHAC provinces/territories individually for confirmed measles definitions, cutoffs, geographic matching and reuse rights. Add one source at a time through 7.2–7.7; keep incompatible period or metric reports separately labeled (for example in Learn more) or defer them. Do not substitute national totals for missing regional observations or combine duplicate streams.
 - [ ] Once measles is stable, review the next candidate with the owner and repeat the same workflow. Continue influenza/dengue coverage research as appropriate. Automated scheduled ingestion remains Phase 8.
 
