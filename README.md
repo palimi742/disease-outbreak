@@ -10,7 +10,7 @@ An interactive global disease surveillance platform. Search for a disease and ex
 - Geographic color scales based on each disease's available surveillance metrics.
 - Detailed observations with reporting periods, source attribution and coverage limitations.
 - PostgreSQL-backed API with validated data imports and historical observation storage.
-- Influenza and dengue are deployed; the local release candidate adds national measles surveillance.
+- Influenza, dengue and national measles surveillance are deployed. Measles state/province coverage is in development.
 
 The application displays the latest validated imported snapshots, not real-time infection estimates. Data updates are currently manual. Missing observations are distinguished from reported zero.
 

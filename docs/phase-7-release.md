@@ -1,6 +1,6 @@
 # Phase 7.7 — Measles production release review
 
-Review date: 2026-12-23 (America/Chicago). **Local release candidate prepared; production actions require a separate checkpoint.**
+Review date: 2026-12-23 (America/Chicago). **National Measles release verified by the owner on 2026-12-24.**
 
 The repository checkpoint is `79aa310` (Phase 7.6 verification). In the verified normal build, Influenza and Dengue have 108 published resources. The Measles candidate has 110 private resources, including 129 mapped national reported values for August 2026 (29 literal zeros). The candidate and original workbooks remain ignored. Phase 7.6's remaining individual confirmations are recorded in [the verification checklist](phase-7-verification.md). The current live deployment was not independently verified in this review.
 
@@ -64,13 +64,27 @@ Next, verify the isolated local PostgreSQL test with `npm run test:db`. It check
 
 Rollback: if the post-release checks fail, restore the prior reviewed 108-resource snapshot set and its compatible frontend; verify both again. The importer removes obsolete **snapshot** paths but retains observation revisions, so hiding a catalog entry or re-syncing the old set is not a data-erasure procedure. If reuse is withdrawn or scope was exceeded, separately plan authorized removal of affected observations, assets, caches and any retained copies. Do not commit source data, push, sync production, or deploy without explicit owner approval.
 
+## Development verification (2026-12-24)
+
+- Owner verified the production catalog returns only Dengue and Influenza using a direct GET; the Measles entry is not yet served.
+- Owner confirmed both local Neon connection settings target the development branch. The first isolated database test encountered a connection timeout before the import; the retry passed. Development synchronization reported 135 inserted observations and 110 snapshots.
+- Owner confirmed the 110-resource local API parity check and browser checklist passed in Neon-backed development mode (including all three diseases and the national US/Canada observations). These are owner-reported results; production synchronization and full live verification remain pending.
+- The production target, active compatible deployment and recoverable restore point must be confirmed before the production sync. Keep the CDC regional candidate excluded.
+
+## Production release (2026-12-24)
+
+- Owner explicitly approved national-only publication and confirmed Neon production branch and nonzero recovery history. Vercel screenshots show commit `5c8d1f5` is Ready and Current (Production), so no additional frontend deployment was needed.
+- Owner used separate ignored production credentials and reported successful transactional sync: 135 inserted observations, 110 snapshots. CDC regional candidate resources were not included.
+- Owner reported successful hosted API verification of 110 catalog/map/detail resources and five rejected requests, and confirmed the five live browser checks: Measles search, USA 700, Canada 4, Chile zero, and Influenza/Dengue switching.
+- The public domain is [Outbreak Tracker](https://disease-outbreak-nu.vercel.app). Verification results are owner-reported, not independently rerun by the assistant. The existing read-only role was not changed by sync; its permissions have not been independently re-audited for this release. The isolated development test exercised baseline rollback and republication. The original raw WHO archives and CDC candidate remain private.
+
 ## Status
 
 - [x] Re-review sources, publication boundary, baseline and release order.
 - [x] Record the owner decision and its limitations; keep private archive and raw workbooks outside release.
 - [x] Prepare the local 110-resource release candidate.
-- [ ] Complete local and Neon development verification.
-- [ ] Owner approves coordinated production release and rollback plan.
-- [ ] Execute and record live verification.
+- [x] Owner-confirmed Neon development integration, API parity and browser verification.
+- [x] Owner approves coordinated production release; confirms production target and recovery history.
+- [x] Owner executes and confirms hosted parity and live checklist.
 
-Phase 7.7 is open at local release verification. The source values and workbooks remain unchanged, the local normal snapshot set now includes Measles, and the existing live deployment and database have not been changed.
+Phase 7.7 is complete for national Measles on the owner-confirmed release checklist. Retain the verification limitations above and the source reuse decision; regional publication remains a separate Phase 7.8 release.

@@ -89,16 +89,16 @@ Public reuse review remains a prerequisite for any tracked/static or API publica
 - [ ] Owner verifies local PostgreSQL import/replay/rollback and full API parity, then checks the Neon development branch and verifies existing published parity there. No production writes and no private Measles DB sync. Reuse current 108-resource baseline without an unnecessary sync if parity matches. Test the hosted-mode preview using read-only local development database sessions; separately verify Neon development parity.
 - [ ] Update source notices, methodology, status and checklist; stop at a commit checkpoint with a proposed message and summary.
 
-### 7.7 — Approve, publish and verify the third disease (local release candidate, verification pending)
+### 7.7 — Approve, publish and verify the third disease (complete; national Measles live)
 
 - [x] Review the release sequence and source terms. See [Phase 7.7 release review](phase-7-release.md). Current live frontend compatibility must be verified, not assumed; coordinate an adapter-compatible frontend and catalog sync, preserve existing snapshots and read-only API role, and prepare rollback.
 - [x] Record the owner-accepted extraction interpretation and prepare the separate selected-month release candidate. No written WHO authorization is claimed; private archive/workbook guards remain.
-- [ ] Verify the 110-resource candidate locally and on the confirmed Neon development branch, including unchanged baseline resources and rollback, before production.
-- [ ] Only with explicit owner approval, sync verified production snapshots and deploy using the existing workflow. Recheck full resource parity, invalid request rejection, read-only role and live manual checklist. Record actual evidence and limitations.
+- [x] Owner verified Neon development: isolated database test, 135 inserted observations, 110 snapshots, API parity and browser checks.
+- [x] Owner approved production sync, confirmed compatible Vercel deployment and recovery history, imported 135 rows and 110 resources, passed hosted parity (five rejected requests) and the live browser checklist. The read-only API role was not changed; independent permission re-audit remains unconfirmed. See release verification.
 
 ### 7.8 — Extend regional coverage, then repeat
 
-- [x] Acquire and inspect the official CDC Measles jurisdiction map; repeated downloads matched and 2026 resident counts reconcile. See [CDC regional measles acquisition review](../data/raw/cdc/measles/README.md). Owner approved continuing with a separate 2026 year-to-date confirmed resident metric. Phase 7.7 release verification remains open until confirmed.
+- [x] Acquire and inspect the official CDC Measles jurisdiction map; repeated downloads matched and 2026 resident counts reconcile. See [CDC regional measles acquisition review](../data/raw/cdc/measles/README.md). Owner approved continuing with a separate 2026 year-to-date confirmed resident metric. National-only Phase 7.7 production release is verified; CDC regional publication is separate.
 
 - [x] Prepare and verify the private CDC candidate using the shared surveillance contract; retain separate partial New York/NYC observations, reject invalid rows, and keep the WHO national snapshot unchanged. Owner verification: 52 jurisdiction reports, 50 mapped, five explicit zeros, 9,191 resident cases reconciled; all four CDC and 21 shared tests passed, lint clean. Committed as `39cfc78`.
 - [x] Build and verify the isolated CDC regional snapshot candidate: 110 resource paths, 107 unchanged complete payloads, 135 unchanged WHO national rows, 52 separate CDC regional rows (50 with matching geometry), two Measles metrics. Owner confirmed all five candidate, 12 catalog, six Measles view, and two build isolation tests passed; lint and production build passed. Committed as `085c0fa`. Normal publication remains national-only until separate release approval.
