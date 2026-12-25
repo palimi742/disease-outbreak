@@ -89,10 +89,11 @@ Public reuse review remains a prerequisite for any tracked/static or API publica
 - [ ] Owner verifies local PostgreSQL import/replay/rollback and full API parity, then checks the Neon development branch and verifies existing published parity there. No production writes and no private Measles DB sync. Reuse current 108-resource baseline without an unnecessary sync if parity matches. Test the hosted-mode preview using read-only local development database sessions; separately verify Neon development parity.
 - [ ] Update source notices, methodology, status and checklist; stop at a commit checkpoint with a proposed message and summary.
 
-### 7.7 — Approve, publish and verify the third disease (release review, blocked on reuse gate)
+### 7.7 — Approve, publish and verify the third disease (local release candidate, verification pending)
 
 - [x] Review the release sequence and source terms. See [Phase 7.7 release review](phase-7-release.md). Current live frontend compatibility must be verified, not assumed; coordinate an adapter-compatible frontend and catalog sync, preserve existing snapshots and read-only API role, and prepare rollback.
-- [ ] Establish the source-specific public reuse basis and obtain owner approval of scope; do not relax the local-only publication guards or prepare a public snapshot set before that gate.
+- [x] Record the owner-accepted extraction interpretation and prepare the separate selected-month release candidate. No written WHO authorization is claimed; private archive/workbook guards remain.
+- [ ] Verify the 110-resource candidate locally and on the confirmed Neon development branch, including unchanged baseline resources and rollback, before production.
 - [ ] Only with explicit owner approval, sync verified production snapshots and deploy using the existing workflow. Recheck full resource parity, invalid request rejection, read-only role and live manual checklist. Record actual evidence and limitations.
 
 ### 7.8 — Extend regional coverage, then repeat

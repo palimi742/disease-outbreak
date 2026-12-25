@@ -55,8 +55,7 @@ const rejected = [
   mapRoute(DISEASE_CATALOG_PATH),
   mapRoute("unknown.json"),
 ];
-// The private candidate is not an authorized public resource. Once a future
-// accepted release publishes one of these paths, parity checks it instead.
+// A baseline without Measles must reject the two paths; the release checks them for parity.
 for (const path of ["measles.json", "measles-details.json"]) {
   if (!Object.hasOwn(files, path)) rejected.push(mapRoute(path));
 }

@@ -1,0 +1,3986 @@
+{
+  "schemaVersion": 1,
+  "localOnly": false,
+  "period": {
+    "start": "2026-08-01",
+    "end": "2026-08-31",
+    "granularity": "month",
+    "aggregation": "interval",
+    "dateBasis": "onset",
+    "calendar": "Gregorian",
+    "year": 2026,
+    "month": 8
+  },
+  "observations": [
+    [
+      "DZA",
+      {
+        "countryCode": "DZA",
+        "countryName": "Algeria",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:DZA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 15,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:DZA"
+      }
+    ],
+    [
+      "AGO",
+      {
+        "countryCode": "AGO",
+        "countryName": "Angola",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:AGO",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 297,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:AGO"
+      }
+    ],
+    [
+      "BEN",
+      {
+        "countryCode": "BEN",
+        "countryName": "Benin",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BEN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 5,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BEN"
+      }
+    ],
+    [
+      "BWA",
+      {
+        "countryCode": "BWA",
+        "countryName": "Botswana",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BWA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 5,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BWA"
+      }
+    ],
+    [
+      "BFA",
+      {
+        "countryCode": "BFA",
+        "countryName": "Burkina Faso",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BFA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 127,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BFA"
+      }
+    ],
+    [
+      "BDI",
+      {
+        "countryCode": "BDI",
+        "countryName": "Burundi",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BDI",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 86,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BDI"
+      }
+    ],
+    [
+      "CMR",
+      {
+        "countryCode": "CMR",
+        "countryName": "Cameroon",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CMR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 73,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CMR"
+      }
+    ],
+    [
+      "CAF",
+      {
+        "countryCode": "CAF",
+        "countryName": "Central African Republic",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CAF",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 3,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CAF"
+      }
+    ],
+    [
+      "COM",
+      {
+        "countryCode": "COM",
+        "countryName": "Comoros",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:COM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:COM"
+      }
+    ],
+    [
+      "COG",
+      {
+        "countryCode": "COG",
+        "countryName": "Congo",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:COG",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 36,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:COG"
+      }
+    ],
+    [
+      "CIV",
+      {
+        "countryCode": "CIV",
+        "countryName": "Côte d'Ivoire",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CIV",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 60,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CIV"
+      }
+    ],
+    [
+      "COD",
+      {
+        "countryCode": "COD",
+        "countryName": "Democratic Republic of the Congo",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:COD",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 141,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:COD"
+      }
+    ],
+    [
+      "GNQ",
+      {
+        "countryCode": "GNQ",
+        "countryName": "Equatorial Guinea",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GNQ",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GNQ"
+      }
+    ],
+    [
+      "SWZ",
+      {
+        "countryCode": "SWZ",
+        "countryName": "Eswatini",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SWZ",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SWZ"
+      }
+    ],
+    [
+      "ETH",
+      {
+        "countryCode": "ETH",
+        "countryName": "Ethiopia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ETH",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 116,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ETH"
+      }
+    ],
+    [
+      "GAB",
+      {
+        "countryCode": "GAB",
+        "countryName": "Gabon",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GAB",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 6,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GAB"
+      }
+    ],
+    [
+      "GMB",
+      {
+        "countryCode": "GMB",
+        "countryName": "Gambia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GMB",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GMB"
+      }
+    ],
+    [
+      "GIN",
+      {
+        "countryCode": "GIN",
+        "countryName": "Guinea",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GIN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 5,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GIN"
+      }
+    ],
+    [
+      "KEN",
+      {
+        "countryCode": "KEN",
+        "countryName": "Kenya",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:KEN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 11,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:KEN"
+      }
+    ],
+    [
+      "LSO",
+      {
+        "countryCode": "LSO",
+        "countryName": "Lesotho",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:LSO",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:LSO"
+      }
+    ],
+    [
+      "LBR",
+      {
+        "countryCode": "LBR",
+        "countryName": "Liberia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:LBR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 29,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:LBR"
+      }
+    ],
+    [
+      "MDG",
+      {
+        "countryCode": "MDG",
+        "countryName": "Madagascar",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MDG",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 102,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MDG"
+      }
+    ],
+    [
+      "MWI",
+      {
+        "countryCode": "MWI",
+        "countryName": "Malawi",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MWI",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 79,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MWI"
+      }
+    ],
+    [
+      "MLI",
+      {
+        "countryCode": "MLI",
+        "countryName": "Mali",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MLI",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 28,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MLI"
+      }
+    ],
+    [
+      "MOZ",
+      {
+        "countryCode": "MOZ",
+        "countryName": "Mozambique",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MOZ",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 486,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MOZ"
+      }
+    ],
+    [
+      "NAM",
+      {
+        "countryCode": "NAM",
+        "countryName": "Namibia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:NAM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 10,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:NAM"
+      }
+    ],
+    [
+      "NER",
+      {
+        "countryCode": "NER",
+        "countryName": "Niger",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:NER",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:NER"
+      }
+    ],
+    [
+      "RWA",
+      {
+        "countryCode": "RWA",
+        "countryName": "Rwanda",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:RWA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 405,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:RWA"
+      }
+    ],
+    [
+      "SEN",
+      {
+        "countryCode": "SEN",
+        "countryName": "Senegal",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SEN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SEN"
+      }
+    ],
+    [
+      "SLE",
+      {
+        "countryCode": "SLE",
+        "countryName": "Sierra Leone",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SLE",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SLE"
+      }
+    ],
+    [
+      "ZAF",
+      {
+        "countryCode": "ZAF",
+        "countryName": "South Africa",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ZAF",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1000,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ZAF"
+      }
+    ],
+    [
+      "SSD",
+      {
+        "countryCode": "SSD",
+        "countryName": "South Sudan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SSD",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 88,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SSD"
+      }
+    ],
+    [
+      "TGO",
+      {
+        "countryCode": "TGO",
+        "countryName": "Togo",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TGO",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 46,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TGO"
+      }
+    ],
+    [
+      "UGA",
+      {
+        "countryCode": "UGA",
+        "countryName": "Uganda",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:UGA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 69,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:UGA"
+      }
+    ],
+    [
+      "TZA",
+      {
+        "countryCode": "TZA",
+        "countryName": "United Republic of Tanzania",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TZA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 4,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TZA"
+      }
+    ],
+    [
+      "ZMB",
+      {
+        "countryCode": "ZMB",
+        "countryName": "Zambia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ZMB",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 61,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ZMB"
+      }
+    ],
+    [
+      "BRB",
+      {
+        "countryCode": "BRB",
+        "countryName": "Barbados",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BRB",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BRB"
+      }
+    ],
+    [
+      "BLZ",
+      {
+        "countryCode": "BLZ",
+        "countryName": "Belize",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BLZ",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BLZ"
+      }
+    ],
+    [
+      "BOL",
+      {
+        "countryCode": "BOL",
+        "countryName": "Bolivia (Plurinational State of)",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BOL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 16,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BOL"
+      }
+    ],
+    [
+      "BRA",
+      {
+        "countryCode": "BRA",
+        "countryName": "Brazil",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BRA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 17,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BRA"
+      }
+    ],
+    [
+      "CAN",
+      {
+        "countryCode": "CAN",
+        "countryName": "Canada",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CAN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 4,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CAN"
+      }
+    ],
+    [
+      "CHL",
+      {
+        "countryCode": "CHL",
+        "countryName": "Chile",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CHL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CHL"
+      }
+    ],
+    [
+      "COL",
+      {
+        "countryCode": "COL",
+        "countryName": "Colombia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:COL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:COL"
+      }
+    ],
+    [
+      "CUB",
+      {
+        "countryCode": "CUB",
+        "countryName": "Cuba",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CUB",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CUB"
+      }
+    ],
+    [
+      "DOM",
+      {
+        "countryCode": "DOM",
+        "countryName": "Dominican Republic",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:DOM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:DOM"
+      }
+    ],
+    [
+      "SLV",
+      {
+        "countryCode": "SLV",
+        "countryName": "El Salvador",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SLV",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SLV"
+      }
+    ],
+    [
+      "GTM",
+      {
+        "countryCode": "GTM",
+        "countryName": "Guatemala",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GTM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1342,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GTM"
+      }
+    ],
+    [
+      "GUY",
+      {
+        "countryCode": "GUY",
+        "countryName": "Guyana",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GUY",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GUY"
+      }
+    ],
+    [
+      "HTI",
+      {
+        "countryCode": "HTI",
+        "countryName": "Haiti",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:HTI",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:HTI"
+      }
+    ],
+    [
+      "HND",
+      {
+        "countryCode": "HND",
+        "countryName": "Honduras",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:HND",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:HND"
+      }
+    ],
+    [
+      "JAM",
+      {
+        "countryCode": "JAM",
+        "countryName": "Jamaica",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:JAM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:JAM"
+      }
+    ],
+    [
+      "MEX",
+      {
+        "countryCode": "MEX",
+        "countryName": "Mexico",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MEX",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 243,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MEX"
+      }
+    ],
+    [
+      "PAN",
+      {
+        "countryCode": "PAN",
+        "countryName": "Panama",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PAN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PAN"
+      }
+    ],
+    [
+      "PRY",
+      {
+        "countryCode": "PRY",
+        "countryName": "Paraguay",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PRY",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PRY"
+      }
+    ],
+    [
+      "PER",
+      {
+        "countryCode": "PER",
+        "countryName": "Peru",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PER",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 601,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PER"
+      }
+    ],
+    [
+      "LCA",
+      {
+        "countryCode": "LCA",
+        "countryName": "Saint Lucia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:LCA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:LCA"
+      }
+    ],
+    [
+      "TTO",
+      {
+        "countryCode": "TTO",
+        "countryName": "Trinidad and Tobago",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TTO",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TTO"
+      }
+    ],
+    [
+      "USA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:USA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 700,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:USA"
+      }
+    ],
+    [
+      "URY",
+      {
+        "countryCode": "URY",
+        "countryName": "Uruguay",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:URY",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:URY"
+      }
+    ],
+    [
+      "AFG",
+      {
+        "countryCode": "AFG",
+        "countryName": "Afghanistan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:AFG",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 140,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:AFG"
+      }
+    ],
+    [
+      "BHR",
+      {
+        "countryCode": "BHR",
+        "countryName": "Bahrain",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BHR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 7,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BHR"
+      }
+    ],
+    [
+      "DJI",
+      {
+        "countryCode": "DJI",
+        "countryName": "Djibouti",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:DJI",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 3,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:DJI"
+      }
+    ],
+    [
+      "IRN",
+      {
+        "countryCode": "IRN",
+        "countryName": "Iran (Islamic Republic of)",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:IRN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 5,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:IRN"
+      }
+    ],
+    [
+      "IRQ",
+      {
+        "countryCode": "IRQ",
+        "countryName": "Iraq",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:IRQ",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 38,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:IRQ"
+      }
+    ],
+    [
+      "JOR",
+      {
+        "countryCode": "JOR",
+        "countryName": "Jordan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:JOR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 23,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:JOR"
+      }
+    ],
+    [
+      "KWT",
+      {
+        "countryCode": "KWT",
+        "countryName": "Kuwait",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:KWT",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:KWT"
+      }
+    ],
+    [
+      "LBN",
+      {
+        "countryCode": "LBN",
+        "countryName": "Lebanon",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:LBN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:LBN"
+      }
+    ],
+    [
+      "MAR",
+      {
+        "countryCode": "MAR",
+        "countryName": "Morocco",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MAR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MAR"
+      }
+    ],
+    [
+      "OMN",
+      {
+        "countryCode": "OMN",
+        "countryName": "Oman",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:OMN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 7,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:OMN"
+      }
+    ],
+    [
+      "PAK",
+      {
+        "countryCode": "PAK",
+        "countryName": "Pakistan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PAK",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 786,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PAK"
+      }
+    ],
+    [
+      "QAT",
+      {
+        "countryCode": "QAT",
+        "countryName": "Qatar",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:QAT",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 9,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:QAT"
+      }
+    ],
+    [
+      "SOM",
+      {
+        "countryCode": "SOM",
+        "countryName": "Somalia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SOM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 53,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SOM"
+      }
+    ],
+    [
+      "SDN",
+      {
+        "countryCode": "SDN",
+        "countryName": "Sudan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SDN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 593,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SDN"
+      }
+    ],
+    [
+      "SYR",
+      {
+        "countryCode": "SYR",
+        "countryName": "Syrian Arab Republic",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SYR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 202,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SYR"
+      }
+    ],
+    [
+      "TUN",
+      {
+        "countryCode": "TUN",
+        "countryName": "Tunisia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TUN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 3,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TUN"
+      }
+    ],
+    [
+      "ARE",
+      {
+        "countryCode": "ARE",
+        "countryName": "United Arab Emirates",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ARE",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 47,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ARE"
+      }
+    ],
+    [
+      "YEM",
+      {
+        "countryCode": "YEM",
+        "countryName": "Yemen",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:YEM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1018,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:YEM"
+      }
+    ],
+    [
+      "ALB",
+      {
+        "countryCode": "ALB",
+        "countryName": "Albania",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ALB",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ALB"
+      }
+    ],
+    [
+      "ARM",
+      {
+        "countryCode": "ARM",
+        "countryName": "Armenia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ARM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 11,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ARM"
+      }
+    ],
+    [
+      "AZE",
+      {
+        "countryCode": "AZE",
+        "countryName": "Azerbaijan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:AZE",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:AZE"
+      }
+    ],
+    [
+      "BLR",
+      {
+        "countryCode": "BLR",
+        "countryName": "Belarus",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BLR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BLR"
+      }
+    ],
+    [
+      "BEL",
+      {
+        "countryCode": "BEL",
+        "countryName": "Belgium",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BEL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BEL"
+      }
+    ],
+    [
+      "BGR",
+      {
+        "countryCode": "BGR",
+        "countryName": "Bulgaria",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BGR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 59,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BGR"
+      }
+    ],
+    [
+      "HRV",
+      {
+        "countryCode": "HRV",
+        "countryName": "Croatia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:HRV",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:HRV"
+      }
+    ],
+    [
+      "CZE",
+      {
+        "countryCode": "CZE",
+        "countryName": "Czechia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CZE",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CZE"
+      }
+    ],
+    [
+      "EST",
+      {
+        "countryCode": "EST",
+        "countryName": "Estonia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:EST",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:EST"
+      }
+    ],
+    [
+      "FIN",
+      {
+        "countryCode": "FIN",
+        "countryName": "Finland",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:FIN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:FIN"
+      }
+    ],
+    [
+      "FRA",
+      {
+        "countryCode": "FRA",
+        "countryName": "France",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:FRA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:FRA"
+      }
+    ],
+    [
+      "GEO",
+      {
+        "countryCode": "GEO",
+        "countryName": "Georgia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GEO",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GEO"
+      }
+    ],
+    [
+      "DEU",
+      {
+        "countryCode": "DEU",
+        "countryName": "Germany",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:DEU",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 5,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:DEU"
+      }
+    ],
+    [
+      "GRC",
+      {
+        "countryCode": "GRC",
+        "countryName": "Greece",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GRC",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GRC"
+      }
+    ],
+    [
+      "HUN",
+      {
+        "countryCode": "HUN",
+        "countryName": "Hungary",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:HUN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:HUN"
+      }
+    ],
+    [
+      "ITA",
+      {
+        "countryCode": "ITA",
+        "countryName": "Italy",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ITA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 29,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ITA"
+      }
+    ],
+    [
+      "KAZ",
+      {
+        "countryCode": "KAZ",
+        "countryName": "Kazakhstan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:KAZ",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 121,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:KAZ"
+      }
+    ],
+    [
+      "KGZ",
+      {
+        "countryCode": "KGZ",
+        "countryName": "Kyrgyzstan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:KGZ",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 88,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:KGZ"
+      }
+    ],
+    [
+      "LVA",
+      {
+        "countryCode": "LVA",
+        "countryName": "Latvia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:LVA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:LVA"
+      }
+    ],
+    [
+      "NLD",
+      {
+        "countryCode": "NLD",
+        "countryName": "Netherlands (Kingdom of the)",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:NLD",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:NLD"
+      }
+    ],
+    [
+      "POL",
+      {
+        "countryCode": "POL",
+        "countryName": "Poland",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:POL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:POL"
+      }
+    ],
+    [
+      "PRT",
+      {
+        "countryCode": "PRT",
+        "countryName": "Portugal",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PRT",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PRT"
+      }
+    ],
+    [
+      "MDA",
+      {
+        "countryCode": "MDA",
+        "countryName": "Republic of Moldova",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MDA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MDA"
+      }
+    ],
+    [
+      "ROU",
+      {
+        "countryCode": "ROU",
+        "countryName": "Romania",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ROU",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 3,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ROU"
+      }
+    ],
+    [
+      "RUS",
+      {
+        "countryCode": "RUS",
+        "countryName": "Russian Federation",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:RUS",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 71,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:RUS"
+      }
+    ],
+    [
+      "SRB",
+      {
+        "countryCode": "SRB",
+        "countryName": "Serbia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SRB",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SRB"
+      }
+    ],
+    [
+      "ESP",
+      {
+        "countryCode": "ESP",
+        "countryName": "Spain",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:ESP",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 9,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:ESP"
+      }
+    ],
+    [
+      "SWE",
+      {
+        "countryCode": "SWE",
+        "countryName": "Sweden",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SWE",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 45,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SWE"
+      }
+    ],
+    [
+      "CHE",
+      {
+        "countryCode": "CHE",
+        "countryName": "Switzerland",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CHE",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 4,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CHE"
+      }
+    ],
+    [
+      "TJK",
+      {
+        "countryCode": "TJK",
+        "countryName": "Tajikistan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TJK",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TJK"
+      }
+    ],
+    [
+      "TUR",
+      {
+        "countryCode": "TUR",
+        "countryName": "Türkiye",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TUR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 26,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TUR"
+      }
+    ],
+    [
+      "TKM",
+      {
+        "countryCode": "TKM",
+        "countryName": "Turkmenistan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TKM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TKM"
+      }
+    ],
+    [
+      "UKR",
+      {
+        "countryCode": "UKR",
+        "countryName": "Ukraine",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:UKR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 16,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:UKR"
+      }
+    ],
+    [
+      "GBR",
+      {
+        "countryCode": "GBR",
+        "countryName": "United Kingdom of Great Britain and Northern Ireland",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:GBR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 35,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:GBR"
+      }
+    ],
+    [
+      "BGD",
+      {
+        "countryCode": "BGD",
+        "countryName": "Bangladesh",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BGD",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 4324,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BGD"
+      }
+    ],
+    [
+      "BTN",
+      {
+        "countryCode": "BTN",
+        "countryName": "Bhutan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BTN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BTN"
+      }
+    ],
+    [
+      "PRK",
+      {
+        "countryCode": "PRK",
+        "countryName": "Democratic People's Republic of Korea",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PRK",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PRK"
+      }
+    ],
+    [
+      "IND",
+      {
+        "countryCode": "IND",
+        "countryName": "India",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:IND",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 1500,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:IND"
+      }
+    ],
+    [
+      "MDV",
+      {
+        "countryCode": "MDV",
+        "countryName": "Maldives",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MDV",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 50,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MDV"
+      }
+    ],
+    [
+      "MMR",
+      {
+        "countryCode": "MMR",
+        "countryName": "Myanmar",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MMR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MMR"
+      }
+    ],
+    [
+      "NPL",
+      {
+        "countryCode": "NPL",
+        "countryName": "Nepal",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:NPL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 4,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:NPL"
+      }
+    ],
+    [
+      "LKA",
+      {
+        "countryCode": "LKA",
+        "countryName": "Sri Lanka",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:LKA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 19,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:LKA"
+      }
+    ],
+    [
+      "THA",
+      {
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:THA",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 11,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:THA"
+      }
+    ],
+    [
+      "TLS",
+      {
+        "countryCode": "TLS",
+        "countryName": "Timor-Leste",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:TLS",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:TLS"
+      }
+    ],
+    [
+      "BRN",
+      {
+        "countryCode": "BRN",
+        "countryName": "Brunei Darussalam",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:BRN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:BRN"
+      }
+    ],
+    [
+      "KHM",
+      {
+        "countryCode": "KHM",
+        "countryName": "Cambodia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:KHM",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 4,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:KHM"
+      }
+    ],
+    [
+      "CHN",
+      {
+        "countryCode": "CHN",
+        "countryName": "China",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:CHN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 34,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:CHN"
+      }
+    ],
+    [
+      "FJI",
+      {
+        "countryCode": "FJI",
+        "countryName": "Fiji",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:FJI",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:FJI"
+      }
+    ],
+    [
+      "IDN",
+      {
+        "countryCode": "IDN",
+        "countryName": "Indonesia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:IDN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2614,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:IDN"
+      }
+    ],
+    [
+      "JPN",
+      {
+        "countryCode": "JPN",
+        "countryName": "Japan",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:JPN",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 3,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:JPN"
+      }
+    ],
+    [
+      "LAO",
+      {
+        "countryCode": "LAO",
+        "countryName": "Lao People's Democratic Republic",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:LAO",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 7,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:LAO"
+      }
+    ],
+    [
+      "MYS",
+      {
+        "countryCode": "MYS",
+        "countryName": "Malaysia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MYS",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 85,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MYS"
+      }
+    ],
+    [
+      "MNG",
+      {
+        "countryCode": "MNG",
+        "countryName": "Mongolia",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:MNG",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 6,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:MNG"
+      }
+    ],
+    [
+      "NZL",
+      {
+        "countryCode": "NZL",
+        "countryName": "New Zealand",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:NZL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:NZL"
+      }
+    ],
+    [
+      "PNG",
+      {
+        "countryCode": "PNG",
+        "countryName": "Papua New Guinea",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PNG",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PNG"
+      }
+    ],
+    [
+      "PHL",
+      {
+        "countryCode": "PHL",
+        "countryName": "Philippines",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:PHL",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 397,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:PHL"
+      }
+    ],
+    [
+      "KOR",
+      {
+        "countryCode": "KOR",
+        "countryName": "Republic of Korea",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:KOR",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown",
+          "literal_source_zero_formal_reporting_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:KOR"
+      }
+    ],
+    [
+      "SGP",
+      {
+        "countryCode": "SGP",
+        "countryName": "Singapore",
+        "observedLocationLevel": "country",
+        "observedLocationId": "country:SGP",
+        "metricId": "measles_provisional_reported_cases",
+        "period": {
+          "start": "2026-08-01",
+          "end": "2026-08-31",
+          "granularity": "month",
+          "aggregation": "interval",
+          "dateBasis": "onset",
+          "calendar": "Gregorian",
+          "year": 2026,
+          "month": 8
+        },
+        "value": 6,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "calendar_derived_bounds",
+          "reporting_completeness_unknown"
+        ],
+        "sourceId": "who-monthly-measles",
+        "detailId": "country:SGP"
+      }
+    ]
+  ],
+  "coverage": {
+    "reportingYear": 2026,
+    "sourceLocations": 193,
+    "mappedReportersInYear": 157,
+    "sourceRows": 135,
+    "reportedLocations": 135,
+    "mappedReports": 129,
+    "mappedZeros": 29,
+    "mappedCoverageFraction": 0.821656050955414,
+    "coveragePolicy": "selected_common_closed_month",
+    "regionalCoverage": false
+  },
+  "sourceProfiles": {
+    "who-monthly-measles": {
+      "source": {
+        "id": "who-monthly-measles",
+        "publisher": "World Health Organization",
+        "landingUrl": "https://immunizationdata.who.int/global?topic=Provisional-measles-and-rubella-data"
+      },
+      "sourceDataAsOf": "2026-12-08",
+      "retrievedOn": "2026-12-23"
+    }
+  }
+}

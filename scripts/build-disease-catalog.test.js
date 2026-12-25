@@ -30,7 +30,7 @@ test("generated catalog is identical to static output and advertises only publis
   assert.deepEqual(buildDiseaseCatalog(files, publications, bundles), catalog);
   assert.deepEqual(
     catalog.diseases.map(({ id }) => id),
-    ["dengue", "influenza"],
+    ["dengue", "influenza", "measles"],
   );
   for (const { id, name, aliases, metrics: published } of catalog.diseases) {
     assert.equal(name, diseases[id].name);

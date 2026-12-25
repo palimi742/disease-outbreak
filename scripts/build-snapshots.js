@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { buildMeaslesRelease } from "./build-measles-release.js";
 import { publishedSnapshotPaths } from "../src/lib/surveillance/publishedResources.js";
 import {
   buildDiseaseCatalog,
@@ -22,7 +23,7 @@ const pick = (row, keys) =>
   Object.fromEntries(
     keys.filter((key) => row[key] !== undefined).map((key) => [key, row[key]]),
   );
-export function buildSnapshots() {
+export function buildBaselineSnapshots() {
   const influenza = withSharedInfluenza(
     read("src/data/surveillance/influenza.json"),
     "who",
@@ -282,6 +283,54 @@ export function buildSnapshots() {
     phac.shared,
     mexico.shared,
     ...dengueBundles,
+  ];
+  files[DISEASE_CATALOG_PATH] = buildDiseaseCatalog(
+    files,
+    publications,
+    bundles,
+  );
+  const paths = publishedSnapshotPaths(files[DISEASE_CATALOG_PATH], files);
+  return {
+    files: Object.fromEntries(paths.map((path) => [path, files[path]])),
+    bundles,
+  };
+}
+
+// Keep a reproducible two-disease baseline for comparison and rollback. Normal
+// builds and imports include only the reviewed selected Measles extract.
+export function buildSnapshots() {
+  const baseline = buildBaselineSnapshots();
+  const metadata = read("data/raw/who/measles/provenance.json");
+  const codes = read("src/data/geography/country-codes.json");
+  const world = read("src/data/geography/countries-110m.json");
+  const mappedCodes = new Set(
+    world.objects.countries.geometries
+      .map((g) => g.properties?.adm0_a3 ?? codes[String(g.id).padStart(3, "0")])
+      .filter(Boolean),
+  );
+  const { bundle, map, details } = buildMeaslesRelease(
+    read("src/data/surveillance/measles.json"),
+    metadata,
+    mappedCodes,
+  );
+  const files = {
+    ...baseline.files,
+    "measles.json": map,
+    "measles-details.json": details,
+  };
+  const bundles = [...baseline.bundles, bundle];
+  const publications = [
+    ...baseline.files[DISEASE_CATALOG_PATH].diseases.map(
+      ({ id, resources }) => ({ id, resources }),
+    ),
+    {
+      id: "measles",
+      resources: {
+        map: "measles.json",
+        details: "measles-details.json",
+        periodCollections: [],
+      },
+    },
   ];
   files[DISEASE_CATALOG_PATH] = buildDiseaseCatalog(
     files,

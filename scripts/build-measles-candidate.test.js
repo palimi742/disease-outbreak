@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { buildSnapshots } from "./build-snapshots.js";
+import { buildBaselineSnapshots } from "./build-snapshots.js";
 import { buildMeaslesCandidate } from "./build-measles-candidate.js";
 import {
   adaptWhoMeasles,
@@ -17,7 +17,7 @@ import {
   buildDiseaseCatalog,
 } from "./build-disease-catalog.js";
 
-const baseline = buildSnapshots();
+const baseline = buildBaselineSnapshots();
 const pinned = JSON.parse(
   fs.readFileSync(
     new URL("../data/raw/who/measles/provenance.json", import.meta.url),

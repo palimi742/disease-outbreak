@@ -22,9 +22,11 @@ const ids = (query, diseases = catalog.diseases) =>
 test("search discovers published names and aliases, not the old hardcoded list", () => {
   assert.deepEqual(ids("  FLU  "), ["influenza"]);
   assert.deepEqual(ids("Dengue FEVER"), ["dengue"]);
-  assert.deepEqual(ids(""), ["dengue", "influenza"]);
-  for (const term of ["malaria", "measles", "cholera", "covid-19"])
+  assert.deepEqual(ids(""), ["dengue", "influenza", "measles"]);
+  for (const term of ["malaria", "cholera", "covid-19"])
     assert.deepEqual(ids(term), []);
+  assert.deepEqual(ids("measles"), ["measles"]);
+  assert.deepEqual(ids("rubeola"), ["measles"]);
   assert.deepEqual(ids("flu", []), []);
   // New names and IDs are discoverable without editing the search implementation.
   assert.deepEqual(
@@ -135,6 +137,7 @@ test("search renders distinct loading, retry and empty-catalog messages; selecte
       "idle",
     );
     assert.equal(datasetResource("dengue.json").getSnapshot().status, "idle");
+    assert.equal(datasetResource("measles.json").getSnapshot().status, "idle");
   } finally {
     await server.close();
   }

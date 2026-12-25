@@ -1,6 +1,6 @@
 # Phase 7.7 — Measles production release review
 
-Review date: 2026-12-23 (America/Chicago). **Planning and release gate only; no approval to publish.**
+Review date: 2026-12-23 (America/Chicago). **Local release candidate prepared; production actions require a separate checkpoint.**
 
 The repository checkpoint is `79aa310` (Phase 7.6 verification). In the verified normal build, Influenza and Dengue have 108 published resources. The Measles candidate has 110 private resources, including 129 mapped national reported values for August 2026 (29 literal zeros). The candidate and original workbooks remain ignored. Phase 7.6's remaining individual confirmations are recorded in [the verification checklist](phase-7-verification.md). The current live deployment was not independently verified in this review.
 
@@ -12,17 +12,48 @@ The [WHO Immunization Data portal](https://immunizationdata.who.int/global?topic
 - [WHO copyright and permissions](https://www.who.int/about/policies/publishing/copyright) describes licensing of materials in electronic database products and services and distinguishes explicitly licensed publications from other materials. The [website copyright notice](https://www.who.int/about/policies/copyright-notice) requires prior permission for substantial reproduction or uses outside its stated scope.
 - These provisions favor public-health use, but no source-specific authorization for our particular workbook's derived map/detail JSON, selection, database/API distribution or static bundling has been established. The app preserves the source numerical values and dates; the transformation into application records is still not the original workbook. The project MIT license does not grant data rights.
 
+### Follow-up verification (2026-12-24)
+
+- Rechecked the exact portal listing, its download link and both footer policy links. The online research tool could not open the binary, but both original local workbooks' stored disclaimer text and the supporting presentation were inspected again without changing the files. All three explicitly anticipate quotation of provisional numbers with dated source attribution. This is positive source-specific evidence for quoting unchanged counts; the inspected notices do not explicitly license redistribution of converted datasets through static assets or an API.
+- WHO's [general dataset terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) distinguish permitted extraction and public-health display (section 1) from modifications needing authorization (section 4). The proposed presentation of the unchanged figures has a plausible extraction basis; the existing candidate also selects records, restructures fields and exposes derived resources. The boundary is not explicitly resolved by the source notice.
+- The separate [data.who.int dataset terms](https://data.who.int/about/data/terms-and-conditions) explicitly grant CC BY 4.0 by default, with additional conditions, for datasets provided through that service. No evidence was found that these more permissive terms apply to this exact monthly workbook from the Immunization Data Portal, so do not transfer that license to it. Third-party examples of processing the same workbook do not establish authorization either.
+- Conclusion: dated quotation and public-health extraction are supported by the published evidence, but the precise scope of our proposed redistribution remains uncertain. This is not a finding that displaying the figures is prohibited. Retain the private-only gate for the current architecture; obtain scope clarification or agree on another source before public release. No inquiry was submitted.
+
 Keep `reuseReview.publicRedistributionCleared: false` and `localOnly: true` until a documented basis for the proposed distribution has been reviewed and explicitly accepted. The owner previously approved local development only and chose not to contact WHO at that stage. No inquiry, authorization request or new publication was made during this review.
 
 Options: establish and document a sufficient source-specific reuse basis (including exact scope of permitted redistribution and attribution), or defer this dataset's public release and evaluate a source with explicit suitable terms. A link to the official source is a separate option, not a replacement for a verified Measles dataset or a claim that the published app provides Measles surveillance.
 
-## 2. Release prerequisites (not yet approved)
+### Owner decision (2026-12-24)
+
+The owner elected to retain WHO as the global source and proceed on the interpretation that faithful extraction and display of original reported observations for public health purposes are covered by section 1. The owner reported being advised that this use is acceptable; no written WHO authorization or independently verified resolution of section 4 was supplied. This is an owner-accepted interpretation, not a claim of explicit WHO approval or a new license. Do not represent it as such in source metadata or user-facing notices.
+
+Limit the proposed release to the existing national, common-month reported counts and necessary source/period/attribution metadata. Keep original workbooks and historical archives private. Preserve every displayed count and geographic/time scope, disclose provisional reporting and distinguish literal zeros from missing data. Retain the private candidate unchanged until a separately reviewed release candidate is prepared. Verify the intended approved scope and baseline before making any database or deployment changes. No inquiry was sent.
+
+## 2. Release prerequisites (local preparation next)
 
 - [ ] Record any outstanding Phase 7.6 confirmations, the current live deployment commit and current public API parity.
-- [ ] Resolve the reuse gate, including whether private archive/history, selected rows, detail fields, source extracts, public API responses and static assets are separately permitted. Publish only the expressly cleared scope; never assume raw artifacts may be committed.
+- [x] Record the owner-accepted extraction interpretation and restrict the proposed public scope to selected observations and necessary attribution. Written WHO authorization has not been established; do not include private archives or raw artifacts.
 - [ ] Owner approves the common-month/coverage policy and attribution, qualified zeros, original count/period preservation and national-only scope for public use.
-- [ ] Prepare a release candidate through the existing snapshot/catalog builder; update the private-only validation and loading tests only to reflect actual cleared scope. Verify the same 107 non-catalog baseline payloads remain unchanged and the public resource set is exactly 110 if the accepted scope matches the private candidate.
+- [x] Prepare the separate local release candidate via the same snapshot/catalog/import path. Generation emitted 110 resources; Git shows no changed non-catalog baseline payloads. Added verification tests; the owner has not yet run them.
 - [ ] Verify generated static assets, catalog, API authorization, local PostgreSQL import/replay/rollback and Neon development parity with the cleared candidate. Confirm the same reporting dates/values, nearby subdivisions unavailable, and source/attribution details in all supported modes. Re-run lint, full tests, build and loading-budget checks; record known exceptions and new results separately. Do not run production sync until owner approves.
+
+### Local release verification (owner runs)
+
+The separate `npm run prepare:measles-release` command checks the pinned source artifacts and generates `src/data/surveillance/measles.json`, containing 135 country rows for the selected onset month only. It records the source hash and row locators, keeps only the source country/code/year/month/total cells, and excludes the raw workbook, other disease/classification counts and the historical archive. The normal build reads the selected extract, not the private directory. A release-specific ingestion run ID distinguishes this subset from the never-imported private archive. The normal local catalog now includes all three diseases. The original local-only provenance and preview builder remain private.
+
+Recommended commands:
+
+```sh
+npm run prepare:measles-release
+npm run build
+npm run lint
+node --test scripts/*.test.js backend/*.test.js
+npm run test:mexico
+```
+
+Expect 135 selected rows, 129 mapped reports, 29 mapped zeros, August 1–31, 2026, 110 generated resources, all newly added tests passing and only the previously documented Alberta checksum failure and Vite chunk-size warning (if still present). Verify the static build with `npm run preview`: three diseases, Measles and Rubeola search, USA 700, Canada 4, Chile 0, missing countries/regions gray, national selection and source details. No private preview label in normal mode. Check the two existing diseases and lazy detail requests.
+
+Next, verify the isolated local PostgreSQL test with `npm run test:db`. It checks import, replay, the 108-resource snapshot rollback and 110-resource re-publication. Stop at the local verification checkpoint before any database sync outside the isolated test; confirm the target branch before Neon development testing/sync. Do not push this release checkout before frontend compatibility and release order are reviewed.
 
 ## 3. Coordinated release (after prerequisites and explicit approval)
 
@@ -36,9 +67,10 @@ Rollback: if the post-release checks fail, restore the prior reviewed 108-resour
 ## Status
 
 - [x] Re-review sources, publication boundary, baseline and release order.
-- [ ] Establish and approve redistribution scope.
-- [ ] Prepare authorized public candidate and complete development verification.
+- [x] Record the owner decision and its limitations; keep private archive and raw workbooks outside release.
+- [x] Prepare the local 110-resource release candidate.
+- [ ] Complete local and Neon development verification.
 - [ ] Owner approves coordinated production release and rollback plan.
 - [ ] Execute and record live verification.
 
-Phase 7.7 is open at the public reuse gate. No source values, source files, runtime application, published resources, database or deployment were modified during this review.
+Phase 7.7 is open at local release verification. The source values and workbooks remain unchanged, the local normal snapshot set now includes Measles, and the existing live deployment and database have not been changed.

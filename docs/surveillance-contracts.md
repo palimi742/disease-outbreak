@@ -100,3 +100,7 @@ No usable 2026 Canadian provincial case-count source was verified. Canadian subd
 The internal registry defines `measles` and `measles_provisional_reported_cases`. `whoMeasles.js` validates the source total and classification fields but never recalculates the serving value; dates describe onset months. Literal zeros are qualified provisional counts; missing cells remain null and historical negative counts are invalid/null in the observation contract with original source fields preserved. The local adapter uses `acceptBundle` and stores source rows and release provenance. No published disease entry, build registration, database import or view adapter is added.
 
 Run `npm run prepare:measles` after acquiring the pinned official artifacts. Output is private and Git-ignored; the candidate archive is not a serving snapshot. See [source notes](../data/raw/who/measles/README.md) for exact source hashes and acceptance boundaries.
+
+## Phase 7.7: Selected Measles release extract
+
+The normal local snapshot and import builder receives a separately validated selected-month bundle with only the 135 national observations and their matching locations, definitions and series. It retains the original source total and row locator, uses a selection-specific ingestion run identity and records the owner-accepted WHO terms interpretation without asserting written authorization. The original private archive is not imported. See [release review](phase-7-release.md).

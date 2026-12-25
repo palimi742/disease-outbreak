@@ -66,6 +66,25 @@
           }
         ]
       }
+    },
+    {
+      "id": "measles",
+      "name": "Measles",
+      "aliases": ["rubeola"],
+      "metrics": [
+        {
+          "id": "measles_provisional_reported_cases",
+          "name": "Provisional reported measles cases",
+          "kind": "count",
+          "unit": "cases",
+          "definition": "WHO monthly source-reported measles total, including clinically compatible (temporarily including pending cases), epidemiologically linked and laboratory-confirmed cases. Counts are provisional; reporting completeness is unknown."
+        }
+      ],
+      "resources": {
+        "map": "measles.json",
+        "details": "measles-details.json",
+        "periodCollections": []
+      }
     }
   ]
 }

@@ -23,7 +23,7 @@ test("the exact publication set excludes unadvertised files", () => {
     ...files,
     "unpublished.json": {},
   });
-  assert.equal(paths.length, 108);
+  assert.equal(paths.length, 110);
   assert.deepEqual(new Set(paths), new Set(Object.keys(files)));
   assert.ok(!paths.includes("unpublished.json"));
   const missing = { ...files };

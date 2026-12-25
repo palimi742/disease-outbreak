@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { randomUUID } from "node:crypto";
 import { canonical } from "../src/lib/surveillance/contracts.js";
-import { buildSnapshots } from "./build-snapshots.js";
+import { buildBaselineSnapshots } from "./build-snapshots.js";
 import { buildMeaslesCandidate } from "./build-measles-candidate.js";
 
 const root = new URL("../", import.meta.url);
@@ -17,10 +17,13 @@ const mappedCodes = new Set(
     .map((g) => g.properties?.adm0_a3 ?? codes[String(g.id).padStart(3, "0")])
     .filter(Boolean),
 );
-const baseline = buildSnapshots();
+const baseline = buildBaselineSnapshots();
 // Ensure the existing normal build matches all committed/generated resources.
 for (const [path, value] of Object.entries(baseline.files)) {
-  if (canonical(read(`src/data/maps/${path}`)) !== canonical(value))
+  const existing = read(`src/data/maps/${path}`);
+  if (path === "disease-catalog.json")
+    existing.diseases = existing.diseases.filter(({ id }) => id !== "measles");
+  if (canonical(existing) !== canonical(value))
     throw new Error(`Existing snapshot differs from rebuilt baseline: ${path}`);
 }
 const candidate = buildMeaslesCandidate(baseline, local, metadata, mappedCodes);

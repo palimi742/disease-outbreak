@@ -45,7 +45,7 @@ export function privateMeaslesPreview(runId) {
     measles.resources.details !== "measles-details.json" ||
     measles.resources.periodCollections.length !== 0 ||
     canonical(catalog.diseases.filter(({ id }) => id !== "measles")) !==
-      canonical(baseline.diseases)
+      canonical(baseline.diseases.filter(({ id }) => id !== "measles"))
   )
     throw new Error(
       "Invalid or incompatible local Measles candidate. Regenerate it.",

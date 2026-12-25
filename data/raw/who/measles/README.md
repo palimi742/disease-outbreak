@@ -60,19 +60,19 @@ Prefer the unmodified WHO provisional measles total, labeled **Provisional repor
 - Monthly diagnostic coverage (national rows only, not a completeness guarantee). All listed 2026 country-month rows have a numeric total; absent counts use the 193 all-time source-country codes as a diagnostic denominator, not the WHO Member State count. Mapped counts refer to country geometry matches including North American national IDs.
 
 | 2026 month | Country rows | Positive totals | Literal zero totals | Absent vs. 193 | Mapped country rows |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| January | 145 | 104 | 41 | 48 | 139 |
-| February | 145 | 104 | 41 | 48 | 139 |
-| March | 145 | 108 | 37 | 48 | 139 |
-| April | 147 | 117 | 30 | 46 | 141 |
-| May | 145 | 108 | 37 | 48 | 138 |
-| June | 139 | 107 | 32 | 54 | 133 |
-| July | 136 | 105 | 31 | 57 | 131 |
-| August | 135 | 103 | 32 | 58 | 129 |
-| September | 125 | 96 | 29 | 68 | 120 |
-| October | 126 | 81 | 45 | 67 | 111 |
-| November | 50 | 33 | 17 | 143 | 49 |
-| December | 2 | 0 | 2 | 191 | 2 |
+| ---------- | -----------: | --------------: | ------------------: | -------------: | ------------------: |
+| January    |          145 |             104 |                  41 |             48 |                 139 |
+| February   |          145 |             104 |                  41 |             48 |                 139 |
+| March      |          145 |             108 |                  37 |             48 |                 139 |
+| April      |          147 |             117 |                  30 |             46 |                 141 |
+| May        |          145 |             108 |                  37 |             48 |                 138 |
+| June       |          139 |             107 |                  32 |             54 |                 133 |
+| July       |          136 |             105 |                  31 |             57 |                 131 |
+| August     |          135 |             103 |                  32 |             58 |                 129 |
+| September  |          125 |              96 |                  29 |             68 |                 120 |
+| October    |          126 |              81 |                  45 |             67 |                 111 |
+| November   |           50 |              33 |                  17 |            143 |                  49 |
+| December   |            2 |               0 |                   2 |            191 |                   2 |
 
 December is an open month at retrieval and November has no WPR rows. September and October cover all six regions, but October has fewer mapped reports. August–October are candidates for a common closed month, not an accepted choice. An 80% threshold relative to the 157 distinct mapped 2026 reporters would select August (129/157); this denominator and threshold are provisional proposals, not an official WHO completeness rule. The companion files establish the measure and support onset date basis; the owner must approve the coverage rule and zero semantics remain qualified by inconsistent formal zero reporting.
 
@@ -80,10 +80,10 @@ December is an open month at retrieval and November has no WPR rows. September a
 
 The owner downloaded the following originals at approximately 16:11 local time. Both have valid file types and passed ZIP integrity inspection; neither has been changed. Original HTTP headers were not captured. All three repeat-download hashes matched their original values on the same date (see acquisition notes). This establishes repeatable access to this release on that date, not future endpoint stability.
 
-| Artifact (under `downloads/2026-12-23/`) | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `403-table-web-reporting-data.xlsx` | 232,749 | `2581daaa0ac763596b2cdce1dd4ffc96383de0d996c9f026af35e31e3f5a3d75` |
-| `global-mr-update.pptx` | 8,125,308 | `cfad3ba4f9398f652c2f336addeee57ecf85e074f32f6ce51d152c46c53ec977` |
+| Artifact (under `downloads/2026-12-23/`) |     Bytes | SHA-256                                                            |
+| ---------------------------------------- | --------: | ------------------------------------------------------------------ |
+| `403-table-web-reporting-data.xlsx`      |   232,749 | `2581daaa0ac763596b2cdce1dd4ffc96383de0d996c9f026af35e31e3f5a3d75` |
+| `global-mr-update.pptx`                  | 8,125,308 | `cfad3ba4f9398f652c2f336addeee57ecf85e074f32f6ce51d152c46c53ec977` |
 
 - Reporting workbook: `Read Me` and `WEB`, 2,599 unique country/year rows spanning 2012–2026, with a three-row header naming confirmation categories and incidence fields. Its title explicitly dates the data to December 8, 2026. This is a provisional annual rollup of monthly surveillance, not the official annual JRF series. It uses the term total confirmed for clinical + epi-linked + laboratory-confirmed cases.
 - December 2026 global update, slides 2, 4 and 75 (methodology text inherited from slide layout 67): case-based submissions contain onset date, reporting country and final classification; aggregated submissions use onset month/year. WHO prefers national aggregate counts where both systems are submitted. Onset-month is the supported interpretation for the primary table; there is no row-level date-basis flag, and country procedures may vary. The report notes a two-to-three-month reporting delay and unknown completeness. Its data are received through regional offices; it should not be treated as real-time.
@@ -142,3 +142,7 @@ Run `npm run test:measles-maps`, `npm run test:catalog`, `npm run test:search` a
 ## Phase 7.5 — Private local visualization
 
 See [disease view](../../../../docs/disease-view.md) for the explicit loopback-only development command and owner verification checklist. The existing map and catalog loaders are unchanged in ordinary modes. The private development mode overrides only the candidate catalog, Measles map and deferred Measles detail resource. No raw workbook or archive is served, and the private mode cannot be built for deployment. This is still a private candidate; no Git data redistribution or database/production publication.
+
+## Phase 7.7 — Selected release candidate (2026-12-24)
+
+The owner accepts the faithful extraction interpretation documented in the [release review](../../../../docs/phase-7-release.md). The private workflow and original metadata remain local-only; the separate `npm run prepare:measles-release` command regenerates the selected-month extract for the normal builder. It retains only national August 2026 total counts and necessary source fields/metadata. The 110-resource local release candidate is prepared, not deployed. The owner will run verification before database synchronization and production release. No written authorization is claimed.

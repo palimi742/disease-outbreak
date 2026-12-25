@@ -99,4 +99,8 @@ Both map API routes authorize against the stored catalog and, for dated resource
 
 ## Phase 7.4: Private candidate catalog
 
-`scripts/build-measles-candidate.js` composes the existing baseline builder with the validated private Measles selection. It uses the same catalog and resource validators to generate a 110-resource candidate while preserving the 107 non-catalog baseline payloads. The normal builder and static/hosted catalog still advertise only Influenza and Dengue. `npm run prepare:measles-maps` writes only into the ignored WHO local candidates directory; do not use the isolated catalog as public authorization, a normal build input or a database sync target before public reuse clearance. See [Measles source notes](../data/raw/who/measles/README.md).
+`scripts/build-measles-candidate.js` composes the existing baseline builder with the validated private Measles selection. It uses the same catalog and resource validators to generate a 110-resource candidate while preserving the 107 non-catalog baseline payloads. At Phase 7.4 the normal builder and static/hosted catalog advertised only Influenza and Dengue. `npm run prepare:measles-maps` writes only into the ignored WHO local candidates directory; do not use the isolated catalog as public authorization, a normal build input or a database sync target. See [Measles source notes](../data/raw/who/measles/README.md).
+
+## Phase 7.7: Selected release candidate
+
+The normal local builder now uses the selected Measles extract and emits its map/detail pair with the three-disease catalog (110 resources). The 108-resource baseline builder remains available for regression tests and rollback comparison. Only the selected extract enters the normal builder; no private candidate or history is loaded. Live deployment and database sync remain separate. See [release review](phase-7-release.md).

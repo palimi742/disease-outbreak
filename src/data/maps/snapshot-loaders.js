@@ -213,6 +213,10 @@ export const snapshotLoaders = {
     import("./mexico/2026-12-19.json").then((module) => module.default),
   "mexico-details/2026-12-19.json": () =>
     import("./mexico-details/2026-12-19.json").then((module) => module.default),
+  "measles.json": () =>
+    import("./measles.json").then((module) => module.default),
+  "measles-details.json": () =>
+    import("./measles-details.json").then((module) => module.default),
   "disease-catalog.json": () =>
     import("./disease-catalog.json").then((module) => module.default),
 };

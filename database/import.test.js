@@ -4,7 +4,10 @@ import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { connect } from "./connect.js";
 import { sync } from "./import.js";
-import { buildSnapshots } from "../scripts/build-snapshots.js";
+import {
+  buildBaselineSnapshots,
+  buildSnapshots,
+} from "../scripts/build-snapshots.js";
 
 test(
   "migrations, full snapshot parity, replay, rollback and revision history",
@@ -50,6 +53,22 @@ test(
     const [{ total }] =
       await db`SELECT count(*)::int total FROM ${table("observations")}`;
     assert.equal(total, count);
+    progress("Checking release snapshot rollback and re-publication");
+    const baseline = buildBaselineSnapshots();
+    assert.equal((await syncTest(baseline)).snapshots, 108);
+    const rolledBack = await db`SELECT path FROM ${table("map_snapshots")}`;
+    assert.ok(
+      !rolledBack.some(
+        ({ path }) =>
+          path === "measles.json" || path === "measles-details.json",
+      ),
+    );
+    // The snapshot rollback intentionally retains observational revision history.
+    assert.equal((await syncTest(candidate)).inserted, 0);
+    assert.equal(
+      (await db`SELECT count(*)::int AS n FROM ${table("map_snapshots")}`)[0].n,
+      110,
+    );
     progress("Checking rollback and observation revision history");
     const original = candidate.bundles.find(
       (b) => b.datasets[0].id === "cdc-arbonet-dengue",

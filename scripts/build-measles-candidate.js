@@ -13,7 +13,7 @@ const requireValid = (condition, message) => {
 };
 const metricId = "measles_provisional_reported_cases";
 
-// Deliberately separate from buildSnapshots(), database sync, and prepare:maps.
+// Private preview remains separate from database sync and normal snapshot generation.
 // The returned resources are for a private filesystem candidate only.
 export function buildMeaslesCandidate(baseline, local, metadata, mappedCodes) {
   requireValid(
