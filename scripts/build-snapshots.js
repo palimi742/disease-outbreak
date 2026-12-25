@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { buildCdcMeaslesRelease } from "./build-cdc-measles-release.js";
 import { buildMeaslesRelease } from "./build-measles-release.js";
 import { publishedSnapshotPaths } from "../src/lib/surveillance/publishedResources.js";
 import {
@@ -298,7 +299,7 @@ export function buildBaselineSnapshots() {
 
 // Keep a reproducible two-disease baseline for comparison and rollback. Normal
 // builds and imports include only the reviewed selected Measles extract.
-export function buildSnapshots() {
+export function buildNationalSnapshots() {
   const baseline = buildBaselineSnapshots();
   const metadata = read("data/raw/who/measles/provenance.json");
   const codes = read("src/data/geography/country-codes.json");
@@ -342,4 +343,13 @@ export function buildSnapshots() {
     files: Object.fromEntries(paths.map((path) => [path, files[path]])),
     bundles,
   };
+}
+
+// Normal publication adds the separately reviewed CDC selected extract.
+export function buildSnapshots() {
+  return buildCdcMeaslesRelease(
+    buildNationalSnapshots(),
+    read("src/data/surveillance/cdc-measles.json"),
+    read("data/raw/cdc/measles/provenance.json"),
+  );
 }

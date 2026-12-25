@@ -35,6 +35,17 @@ export function buildCdcMeaslesCandidate(
       equal(diagnostics, metadata.expectedDiagnostics),
     "prepared/source parity or reviewed counts mismatch",
   );
+  return composeCdcMeasles(baseline, bundle, metadata, true);
+}
+
+// Shared map/detail/catalog assembly for the private candidate and the
+// separately validated selected release. The caller validates source parity.
+export function composeCdcMeasles(baseline, bundle, metadata, localOnly) {
+  const diagnostics = cdcMeaslesDiagnostics(bundle);
+  check(
+    bundle.datasets[0].localOnly === localOnly,
+    "bundle publication scope mismatch",
+  );
   const baseCatalog = baseline.files[DISEASE_CATALOG_PATH];
   const basePaths = publishedSnapshotPaths(baseCatalog, baseline.files);
   const current = baseCatalog.diseases.find(({ id }) => id === "measles");
@@ -97,7 +108,7 @@ export function buildCdcMeaslesCandidate(
   const regionalPeriod = bundle.observations[0].period;
   const map = {
     ...nationalMap,
-    localOnly: true,
+    localOnly,
     regionalObservations,
     // National coverage and period stay unchanged. This separate region scope
     // allows the visualization to use a different legend without mixing counts.
@@ -130,7 +141,7 @@ export function buildCdcMeaslesCandidate(
     [current.resources.map]: map,
     [current.resources.details]: {
       ...nationalDetails,
-      localOnly: true,
+      localOnly,
       observations: details,
       sourceProfiles: {
         ...nationalDetails.sourceProfiles,
@@ -177,8 +188,9 @@ export function buildCdcMeaslesCandidate(
     "baseline resources changed",
   );
   return {
-    localOnly: true,
+    localOnly,
     files: Object.fromEntries(paths.map((path) => [path, files[path]])),
+    bundles: [...baseline.bundles, bundle],
     summary: {
       baselineResources: basePaths.length,
       candidateResources: paths.length,

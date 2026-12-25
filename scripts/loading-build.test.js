@@ -92,7 +92,10 @@ test(
       builtCatalog.diseases
         .find(({ id }) => id === "measles")
         .metrics.map(({ id }) => id),
-      ["measles_provisional_reported_cases"],
+      [
+        "measles_cdc_confirmed_resident_cases",
+        "measles_provisional_reported_cases",
+      ],
     );
     assert.deepEqual(builtCatalog.diseases.map(({ id }) => id).sort(), [
       "dengue",

@@ -202,7 +202,7 @@ export function buildMeaslesView({
               scale: regionalMetric.scale,
               metricColor: regionalColor,
               maxSuffix: "+",
-              reportingNote: `US jurisdictions only; 2026 year-to-date through ${data.regionalCoverage.period.end} (notification cutoff). Not comparable to WHO monthly counts.`,
+              reportingNote: `US jurisdictions only; 2026 year-to-date through ${data.regionalCoverage.period.end} (notification cutoff). Not comparable to WHO monthly counts. Source: CDC (freely available at cdc.gov). No CDC, ATSDR, HHS or US government endorsement.`,
             },
           }
         : {}),

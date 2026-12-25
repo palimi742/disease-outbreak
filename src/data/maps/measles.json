@@ -3981,6 +3981,1603 @@
       },
       "sourceDataAsOf": "2026-12-08",
       "retrievedOn": "2026-12-23"
+    },
+    "cdc-resident-measles": {
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html"
+      },
+      "sourceDataAsOf": "2026-12-17",
+      "retrievedOn": "2026-12-24"
+    }
+  },
+  "regionalObservations": [
+    [
+      "US-AL",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Alabama",
+        "areaId": "US-AL",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-AL",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-AL"
+      }
+    ],
+    [
+      "US-AK",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Alaska",
+        "areaId": "US-AK",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-AK",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-AK"
+      }
+    ],
+    [
+      "US-AZ",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Arizona",
+        "areaId": "US-AZ",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-AZ",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 110,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-AZ"
+      }
+    ],
+    [
+      "US-AR",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Arkansas",
+        "areaId": "US-AR",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-AR",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date",
+          "literal_source_zero"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-AR"
+      }
+    ],
+    [
+      "US-CA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "California",
+        "areaId": "US-CA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-CA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 55,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-CA"
+      }
+    ],
+    [
+      "US-CO",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Colorado",
+        "areaId": "US-CO",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-CO",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 26,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-CO"
+      }
+    ],
+    [
+      "US-CT",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Connecticut",
+        "areaId": "US-CT",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-CT",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 3,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-CT"
+      }
+    ],
+    [
+      "US-DE",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Delaware",
+        "areaId": "US-DE",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-DE",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 26,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-DE"
+      }
+    ],
+    [
+      "US-DC",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "District of Columbia",
+        "areaId": "US-DC",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-DC",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-DC"
+      }
+    ],
+    [
+      "US-FL",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Florida",
+        "areaId": "US-FL",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-FL",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 150,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-FL"
+      }
+    ],
+    [
+      "US-GA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Georgia",
+        "areaId": "US-GA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-GA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 29,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-GA"
+      }
+    ],
+    [
+      "US-HI",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Hawaii",
+        "areaId": "US-HI",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-HI",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date",
+          "literal_source_zero"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-HI"
+      }
+    ],
+    [
+      "US-ID",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Idaho",
+        "areaId": "US-ID",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-ID",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 4,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-ID"
+      }
+    ],
+    [
+      "US-IL",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Illinois",
+        "areaId": "US-IL",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-IL",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 33,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-IL"
+      }
+    ],
+    [
+      "US-IN",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Indiana",
+        "areaId": "US-IN",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-IN",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 404,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-IN"
+      }
+    ],
+    [
+      "US-IA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Iowa",
+        "areaId": "US-IA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-IA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 89,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-IA"
+      }
+    ],
+    [
+      "US-KS",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Kansas",
+        "areaId": "US-KS",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-KS",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 40,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-KS"
+      }
+    ],
+    [
+      "US-KY",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Kentucky",
+        "areaId": "US-KY",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-KY",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 318,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-KY"
+      }
+    ],
+    [
+      "US-LA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Louisiana",
+        "areaId": "US-LA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-LA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-LA"
+      }
+    ],
+    [
+      "US-ME",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Maine",
+        "areaId": "US-ME",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-ME",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 6,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-ME"
+      }
+    ],
+    [
+      "US-MD",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Maryland",
+        "areaId": "US-MD",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-MD",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 80,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-MD"
+      }
+    ],
+    [
+      "US-MA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Massachusetts",
+        "areaId": "US-MA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-MA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-MA"
+      }
+    ],
+    [
+      "US-MI",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Michigan",
+        "areaId": "US-MI",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-MI",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 71,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-MI"
+      }
+    ],
+    [
+      "US-MN",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Minnesota",
+        "areaId": "US-MN",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-MN",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 330,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-MN"
+      }
+    ],
+    [
+      "US-MS",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Mississippi",
+        "areaId": "US-MS",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-MS",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date",
+          "literal_source_zero"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-MS"
+      }
+    ],
+    [
+      "US-MO",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Missouri",
+        "areaId": "US-MO",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-MO",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 59,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-MO"
+      }
+    ],
+    [
+      "US-MT",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Montana",
+        "areaId": "US-MT",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-MT",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 12,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-MT"
+      }
+    ],
+    [
+      "US-NE",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Nebraska",
+        "areaId": "US-NE",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-NE",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-NE"
+      }
+    ],
+    [
+      "US-NV",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Nevada",
+        "areaId": "US-NV",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-NV",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date",
+          "literal_source_zero"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-NV"
+      }
+    ],
+    [
+      "US-NH",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "New Hampshire",
+        "areaId": "US-NH",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-NH",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date",
+          "literal_source_zero"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-NH"
+      }
+    ],
+    [
+      "US-NJ",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "New Jersey",
+        "areaId": "US-NJ",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-NJ",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 2,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-NJ"
+      }
+    ],
+    [
+      "US-NM",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "New Mexico",
+        "areaId": "US-NM",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-NM",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 18,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-NM"
+      }
+    ],
+    [
+      "cdc-measles:ny-excluding-nyc",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "New York State excluding New York City",
+        "areaId": null,
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "cdc-measles:ny-excluding-nyc",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 449,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date",
+          "partial_geography"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:cdc-measles:ny-excluding-nyc"
+      }
+    ],
+    [
+      "cdc-measles:nyc",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "New York City",
+        "areaId": null,
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "cdc-measles:nyc",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 7,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date",
+          "no_matching_map_geometry"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:cdc-measles:nyc"
+      }
+    ],
+    [
+      "US-NC",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "North Carolina",
+        "areaId": "US-NC",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-NC",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 22,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-NC"
+      }
+    ],
+    [
+      "US-ND",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "North Dakota",
+        "areaId": "US-ND",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-ND",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 38,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-ND"
+      }
+    ],
+    [
+      "US-OH",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Ohio",
+        "areaId": "US-OH",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-OH",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 366,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-OH"
+      }
+    ],
+    [
+      "US-OK",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Oklahoma",
+        "areaId": "US-OK",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-OK",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-OK"
+      }
+    ],
+    [
+      "US-OR",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Oregon",
+        "areaId": "US-OR",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-OR",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 57,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-OR"
+      }
+    ],
+    [
+      "US-PA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Pennsylvania",
+        "areaId": "US-PA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-PA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 1967,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-PA"
+      }
+    ],
+    [
+      "US-RI",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Rhode Island",
+        "areaId": "US-RI",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-RI",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-RI"
+      }
+    ],
+    [
+      "US-SC",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "South Carolina",
+        "areaId": "US-SC",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-SC",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 671,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-SC"
+      }
+    ],
+    [
+      "US-SD",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "South Dakota",
+        "areaId": "US-SD",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-SD",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 11,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-SD"
+      }
+    ],
+    [
+      "US-TN",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Tennessee",
+        "areaId": "US-TN",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-TN",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 12,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-TN"
+      }
+    ],
+    [
+      "US-TX",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Texas",
+        "areaId": "US-TX",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-TX",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 192,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-TX"
+      }
+    ],
+    [
+      "US-UT",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Utah",
+        "areaId": "US-UT",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-UT",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 536,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-UT"
+      }
+    ],
+    [
+      "US-VT",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Vermont",
+        "areaId": "US-VT",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-VT",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 16,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-VT"
+      }
+    ],
+    [
+      "US-VA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Virginia",
+        "areaId": "US-VA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-VA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 245,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-VA"
+      }
+    ],
+    [
+      "US-WA",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Washington",
+        "areaId": "US-WA",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-WA",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 58,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-WA"
+      }
+    ],
+    [
+      "US-WV",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "West Virginia",
+        "areaId": "US-WV",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-WV",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 7,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-WV"
+      }
+    ],
+    [
+      "US-WI",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Wisconsin",
+        "areaId": "US-WI",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-WI",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 2614,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-WI"
+      }
+    ],
+    [
+      "US-WY",
+      {
+        "countryCode": "USA",
+        "countryName": "United States of America",
+        "locationName": "Wyoming",
+        "areaId": "US-WY",
+        "observedLocationLevel": "subnational",
+        "observedLocationId": "US-WY",
+        "metricId": "measles_cdc_confirmed_resident_cases",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-17",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "CDC epidemiological year; reporting cutoff",
+          "year": 2026
+        },
+        "value": 48,
+        "status": "reported",
+        "provisional": true,
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "cutoff_is_notification_date"
+        ],
+        "sourceId": "cdc-resident-measles",
+        "detailId": "regional:US-WY"
+      }
+    ]
+  ],
+  "regionalCoverage": {
+    "USA": {
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "sourceId": "cdc-resident-measles",
+      "jurisdictionReports": 52,
+      "mappedReports": 50,
+      "mappedZeros": 5,
+      "unmappedReports": 2
     }
   }
 }

@@ -27,6 +27,33 @@
         "basis": "Owner accepts WHO dataset terms section 1 for faithful extraction and public-health display; the section 4 boundary is not independently resolved.",
         "disclaimer": "Provisional source observations; WHO does not endorse this app. Completeness is unknown and data may be revised."
       }
+    },
+    "cdc-resident-measles": {
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      },
+      "sourceDataAsOf": "2026-12-17",
+      "retrievedOn": "2026-12-24",
+      "periodEvidence": {
+        "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+        "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+        "revision": "Preliminary counts subject to change."
+      },
+      "reuseReview": {
+        "status": "owner_approved_release_preparation",
+        "reviewedOn": "2026-12-24",
+        "publicRedistributionCleared": true,
+        "basis": "Faithful extraction of CDC-published aggregate jurisdiction counts under the reviewed agency material-use conditions; no CDC endorsement or separate written authorization claimed.",
+        "disclaimer": "Outbreak Tracker is independent and is not endorsed by CDC, ATSDR, HHS or the US government."
+      }
     }
   },
   "observations": {
@@ -7754,6 +7781,2977 @@
         "license": {
           "id": "WHO-DATA-TERMS",
           "url": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions"
+        }
+      }
+    },
+    "regional:US-AL": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:0",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-AL\",\"cdc-resident-measles:US-AL:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 2,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[0]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Alabama",
+        "year": "2026",
+        "cases_calendar_year": "2",
+        "cases_2026": "2"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Alabama",
+      "areaId": "US-AL",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-AL",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-AK": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:4",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-AK\",\"cdc-resident-measles:US-AK:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 1,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[4]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Alaska",
+        "year": "2026",
+        "cases_calendar_year": "1",
+        "cases_2026": "1"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Alaska",
+      "areaId": "US-AK",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-AK",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-AZ": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:8",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-AZ\",\"cdc-resident-measles:US-AZ:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 110,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[8]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Arizona",
+        "year": "2026",
+        "cases_calendar_year": "110",
+        "cases_2026": "110"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Arizona",
+      "areaId": "US-AZ",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-AZ",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-AR": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:12",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-AR\",\"cdc-resident-measles:US-AR:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 0,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[12]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date",
+        "literal_source_zero"
+      ],
+      "sourceDetails": {
+        "geography": "Arkansas",
+        "year": "2026",
+        "cases_calendar_year": "0",
+        "cases_2026": "0"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Arkansas",
+      "areaId": "US-AR",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-AR",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-CA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:16",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-CA\",\"cdc-resident-measles:US-CA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 55,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[16]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "California",
+        "year": "2026",
+        "cases_calendar_year": "55",
+        "cases_2026": "55"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "California",
+      "areaId": "US-CA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-CA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-CO": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:20",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-CO\",\"cdc-resident-measles:US-CO:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 26,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[20]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Colorado",
+        "year": "2026",
+        "cases_calendar_year": "26",
+        "cases_2026": "26"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Colorado",
+      "areaId": "US-CO",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-CO",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-CT": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:24",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-CT\",\"cdc-resident-measles:US-CT:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 3,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[24]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Connecticut",
+        "year": "2026",
+        "cases_calendar_year": "3",
+        "cases_2026": "3"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Connecticut",
+      "areaId": "US-CT",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-CT",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-DE": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:28",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-DE\",\"cdc-resident-measles:US-DE:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 26,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[28]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Delaware",
+        "year": "2026",
+        "cases_calendar_year": "26",
+        "cases_2026": "26"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Delaware",
+      "areaId": "US-DE",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-DE",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-DC": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:32",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-DC\",\"cdc-resident-measles:US-DC:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 1,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[32]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "District of Columbia",
+        "year": "2026",
+        "cases_calendar_year": "1",
+        "cases_2026": "1"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "District of Columbia",
+      "areaId": "US-DC",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-DC",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-FL": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:36",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-FL\",\"cdc-resident-measles:US-FL:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 150,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[36]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Florida",
+        "year": "2026",
+        "cases_calendar_year": "150",
+        "cases_2026": "150"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Florida",
+      "areaId": "US-FL",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-FL",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-GA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:40",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-GA\",\"cdc-resident-measles:US-GA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 29,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[40]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Georgia",
+        "year": "2026",
+        "cases_calendar_year": "29",
+        "cases_2026": "29"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Georgia",
+      "areaId": "US-GA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-GA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-HI": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:44",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-HI\",\"cdc-resident-measles:US-HI:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 0,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[44]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date",
+        "literal_source_zero"
+      ],
+      "sourceDetails": {
+        "geography": "Hawaii",
+        "year": "2026",
+        "cases_calendar_year": "0",
+        "cases_2026": "0"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Hawaii",
+      "areaId": "US-HI",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-HI",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-ID": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:48",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-ID\",\"cdc-resident-measles:US-ID:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 4,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[48]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Idaho",
+        "year": "2026",
+        "cases_calendar_year": "4",
+        "cases_2026": "4"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Idaho",
+      "areaId": "US-ID",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-ID",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-IL": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:52",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-IL\",\"cdc-resident-measles:US-IL:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 33,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[52]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Illinois",
+        "year": "2026",
+        "cases_calendar_year": "33",
+        "cases_2026": "33"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Illinois",
+      "areaId": "US-IL",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-IL",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-IN": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:56",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-IN\",\"cdc-resident-measles:US-IN:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 404,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[56]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Indiana",
+        "year": "2026",
+        "cases_calendar_year": "404",
+        "cases_2026": "404"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Indiana",
+      "areaId": "US-IN",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-IN",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-IA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:60",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-IA\",\"cdc-resident-measles:US-IA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 89,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[60]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Iowa",
+        "year": "2026",
+        "cases_calendar_year": "89",
+        "cases_2026": "89"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Iowa",
+      "areaId": "US-IA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-IA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-KS": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:64",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-KS\",\"cdc-resident-measles:US-KS:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 40,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[64]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Kansas",
+        "year": "2026",
+        "cases_calendar_year": "40",
+        "cases_2026": "40"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Kansas",
+      "areaId": "US-KS",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-KS",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-KY": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:68",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-KY\",\"cdc-resident-measles:US-KY:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 318,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[68]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Kentucky",
+        "year": "2026",
+        "cases_calendar_year": "318",
+        "cases_2026": "318"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Kentucky",
+      "areaId": "US-KY",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-KY",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-LA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:72",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-LA\",\"cdc-resident-measles:US-LA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 1,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[72]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Louisiana",
+        "year": "2026",
+        "cases_calendar_year": "1",
+        "cases_2026": "1"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Louisiana",
+      "areaId": "US-LA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-LA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-ME": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:76",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-ME\",\"cdc-resident-measles:US-ME:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 6,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[76]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Maine",
+        "year": "2026",
+        "cases_calendar_year": "6",
+        "cases_2026": "6"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Maine",
+      "areaId": "US-ME",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-ME",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-MD": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:80",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-MD\",\"cdc-resident-measles:US-MD:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 80,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[80]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Maryland",
+        "year": "2026",
+        "cases_calendar_year": "80",
+        "cases_2026": "80"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Maryland",
+      "areaId": "US-MD",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-MD",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-MA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:84",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-MA\",\"cdc-resident-measles:US-MA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 2,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[84]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Massachusetts",
+        "year": "2026",
+        "cases_calendar_year": "2",
+        "cases_2026": "2"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Massachusetts",
+      "areaId": "US-MA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-MA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-MI": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:88",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-MI\",\"cdc-resident-measles:US-MI:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 71,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[88]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Michigan",
+        "year": "2026",
+        "cases_calendar_year": "71",
+        "cases_2026": "71"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Michigan",
+      "areaId": "US-MI",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-MI",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-MN": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:92",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-MN\",\"cdc-resident-measles:US-MN:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 330,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[92]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Minnesota",
+        "year": "2026",
+        "cases_calendar_year": "330",
+        "cases_2026": "330"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Minnesota",
+      "areaId": "US-MN",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-MN",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-MS": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:96",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-MS\",\"cdc-resident-measles:US-MS:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 0,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[96]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date",
+        "literal_source_zero"
+      ],
+      "sourceDetails": {
+        "geography": "Mississippi",
+        "year": "2026",
+        "cases_calendar_year": "0",
+        "cases_2026": "0"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Mississippi",
+      "areaId": "US-MS",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-MS",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-MO": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:100",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-MO\",\"cdc-resident-measles:US-MO:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 59,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[100]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Missouri",
+        "year": "2026",
+        "cases_calendar_year": "59",
+        "cases_2026": "59"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Missouri",
+      "areaId": "US-MO",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-MO",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-MT": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:104",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-MT\",\"cdc-resident-measles:US-MT:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 12,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[104]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Montana",
+        "year": "2026",
+        "cases_calendar_year": "12",
+        "cases_2026": "12"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Montana",
+      "areaId": "US-MT",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-MT",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-NE": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:108",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-NE\",\"cdc-resident-measles:US-NE:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 1,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[108]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Nebraska",
+        "year": "2026",
+        "cases_calendar_year": "1",
+        "cases_2026": "1"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Nebraska",
+      "areaId": "US-NE",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-NE",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-NV": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:112",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-NV\",\"cdc-resident-measles:US-NV:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 0,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[112]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date",
+        "literal_source_zero"
+      ],
+      "sourceDetails": {
+        "geography": "Nevada",
+        "year": "2026",
+        "cases_calendar_year": "0",
+        "cases_2026": "0"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Nevada",
+      "areaId": "US-NV",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-NV",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-NH": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:116",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-NH\",\"cdc-resident-measles:US-NH:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 0,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[116]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date",
+        "literal_source_zero"
+      ],
+      "sourceDetails": {
+        "geography": "New Hampshire",
+        "year": "2026",
+        "cases_calendar_year": "0",
+        "cases_2026": "0"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "New Hampshire",
+      "areaId": "US-NH",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-NH",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-NJ": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:120",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-NJ\",\"cdc-resident-measles:US-NJ:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 2,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[120]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "New Jersey",
+        "year": "2026",
+        "cases_calendar_year": "2",
+        "cases_2026": "2"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "New Jersey",
+      "areaId": "US-NJ",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-NJ",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-NM": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:124",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-NM\",\"cdc-resident-measles:US-NM:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 18,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[124]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "New Mexico",
+        "year": "2026",
+        "cases_calendar_year": "18",
+        "cases_2026": "18"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "New Mexico",
+      "areaId": "US-NM",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-NM",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:cdc-measles:ny-excluding-nyc": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:128",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"cdc-measles:ny-excluding-nyc\",\"cdc-resident-measles:cdc-measles:ny-excluding-nyc:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 449,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[128]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date",
+        "partial_geography"
+      ],
+      "sourceDetails": {
+        "geography": "New York",
+        "year": "2026",
+        "cases_calendar_year": "449",
+        "cases_2026": "449"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "New York State excluding New York City",
+      "areaId": null,
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "cdc-measles:ny-excluding-nyc",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:cdc-measles:nyc": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:132",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"cdc-measles:nyc\",\"cdc-resident-measles:cdc-measles:nyc:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 7,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[132]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date",
+        "no_matching_map_geometry"
+      ],
+      "sourceDetails": {
+        "geography": "New York City",
+        "year": "2026",
+        "cases_calendar_year": "7",
+        "cases_2026": "7"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "New York City",
+      "areaId": null,
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "cdc-measles:nyc",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-NC": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:136",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-NC\",\"cdc-resident-measles:US-NC:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 22,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[136]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "North Carolina",
+        "year": "2026",
+        "cases_calendar_year": "22",
+        "cases_2026": "22"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "North Carolina",
+      "areaId": "US-NC",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-NC",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-ND": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:140",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-ND\",\"cdc-resident-measles:US-ND:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 38,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[140]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "North Dakota",
+        "year": "2026",
+        "cases_calendar_year": "38",
+        "cases_2026": "38"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "North Dakota",
+      "areaId": "US-ND",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-ND",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-OH": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:144",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-OH\",\"cdc-resident-measles:US-OH:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 366,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[144]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Ohio",
+        "year": "2026",
+        "cases_calendar_year": "366",
+        "cases_2026": "366"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Ohio",
+      "areaId": "US-OH",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-OH",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-OK": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:148",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-OK\",\"cdc-resident-measles:US-OK:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 1,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[148]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Oklahoma",
+        "year": "2026",
+        "cases_calendar_year": "1",
+        "cases_2026": "1"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Oklahoma",
+      "areaId": "US-OK",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-OK",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-OR": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:152",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-OR\",\"cdc-resident-measles:US-OR:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 57,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[152]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Oregon",
+        "year": "2026",
+        "cases_calendar_year": "57",
+        "cases_2026": "57"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Oregon",
+      "areaId": "US-OR",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-OR",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-PA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:156",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-PA\",\"cdc-resident-measles:US-PA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 1967,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[156]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Pennsylvania",
+        "year": "2026",
+        "cases_calendar_year": "1967",
+        "cases_2026": "1967"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Pennsylvania",
+      "areaId": "US-PA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-PA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-RI": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:160",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-RI\",\"cdc-resident-measles:US-RI:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 1,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[160]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Rhode Island",
+        "year": "2026",
+        "cases_calendar_year": "1",
+        "cases_2026": "1"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Rhode Island",
+      "areaId": "US-RI",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-RI",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-SC": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:164",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-SC\",\"cdc-resident-measles:US-SC:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 671,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[164]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "South Carolina",
+        "year": "2026",
+        "cases_calendar_year": "671",
+        "cases_2026": "671"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "South Carolina",
+      "areaId": "US-SC",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-SC",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-SD": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:168",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-SD\",\"cdc-resident-measles:US-SD:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 11,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[168]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "South Dakota",
+        "year": "2026",
+        "cases_calendar_year": "11",
+        "cases_2026": "11"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "South Dakota",
+      "areaId": "US-SD",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-SD",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-TN": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:172",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-TN\",\"cdc-resident-measles:US-TN:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 12,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[172]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Tennessee",
+        "year": "2026",
+        "cases_calendar_year": "12",
+        "cases_2026": "12"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Tennessee",
+      "areaId": "US-TN",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-TN",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-TX": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:176",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-TX\",\"cdc-resident-measles:US-TX:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 192,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[176]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Texas",
+        "year": "2026",
+        "cases_calendar_year": "192",
+        "cases_2026": "192"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Texas",
+      "areaId": "US-TX",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-TX",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-UT": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:180",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-UT\",\"cdc-resident-measles:US-UT:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 536,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[180]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Utah",
+        "year": "2026",
+        "cases_calendar_year": "536",
+        "cases_2026": "536"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Utah",
+      "areaId": "US-UT",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-UT",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-VT": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:184",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-VT\",\"cdc-resident-measles:US-VT:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 16,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[184]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Vermont",
+        "year": "2026",
+        "cases_calendar_year": "16",
+        "cases_2026": "16"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Vermont",
+      "areaId": "US-VT",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-VT",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-VA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:188",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-VA\",\"cdc-resident-measles:US-VA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 245,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[188]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Virginia",
+        "year": "2026",
+        "cases_calendar_year": "245",
+        "cases_2026": "245"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Virginia",
+      "areaId": "US-VA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-VA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-WA": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:192",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-WA\",\"cdc-resident-measles:US-WA:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 58,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[192]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Washington",
+        "year": "2026",
+        "cases_calendar_year": "58",
+        "cases_2026": "58"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Washington",
+      "areaId": "US-WA",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-WA",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-WV": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:196",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-WV\",\"cdc-resident-measles:US-WV:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 7,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[196]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "West Virginia",
+        "year": "2026",
+        "cases_calendar_year": "7",
+        "cases_2026": "7"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "West Virginia",
+      "areaId": "US-WV",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-WV",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-WI": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:200",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-WI\",\"cdc-resident-measles:US-WI:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 2614,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[200]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Wisconsin",
+        "year": "2026",
+        "cases_calendar_year": "2614",
+        "cases_2026": "2614"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Wisconsin",
+      "areaId": "US-WI",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-WI",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
+        }
+      }
+    },
+    "regional:US-WY": {
+      "schemaVersion": 1,
+      "id": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1:data:204",
+      "seriesId": "[\"cdc-resident-measles\",\"measles\",\"measles_cdc_confirmed_resident_cases\",\"US-WY\",\"cdc-resident-measles:US-WY:definition:1\",{}]",
+      "period": {
+        "start": "2026-01-04",
+        "end": "2026-12-17",
+        "granularity": "irregular",
+        "aggregation": "year_to_date",
+        "dateBasis": "onset",
+        "calendar": "CDC epidemiological year; reporting cutoff",
+        "year": 2026
+      },
+      "value": 48,
+      "status": "reported",
+      "provisional": true,
+      "components": null,
+      "provenance": {
+        "ingestionRunId": "cdc-resident-measles:1006324fe83cc7f58cd26685c5420d8a9076f7e7517083b294d3f49b3767653d:adapter-1:selected-ytd:release-1",
+        "sourceRecordLocator": "data[204]",
+        "valueOrigin": "source_reported",
+        "calculationVersion": null,
+        "periodEvidence": {
+          "dateBasis": "CDC source FAQ assigns case years by epidemiological week of rash onset; last 2025 week is December 28, 2025–January 3, 2026.",
+          "calendar": "2026 epidemiological year begins January 4; the map's December 17 cutoff refers to reports notified to CDC, not complete onset coverage.",
+          "revision": "Preliminary counts subject to change."
+        }
+      },
+      "qualityFlags": [
+        "reporting_completeness_unknown",
+        "cutoff_is_notification_date"
+      ],
+      "sourceDetails": {
+        "geography": "Wyoming",
+        "year": "2026",
+        "cases_calendar_year": "48",
+        "cases_2026": "48"
+      },
+      "countryCode": "USA",
+      "countryName": "United States of America",
+      "locationName": "Wyoming",
+      "areaId": "US-WY",
+      "observedLocationLevel": "subnational",
+      "observedLocationId": "US-WY",
+      "metricId": "measles_cdc_confirmed_resident_cases",
+      "source": {
+        "id": "cdc-resident-measles",
+        "publisher": "Centers for Disease Control and Prevention",
+        "landingUrl": "https://www.cdc.gov/measles/data-research/index.html",
+        "attribution": "Source: CDC, Measles Cases and Outbreaks, map of cases among US residents; data as of December 17, 2026, retrieved December 24, 2026. Original material is freely available on CDC's website.",
+        "termsUrl": "https://www.cdc.gov/other/agencymaterials.html",
+        "license": {
+          "id": "CDC-AGENCY-MATERIALS-REVIEW",
+          "url": "https://www.cdc.gov/other/agencymaterials.html"
         }
       }
     }

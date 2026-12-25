@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { createHash, randomUUID } from "node:crypto";
 import { canonical } from "../src/lib/surveillance/contracts.js";
-import { buildSnapshots } from "./build-snapshots.js";
+import { buildNationalSnapshots, buildSnapshots } from "./build-snapshots.js";
 import { buildCdcMeaslesCandidate } from "./build-cdc-measles-candidate.js";
 
 const root = new URL("../", import.meta.url);
@@ -19,8 +19,8 @@ for (const artifact of metadata.artifacts) {
   )
     throw new Error(`CDC measles artifact mismatch: ${artifact.path}`);
 }
-const baseline = buildSnapshots();
-for (const [path, value] of Object.entries(baseline.files)) {
+const baseline = buildNationalSnapshots();
+for (const [path, value] of Object.entries(buildSnapshots().files)) {
   if (canonical(read(`src/data/maps/${path}`)) !== canonical(value))
     throw new Error(`Existing snapshot differs from normal baseline: ${path}`);
 }

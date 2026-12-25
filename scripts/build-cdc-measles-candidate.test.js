@@ -5,7 +5,7 @@ import {
   adaptCdcMeasles,
   cdcMeaslesDiagnostics,
 } from "../src/lib/surveillance/cdcMeasles.js";
-import { buildSnapshots } from "./build-snapshots.js";
+import { buildNationalSnapshots, buildSnapshots } from "./build-snapshots.js";
 import { buildCdcMeaslesCandidate } from "./build-cdc-measles-candidate.js";
 import { buildDiseaseCatalog } from "./build-disease-catalog.js";
 
@@ -13,7 +13,7 @@ const read = (path) =>
   JSON.parse(fs.readFileSync(new URL(`../${path}`, import.meta.url)));
 const pinned = read("data/raw/cdc/measles/provenance.json");
 const geometry = read("src/data/geography/north-america-regions.json");
-const baseline = buildSnapshots();
+const baseline = buildNationalSnapshots();
 const catalogPath = "disease-catalog.json";
 const mapPath = "measles.json";
 const detailsPath = "measles-details.json";
@@ -117,7 +117,7 @@ test("regional records and details retain exact count, date, geography and NY sp
   assert.equal(files[mapPath].regionalCoverage.USA.metricId, metricId);
 });
 
-test("candidate catalog advertises both metrics but normal resources and catalog remain unchanged", () => {
+test("candidate catalog advertises both metrics and retains normal resource paths", () => {
   const { files } = build();
   const previous = baseline.files[catalogPath].diseases;
   const next = files[catalogPath].diseases;
@@ -132,15 +132,20 @@ test("candidate catalog advertises both metrics but normal resources and catalog
     next.filter(({ id }) => id !== "measles"),
     previous.filter(({ id }) => id !== "measles"),
   );
+  const published = buildSnapshots();
   assert.deepEqual(
-    baseline.files[catalogPath],
+    published.files[catalogPath],
     read("src/data/maps/disease-catalog.json"),
   );
-  assert.deepEqual(baseline.files[mapPath], read("src/data/maps/measles.json"));
   assert.deepEqual(
-    baseline.files[detailsPath],
+    published.files[mapPath],
+    read("src/data/maps/measles.json"),
+  );
+  assert.deepEqual(
+    published.files[detailsPath],
     read("src/data/maps/measles-details.json"),
   );
+  assert.equal(published.files[mapPath].localOnly, false);
 });
 
 test("rejects prepared count, source detail, geography, scope or diagnostics tampering", () => {

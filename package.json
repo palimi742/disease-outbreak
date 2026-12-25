@@ -42,7 +42,9 @@
     "prepare:cdc-measles": "node scripts/prepare-cdc-measles.js",
     "test:cdc-measles": "node --test scripts/cdc-measles.test.js",
     "prepare:cdc-measles-maps": "npm run prepare:cdc-measles && node scripts/prepare-cdc-measles-maps.js",
-    "test:cdc-measles-maps": "node --test scripts/build-cdc-measles-candidate.test.js"
+    "test:cdc-measles-maps": "node --test scripts/build-cdc-measles-candidate.test.js",
+    "prepare:cdc-measles-release": "npm run prepare:cdc-measles && node scripts/prepare-cdc-measles-release.js",
+    "test:cdc-measles-release": "node --test scripts/build-cdc-measles-release.test.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

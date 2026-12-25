@@ -6,6 +6,7 @@ import { connect } from "./connect.js";
 import { sync } from "./import.js";
 import {
   buildBaselineSnapshots,
+  buildNationalSnapshots,
   buildSnapshots,
 } from "../scripts/build-snapshots.js";
 
@@ -39,8 +40,11 @@ test(
       sync(db, candidate, { schema: `${schema}_missing` }),
       /Unable to select requested import schema/,
     );
-    progress(`Importing ${count} observations`);
-    assert.equal((await syncTest(candidate)).inserted, count);
+    const national = buildNationalSnapshots();
+    progress(`Importing ${count - 52} baseline observations`);
+    assert.equal((await syncTest(national)).inserted, count - 52);
+    progress("Importing 52 CDC regional observations");
+    assert.equal((await syncTest(candidate)).inserted, 52);
     progress("Checking idempotent replay");
     assert.equal((await syncTest(candidate)).inserted, 0);
     progress("Checking snapshot parity");
@@ -54,6 +58,20 @@ test(
       await db`SELECT count(*)::int total FROM ${table("observations")}`;
     assert.equal(total, count);
     progress("Checking release snapshot rollback and re-publication");
+    assert.equal((await syncTest(national)).snapshots, 110);
+    for (const {
+      path,
+      payload,
+    } of await db`SELECT path, payload FROM ${table("map_snapshots")}`) {
+      assert.deepEqual(payload, national.files[path], path);
+    }
+    assert.equal((await syncTest(candidate)).inserted, 0);
+    for (const {
+      path,
+      payload,
+    } of await db`SELECT path, payload FROM ${table("map_snapshots")}`) {
+      assert.deepEqual(payload, candidate.files[path], path);
+    }
     const baseline = buildBaselineSnapshots();
     assert.equal((await syncTest(baseline)).snapshots, 108);
     const rolledBack = await db`SELECT path FROM ${table("map_snapshots")}`;

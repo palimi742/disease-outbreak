@@ -32,11 +32,13 @@ The card shows actual reporting dates, the most recent usable data in the saved 
 
 **Learn more** identifies the source, case definition, attribution and terms. See the [WHO notes](../data/raw/who/dengue/README.md) and [PAHO notes](../data/raw/paho/dengue/README.md). PAHO reuse remains accepted for the confirmed personal/noncommercial use under its documented conditions; commercial use is not cleared.
 
-## Measles (local release candidate; not yet deployed)
+## Measles (national deployed; US regional release in preparation)
 
 The candidate uses the original provisional WHO country-level monthly reported total, including clinically compatible cases (temporarily including pending cases), epidemiologically linked cases and laboratory-confirmed cases. The chosen common onset month is August 2026, based on the documented application coverage threshold; the source cutoff and download date are separate. Counts are not incidence, a measure of individual risk or a guarantee of complete reporting. A source-reported zero is qualified by unknown completeness; absent or missing observations remain unavailable. Country-level overview coloring does not assign the national count to subdivisions, and historical observations are retained separately.
 
-See the [official WHO source portal](https://immunizationdata.who.int/global?topic=Provisional-measles-and-rubella-data), [source review and provenance](../data/raw/who/measles/README.md), and [private visualization workflow](disease-view.md). The local release candidate includes only selected national August totals and necessary provenance; raw workbooks and history remain private. See [release review](phase-7-release.md) for the owner-accepted reuse interpretation and deployment status.
+See the [official WHO source portal](https://immunizationdata.who.int/global?topic=Provisional-measles-and-rubella-data), [source review and provenance](../data/raw/who/measles/README.md), and [private visualization workflow](disease-view.md). The national release includes only selected national August totals and necessary provenance; raw workbooks and history remain private. See [release review](phase-7-release.md) for the owner-accepted reuse interpretation and deployment status.
+
+The US regional release candidate adds CDC confirmed resident jurisdiction counts for the 2026 epidemiological year through December 17 notification cutoff. The WHO monthly counts and CDC regional counts retain separate scales and definitions. The 52 CDC rows include five reported zeros and separate New York/NYC records, with no full-state NY value mapped. See [CDC source notes](../data/raw/cdc/measles/README.md). Owner confirmed regional production database synchronization; live Vercel verification remains pending.
 
 ## Data sources
 

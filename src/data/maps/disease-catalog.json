@@ -73,6 +73,13 @@
       "aliases": ["rubeola"],
       "metrics": [
         {
+          "id": "measles_cdc_confirmed_resident_cases",
+          "name": "CDC confirmed measles cases among US residents",
+          "kind": "count",
+          "unit": "cases",
+          "definition": "CDC jurisdiction-reported confirmed measles cases among US residents, excluding international visitors and probable cases; preliminary year-to-date counts."
+        },
+        {
           "id": "measles_provisional_reported_cases",
           "name": "Provisional reported measles cases",
           "kind": "count",
