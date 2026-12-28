@@ -1,0 +1,72 @@
+{
+  "report_year": ["Year of report", ""],
+  "report_week": ["Week of report", ""],
+  "week_start": ["Week start date", ""],
+  "week_end": ["Week end date", ""],
+  "active_cases_start": ["", ""],
+  "measles_annual_total": [
+    "",
+    "Validation check: measles_annual_confirm + measles_annual_probable"
+  ],
+  "measles_annual_confirm": ["Measles - Total annual confirmed cases", ""],
+  "measles_annual_probable": ["", ""],
+  "measles_annual_pt": ["", ""],
+  "measles_annual_pt_count": ["", ""],
+  "measles_new_total": [
+    "",
+    "Validation check: measles_new_confirm + measles_new_probable"
+  ],
+  "measles_new_confirm": ["Measles - New confirmed cases this week", ""],
+  "measles_new_probable": ["Measles - New probable cases this week", ""],
+  "measles_new_pt": ["Measles - PTs with new confirmed cases", ""],
+  "measles_new_pt_count": ["Measles - PTs with new confirmed cases", ""],
+  "measles_new2025_total": [
+    "",
+    "Removed in May 2026; NEW VAR (created Jan 19, 2026) "
+  ],
+  "measles_new2025_confirm": [
+    "",
+    "Removed in May 2026; NEW VAR (created Jan 19, 2026) "
+  ],
+  "measles_new2025_probable": [
+    "",
+    "Removed in May 2026; NEW VAR (created Jan 19, 2026) "
+  ],
+  "measles_active_total": ["", ""],
+  "measles_active_confirm": ["", ""],
+  "measles_active_probable": ["", ""],
+  "measles_active_phu_count": ["", ""],
+  "measles_active_pt": ["", ""],
+  "measles_active_pt_count": ["", ""],
+  "measles_outbreak_num_over5": ["", "2026 only for NB2024A"],
+  "measles_outbreak_cases_total": ["", "2026 only"],
+  "measles_outbreak_cases_confirm": ["", "2026 only"],
+  "measles_outbreak_cases_probable": ["", "2026 only"],
+  "measles_outbreak_statements": ["", "pipe | separated statements"],
+  "measles_MJoutbreak_total": ["", "All CAN2024A (including 2024) "],
+  "measles_MJoutbreak_confirmed": ["", "All CAN2024A (including 2024) "],
+  "measles_MJoutbreak_probable": ["", "All CAN2024A (including 2024) "],
+  "measles_MJoutbreak_pt_count": [
+    "",
+    "All CAN2024A (including 2024). Formula counts unique outbreak jurisdictions minus \"pending\""
+  ],
+  "excludecases_2026": ["", "NEW VAR (created Jan 19, 2026) "],
+  "measles_latest_week_onset": ["Measles - Latest week of rash onset", ""],
+  "rubella_annual_confirm": ["Rubella - Total annual confirmed cases", ""],
+  "rubella_new_confirm": ["Rubella - New confirmed cases this week", ""],
+  "rubella_annual_pt": ["", ""],
+  "rubella_annual_pt_count": ["", ""],
+  "rubella_new_pt": ["Rubella - PTs with new confirmed cases", ""],
+  "rubella_new_pt_count": ["", ""],
+  "crs_annual_confirm": ["CRS/CRI - Total annual confirmed cases", ""],
+  "crs_new_confirm": ["CRS/CRI - New confirmed cases this week", ""],
+  "crs_annual_pt": ["", ""],
+  "crs_new_pt": ["CRS/CRI  - PTs with new confirmed cases", ""],
+  "measles_annual_int": ["", ""],
+  "measles_new_int": ["", ""],
+  "measles_new_int_confirm": ["", ""],
+  "measles_new_int_probable": ["", ""],
+  "measles_active_int": ["", ""],
+  "measles_new_can": ["", ""],
+  "measles_active_can": ["", ""]
+}

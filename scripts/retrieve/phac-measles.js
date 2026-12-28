@@ -6,7 +6,9 @@ import { setTimeout as delay } from "node:timers/promises";
 import { csvParseRows } from "d3";
 import { phacJurisdictions } from "../../src/lib/surveillance/phacMeasles.js";
 
-const base = "https://health-infobase.canada.ca/src/data/measles-rubella/";
+export const phacSourceBase =
+  "https://health-infobase.canada.ca/src/data/measles-rubella/";
+const base = phacSourceBase;
 const marker = "updateDate.csv";
 export const filenames = [
   marker,
@@ -14,7 +16,8 @@ export const filenames = [
   "global_variables.csv",
   "figure2A-EpiCurvePT.csv",
 ];
-const limits = { [marker]: 1024, default: 256 * 1024 };
+export const phacArtifactLimit = (name) =>
+  name === marker ? 1024 : 256 * 1024;
 const mimeTypes = new Set([
   "text/csv",
   "text/plain",
@@ -40,7 +43,7 @@ const requiredVariables = [
   "measles_latest_week_onset",
 ];
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const digest = (artifacts) =>
+export const phacArtifactDigest = (artifacts) =>
   sha256(
     JSON.stringify(filenames.map((name) => [name, artifacts[name].sha256])),
   );
@@ -59,7 +62,7 @@ class RetrievalError extends Error {
 async function download(name, fetcher, sleep) {
   requireCondition(filenames.includes(name), "Unapproved PHAC source path");
   const url = base + name;
-  const limit = limits[name] ?? limits.default;
+  const limit = phacArtifactLimit(name);
   for (let attempt = 0; attempt < 2; attempt++) {
     let response;
     try {
@@ -222,7 +225,7 @@ function uniqueKeys(rows, key, required, name, exact = true) {
 
 // Acquisition-level envelope checks only. Period/calendar, count, definition,
 // reuse and reconciliation acceptance remain separate gates in Phase 8.3.
-function inspect(files) {
+export function inspectPhacFiles(files) {
   const sourceUpdate = updateMarker(files[marker]);
   const geo = readRows(files[filenames[1]], filenames[1], [
     "pruid",
@@ -276,11 +279,14 @@ function inspect(files) {
     filenames[3],
   );
   return {
-    sourceUpdate,
-    reportYear: Number(year),
-    reportWeek: Number(week),
-    weekStart,
-    sourceDataAsOf,
+    metadata: {
+      sourceUpdate,
+      reportYear: Number(year),
+      reportWeek: Number(week),
+      weekStart,
+      sourceDataAsOf,
+    },
+    raw: { geographic: geo, globals, updateDate: sourceUpdate, weekly },
   };
 }
 
@@ -362,7 +368,7 @@ export async function retrievePhacMeasles({
       files[marker].equals(repeatedMarker),
       "PHAC update marker changed during retrieval; retry later",
     );
-    const metadata = inspect(files);
+    const { metadata } = inspectPhacFiles(files);
     const artifacts = Object.fromEntries(
       filenames.map((name) => [
         name,
@@ -373,7 +379,7 @@ export async function retrievePhacMeasles({
         },
       ]),
     );
-    const contentDigest = digest(artifacts);
+    const contentDigest = phacArtifactDigest(artifacts);
     const checkedAt = new Date().toISOString();
     const status = !previous
       ? "new"

@@ -76,6 +76,53 @@ export function adaptPhacMeasles(raw, metadata, geometry) {
       raw.updateDate.trim() === metadata.sourceUpdate,
     "Unexpected PHAC acquisition or provenance",
   );
+  return adaptPhacRelease(raw, metadata, geometry, {
+    weekStart: "2026-12-06",
+    yearStart: "2026-01-04",
+    staged: false,
+  });
+}
+
+export function adaptStagedPhacMeasles(raw, metadata, geometry) {
+  // Only the reviewed 2026 epidemiological year is accepted for this pilot.
+  // A new year requires explicit calendar, schema and source-scope review.
+  const yearStart = "2026-01-04";
+  requireCondition(
+    metadata.datasetId === "phac-regional-measles" &&
+      metadata.year === 2026 &&
+      Number.isInteger(metadata.reportWeek) &&
+      metadata.reportWeek >= 1 &&
+      metadata.reportWeek <= 52 &&
+      metadata.reuseReview?.status === "local_preparation_only" &&
+      metadata.reuseReview.publicRedistributionCleared === false &&
+      /^[a-f0-9]{64}$/.test(metadata.contentDigest ?? "") &&
+      metadata.artifacts?.length === 4 &&
+      metadata.artifacts.every((a) => /^[a-f0-9]{64}$/.test(a.sha256)) &&
+      raw.updateDate.trim() === metadata.sourceUpdate,
+    "Unexpected staged PHAC acquisition, reporting year or provenance",
+  );
+  const start = Date.parse(yearStart);
+  const date = (days) =>
+    new Date(start + days * 86400000).toISOString().slice(0, 10);
+  const weekStart = date((metadata.reportWeek - 1) * 7);
+  requireCondition(
+    metadata.weekStart === weekStart &&
+      metadata.sourceDataAsOf === date(metadata.reportWeek * 7 - 1),
+    "Invalid PHAC epidemiological week bounds",
+  );
+  return adaptPhacRelease(raw, metadata, geometry, {
+    weekStart,
+    yearStart,
+    staged: true,
+  });
+}
+
+function adaptPhacRelease(
+  raw,
+  metadata,
+  geometry,
+  { weekStart, yearStart, staged },
+) {
   const entries = Object.entries(phacJurisdictions);
   const shapes = geometry.objects.regions.geometries.filter(
     (g) => g.properties.adm0_a3 === "CAN",
@@ -106,9 +153,9 @@ export function adaptPhacMeasles(raw, metadata, geometry) {
   }
   const globalCount = (key) => count(globals.get(key));
   requireCondition(
-    globals.get("report_year") === "2026" &&
-      globals.get("report_week") === "49" &&
-      globals.get("week_start") === "2026-12-06" &&
+    globals.get("report_year") === String(metadata.year) &&
+      globals.get("report_week") === String(metadata.reportWeek) &&
+      globals.get("week_start") === weekStart &&
       globals.get("week_end") === metadata.sourceDataAsOf,
     "Unexpected PHAC reporting period",
   );
@@ -214,19 +261,21 @@ export function adaptPhacMeasles(raw, metadata, geometry) {
 
   const id = metadata.datasetId;
   const artifact = metadata.artifacts[0];
-  const runId = `${id}:${metadata.artifacts
-    .slice(0, 4)
-    .map((a) => a.sha256)
-    .join(":")}:adapter-1`;
+  const runId = staged
+    ? `${id}:${metadata.contentDigest}:staged-adapter-1`
+    : `${id}:${metadata.artifacts
+        .slice(0, 4)
+        .map((a) => a.sha256)
+        .join(":")}:adapter-1`;
   const parentId = "country:CAN";
   const period = {
-    start: "2026-01-04",
+    start: yearStart,
     end: metadata.sourceDataAsOf,
     granularity: "irregular",
     aggregation: "year_to_date",
     dateBasis: "onset",
     calendar: "PHAC epidemiological year",
-    year: 2026,
+    year: metadata.year,
   };
   const locations = [
     {
@@ -309,7 +358,9 @@ export function adaptPhacMeasles(raw, metadata, geometry) {
         metricIds: [metricId],
         coverage:
           "13 Canadian provinces and territories; no national or visitor observation",
-        refreshPolicy: "Pinned manual PHAC export",
+        refreshPolicy: staged
+          ? "Staged PHAC export (private candidate)"
+          : "Pinned manual PHAC export",
         dimensions: [],
         license: metadata.source.license,
         attribution: metadata.source.attribution,
@@ -323,13 +374,14 @@ export function adaptPhacMeasles(raw, metadata, geometry) {
       {
         id: runId,
         datasetId: id,
-        retrievedAt: null,
+        retrievedAt: staged ? metadata.retrievedAt : null,
         retrievedOn: metadata.retrievedOn,
         sourcePublishedAt: null,
         sourceDataAsOf: metadata.sourceDataAsOf,
         artifactReference: artifact.path,
         artifactHash: artifact.sha256,
-        adapterVersion: "1",
+        ...(staged ? { artifactSetDigest: metadata.contentDigest } : {}),
+        adapterVersion: staged ? "staged-1" : "1",
         status: "validated_local_candidate",
       },
     ],

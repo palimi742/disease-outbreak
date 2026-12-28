@@ -74,3 +74,29 @@ The archive manifest contains source URLs, exact SHA-256 and byte counts, first 
 A live attempt in the assistant environment failed at the first CSV with a network error; no staged manifest/check was written. A separate manual isolated replay using retained December 24 source bytes produced a new staged digest with matching pinned hashes and week 49; its temporary archive was removed. This replay did not exercise the official network endpoints. If the owner terminal cannot reach the official files, stop and retain the published release. The existing manual acquisition notes remain the fallback; never bypass access restrictions or use an unofficial mirror. A missing or invalid download is not reported as zero.
 
 Do not run `prepare:phac-measles-release`, map generation or database sync to process these files. The existing December 2026 pinned preparation/release paths and accepted provenance are unchanged. Phase 8.3 will introduce a separately validated staged-input path after owner verification.
+
+## Phase 8.3 — Automated preparation and validation (private only)
+
+After the successful Phase 8.2 retrieval, run:
+
+```sh
+npm run prepare:staged-phac-measles
+npm run prepare:staged-phac-measles
+npm run test:staged-phac-measles
+npm run test:retrieve:phac-measles
+npm run test:phac-measles
+npm run test:phac-measles-release
+npm run lint
+```
+
+Expect eight new tests, eight retrieval tests, five pinned adapter/candidate tests, three pinned-release tests and lint to pass. On the existing December 21 release, preparation returns 110 candidate resources, 108 unchanged published resources (the catalog is also identical), only the Measles map/detail changed, 135 unchanged national WHO and 52 unchanged CDC regional rows, 13 PHAC regional rows, five explicit zeros, 1,130 regional reports, two separate visitors and 1,132 overall. A repeat preparation of the same staged bytes and baseline returns `status: "unchanged"` with the same candidate ID. The assistant already prepared the current private candidate, so the first owner invocation may be unchanged as well. A later accepted-for-private-preparation source may contain different original counts but must still pass all reconciliation and scope checks.
+
+The command reopens only the latest successful retrieval's archive, verifies metadata, exact original file hashes and content digest, derives dates from the source and reuses the existing PHAC validation logic. The reviewed global-variable schema and field descriptions contain no observation values; changes require explicit review. The supported 2026 epidemiological year runs from January 4 through January 2, 2027 (week 52); other reporting years, older cutoffs, conflicting same-marker data relative to the pinned current release, missing/suppressed counts, discrepancies or changed source scope fail closed. Provisional corrections with a newer source update and unchanged cutoff may be staged as distinct candidate revisions. The four data files cannot prove whether the online terms or methodology changed independently of CSV metadata: publication therefore remains separately gated on review. No fabricated missing reports or monthly regional series.
+
+The private output is staged atomically under the existing ignored and Vite-denied `downloads/validated/<candidate-id>/` directory:
+
+- `LOCAL-ONLY.json`: original four input artifact hashes, source/release metadata, baseline/candidate resource digests, bundle digest, diagnostics and scope.
+- `phac-bundle.json`: validated private PHAC observation bundle.
+- `maps/`: complete locally composed 110-resource candidate including the validated catalog; unrelated data matches the current tracked publication.
+
+The manifest is keyed by the source-derived bundle and complete baseline/candidate identities, never by the latest check timestamp. An existing candidate is reverified and not overwritten. A failed validation leaves earlier private candidates and the published release intact. The baseline is the tracked, locally validated release, not a live database inspection; Phase 8.4 must establish accepted-state/version guards before syncing anything. Do not copy this directory into the tracked map tree or import it with `db:sync`; it is not a publication-approved extract or a historical monthly timeline. Existing pinned preparation, release, snapshots and source provenance are unchanged.

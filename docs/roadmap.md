@@ -170,10 +170,11 @@ Start with one already published source, **PHAC regional Measles**, proposed in 
 - [x] Owner verified all eight fixture tests and live retrieval; first check was new with matching pinned hashes. Subsequent local check confirmed unchanged content and matching digest. The earlier assistant network failure did not modify accepted data. Scheduled runner access remains a future verification gate.
 - [x] Owner confirmed lint rerun passed after correcting the single lock-handler missing error cause. Stop on access restrictions; retain manual fallback.
 
-### 8.3 — Automated preparation and validation
+### 8.3 — Automated preparation and validation (implemented, verification pending)
 
-- [ ] Reuse existing source adapters/contracts; separate dynamic release validation from pinned historical replay. Preserve scope, calendar, definitions, explicit zeros, missing observations and provenance; gate year rollover and schema/terms changes.
-- [ ] Compose and validate complete candidate snapshots/catalog against the latest accepted baseline. Verify unchanged unrelated resources and reject incomplete or inconsistent releases.
+- [x] Reuse existing PHAC adapter/contracts through a separate staged-input path; revalidate exact hashes, source/check metadata, reviewed schema, 2026 epidemiological-week bounds, cross-file totals and original counts. Reject missing/invalid values, stale releases, changed scope and 2027 rollover pending review. All candidates remain private; updated online terms/definitions require separate review before public release.
+- [x] Compose and validate all 110 candidate snapshots/catalog against the current tracked release baseline, preserving WHO/CDC and other diseases. The retained original source yielded 13 Canadian observations, 108 identical published resources and only two changed Measles payloads; save baseline and candidate resource digests for later transactional verification. No database baseline checked in this phase.
+- [ ] Owner verifies the eight new staged-preparation tests, existing retrieval/pinned tests, lint and repeat candidate preparation. See [staged preparation instructions](../data/raw/phac/measles/README.md#phase-83--automated-preparation-and-validation-private-only).
 
 ### 8.4 — Safe database synchronization
 

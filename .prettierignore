@@ -12,3 +12,6 @@ data/raw/canada/dengue/alberta-licence.html
 
 # Phase 8.2 private byte-preserving retrieval staging.
 data/raw/phac/measles/downloads/staged/
+
+# Phase 8.3 private candidate resources and provenance.
+data/raw/phac/measles/downloads/validated/
