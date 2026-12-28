@@ -61,7 +61,7 @@ function fixture({
     [marker]: update,
     [geo]: csvFormatRows([
       ["pruid", "pt_name", "num_new_cases", "num_cases", "last_onset_epi_week"],
-      ...entries.map(([code, name]) => [
+      ...entries.map(([code, [name]]) => [
         code,
         name,
         "0",
@@ -257,18 +257,36 @@ test("rejects misaligned epidemiological weeks, missing counts and inconsistent 
   );
   await retrieve(fixture());
   const { raw, metadata } = await load();
-  for (const mutate of [
-    (r) => (r.geographic.find((row) => row.pruid === "48").num_cases = ""),
-    (r) => (r.weekly[0]["48: Alberta"] = "2"),
-    (r) => (r.weekly[50]["48: Alberta"] = "0"),
-    (r) =>
-      (r.globals.find(
-        (row) => row["Variable name"] === "measles_annual_confirm",
-      ).Value = "4"),
+  // Confirm the unmodified fixture is valid before testing rejection, and
+  // require the expected failure rather than accepting an unrelated error.
+  assert.doesNotThrow(() => adaptStagedPhacMeasles(raw, metadata, geometry));
+  for (const [mutate, expected] of [
+    [
+      (r) => (r.geographic.find((row) => row.pruid === "48").num_cases = ""),
+      /Invalid or missing PHAC measles count/,
+    ],
+    [
+      (r) => (r.weekly[0]["48: Alberta"] = "2"),
+      /weekly national subtotal disagrees/,
+    ],
+    [
+      (r) => (r.weekly[50]["48: Alberta"] = "0"),
+      /Unexpected PHAC future week values/,
+    ],
+    [
+      (r) =>
+        (r.globals.find(
+          (row) => row["Variable name"] === "measles_annual_confirm",
+        ).Value = "4"),
+      /dashboard totals disagree/,
+    ],
   ]) {
     const altered = structuredClone(raw);
     mutate(altered);
-    assert.throws(() => adaptStagedPhacMeasles(altered, metadata, geometry));
+    assert.throws(
+      () => adaptStagedPhacMeasles(altered, metadata, geometry),
+      expected,
+    );
   }
 });
 
