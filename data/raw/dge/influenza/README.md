@@ -192,6 +192,6 @@ and are marked when still in progress at the snapshot. All data are provisional.
 
 The saved ZIP is `datos-abiertos-2026-12-14.zip`. To refresh, download from the
 official source, preserve the dated ZIP, and update the input path in
-`scripts/prepare-mexico.py`. Run `npm run test:mexico` and the JS tests after
+`scripts/prepare/prepare-mexico.py`. Run `npm run test:mexico` and the JS tests after
 regeneration. The script validates unique case IDs, residence codes, patient
 settings and classifications. Only `ORIGEN=1` enters output aggregates.

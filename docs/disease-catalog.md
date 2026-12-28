@@ -71,7 +71,7 @@ For period collections the index supplies valid period-end dates; the current Me
 
 ## Catalog generation and publication (Phase 5.2)
 
-`buildSnapshots()` registers each disease's map/detail resources as it emits them. `scripts/build-disease-catalog.js` resolves their selected records against the accepted observation bundles, checks the map/detail references and values, verifies indexed period resources, and derives membership and metric IDs from reported observations. Missing, invalid and suppressed records cannot qualify a disease or metric. A reported zero can qualify. Invalid references fail generation instead of silently advertising unavailable data. Names, aliases and metric metadata come from the existing surveillance registry.
+`buildSnapshots()` registers each disease's map/detail resources as it emits them. `scripts/snapshots/build-disease-catalog.js` resolves their selected records against the accepted observation bundles, checks the map/detail references and values, verifies indexed period resources, and derives membership and metric IDs from reported observations. Missing, invalid and suppressed records cannot qualify a disease or metric. A reported zero can qualify. Invalid references fail generation instead of silently advertising unavailable data. Names, aliases and metric metadata come from the existing surveillance registry.
 
 `npm run prepare:maps` writes the resulting `src/data/maps/disease-catalog.json` along with the other snapshots. The production build runs the same preparation automatically. The database sync consumes the same `buildSnapshots()` result and stores the catalog under the `disease-catalog.json` key in `map_snapshots`, in the existing transaction with the map and detail snapshots. No new database migration is required. Static output is staged before replacement, with the generated catalog written last; the filesystem replacements are not a single atomic transaction.
 
@@ -99,7 +99,7 @@ Both map API routes authorize against the stored catalog and, for dated resource
 
 ## Phase 7.4: Private candidate catalog
 
-`scripts/build-measles-candidate.js` composes the existing baseline builder with the validated private Measles selection. It uses the same catalog and resource validators to generate a 110-resource candidate while preserving the 107 non-catalog baseline payloads. At Phase 7.4 the normal builder and static/hosted catalog advertised only Influenza and Dengue. `npm run prepare:measles-maps` writes only into the ignored WHO local candidates directory; do not use the isolated catalog as public authorization, a normal build input or a database sync target. See [Measles source notes](../data/raw/who/measles/README.md).
+`scripts/snapshots/build-measles-candidate.js` composes the existing baseline builder with the validated private Measles selection. It uses the same catalog and resource validators to generate a 110-resource candidate while preserving the 107 non-catalog baseline payloads. At Phase 7.4 the normal builder and static/hosted catalog advertised only Influenza and Dengue. `npm run prepare:measles-maps` writes only into the ignored WHO local candidates directory; do not use the isolated catalog as public authorization, a normal build input or a database sync target. See [Measles source notes](../data/raw/who/measles/README.md).
 
 ## Phase 7.7: Selected release candidate
 

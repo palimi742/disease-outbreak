@@ -47,7 +47,7 @@ Recommended commands:
 npm run prepare:measles-release
 npm run build
 npm run lint
-node --test scripts/*.test.js backend/*.test.js
+node --test scripts/tests/*/*.test.js backend/*.test.js
 npm run test:mexico
 ```
 

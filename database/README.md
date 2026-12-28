@@ -1,6 +1,6 @@
 # Disease Tracker on PostgreSQL
 
-The globe has two local data modes. `npm run dev` uses files. `npm run dev:db` starts Vite with a read-only map API backed by PostgreSQL. Both use the same selectors in [build-snapshots.js](../scripts/build-snapshots.js). Production uses files by default, or the hosted API when explicitly enabled.
+The globe has two local data modes. `npm run dev` uses files. `npm run dev:db` starts Vite with a read-only map API backed by PostgreSQL. Both use the same selectors in [build-snapshots.js](../scripts/snapshots/build-snapshots.js). Production uses files by default, or the hosted API when explicitly enabled.
 
 ## Local workflow
 

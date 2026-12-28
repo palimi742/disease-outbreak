@@ -120,8 +120,8 @@ npm run test:api
 npm run test:search
 npm run lint
 npm run build
-node --test scripts/loading-build.test.js
-node --test scripts/*.test.js backend/*.test.js
+node --test scripts/tests/snapshots/loading-build.test.js
+node --test scripts/tests/*/*.test.js backend/*.test.js
 npm run test:mexico
 npm run preview
 ```

@@ -2,6 +2,21 @@
 
 See the [root README](../README.md) for the basic setup and the [database guide](../database/README.md) for PostgreSQL, Neon and Vercel workflows.
 
+## Script organization
+
+Run the existing `npm run` commands from the repository root. Their names are unchanged.
+
+| Directory                    | Purpose                                                             |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `scripts/prepare/`           | Source readers and observation preparation                          |
+| `scripts/snapshots/`         | Catalog, map snapshot, candidate and release builders               |
+| `scripts/verification/`      | Published API parity and local hosted preview                       |
+| `scripts/tests/sources/`     | Source adapters, observation contracts and Python preparation tests |
+| `scripts/tests/snapshots/`   | Catalog, publication, release and production build tests            |
+| `scripts/tests/application/` | Globe, search, visualization and resource loading tests             |
+
+Database import and backend API tests remain in their existing directories.
+
 ## Verification
 
 Run the relevant tests for each change:
@@ -10,7 +25,7 @@ Run the relevant tests for each change:
 npm run build
 npm run preview
 npm run lint
-node --test scripts/*.test.js
+node --test scripts/tests/*/*.test.js
 npm run test:mexico
 npm run test:shared
 npm run test:dengue
@@ -25,4 +40,4 @@ The app now loads compact, precomputed map snapshots only when their disease is 
 
 The initial production JavaScript bundle decreased from approximately 11.46 MB to 0.66 MB (uncompressed, about a 94% reduction). The production manifest test enforces a 750 KB initial JavaScript budget and checks that surveillance datasets are not statically included in the entry's dependency graph. Deferred datasets still have their own download costs.
 
-`npm run build` automatically regenerates the map snapshots before bundling. To verify the production loading budget, run `node --test scripts/loading-build.test.js` after a build.
+`npm run build` automatically regenerates the map snapshots before bundling. To verify the production loading budget, run `node --test scripts/tests/snapshots/loading-build.test.js` after a build.

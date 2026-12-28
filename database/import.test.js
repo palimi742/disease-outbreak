@@ -9,7 +9,7 @@ import {
   buildNationalSnapshots,
   buildUsRegionalSnapshots,
   buildSnapshots,
-} from "../scripts/build-snapshots.js";
+} from "../scripts/snapshots/build-snapshots.js";
 
 test(
   "migrations, full snapshot parity, replay, rollback and revision history",

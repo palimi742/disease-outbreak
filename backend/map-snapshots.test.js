@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import process from "node:process";
 import hostedApi from "../api/maps.js";
 import { createMapFetch, readSnapshot } from "./map-snapshots.js";
-import { buildSnapshots } from "../scripts/build-snapshots.js";
-import { DISEASE_CATALOG_PATH } from "../scripts/build-disease-catalog.js";
+import { buildSnapshots } from "../scripts/snapshots/build-snapshots.js";
+import { DISEASE_CATALOG_PATH } from "../scripts/snapshots/build-disease-catalog.js";
 
 const { files } = buildSnapshots();
 const readPublished = async (path) =>
