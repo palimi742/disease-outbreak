@@ -68,14 +68,15 @@ test(
       keys.every(
         (key) =>
           !key.includes("data/raw/who/measles/") &&
-          !key.includes("data/raw/cdc/measles/"),
+          !key.includes("data/raw/cdc/measles/") &&
+          !key.includes("data/raw/phac/measles/"),
       ),
     );
     const assetFiles = fs.readdirSync(root, { recursive: true });
     for (const path of assetFiles) {
       assert.doesNotMatch(
         path,
-        /(?:^|\/)(?:LOCAL-ONLY\.json|who-measles-local\.json|cdc-measles-local\.json|state-with-active\.json|404-table-web-epi-curve-data\.xlsx|403-table-web-reporting-data\.xlsx|global-mr-update\.pptx)$/,
+        /(?:^|\/)(?:LOCAL-ONLY\.json|who-measles-local\.json|cdc-measles-local\.json|phac-measles-local\.json|state-with-active\.json|404-table-web-epi-curve-data\.xlsx|403-table-web-reporting-data\.xlsx|global-mr-update\.pptx)$/,
       );
     }
     const catalogEntry = manifest["src/data/maps/disease-catalog.json"];

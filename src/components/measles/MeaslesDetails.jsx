@@ -7,11 +7,72 @@ export default function MeaslesDetails({
   selectedArea,
   isSubdivision,
   isRegional,
+  regionalCountry,
   sourceId,
   unmappedNewYorkDetails = [],
 }) {
   const profile =
     data.sourceProfiles[sourceId ?? Object.keys(data.sourceProfiles)[0]];
+  if (isRegional && regionalCountry === "CAN") {
+    const coverage = data.regionalCoverage;
+    return (
+      <section>
+        <h3>PHAC Canadian measles surveillance — year-to-date</h3>
+        {data.localOnly && (
+          <p>
+            Private local preview — not a published regional dataset in Outbreak
+            Tracker.
+          </p>
+        )}
+        <p>{data.metric.definition}</p>
+        <p>
+          Epidemiological year:{" "}
+          {formatDateRange(coverage.period.start, coverage.period.end)} (weeks
+          1–49). Not comparable to WHO monthly or CDC confirmed US-resident
+          totals.
+        </p>
+        <p>
+          {coverage.mappedReports} mapped province and territory reports,
+          including {coverage.mappedZeros} source-reported zeros. Separately
+          recorded international visitors are not mapped.
+        </p>
+        {observation ? (
+          <>
+            <h4>{observation.locationName} — regional observation</h4>
+            <p>
+              {formatValue(observation.value, data.metric)} —{" "}
+              {formatDateRange(
+                observation.period.start,
+                observation.period.end,
+              )}
+              .
+            </p>
+            {observation.value === 0 && (
+              <p>A literal source zero is not evidence of no transmission.</p>
+            )}
+            {observation.areaId === "CA-QC" && (
+              <p>Quebec includes some temporarily residing individuals.</p>
+            )}
+            <p>
+              Source record: {observation.provenance.sourceRecordLocator}.
+              Original reported total is unchanged.
+            </p>
+          </>
+        ) : (
+          <p>
+            {selectedArea
+              ? "No usable regional report; this is not zero."
+              : "Select a Canadian province or territory to inspect its reported value."}
+          </p>
+        )}
+        <SourceDetails profile={profile} phac />
+        <p>
+          Reported counts are not incidence or individual risk; provisional
+          reports may be revised. This snapshot is not refreshed automatically.
+        </p>
+      </section>
+    );
+  }
   if (isRegional) {
     const coverage = data.regionalCoverage;
     return (
@@ -141,7 +202,7 @@ export default function MeaslesDetails({
   );
 }
 
-function SourceDetails({ profile, regional = false }) {
+function SourceDetails({ profile, regional = false, phac = false }) {
   return (
     <>
       <h4>Source and reporting dates</h4>
@@ -154,15 +215,23 @@ function SourceDetails({ profile, regional = false }) {
               rel="noreferrer"
             >
               {profile.source.publisher} —{" "}
-              {regional
-                ? "Measles Cases and Outbreaks"
-                : "provisional measles and rubella data"}
+              {phac
+                ? "Measles and rubella weekly monitoring report"
+                : regional
+                  ? "Measles Cases and Outbreaks"
+                  : "provisional measles and rubella data"}
             </a>
           </p>
           <p>{profile.source.attribution}</p>
           <dl>
             <dt>Source data as of</dt>
             <dd>{formatDate(profile.sourceDataAsOf)}</dd>
+            {phac && profile.sourceUpdate && (
+              <>
+                <dt>Source update (timezone unspecified)</dt>
+                <dd>{profile.sourceUpdate}</dd>
+              </>
+            )}
             <dt>Snapshot downloaded</dt>
             <dd>{formatDate(profile.retrievedOn)}</dd>
           </dl>
@@ -170,7 +239,11 @@ function SourceDetails({ profile, regional = false }) {
           <p>{profile.reuseReview?.disclaimer}</p>
           <p>
             <a href={profile.source.termsUrl} target="_blank" rel="noreferrer">
-              {regional ? "CDC use of agency materials" : "WHO data terms"}
+              {phac
+                ? "Canada.ca terms and conditions"
+                : regional
+                  ? "CDC use of agency materials"
+                  : "WHO data terms"}
             </a>
           </p>
         </>

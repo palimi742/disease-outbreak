@@ -9,14 +9,14 @@ import {
 // The explicit run ID selects one successfully staged candidate; never search
 // for arbitrary files, follow a URL-supplied path or expose the raw directory.
 export function privateMeaslesPreview(runId, source = "who") {
-  if (!["who", "cdc"].includes(source))
+  if (!["who", "cdc", "phac"].includes(source))
     throw new Error("Invalid private Measles candidate source");
   if (
     typeof runId !== "string" ||
     !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(runId)
   ) {
     throw new Error(
-      "Set MEASLES_CANDIDATE_ID to a prepared candidate run ID. Run the appropriate prepare:measles-maps or prepare:cdc-measles-maps command first.",
+      "Set MEASLES_CANDIDATE_ID to a prepared candidate run ID. Run the appropriate prepare:measles-maps, prepare:cdc-measles-maps or prepare:phac-measles-maps command first.",
     );
   }
   const directory = new URL(
@@ -53,7 +53,7 @@ export function privateMeaslesPreview(runId, source = "who") {
       "Invalid or incompatible local Measles candidate. Regenerate it.",
     );
 
-  if (source === "cdc") {
+  if (source === "cdc" || source === "phac") {
     const map = payloads.get("measles.json");
     const details = payloads.get("measles-details.json");
     const normalMap = JSON.parse(
@@ -71,7 +71,7 @@ export function privateMeaslesPreview(runId, source = "who") {
     if (
       map.regionalCoverage?.USA?.metricId !==
         "measles_cdc_confirmed_resident_cases" ||
-      map.regionalObservations?.length !== 52 ||
+      map.regionalObservations?.length !== (source === "phac" ? 65 : 52) ||
       canonical(map.observations) !== canonical(normalMap.observations) ||
       canonical(map.period) !== canonical(normalMap.period) ||
       Object.entries(normalDetails.observations).some(
@@ -80,11 +80,38 @@ export function privateMeaslesPreview(runId, source = "who") {
       !measles.metrics.some(
         ({ id }) => id === "measles_cdc_confirmed_resident_cases",
       ) ||
-      details.sourceProfiles?.["cdc-resident-measles"]?.reuseReview
-        ?.publicRedistributionCleared !== false
+      (source === "cdc" &&
+        details.sourceProfiles?.["cdc-resident-measles"]?.reuseReview
+          ?.publicRedistributionCleared !== false) ||
+      (source === "phac" &&
+        (canonical(map.regionalCoverage.USA) !==
+          canonical(normalMap.regionalCoverage.USA) ||
+          canonical(
+            map.regionalObservations.filter(
+              ([, row]) => row.countryCode === "USA",
+            ),
+          ) !== canonical(normalMap.regionalObservations) ||
+          map.regionalCoverage?.CAN?.metricId !==
+            "measles_phac_confirmed_probable_cases" ||
+          map.regionalCoverage.CAN.mappedReports !== 13 ||
+          map.regionalObservations.filter(
+            ([id, row]) =>
+              /^CA-[A-Z]{2}$/.test(id) &&
+              row.areaId === id &&
+              row.countryCode === "CAN" &&
+              row.metricId === "measles_phac_confirmed_probable_cases" &&
+              row.sourceId === "phac-regional-measles",
+          ).length !== 13 ||
+          !measles.metrics.some(
+            ({ id }) => id === "measles_phac_confirmed_probable_cases",
+          ) ||
+          details.sourceProfiles?.["phac-regional-measles"]?.reuseReview
+            ?.publicRedistributionCleared !== false ||
+          canonical(details.sourceProfiles?.["cdc-resident-measles"]) !==
+            canonical(normalDetails.sourceProfiles?.["cdc-resident-measles"])))
     )
       throw new Error(
-        "Invalid or incompatible CDC regional candidate. Regenerate it.",
+        "Invalid or incompatible regional candidate. Regenerate it.",
       );
   }
 

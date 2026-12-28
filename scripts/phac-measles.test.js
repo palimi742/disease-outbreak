@@ -171,3 +171,50 @@ test("rejects mismatched weekly evidence, duplicates, and populated future weeks
     assert.throws(() => adapt(raw));
   }
 });
+
+test("private Canadian candidate preserves the published baseline and rejects prepared value drift", async () => {
+  const { buildSnapshots } = await import("./build-snapshots.js");
+  const { buildPhacMeaslesCandidate } =
+    await import("./build-phac-measles-candidate.js");
+  const raw = fixture();
+  const { bundle, diagnostics } = adapt(raw);
+  const pinned = { ...metadata, expectedDiagnostics: diagnostics };
+  const local = { localOnly: true, metadata: pinned, bundle, diagnostics };
+  const baseline = buildSnapshots();
+  const candidate = buildPhacMeaslesCandidate(
+    baseline,
+    local,
+    pinned,
+    raw,
+    geometry,
+  );
+  const oldMap = baseline.files["measles.json"],
+    map = candidate.files["measles.json"];
+  assert.deepEqual(map.observations, oldMap.observations);
+  assert.deepEqual(
+    map.regionalObservations.slice(0, 52),
+    oldMap.regionalObservations,
+  );
+  assert.deepEqual(map.regionalCoverage.USA, oldMap.regionalCoverage.USA);
+  assert.equal(map.regionalObservations.length, 65);
+  assert.equal(map.regionalCoverage.CAN.mappedReports, 13);
+  assert.equal(map.regionalCoverage.CAN.mappedZeros, 1);
+  assert.equal(map.localOnly, true);
+  assert.equal(candidate.summary.existingUnchangedPayloads, 107);
+  for (const [path, payload] of Object.entries(baseline.files)) {
+    if (
+      ![
+        "measles.json",
+        "measles-details.json",
+        "disease-catalog.json",
+      ].includes(path)
+    )
+      assert.deepEqual(candidate.files[path], payload);
+  }
+  const tampered = structuredClone(local);
+  tampered.bundle.observations[0].value++;
+  assert.throws(
+    () => buildPhacMeaslesCandidate(baseline, tampered, pinned, raw, geometry),
+    /parity/,
+  );
+});

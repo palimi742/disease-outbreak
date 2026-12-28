@@ -415,3 +415,91 @@ test("partial NY counts stay unmapped but are retained separately in deferred de
     /MEASLES_CANDIDATE_ID/,
   );
 });
+
+test("Canadian regional coverage uses its own geometry, metric and simultaneous legends without changing national or CDC values", () => {
+  const phacMetric = "measles_phac_confirmed_probable_cases";
+  const phacPeriod = { ...cdcPeriod, end: "2026-12-12" };
+  const phacRow = (id, value) => ({
+    ...cdcRow(id, value),
+    countryCode: "CAN",
+    metricId: phacMetric,
+    period: phacPeriod,
+    sourceId: "phac-fixture",
+  });
+  const yukon = area("CA-YT", "Yukon", { adm0_a3: "CAN" });
+  const candidate = {
+    ...regionalSnapshot,
+    regionalCoverage: {
+      ...regionalSnapshot.regionalCoverage,
+      CAN: {
+        metricId: phacMetric,
+        period: phacPeriod,
+        sourceId: "phac-fixture",
+        mappedReports: 2,
+        mappedZeros: 1,
+      },
+    },
+    regionalObservations: [
+      ...regionalSnapshot.regionalObservations,
+      ["CA-ON", phacRow("CA-ON", 38)],
+      ["CA-YT", phacRow("CA-YT", 0)],
+    ],
+    sourceProfiles: {
+      ...regionalSnapshot.sourceProfiles,
+      "phac-fixture": {
+        sourceDataAsOf: "2026-12-12",
+        retrievedOn: "2026-12-24",
+      },
+    },
+  };
+  const data = measlesMapData(candidate);
+  const build = (selectedRegion, regionalScope) =>
+    buildMeaslesView({ data, details: idle, selectedRegion, regionalScope });
+  const both = build(ontario, "USA+CAN");
+  assert.equal(both.selection.formattedValue, "38 cases");
+  assert.match(
+    both.selection.explanation,
+    /PHAC reported confirmed and probable/,
+  );
+  assert.match(both.selection.status, /PHAC.*2026-12-12/);
+  assert.equal(both.details.regionalCountry, "CAN");
+  assert.deepEqual(both.legend.secondary.scale, [0, 3000]);
+  assert.deepEqual(both.legend.tertiary.scale, [0, 1000]);
+  assert.equal(
+    both.globe.getAreaColor(ontario),
+    both.legend.tertiary.metricColor(38),
+  );
+  assert.equal(
+    both.globe.getAreaColor(yukon),
+    both.legend.tertiary.metricColor(0),
+  );
+  assert.notEqual(both.globe.getAreaColor(yukon), NO_DATA_COLOR);
+  assert.equal(
+    both.globe.getAreaColor(texas),
+    both.legend.secondary.metricColor(192),
+  );
+  assert.equal(both.globe.getAreaColor(canada), both.legend.metricColor(4));
+  const canadaOnly = build(ontario, "CAN");
+  assert.deepEqual(canadaOnly.legend.secondary.scale, [0, 1000]);
+  assert.equal(canadaOnly.legend.tertiary, undefined);
+  assert.equal(build(ontario, null).selection.value, 38);
+  assert.equal(build(ontario, null).globe.getAreaColor(ontario), NO_DATA_COLOR);
+  const mode = both.globe.geographyMode;
+  const close = globeAreasFor(mode, REGION_ZOOM_SCALE, ontario);
+  assert.ok(close.regions.some((a) => a.id === "CA-ON"));
+  assert.ok(close.regions.some((a) => a.id === "US-TX"));
+  assert.ok(close.countries.some((a) => String(a.id) === "484"));
+  assert.equal(
+    focusScaleForGeography(canada, 1400, mode),
+    REGION_ZOOM_SCALE - 1,
+  );
+  const projection = geoOrthographic()
+    .scale(850)
+    .translate([425, 425])
+    .rotate([100, -45, 0]);
+  assert.equal(both.globe.getRegionalScope(projection, 850, 850), "USA+CAN");
+  assert.throws(
+    () => privateMeaslesPreview("invalid", "phac"),
+    /MEASLES_CANDIDATE_ID/,
+  );
+});

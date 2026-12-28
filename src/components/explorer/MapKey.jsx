@@ -36,6 +36,7 @@ function LegendScale({
 
 export default function MapKey({
   secondary,
+  tertiary,
   unavailableLabel = "No data",
   ...primary
 }) {
@@ -45,6 +46,11 @@ export default function MapKey({
       {secondary && (
         <div className="key-secondary">
           <LegendScale {...secondary} />
+        </div>
+      )}
+      {tertiary && (
+        <div className="key-secondary">
+          <LegendScale {...tertiary} />
         </div>
       )}
       <span className="key-unavailable">
