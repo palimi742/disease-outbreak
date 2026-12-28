@@ -40,3 +40,37 @@ Use a distinct PHAC count metric for reported confirmed and probable measles cas
 ## Selected release preparation (2026-12-28)
 
 Owner confirmed the Canadian browser preview and revised color scales. Prepared a digest-pinned release extract of the 13 original jurisdiction rows, with separate PHAC metric and source attribution, after regenerating the private bundle and checking all eight original artifact hashes. `npm run prepare:phac-measles-release` regenerates the selected extract; `npm run prepare:maps` regenerates the normal 110-resource snapshot set. The prior reviewed noncommercial reproduction basis and its limitations remain as documented above. The original archive and private bundle remain ignored. Production approval, external publication and Neon synchronization are separate and pending.
+
+## Phase 8.2 — Automated retrieval (staging only)
+
+The owner approved PHAC regional Measles as the ingestion pilot. Run these commands from the repository root:
+
+```sh
+npm run test:retrieve:phac-measles
+npm run lint
+npm run retrieve:phac-measles
+npm run retrieve:phac-measles
+```
+
+Expect eight fixture tests to pass and lint to report no errors. On a first successful retrieval the status is `new`; a subsequent identical source set reports `unchanged` with the same `contentDigest`. If the source changes between calls, expect `changed` with a new digest instead. The command compares against the last **successful staged check**, not the latest accepted database snapshot. `matchesPinnedRelease` separately compares the four original file hashes to the December 24 pinned provenance; it may be false when a new official release is available. A new hash does not authorize publication.
+
+The command uses the exact four official CSV URLs documented above; it does not request the dashboard scripts. Requests are credential-free, reject redirects and access restrictions, handle one bounded retry for transient network/server failures, and check HTTP content type, byte limits (1 KiB for the marker, 256 KiB per other file) and CSV envelope/metadata. It reads the source update marker both before and after the other files and rejects a mixed acquisition. Source update is preserved as supplied, with unspecified timezone; the observation cutoff is read from the official globals CSV. Matching markers and structural checks alone are not sufficient for data acceptance; count/period/definition reconciliation and year rollover acceptance belong to Phase 8.3.
+
+Successful retrieval writes only under the existing Git-ignored and Vite-denied directory:
+
+```text
+data/raw/phac/measles/downloads/staged/
+  latest-check.json
+  <contentDigest>/
+    updateDate.csv
+    geographic_distribution.csv
+    global_variables.csv
+    figure2A-EpiCurvePT.csv
+    manifest.json
+```
+
+The archive manifest contains source URLs, exact SHA-256 and byte counts, first retrieval time, source metadata and the existing noncommercial reuse review boundary. It is marked `staged_unvalidated` and `localOnly`. Original bytes are never reformatted or overwritten. The latest-check record updates after successful staging, including unchanged checks; failure exits nonzero without replacing it or the previous archives. No secrets or raw rows are printed. A local `.retrieve-lock` directory prevents concurrent runs; only remove a leftover empty lock after verifying that no retrieval process is active. Do not delete historical archives to clear the lock. Staging is local, not a durable CI/production retention solution.
+
+A live attempt in the assistant environment failed at the first CSV with a network error; no staged manifest/check was written. A separate manual isolated replay using retained December 24 source bytes produced a new staged digest with matching pinned hashes and week 49; its temporary archive was removed. This replay did not exercise the official network endpoints. If the owner terminal cannot reach the official files, stop and retain the published release. The existing manual acquisition notes remain the fallback; never bypass access restrictions or use an unofficial mirror. A missing or invalid download is not reported as zero.
+
+Do not run `prepare:phac-measles-release`, map generation or database sync to process these files. The existing December 2026 pinned preparation/release paths and accepted provenance are unchanged. Phase 8.3 will introduce a separately validated staged-input path after owner verification.

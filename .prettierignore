@@ -9,3 +9,6 @@ data/raw/phac/dengue/report-2025-retrieved-2026-12-17.html
 # Preserve provincial source catalog and license bytes for SHA-256 provenance.
 data/raw/canada/dengue/alberta-catalog-2026-12-17.json
 data/raw/canada/dengue/alberta-licence.html
+
+# Phase 8.2 private byte-preserving retrieval staging.
+data/raw/phac/measles/downloads/staged/

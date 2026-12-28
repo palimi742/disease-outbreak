@@ -8,6 +8,7 @@ Run the existing `npm run` commands from the repository root. Their names are un
 
 | Directory                    | Purpose                                                             |
 | ---------------------------- | ------------------------------------------------------------------- |
+| `scripts/retrieve/`          | Official source retrieval and private staging                       |
 | `scripts/prepare/`           | Source readers and observation preparation                          |
 | `scripts/snapshots/`         | Catalog, map snapshot, candidate and release builders               |
 | `scripts/verification/`      | Published API parity and local hosted preview                       |

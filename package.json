@@ -45,6 +45,8 @@
     "test:cdc-measles-maps": "node --test scripts/tests/snapshots/build-cdc-measles-candidate.test.js",
     "prepare:cdc-measles-release": "npm run prepare:cdc-measles && node scripts/snapshots/prepare-cdc-measles-release.js",
     "test:cdc-measles-release": "node --test scripts/tests/snapshots/build-cdc-measles-release.test.js",
+    "retrieve:phac-measles": "node scripts/retrieve/retrieve-phac-measles.js",
+    "test:retrieve:phac-measles": "node --test scripts/tests/sources/retrieve-phac-measles.test.js",
     "prepare:phac-measles": "node scripts/prepare/prepare-phac-measles.js",
     "test:phac-measles": "node --test scripts/tests/sources/phac-measles.test.js",
     "prepare:phac-measles-maps": "npm run prepare:phac-measles && node scripts/snapshots/prepare-phac-measles-maps.js",
