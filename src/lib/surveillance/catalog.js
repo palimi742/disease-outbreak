@@ -24,6 +24,16 @@ export const metrics = {
       "CDC jurisdiction-reported confirmed measles cases among US residents, excluding international visitors and probable cases; preliminary year-to-date counts.",
     componentsRequired: false,
   },
+  measles_phac_confirmed_probable_cases: {
+    id: "measles_phac_confirmed_probable_cases",
+    name: "PHAC reported confirmed and probable measles cases",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 1000],
+    definition:
+      "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+    componentsRequired: false,
+  },
   influenza_test_positivity: {
     id: "influenza_test_positivity",
     name: "Influenza test positivity",

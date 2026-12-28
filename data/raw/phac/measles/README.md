@@ -1,0 +1,38 @@
+# PHAC regional measles acquisition review
+
+Acquired and reviewed December 24, 2026 (local date). Phase 7.8.7 source evaluation; selected metric approved for local preparation; public integration remains pending.
+
+## Official source and reproducibility
+
+- [Public Health Agency of Canada — Measles and rubella weekly monitoring report](https://health-infobase.canada.ca/measles-rubella/).
+- [Dashboard data loader](https://health-infobase.canada.ca/src/js/measles-rubella/data-loader.js) explicitly references the four CSV files below. The archived page, loader, map and table scripts are evidence for source interpretation, not application assets. Search-indexed text mixes stale placeholders and report dates; do not extract counts from those placeholders.
+
+All four CSV files were retrieved twice on December 24 and matched byte-for-byte. Original files and the repeat downloads are stored in the Git-ignored `downloads/2026-12-24/` directory. The acquired source snapshot is from the December 21 update, not the download date. Vite denies the raw archive path. No HTTP response headers were retained.
+
+Base CSV URL: https://health-infobase.canada.ca/src/data/measles-rubella/
+
+| File                          | SHA-256                                                            |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `geographic_distribution.csv` | `48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c` |
+| `global_variables.csv`        | `e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817` |
+| `updateDate.csv`              | `80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502` |
+| `figure2A-EpiCurvePT.csv`     | `e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854` |
+
+Supporting file SHA-256: `page.html` 46934be7ed31bd7f883c246691b19611f8ed77eeb97f8fd831958304e183ebcf; `data-loader.js` ba84a9a6d921db60369ebe7902e67984dbab1da92241b61c79e7a9222494644a; `map.js` 383c980bec1740410b614808536e83c1f61fd15ba29aa2619826d58b21b5cefa; `table.js` a7d1403cd7ae3880b448fafa3a39c4cff4b6ee87dc2960fc47cb6a53e0d59284. These four supporting files were retrieved once.
+
+## Observations and scope
+
+- Geographic CSV columns: `pruid`, `pt_name`, `num_new_cases`, `num_cases`, `last_onset_epi_week`. It has 13 unique province/territory rows plus a separate international visitor row (code 82). Use the literal `num_cases` totals only for an initial regional view; no summing regional records to derive a national observation.
+- Current reporting period: epidemiological weeks 1–49 of 2026, January 4–December 12, attributed by rash onset or the source-described alternative date when onset is unavailable. The update metadata says December 21 at 15:00 (timezone not specified). Cases in January 1–3 belong to the prior epidemiological year. Revisions and reporting delays are possible.
+- Provincial/territorial totals include 1,130 reports (eight positive rows and five literal zeros); the two separately published international visitor cases reconcile to PHAC's overall 1,132 reports. The source gives 1,051 confirmed and 81 probable nationally, but the regional CSV does not separate classifications. Do not label regional totals confirmed-only. PHAC notes probable-case reporting is not systematic across jurisdictions. Quebec's source footnote includes some temporarily residing individuals; do not label these counts exclusively Canadian-resident.
+- The weekly companion contains observations for weeks 1–49 and a TOTAL row. Every regional sum over those 49 populated weeks matches its original geographic total and corresponding companion TOTAL row. Future weeks 50–53 have blank regional values; do not interpret blanks as zeros, or add the TOTAL row to weekly counts. The national companion total excludes the two international visitors. The weekly CSV is reconciliation evidence, not a second series to serve initially.
+- All 13 source jurisdictions have matching existing geographic shapes. Quebec/Québec requires explicit name reconciliation; map by PRUID and verify names against the existing ISO subdivision identifiers. No visitor polygon, historical backfill or substitute zero.
+- Suggested browser examples for this exact snapshot: Manitoba 680, Alberta 312, Ontario 38, Quebec 34, Yukon 0. WHO national Canada (August 2026) remains unchanged. The CDC US counts remain unchanged.
+
+## Reuse review
+
+The dashboard footer links directly to [Canada.ca terms and conditions](https://www.canada.ca/en/transparency/terms.html). Those terms allow accurate noncommercial reproduction of government materials, subject to exceptions, crediting the full original title/author and linking to the source, and restrict commercial redistribution without permission where not otherwise authorized. The [PHAC Health Infobase Open Government record](https://open.canada.ca/data/dataset/32570fdc-6d31-45cd-8e1d-5d9e0af8e268) identifies the portal under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada/). That licence allows broad reuse of covered information with attribution, without endorsement, and excludes certain third-party rights. No dataset-specific OGL declaration was found for these exact CSVs. The direct dashboard terms are the more conservative basis for the existing personal/noncommercial tracker. Proposed publication only of original aggregate count values and necessary provenance, not the raw dashboard code, branding, or full archive. Retain title, PHAC attribution, source link, date, scope and caveats. Reassess if use becomes commercial or the source indicates different terms. No separate authorization or endorsement is claimed.
+
+## Selected local preparation scope
+
+Use a distinct PHAC count metric for reported confirmed and probable measles cases, epidemiological year-to-date through December 12, 2026, with its own clearly identified legend and reporting note. Do not present this as the same metric as CDC confirmed US-resident year-to-date cases or WHO provisional monthly country counts. Retain the national WHO and CDC regional values and scales, showing the additional PHAC scale only when Canadian subdivisions are visible. Maintain source-level selection and reporting details. Begin with the 13 source-reported regional totals; the separate visitor count is reconciliation evidence, not part of any province or territory. Keep the raw files private. The local preparation adapter is now implemented. Run `npm run prepare:phac-measles` to verify the pinned artifact hashes, validate source counts and weekly reconciliation, and write the ignored `downloads/prepared/phac-measles-local.json` bundle. The candidate contains the 13 distinct regional observations; the visitor count is reconciliation evidence only. No published snapshots, database or deployment changes. Synthetic tests and lint await owner verification; snapshot integration follows.

@@ -27,6 +27,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
           "**/.git/**",
           "**/data/raw/who/measles/downloads/**",
           "**/data/raw/cdc/measles/downloads/**",
+          "**/data/raw/phac/measles/downloads/**",
         ],
       },
       ...(privatePreview ? { host: "127.0.0.1", cors: false } : {}),

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "phac-regional-measles",
+  "retrievedOn": "2026-12-24",
+  "year": 2026,
+  "sourceDataAsOf": "2026-12-12",
+  "sourceUpdate": "2026-12-21 15:00:00",
+  "reportWeek": 49,
+  "artifacts": [
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/geographic_distribution.csv",
+      "url": "https://health-infobase.canada.ca/src/data/measles-rubella/geographic_distribution.csv",
+      "bytes": 401,
+      "sha256": "48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c"
+    },
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/global_variables.csv",
+      "url": "https://health-infobase.canada.ca/src/data/measles-rubella/global_variables.csv",
+      "bytes": 3010,
+      "sha256": "e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817"
+    },
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/updateDate.csv",
+      "url": "https://health-infobase.canada.ca/src/data/measles-rubella/updateDate.csv",
+      "bytes": 19,
+      "sha256": "80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502"
+    },
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/figure2A-EpiCurvePT.csv",
+      "url": "https://health-infobase.canada.ca/src/data/measles-rubella/figure2A-EpiCurvePT.csv",
+      "bytes": 2002,
+      "sha256": "e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854"
+    },
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/page.html",
+      "url": "https://health-infobase.canada.ca/measles-rubella/",
+      "bytes": 87403,
+      "sha256": "46934be7ed31bd7f883c246691b19611f8ed77eeb97f8fd831958304e183ebcf"
+    },
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/data-loader.js",
+      "url": "https://health-infobase.canada.ca/src/js/measles-rubella/data-loader.js",
+      "bytes": 30914,
+      "sha256": "ba84a9a6d921db60369ebe7902e67984dbab1da92241b61c79e7a9222494644a"
+    },
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/map.js",
+      "url": "https://health-infobase.canada.ca/src/js/measles-rubella/map.js",
+      "bytes": 39664,
+      "sha256": "383c980bec1740410b614808536e83c1f61fd15ba29aa2619826d58b21b5cefa"
+    },
+    {
+      "path": "data/raw/phac/measles/downloads/2026-12-24/table.js",
+      "url": "https://health-infobase.canada.ca/src/js/measles-rubella/table.js",
+      "bytes": 27862,
+      "sha256": "a7d1403cd7ae3880b448fafa3a39c4cff4b6ee87dc2960fc47cb6a53e0d59284"
+    }
+  ],
+  "source": {
+    "id": "phac-regional-measles",
+    "publisher": "Public Health Agency of Canada",
+    "landingUrl": "https://health-infobase.canada.ca/measles-rubella/",
+    "attribution": "Source: Public Health Agency of Canada, Measles and rubella weekly monitoring report, epidemiological week 49 of 2026; updated December 21, retrieved December 24, 2026.",
+    "termsUrl": "https://www.canada.ca/en/transparency/terms.html",
+    "license": {
+      "id": "CANADA-TERMS-REVIEW",
+      "url": "https://www.canada.ca/en/transparency/terms.html"
+    }
+  },
+  "reuseReview": {
+    "status": "local_preparation_only",
+    "publicRedistributionCleared": false,
+    "basis": "Separate PHAC metric; accurate noncommercial reproduction review. No dataset-specific OGL declaration verified; public release remains a separate checkpoint."
+  },
+  "periodEvidence": {
+    "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+    "calendar": "PHAC epidemiological weeks 1\u201349, January 4\u2013December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+    "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+  },
+  "expectedDiagnostics": {
+    "jurisdictions": 13,
+    "positiveReports": 8,
+    "explicitZeros": 5,
+    "regionalTotal": 1130,
+    "internationalVisitors": 2,
+    "overallTotal": 1132,
+    "mappedReports": 13,
+    "mappedZeros": 5,
+    "unmappedReports": 0,
+    "weeklyRows": 49
+  }
+}
