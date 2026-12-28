@@ -1,10 +1,10 @@
 # Project status
 
-Updated: 2026-12-24 (local date).
+Updated: 2026-12-28 (local date).
 
 ## Current goal
 
-Influenza, worldwide dengue, national WHO measles and US regional CDC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The next goal is to expand disease and geographic coverage (Phase 7). Automated refresh remains pending. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Automated ingestion and operational monitoring (Phase 8) is the recommended next milestone; further disease expansion remains ongoing. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -210,7 +210,7 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 
 - Production release: owner approved the national-only release, confirmed production target and recovery history, and provided screenshots showing `5c8d1f5` Ready/Current on Vercel. Owner reported production synchronization inserted 135 observations and published 110 snapshots; all 110 hosted resources and five rejected requests passed, and the live Measles/USA/Canada/Chile and Influenza/Dengue checks passed. National Measles is now live as the third disease. No separate redeployment was needed. Role permissions have not been independently re-audited; CDC state-level data remains private.
 
-## Phase 7.8 — Regional source evaluation (2026-12-24, in progress)
+## Phase 7.8 — Regional source evaluation (2026-12-24–28, US and Canada complete)
 
 - Found owner commit `21d32b2` with the local Phase 7.7 release candidate and a clean working tree before acquisition. At that checkpoint final local, Neon and live release verification was unconfirmed; see the subsequent Phase 7.7 follow-up above.
 - Acquired the official CDC Measles page and its linked jurisdiction map JSON. Both files matched repeat downloads byte-for-byte. The current-year selection has 52 jurisdiction records, five explicit zeros, no blanks and 9,191 confirmed US-resident cases, reconciling with CDC's published summary. The cut-off is December 17, 2026; figures are year-to-date, not WHO's August onset month. NYC is a separate reporting jurisdiction without matching map geometry; the New York record must not be treated as full-state coverage.
@@ -261,3 +261,5 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 - Owner confirmed the revised colors work. Prepared the separate local PHAC release using the pinned original sources and private bundle parity, selected 13 regional records, release-specific run identity and digest, and preserved all 135 WHO national and 52 CDC jurisdiction observations. Normal generation succeeded (110 resources, 107 unchanged payloads, five mapped PHAC zeros). Added release, catalog/build and import/rollback verification coverage; existing historical baseline builders remain available. Owner verification, explicit production approval, Neon synchronization and deployment remain pending. No write to any database or external publication was performed.
 
 - Canadian release verification (2026-12-28): owner reported running the requested local release/lint/build/database checks. Screenshot confirmed isolated PostgreSQL test passed (one test, zero failures). Initial Neon development sync failed with CONNECT_TIMEOUT; owner reported successful retry with 13 inserted observations and 110 snapshots, followed by successful API verification (110 resources, five rejected requests; seven was the obsolete pre-Measles expectation). Owner subsequently reported the expected production synchronization result (13 inserted observations, 110 snapshots). Matching release commit/push, Vercel deployment and hosted parity/browser verification remain pending. No independent hosted API or production database inspection was performed.
+
+- Phase 7.8.7 complete (2026-12-28): release commit `0dfa5aa` is present on both local `main` and `origin/main`. Following the production sync, the owner confirmed the requested hosted API parity and live browser checks passed. The publication retains 110 snapshot resources, the WHO monthly national view and distinct CDC and PHAC regional year-to-date metrics with source-specific color scales. Hosted verification is owner-reported; the assistant did not independently query production. The monthly timeline remains planned for Phase 9, with automated ingestion recommended next in Phase 8.
