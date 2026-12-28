@@ -22,7 +22,7 @@ After linking the intended Neon project, run `neon env pull --service postgres -
 - `npm run db:sync:neon` applies migrations and imports snapshots into the linked cloud database using the direct connection.
 - `npm run dev:neon` uses the pooled connection for the local read API.
 
-The ordinary local commands are unchanged. These explicit cloud commands reject missing or non-Neon connection strings instead of silently using local PostgreSQL.
+The ordinary local commands still target local PostgreSQL by default; both sync paths use the baseline guard described below. These explicit cloud commands reject missing or non-Neon connection strings instead of silently using local PostgreSQL.
 
 ## Hosted map API (Vercel)
 
@@ -94,3 +94,71 @@ After preparing new source files, run `npm run prepare:maps` for static files an
 The map_snapshots table stores precomputed responses for compact maps and deferred details. The API reads these responses directly. Editing a revision by hand will not recompute the map. Only prepared observations are imported, so earlier raw records excluded by source preparation are outside this history. Refreshes are manual.
 
 Run `npm run test:db` with permission to create a temporary schema. The test checks the migrations, repeated imports, snapshot parity, rollback and synthetic corrections in isolation, then removes its own schema.
+
+## Private PHAC ingestion archive (Phase 8.4)
+
+This pilot accepts **private local review releases only**. It does not update the application's public snapshots, publish new PHAC counts, or change the production API role. The original four CSVs remain in the ignored local staged archive; new accepted releases additionally retain exact bytes (base64) in a private local database archive. No real staged PHAC files may be uploaded to Neon or CI until the owner reviews storage and redistribution scope.
+
+### Initialize and use a separate local role
+
+Start local PostgreSQL, and ensure the existing published local database is already at the current 110-resource release. Prepare the staged candidate with `npm run prepare:staged-phac-measles` if not already present. Initialization is a one-time owner operation. Use your local database owner URL (replace the username with your own):
+
+```sh
+PHAC_INGESTION_DATABASE_URL="postgres://$(whoami)@127.0.0.1:5432/disease_tracker" npm run db:init:phac-ingestion
+```
+
+Expected first initialization: `status: "initialized"`, 13 baseline regional observations, 110 archived snapshots. Repeating initialization returns `already_initialized`. An out-of-date public baseline is rejected instead of being silently corrected.
+
+As the local database owner, open `psql -d disease_tracker` and create a separate writer (once; do not reuse the API role). Use the interactive password command if your local setup requires password authentication. Do not grant a production role membership, schema ownership, DDL, DELETE or public-table writes.
+
+```sql
+CREATE ROLE phac_ingestion_writer LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;
+GRANT CONNECT ON DATABASE disease_tracker TO phac_ingestion_writer;
+GRANT USAGE ON SCHEMA public, phac_ingestion_dev TO phac_ingestion_writer;
+GRANT SELECT ON public.map_snapshots TO phac_ingestion_writer;
+GRANT SELECT ON ALL TABLES IN SCHEMA phac_ingestion_dev TO phac_ingestion_writer;
+GRANT INSERT ON phac_ingestion_dev.sources, phac_ingestion_dev.datasets,
+  phac_ingestion_dev.dataset_metrics, phac_ingestion_dev.locations,
+  phac_ingestion_dev.definitions, phac_ingestion_dev.series,
+  phac_ingestion_dev.ingestion_runs, phac_ingestion_dev.observation_revisions,
+  phac_ingestion_dev.archived_payloads, phac_ingestion_dev.accepted_releases
+  TO phac_ingestion_writer;
+GRANT UPDATE ON phac_ingestion_dev.sources, phac_ingestion_dev.datasets,
+  phac_ingestion_dev.locations TO phac_ingestion_writer;
+```
+
+Set the dedicated `PHAC_INGESTION_DATABASE_URL` privately (for example, export it from an ignored local env file or use the appropriate local password mechanism). It must point to loopback, with no connection URL options. The ingestion CLI never reads the ordinary `DATABASE_URL` as a fallback.
+
+```sh
+export PHAC_INGESTION_DATABASE_URL="postgres://phac_ingestion_writer@127.0.0.1:5432/disease_tracker"
+npm run db:sync:phac-ingestion -- <validated-candidate-id>
+```
+
+Replace the ID with the exact ID printed by Phase 8.3 preparation. With the currently pinned release, expect `status: "unchanged"`, `inserted: 0`, `snapshots: 110`; the initial archived public baseline already represents those source bytes. A later valid source release returns `accepted_private` and 13 new revision rows. Replaying it returns `unchanged` without new writes. A previous source update, a same-marker different release, a regression of the reporting cutoff, an archive-anchor mismatch, or changed public DB resources stops the transaction. Do not clear the archive to bypass any of these checks.
+
+Verify the writer's effective privileges as owner (including any existing grants):
+
+```sql
+SELECT has_table_privilege('phac_ingestion_writer', 'public.map_snapshots', 'SELECT') AS can_read_baseline,
+       has_table_privilege('phac_ingestion_writer', 'public.map_snapshots', 'INSERT,UPDATE,DELETE') AS can_write_public,
+       has_table_privilege('phac_ingestion_writer', 'phac_ingestion_dev.accepted_releases', 'INSERT') AS can_append_archive,
+       has_table_privilege('phac_ingestion_writer', 'phac_ingestion_dev.accepted_releases', 'UPDATE,DELETE') AS can_rewrite_archive;
+SELECT id, source_update, data_as_of, accepted_at
+FROM phac_ingestion_dev.accepted_releases ORDER BY source_update DESC;
+```
+
+Expected privilege results: true, false, true, false. Also verify the actual read-only API role has no USAGE on `phac_ingestion_dev` and no SELECT on its tables. If an existing public or inherited grant gives more access than expected, stop and review with the owner.
+
+### Baseline guard for ordinary published sync
+
+`npm run db:sync` and the explicit Neon sync wrapper now reject a changed, nonempty published snapshot set by default. For an intentional owner-approved release, independently verify the target database and current release digest reported by the guard, then pass `EXPECTED_BASELINE_DIGEST` for that exact reviewed baseline in the command environment. Do not automatically retry with the error's digest. A concurrent change invalidates the approval; the shared advisory transaction lock protects cooperating importers. Empty databases can still be initialized and identical snapshots replayed. Private candidates are rejected even with an expected baseline. No new production synchronization is approved in this phase.
+
+### Archive and recovery
+
+The archive records one immutable accepted release per source content digest and source update. The initial entry holds the pinned public PHAC bundle and all 110 published payloads; original pinned source artifacts remain in their existing private local archive. Subsequent entries hold their full validated manifest, PHAC bundle and four exact source CSVs, with a complete path-to-payload digest map. Identical payloads are stored once. The shared observation revision tables retain each run and reporting period separately. No national WHO monthly or CDC YTD observation is imported into the private PHAC observation tables.
+
+Back up `phac_ingestion_dev` using an owner-controlled local database backup (e.g. `pg_dump --schema=phac_ingestion_dev --format=custom --file=/path/to/private-backup.dump disease_tracker`); retain the ignored original pinned source archive separately. Store backups privately, outside Git and CI artifacts. Recovery is read-only via `recoverPhacRelease(db, id)` in `database/phac-ingestion.js`: it verifies each resource hash, the candidate manifest/bundle identity and archived source hashes, then returns the complete snapshot set and release metadata without relying on current tracked files. Review and restore into a separate private location, not public tables. Re-anchoring to a different public release or publishing a recovered candidate requires a later, explicitly reviewed procedure.
+
+### Integration verification
+
+Run `npm run test:db:ingestion` locally and `npm run test:db:ingestion:neon` only after verifying that `.env.local` points to Neon development. Both run two isolated-schema tests using synthetic new PHAC inputs and the existing published baseline. The tests require a development owner connection to create/drop their temporary schemas, not the restricted operational writer. They exercise transactional rejection, replay, revisions, recovery and baseline protection. Neither writes actual public tables or transfers new real PHAC artifacts. Also run `npm run test:db` for the existing importer regression suite, which is one integration test. No credentials or private files should appear in CI or logs.

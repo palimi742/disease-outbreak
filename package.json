@@ -53,7 +53,11 @@
     "test:phac-measles": "node --test scripts/tests/sources/phac-measles.test.js",
     "prepare:phac-measles-maps": "npm run prepare:phac-measles && node scripts/snapshots/prepare-phac-measles-maps.js",
     "prepare:phac-measles-release": "npm run prepare:phac-measles && node scripts/snapshots/prepare-phac-measles-release.js",
-    "test:phac-measles-release": "node --test scripts/tests/snapshots/build-phac-measles-release.test.js"
+    "test:phac-measles-release": "node --test scripts/tests/snapshots/build-phac-measles-release.test.js",
+    "db:init:phac-ingestion": "node database/phac-ingestion-run.js init",
+    "db:sync:phac-ingestion": "node database/phac-ingestion-run.js sync",
+    "test:db:ingestion": "node --test database/phac-ingestion.test.js",
+    "test:db:ingestion:neon": "node --env-file=.env.local database/neon-run.js test-ingestion"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

@@ -5,11 +5,12 @@ import process from "node:process";
 const commands = {
   sync: ["database/sync.js"],
   test: ["--test", "database/import.test.js"],
+  "test-ingestion": ["--test", "database/phac-ingestion.test.js"],
   dev: ["node_modules/vite/bin/vite.js", "--mode", "database"],
 };
 const task = process.argv[2];
 if (!Object.hasOwn(commands, task))
-  throw new Error("Expected sync, test or dev");
+  throw new Error("Expected sync, test, test-ingestion or dev");
 
 // Migrations and tests need a direct connection; API reads use the pooled URL.
 const variable = task === "dev" ? "DATABASE_URL" : "DATABASE_URL_UNPOOLED";

@@ -3,7 +3,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { diseases, metrics } from "../src/lib/surveillance/catalog.js";
 import { canonical, acceptBundle } from "../src/lib/surveillance/contracts.js";
 
-async function migrate(sql) {
+export async function migrate(sql) {
   const dir = new URL("./migrations/", import.meta.url);
   await sql`CREATE TABLE IF NOT EXISTS schema_migrations (filename text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`;
   for (const filename of (await readdir(dir))
@@ -25,7 +25,7 @@ function area(l) {
   return !l.geographyNote && /^[A-Z]{2}-[A-Z0-9]+$/.test(code) ? code : l.id;
 }
 
-async function loadBundle(sql, b) {
+export async function loadBundle(sql, b) {
   acceptBundle(b);
   const { runs, observations, ...catalog } = b;
   if (runs.length !== 1 || b.datasets.length !== 1)
@@ -65,11 +65,7 @@ async function loadBundle(sql, b) {
   }
   return observations.length;
 }
-export async function sync(
-  db,
-  { bundles, files },
-  { schema, onProgress } = {},
-) {
+export async function importTransaction(db, schema, work) {
   return db.begin(async (sql) => {
     if (schema !== undefined) {
       // Set the path inside each transaction, rather than relying on connection
@@ -80,12 +76,59 @@ export async function sync(
         throw new Error("Unable to select requested import schema");
     }
     await sql`SELECT pg_advisory_xact_lock(7850091)`;
+    return work(sql);
+  });
+}
+
+export async function seedRegistry(sql) {
+  for (const d of Object.values(diseases))
+    await sql`INSERT INTO diseases VALUES (${d.id},${d.name},${d.aliases}) ON CONFLICT DO NOTHING`;
+  for (const m of Object.values(metrics))
+    await sql`INSERT INTO metrics VALUES (${m.id},${m.name},${m.kind},${m.unit},${m.definition}) ON CONFLICT DO NOTHING`;
+}
+
+export const digest = (value) =>
+  createHash("sha256").update(canonical(value)).digest("hex");
+export const resourceDigests = (files) =>
+  Object.fromEntries(
+    Object.entries(files).map(([path, payload]) => [path, digest(payload)]),
+  );
+
+export async function sync(
+  db,
+  { bundles, files },
+  {
+    schema,
+    onProgress,
+    guardBaseline = schema === undefined || schema === "public",
+    expectedBaseline,
+  } = {},
+) {
+  if (
+    bundles.some((b) => b.datasets.some((d) => d.localOnly)) ||
+    Object.values(files).some((payload) => payload.localOnly === true)
+  )
+    throw new Error("Private candidate cannot enter the published importer");
+  return importTransaction(db, schema, async (sql) => {
     await migrate(sql);
     onProgress?.("Migrations complete");
-    for (const d of Object.values(diseases))
-      await sql`INSERT INTO diseases VALUES (${d.id},${d.name},${d.aliases}) ON CONFLICT DO NOTHING`;
-    for (const m of Object.values(metrics))
-      await sql`INSERT INTO metrics VALUES (${m.id},${m.name},${m.kind},${m.unit},${m.definition}) ON CONFLICT DO NOTHING`;
+    if (guardBaseline) {
+      const rows = await sql`SELECT path,payload FROM map_snapshots`;
+      const current = digest(
+        resourceDigests(
+          Object.fromEntries(rows.map((r) => [r.path, r.payload])),
+        ),
+      );
+      const next = digest(resourceDigests(files));
+      if (rows.length && current !== next && current !== expectedBaseline)
+        throw new Error(
+          "Published baseline differs; review before explicit synchronization. Current digest: " +
+            current,
+        );
+      if (expectedBaseline && current !== expectedBaseline && current !== next)
+        throw new Error("Expected published baseline does not match");
+    }
+    await seedRegistry(sql);
     let inserted = 0;
     for (const b of bundles) {
       const count = await loadBundle(sql, b);

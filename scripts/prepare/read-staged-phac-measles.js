@@ -174,5 +174,5 @@ export async function readStagedPhacMeasles({ root, pinned, reviewedSchema }) {
       revision: pinned.periodEvidence.revision,
     },
   };
-  return { metadata, raw, matchesPinnedRelease };
+  return { metadata, raw, matchesPinnedRelease, files };
 }

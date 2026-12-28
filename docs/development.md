@@ -42,3 +42,7 @@ The app now loads compact, precomputed map snapshots only when their disease is 
 The initial production JavaScript bundle decreased from approximately 11.46 MB to 0.66 MB (uncompressed, about a 94% reduction). The production manifest test enforces a 750 KB initial JavaScript budget and checks that surveillance datasets are not statically included in the entry's dependency graph. Deferred datasets still have their own download costs.
 
 `npm run build` automatically regenerates the map snapshots before bundling. To verify the production loading budget, run `node --test scripts/tests/snapshots/loading-build.test.js` after a build.
+
+## Automated PHAC ingestion (Phase 8.4)
+
+Follow the [private ingestion database workflow](../database/README.md#private-phac-ingestion-archive-phase-84). Run the staged-source tests, the two ingestion database integration tests locally and on the verified Neon development branch, and the existing database integration test. Do not run new data through the ordinary published sync path; real staged PHAC releases remain local-only. Phase 8.5 will address scheduling separately.
