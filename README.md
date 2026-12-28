@@ -10,7 +10,7 @@ An interactive global disease surveillance platform. Search for a disease and ex
 - Geographic color scales based on each disease's available surveillance metrics.
 - Detailed observations with reporting periods, source attribution and coverage limitations.
 - PostgreSQL-backed API with validated data imports and historical observation storage.
-- Influenza, dengue, national measles and US regional measles surveillance are deployed. Canadian measles regional coverage is planned.
+- Influenza, dengue, national measles and US and Canadian regional measles surveillance are deployed.
 
 The application displays the latest validated imported snapshots, not real-time infection estimates. Data updates are currently manual. Missing observations are distinguished from reported zero.
 
@@ -48,12 +48,12 @@ For database-backed development, migrations and deployment configuration, see th
 | 5     | Dynamic disease catalog and search                   | Complete                         |
 | 6     | Reusable disease visualization architecture          | Complete                         |
 | 7     | Expand disease and regional coverage                 | In progress                      |
-| 8     | Automated ingestion, validation and monitoring       | Planned                          |
+| 8     | Automated ingestion, validation and monitoring       | In progress                      |
 | 9     | Historical timelines, charts and coverage indicators | Planned                          |
 | 10    | Compatible disease comparisons                       | Planned                          |
 | 11    | Optional source-grounded AI features                 | Planned                          |
 
-The next goal is to expand disease and regional coverage by integrating verified surveillance datasets, one at a time, using the reusable disease visualization architecture. See the [detailed roadmap](docs/roadmap.md) for implementation steps and completion criteria.
+The next milestone is automated ingestion and operational monitoring, beginning with a proposed PHAC regional Measles pilot. See the [source review](docs/phase-8-source-review.md) and [detailed roadmap](docs/roadmap.md) for implementation steps and completion criteria.
 
 ## Documentation
 

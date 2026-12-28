@@ -154,16 +154,48 @@ Expect isolated integration/replay/rollback success and full published baseline 
 
 **Done when:** each accepted disease is searchable and displays validated observations with actual units, reporting periods, definitions and sources, clearly distinguishes missing and zero, passes regression and multi-mode verification, and has documented coverage/licensing limitations. Expand one disease at a time; no numerical disease-count target overrides source fitness.
 
-## Phase 8 — Automated ingestion and operational monitoring
+## Phase 8 — Automated ingestion and operational monitoring (in progress)
 
-- [ ] Make retrieval repeatable per source, including authentication, licensing constraints and safe handling of manual-only sources.
-- [ ] Introduce scheduled GitHub Actions with manual dispatch and a development-first validation workflow. Set schedules according to each source's actual publication cadence.
-- [ ] Stage and validate complete inputs before publication; use transactional import and preserve the last valid snapshots when acquisition or validation fails.
-- [ ] Provide narrowly scoped ingestion credentials separate from the public read API. Prevent overlapping runs, credential leakage and unnecessary database consumption.
-- [ ] Record run status, source check time, data cutoff, publication time, failures and revision history. Show appropriate freshness in the application and establish alerts or review procedures.
-- [ ] Add CI checks for formatting, lint, tests, builds and database migration/import checks. Document recovery and rollback procedures.
+Start with one already published source, **PHAC regional Measles**, proposed in the [Phase 8.1 source review](phase-8-source-review.md). Keep other sources on their existing manual workflows until each meets the same access, reuse and validation gates. Owner approval of the pilot precedes implementation.
 
-**Done when:** at least one suitable source is retrieved, validated and published on schedule without manual intervention, replay is safe, a simulated failure leaves the last accepted snapshot available, and other sources can be added incrementally.
+### 8.1 — Source acquisition and automation feasibility review
+
+- [x] Inventory existing official sources, acquisition methods, reporting cadence, reuse restrictions and automation feasibility; distinguish verified prior access from fresh access attempts.
+- [x] Recommend the PHAC regional Measles pilot, document source inputs, unchanged/revision handling, known gaps and Phase 9 constraints.
+- [ ] Owner approves pilot scope before Phase 8.2. Fresh runner access remains unverified.
+
+### 8.2 — Automated source retrieval
+
+- [ ] Implement credential-free, allowlisted and bounded official retrieval for the PHAC data files, with ignored staged inputs, exact hashes, release metadata and consistent multi-file acquisition.
+- [ ] Demonstrate unchanged retrieval, changed-source detection and retrieval failure without touching published data or a database. Stop on access restrictions; retain manual fallback.
+
+### 8.3 — Automated preparation and validation
+
+- [ ] Reuse existing source adapters/contracts; separate dynamic release validation from pinned historical replay. Preserve scope, calendar, definitions, explicit zeros, missing observations and provenance; gate year rollover and schema/terms changes.
+- [ ] Compose and validate complete candidate snapshots/catalog against the latest accepted baseline. Verify unchanged unrelated resources and reject incomplete or inconsistent releases.
+
+### 8.4 — Safe database synchronization
+
+- [ ] Reuse transactional import, advisory lock and revision storage; add explicit baseline/version guards to prevent stale imports or partial publication from rolling back other datasets. Verify replay/unchanged detection skips unnecessary writes and failures preserve the last valid release.
+- [ ] Choose durable private authorized archive/accepted-state storage; preserve historical revisions and document recovery of the complete publication independently of stale tracked files.
+- [ ] Establish least-privilege ingestion credentials separate from read-only API credentials. Verify local and Neon development before requesting any production synchronization.
+
+### 8.5 — Scheduled GitHub Actions
+
+- [ ] Introduce manual dispatch and a source-cadence development-only schedule with concurrency, bounded retries/timeouts, protected secrets, and durable accepted-state checks. Do not upload restricted raw sources or patient-level data as CI artifacts.
+- [ ] Add formatting, lint, tests, builds and migration/import CI checks where relevant; production workflow remains disabled pending owner approval.
+
+### 8.6 — Monitoring, logging and failure handling
+
+- [ ] Track source check time, source update, data cutoff, publication time, changes/unchanged runs, revisions and failures; distinguish delay, unavailable, invalid and rejected candidates.
+- [ ] Document alerts, review, replay, rollback and recovery, including stale-source expectations and costs. Expose appropriate freshness without suggesting real-time data.
+
+### 8.7 — Testing and production release
+
+- [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
+- [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
+
+**Done when:** at least one suitable source is retrieved, validated and published on schedule without manual intervention after explicit production approval; replay is safe, a simulated failure leaves the last accepted snapshot available, and other sources can be added incrementally. Phase 9's historical views are not part of this implementation.
 
 ## Phase 9 — Historical timelines and charts
 

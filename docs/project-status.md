@@ -4,7 +4,7 @@ Updated: 2026-12-28 (local date).
 
 ## Current goal
 
-Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Automated ingestion and operational monitoring (Phase 8) is the recommended next milestone; further disease expansion remains ongoing. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Automated ingestion and operational monitoring (Phase 8) is in progress at the source-review checkpoint; further disease expansion remains ongoing. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -228,8 +228,8 @@ Validation at the initial two-disease verification checkpoint: all 52 JavaScript
 
 ## Next tasks
 
-1. Add verified official datasets for further diseases and geographic gaps, one at a time (Phase 7).
-2. Add repeatable source retrieval, validation, atomic publication, freshness/failure reporting, and retention of the last valid snapshot. Manual extracts require source-specific acquisition work before unattended refresh is possible.
+1. Obtain owner approval of the Phase 8.1 PHAC regional Measles pilot; then implement staged retrieval (8.2), validation, transactional publication and operational monitoring one checkpoint at a time. Manual sources stay manual until verified.
+2. Continue adding verified datasets for further diseases and geographic gaps, one at a time (Phase 7), after the pilot is established.
 3. Add historical trends, coverage indicators, compatible comparisons, and optional source-grounded AI features in that order.
 
 See [roadmap](roadmap.md) for completion criteria and development workflow.
@@ -263,3 +263,9 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 - Canadian release verification (2026-12-28): owner reported running the requested local release/lint/build/database checks. Screenshot confirmed isolated PostgreSQL test passed (one test, zero failures). Initial Neon development sync failed with CONNECT_TIMEOUT; owner reported successful retry with 13 inserted observations and 110 snapshots, followed by successful API verification (110 resources, five rejected requests; seven was the obsolete pre-Measles expectation). Owner subsequently reported the expected production synchronization result (13 inserted observations, 110 snapshots). Matching release commit/push, Vercel deployment and hosted parity/browser verification remain pending. No independent hosted API or production database inspection was performed.
 
 - Phase 7.8.7 complete (2026-12-28): release commit `0dfa5aa` is present on both local `main` and `origin/main`. Following the production sync, the owner confirmed the requested hosted API parity and live browser checks passed. The publication retains 110 snapshot resources, the WHO monthly national view and distinct CDC and PHAC regional year-to-date metrics with source-specific color scales. Hosted verification is owner-reported; the assistant did not independently query production. The monthly timeline remains planned for Phase 9, with automated ingestion recommended next in Phase 8.
+
+## Phase 8.1 — Source automation feasibility (2026-12-28)
+
+- Inspected clean `main` at `4122f62`, existing source notes/provenance, preparation scripts, snapshot builders, PostgreSQL import and project workflow. Added the [source review](phase-8-source-review.md), covering all current and archived surveillance sources, access methods, reporting cadence, reuse limits and priorities. Reorganized Phase 8 into seven gated subphases.
+- Recommend PHAC regional Measles as the first pilot (four small official CSVs with independent regional/weekly/overall reconciliation); CDC regional Measles is the next candidate. Official PHAC report cadence and general noncommercial reproduction terms rechecked. Prior repeat retrieval is documented; fresh HEAD probes failed at DNS resolution in this environment and no new source artifacts were acquired. Confirm runner access in Phase 8.2.
+- Existing preparation and release digests are version-pinned; transactional sync preserves revisions but needs accepted-baseline protection against stale or incomplete snapshot publication. Durable private accepted state, separate credentials, safe year rollover and source-specific history are planned. No runtime, source, snapshot, database, workflow or deployment changes. Review complete; owner pilot approval and subsequent implementation pending. No automated test suites run for this documentation-only checkpoint; existing known Alberta and Vite warnings remain.
