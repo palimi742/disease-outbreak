@@ -9,7 +9,7 @@ export const metrics = {
     name: "Provisional reported measles cases",
     kind: "count",
     unit: "cases",
-    scale: [0, 20000],
+    scale: [0, 1000],
     definition:
       "WHO monthly source-reported measles total, including clinically compatible (temporarily including pending cases), epidemiologically linked and laboratory-confirmed cases. Counts are provisional; reporting completeness is unknown.",
     componentsRequired: false,
@@ -19,7 +19,7 @@ export const metrics = {
     name: "CDC confirmed measles cases among US residents",
     kind: "count",
     unit: "cases",
-    scale: [0, 3000],
+    scale: [0, 1000],
     definition:
       "CDC jurisdiction-reported confirmed measles cases among US residents, excluding international visitors and probable cases; preliminary year-to-date counts.",
     componentsRequired: false,
@@ -29,7 +29,7 @@ export const metrics = {
     name: "PHAC reported confirmed and probable measles cases",
     kind: "count",
     unit: "cases",
-    scale: [0, 1000],
+    scale: [0, 500],
     definition:
       "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
     componentsRequired: false,

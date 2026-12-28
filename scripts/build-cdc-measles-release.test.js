@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { buildNationalSnapshots, buildSnapshots } from "./build-snapshots.js";
+import {
+  buildNationalSnapshots,
+  buildUsRegionalSnapshots,
+} from "./build-snapshots.js";
 import {
   buildCdcMeaslesRelease,
   releaseReview,
@@ -14,7 +17,7 @@ const extract = read("src/data/surveillance/cdc-measles.json");
 const baseline = buildNationalSnapshots();
 
 test("published regional extract changes only the Measles pair and catalog", () => {
-  const release = buildSnapshots();
+  const release = buildUsRegionalSnapshots();
   assert.equal(Object.keys(release.files).length, 110);
   assert.deepEqual(Object.keys(release.files), Object.keys(baseline.files));
   const changed = new Set([
@@ -25,7 +28,12 @@ test("published regional extract changes only the Measles pair and catalog", () 
   for (const path of Object.keys(release.files)) {
     if (!changed.has(path))
       assert.deepEqual(release.files[path], baseline.files[path], path);
-    assert.deepEqual(release.files[path], read(`src/data/maps/${path}`), path);
+    if (!changed.has(path))
+      assert.deepEqual(
+        release.files[path],
+        read(`src/data/maps/${path}`),
+        path,
+      );
   }
   const map = release.files["measles.json"];
   const details = release.files["measles-details.json"];

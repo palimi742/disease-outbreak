@@ -173,14 +173,14 @@ test("rejects mismatched weekly evidence, duplicates, and populated future weeks
 });
 
 test("private Canadian candidate preserves the published baseline and rejects prepared value drift", async () => {
-  const { buildSnapshots } = await import("./build-snapshots.js");
+  const { buildUsRegionalSnapshots } = await import("./build-snapshots.js");
   const { buildPhacMeaslesCandidate } =
     await import("./build-phac-measles-candidate.js");
   const raw = fixture();
   const { bundle, diagnostics } = adapt(raw);
   const pinned = { ...metadata, expectedDiagnostics: diagnostics };
   const local = { localOnly: true, metadata: pinned, bundle, diagnostics };
-  const baseline = buildSnapshots();
+  const baseline = buildUsRegionalSnapshots();
   const candidate = buildPhacMeaslesCandidate(
     baseline,
     local,

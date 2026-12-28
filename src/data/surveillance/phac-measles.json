@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "bundle": {
+    "schemaVersion": 1,
+    "sources": [
+      {
+        "id": "phac-regional-measles",
+        "publisher": "Public Health Agency of Canada",
+        "landingUrl": "https://health-infobase.canada.ca/measles-rubella/",
+        "attribution": "Source: Public Health Agency of Canada, Measles and rubella weekly monitoring report, epidemiological week 49 of 2026; updated December 21, retrieved December 24, 2026.",
+        "termsUrl": "https://www.canada.ca/en/transparency/terms.html",
+        "license": {
+          "id": "CANADA-TERMS-REVIEW",
+          "url": "https://www.canada.ca/en/transparency/terms.html"
+        }
+      }
+    ],
+    "datasets": [
+      {
+        "id": "phac-regional-measles",
+        "sourceId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricIds": ["measles_phac_confirmed_probable_cases"],
+        "coverage": "13 Canadian provinces and territories; no national or visitor observation",
+        "refreshPolicy": "Pinned manual PHAC export",
+        "dimensions": [],
+        "license": {
+          "id": "CANADA-TERMS-REVIEW",
+          "url": "https://www.canada.ca/en/transparency/terms.html"
+        },
+        "attribution": "Source: Public Health Agency of Canada, Measles and rubella weekly monitoring report, epidemiological week 49 of 2026; updated December 21, retrieved December 24, 2026.",
+        "localOnly": false,
+        "reuseReview": {
+          "status": "reviewed_noncommercial_release_preparation",
+          "reviewedOn": "2026-12-28",
+          "basis": "Selected original provincial and territorial aggregate counts only; prior Canada.ca accurate noncommercial reproduction review. No dataset-specific OGL declaration or separate written authorization verified.",
+          "disclaimer": "Outbreak Tracker is independent and is not endorsed by the Public Health Agency of Canada or the Government of Canada."
+        }
+      }
+    ],
+    "locations": [
+      {
+        "id": "country:CAN",
+        "name": "Canada",
+        "level": "country",
+        "parentId": null,
+        "externalCodes": { "iso3": "CAN" }
+      },
+      {
+        "id": "CA-NL",
+        "name": "Newfoundland and Labrador",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-NL",
+          "pruid": "10"
+        }
+      },
+      {
+        "id": "CA-PE",
+        "name": "Prince Edward Island",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-PE",
+          "pruid": "11"
+        }
+      },
+      {
+        "id": "CA-NS",
+        "name": "Nova Scotia",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-NS",
+          "pruid": "12"
+        }
+      },
+      {
+        "id": "CA-NB",
+        "name": "New Brunswick",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-NB",
+          "pruid": "13"
+        }
+      },
+      {
+        "id": "CA-QC",
+        "name": "Quebec",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-QC",
+          "pruid": "24"
+        }
+      },
+      {
+        "id": "CA-ON",
+        "name": "Ontario",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-ON",
+          "pruid": "35"
+        }
+      },
+      {
+        "id": "CA-MB",
+        "name": "Manitoba",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-MB",
+          "pruid": "46"
+        }
+      },
+      {
+        "id": "CA-SK",
+        "name": "Saskatchewan",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-SK",
+          "pruid": "47"
+        }
+      },
+      {
+        "id": "CA-AB",
+        "name": "Alberta",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-AB",
+          "pruid": "48"
+        }
+      },
+      {
+        "id": "CA-BC",
+        "name": "British Columbia",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-BC",
+          "pruid": "59"
+        }
+      },
+      {
+        "id": "CA-YT",
+        "name": "Yukon",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-YT",
+          "pruid": "60"
+        }
+      },
+      {
+        "id": "CA-NT",
+        "name": "Northwest Territories",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-NT",
+          "pruid": "61"
+        }
+      },
+      {
+        "id": "CA-NU",
+        "name": "Nunavut",
+        "level": "subnational",
+        "parentId": "country:CAN",
+        "externalCodes": {
+          "iso3": "CAN",
+          "subdivision": "CA-NU",
+          "pruid": "62"
+        }
+      }
+    ],
+    "definitions": [
+      {
+        "id": "phac-regional-measles:CA-NL:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Newfoundland and Labrador; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-PE:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Prince Edward Island; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-NS:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Nova Scotia; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-NB:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to New Brunswick; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-QC:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Quebec reports, including some temporarily residing individuals",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-ON:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Ontario; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-MB:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Manitoba; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-SK:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Saskatchewan; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-AB:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Alberta; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-BC:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to British Columbia; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-YT:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Yukon; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-NT:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Northwest Territories; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      },
+      {
+        "id": "phac-regional-measles:CA-NU:definition:1",
+        "version": 1,
+        "caseClassification": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
+        "surveillanceSetting": "Provincial and territorial surveillance reports to PHAC",
+        "populationScope": "Reports attributed to Nunavut; separately reported international visitors excluded",
+        "methodology": "Preserve the source geographic total; no geographic aggregation or class estimation."
+      }
+    ],
+    "series": [
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-NL",
+        "definitionId": "phac-regional-measles:CA-NL:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NL\",\"phac-regional-measles:CA-NL:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-PE",
+        "definitionId": "phac-regional-measles:CA-PE:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-PE\",\"phac-regional-measles:CA-PE:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-NS",
+        "definitionId": "phac-regional-measles:CA-NS:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NS\",\"phac-regional-measles:CA-NS:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-NB",
+        "definitionId": "phac-regional-measles:CA-NB:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NB\",\"phac-regional-measles:CA-NB:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-QC",
+        "definitionId": "phac-regional-measles:CA-QC:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-QC\",\"phac-regional-measles:CA-QC:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-ON",
+        "definitionId": "phac-regional-measles:CA-ON:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-ON\",\"phac-regional-measles:CA-ON:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-MB",
+        "definitionId": "phac-regional-measles:CA-MB:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-MB\",\"phac-regional-measles:CA-MB:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-SK",
+        "definitionId": "phac-regional-measles:CA-SK:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-SK\",\"phac-regional-measles:CA-SK:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-AB",
+        "definitionId": "phac-regional-measles:CA-AB:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-AB\",\"phac-regional-measles:CA-AB:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-BC",
+        "definitionId": "phac-regional-measles:CA-BC:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-BC\",\"phac-regional-measles:CA-BC:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-YT",
+        "definitionId": "phac-regional-measles:CA-YT:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-YT\",\"phac-regional-measles:CA-YT:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-NT",
+        "definitionId": "phac-regional-measles:CA-NT:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NT\",\"phac-regional-measles:CA-NT:definition:1\",{}]"
+      },
+      {
+        "datasetId": "phac-regional-measles",
+        "diseaseId": "measles",
+        "metricId": "measles_phac_confirmed_probable_cases",
+        "locationId": "CA-NU",
+        "definitionId": "phac-regional-measles:CA-NU:definition:1",
+        "dimensions": {},
+        "id": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NU\",\"phac-regional-measles:CA-NU:definition:1\",{}]"
+      }
+    ],
+    "runs": [
+      {
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+        "datasetId": "phac-regional-measles",
+        "retrievedAt": null,
+        "retrievedOn": "2026-12-24",
+        "sourcePublishedAt": null,
+        "sourceDataAsOf": "2026-12-12",
+        "artifactReference": "https://health-infobase.canada.ca/src/data/measles-rubella/geographic_distribution.csv",
+        "artifactHash": "48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c",
+        "adapterVersion": "1",
+        "status": "validated_selected_extract"
+      }
+    ],
+    "observations": [
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:4",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NL\",\"phac-regional-measles:CA-NL:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:6",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform",
+          "literal_source_zero"
+        ],
+        "sourceDetails": {
+          "pruid": "10",
+          "pt_name": "Newfoundland and Labrador",
+          "num_new_cases": "0",
+          "num_cases": "0",
+          "last_onset_epi_week": ""
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:9",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-PE\",\"phac-regional-measles:CA-PE:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:11",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform",
+          "literal_source_zero"
+        ],
+        "sourceDetails": {
+          "pruid": "11",
+          "pt_name": "Prince Edward Island",
+          "num_new_cases": "0",
+          "num_cases": "0",
+          "last_onset_epi_week": ""
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:6",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NS\",\"phac-regional-measles:CA-NS:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 10,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:8",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform"
+        ],
+        "sourceDetails": {
+          "pruid": "12",
+          "pt_name": "Nova Scotia",
+          "num_new_cases": "0",
+          "num_cases": "10",
+          "last_onset_epi_week": "6"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:3",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NB\",\"phac-regional-measles:CA-NB:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 1,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:5",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform"
+        ],
+        "sourceDetails": {
+          "pruid": "13",
+          "pt_name": "New Brunswick",
+          "num_new_cases": "0",
+          "num_cases": "1",
+          "last_onset_epi_week": "27"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:10",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-QC\",\"phac-regional-measles:CA-QC:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 34,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:12",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform",
+          "temporary_residence_scope"
+        ],
+        "sourceDetails": {
+          "pruid": "24",
+          "pt_name": "Quebec",
+          "num_new_cases": "0",
+          "num_cases": "34",
+          "last_onset_epi_week": "41"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:8",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-ON\",\"phac-regional-measles:CA-ON:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 38,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:10",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform"
+        ],
+        "sourceDetails": {
+          "pruid": "35",
+          "pt_name": "Ontario",
+          "num_new_cases": "0",
+          "num_cases": "38",
+          "last_onset_epi_week": "46"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:2",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-MB\",\"phac-regional-measles:CA-MB:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 680,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:4",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform"
+        ],
+        "sourceDetails": {
+          "pruid": "46",
+          "pt_name": "Manitoba",
+          "num_new_cases": "0",
+          "num_cases": "680",
+          "last_onset_epi_week": "31"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:11",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-SK\",\"phac-regional-measles:CA-SK:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 5,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:13",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform"
+        ],
+        "sourceDetails": {
+          "pruid": "47",
+          "pt_name": "Saskatchewan",
+          "num_new_cases": "0",
+          "num_cases": "5",
+          "last_onset_epi_week": "6"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:0",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-AB\",\"phac-regional-measles:CA-AB:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 312,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:2",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform"
+        ],
+        "sourceDetails": {
+          "pruid": "48",
+          "pt_name": "Alberta",
+          "num_new_cases": "0",
+          "num_cases": "312",
+          "last_onset_epi_week": "47"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:1",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-BC\",\"phac-regional-measles:CA-BC:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 50,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:3",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform"
+        ],
+        "sourceDetails": {
+          "pruid": "59",
+          "pt_name": "British Columbia",
+          "num_new_cases": "0",
+          "num_cases": "50",
+          "last_onset_epi_week": "37"
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:12",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-YT\",\"phac-regional-measles:CA-YT:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:14",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform",
+          "literal_source_zero"
+        ],
+        "sourceDetails": {
+          "pruid": "60",
+          "pt_name": "Yukon",
+          "num_new_cases": "0",
+          "num_cases": "0",
+          "last_onset_epi_week": ""
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:5",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NT\",\"phac-regional-measles:CA-NT:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:7",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform",
+          "literal_source_zero"
+        ],
+        "sourceDetails": {
+          "pruid": "61",
+          "pt_name": "Northwest Territories",
+          "num_new_cases": "0",
+          "num_cases": "0",
+          "last_onset_epi_week": ""
+        }
+      },
+      {
+        "schemaVersion": 1,
+        "id": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1:data:7",
+        "seriesId": "[\"phac-regional-measles\",\"measles\",\"measles_phac_confirmed_probable_cases\",\"CA-NU\",\"phac-regional-measles:CA-NU:definition:1\",{}]",
+        "period": {
+          "start": "2026-01-04",
+          "end": "2026-12-12",
+          "granularity": "irregular",
+          "aggregation": "year_to_date",
+          "dateBasis": "onset",
+          "calendar": "PHAC epidemiological year",
+          "year": 2026
+        },
+        "value": 0,
+        "status": "reported",
+        "provisional": true,
+        "components": null,
+        "provenance": {
+          "ingestionRunId": "phac-regional-measles:48504e5a02c5773fbd71e05b3bdcf3bed0f8bdb395464e33692710aef46aac1c:e4798d00d8b37ac0767b52713fabd0e392f6615c9f298cf06f85e21e38a06817:80d1aa83e92f98279e892d51074eafa42619cbd93bafac72df4d0e46b5b1b502:e166634ebcbcb0e8400ab5fdd10d8bf8d0a0cea81d2924d5fb53aba234338854:adapter-1:selected-ytd:release-1",
+          "sourceRecordLocator": "geographic_distribution.csv:row:9",
+          "valueOrigin": "source_reported",
+          "calculationVersion": null,
+          "periodEvidence": {
+            "dateBasis": "Rash onset or source-described alternative date when onset is unavailable.",
+            "calendar": "PHAC epidemiological weeks 1–49, January 4–December 12, 2026; update December 21 at 15:00, timezone unspecified.",
+            "revision": "Provisional; probable-case reporting is not systematic across jurisdictions."
+          }
+        },
+        "qualityFlags": [
+          "reporting_completeness_unknown",
+          "probable_reporting_nonuniform",
+          "literal_source_zero"
+        ],
+        "sourceDetails": {
+          "pruid": "62",
+          "pt_name": "Nunavut",
+          "num_new_cases": "0",
+          "num_cases": "0",
+          "last_onset_epi_week": ""
+        }
+      }
+    ]
+  }
+}

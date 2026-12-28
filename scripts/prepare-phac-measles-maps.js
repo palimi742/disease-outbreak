@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { randomUUID } from "node:crypto";
 import { canonical } from "../src/lib/surveillance/contracts.js";
-import { buildSnapshots } from "./build-snapshots.js";
+import { buildUsRegionalSnapshots, buildSnapshots } from "./build-snapshots.js";
 import { buildPhacMeaslesCandidate } from "./build-phac-measles-candidate.js";
 import { readPhacMeaslesInputs } from "./read-phac-measles-inputs.js";
 const root = new URL("../", import.meta.url);
@@ -10,8 +10,8 @@ const { metadata, raw, geometry } = readPhacMeaslesInputs();
 const local = read(
   "data/raw/phac/measles/downloads/prepared/phac-measles-local.json",
 );
-const baseline = buildSnapshots();
-for (const [path, value] of Object.entries(baseline.files)) {
+const baseline = buildUsRegionalSnapshots();
+for (const [path, value] of Object.entries(buildSnapshots().files)) {
   if (canonical(read(`src/data/maps/${path}`)) !== canonical(value))
     throw new Error(`Existing snapshot differs from normal baseline: ${path}`);
 }

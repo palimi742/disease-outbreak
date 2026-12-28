@@ -95,6 +95,7 @@ test(
         .metrics.map(({ id }) => id),
       [
         "measles_cdc_confirmed_resident_cases",
+        "measles_phac_confirmed_probable_cases",
         "measles_provisional_reported_cases",
       ],
     );

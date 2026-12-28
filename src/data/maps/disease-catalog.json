@@ -80,6 +80,13 @@
           "definition": "CDC jurisdiction-reported confirmed measles cases among US residents, excluding international visitors and probable cases; preliminary year-to-date counts."
         },
         {
+          "id": "measles_phac_confirmed_probable_cases",
+          "name": "PHAC reported confirmed and probable measles cases",
+          "kind": "count",
+          "unit": "cases",
+          "definition": "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded."
+        },
+        {
           "id": "measles_provisional_reported_cases",
           "name": "Provisional reported measles cases",
           "kind": "count",

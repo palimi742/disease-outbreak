@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { buildPhacMeaslesRelease } from "./build-phac-measles-release.js";
 import { buildCdcMeaslesRelease } from "./build-cdc-measles-release.js";
 import { buildMeaslesRelease } from "./build-measles-release.js";
 import { publishedSnapshotPaths } from "../src/lib/surveillance/publishedResources.js";
@@ -346,10 +347,18 @@ export function buildNationalSnapshots() {
 }
 
 // Normal publication adds the separately reviewed CDC selected extract.
-export function buildSnapshots() {
+export function buildUsRegionalSnapshots() {
   return buildCdcMeaslesRelease(
     buildNationalSnapshots(),
     read("src/data/surveillance/cdc-measles.json"),
     read("data/raw/cdc/measles/provenance.json"),
+  );
+}
+
+export function buildSnapshots() {
+  return buildPhacMeaslesRelease(
+    buildUsRegionalSnapshots(),
+    read("src/data/surveillance/phac-measles.json"),
+    read("data/raw/phac/measles/provenance.json"),
   );
 }

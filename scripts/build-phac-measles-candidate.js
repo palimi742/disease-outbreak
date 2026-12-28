@@ -28,6 +28,17 @@ export function buildPhacMeaslesCandidate(
       equal(diagnostics, metadata.expectedDiagnostics),
     "prepared/source parity",
   );
+  return composePhacMeasles(baseline, bundle, metadata, diagnostics, true);
+}
+
+export function composePhacMeasles(
+  baseline,
+  bundle,
+  metadata,
+  diagnostics,
+  localOnly,
+) {
+  check(bundle.datasets[0].localOnly === localOnly, "bundle scope mismatch");
   const baseCatalog = baseline.files[DISEASE_CATALOG_PATH];
   const basePaths = publishedSnapshotPaths(baseCatalog, baseline.files);
   const entry = baseCatalog.diseases.find((d) => d.id === "measles");
@@ -101,7 +112,7 @@ export function buildPhacMeaslesCandidate(
     ...baseline.files,
     [entry.resources.map]: {
       ...map,
-      localOnly: true,
+      localOnly,
       regionalObservations: regionalRows,
       regionalCoverage: {
         ...map.regionalCoverage,
@@ -129,7 +140,7 @@ export function buildPhacMeaslesCandidate(
     },
     [entry.resources.details]: {
       ...details,
-      localOnly: true,
+      localOnly,
       observations: detailRows,
       sourceProfiles: {
         ...details.sourceProfiles,
@@ -176,7 +187,7 @@ export function buildPhacMeaslesCandidate(
     "baseline resources changed",
   );
   return {
-    localOnly: true,
+    localOnly,
     files,
     bundles,
     summary: {
