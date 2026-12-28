@@ -107,9 +107,15 @@ Start local PostgreSQL, and ensure the existing published local database is alre
 PHAC_INGESTION_DATABASE_URL="postgres://$(whoami)@127.0.0.1:5432/disease_tracker" npm run db:init:phac-ingestion
 ```
 
-Expected first initialization: `status: "initialized"`, 13 baseline regional observations, 110 archived snapshots. Repeating initialization returns `already_initialized`. An out-of-date public baseline is rejected instead of being silently corrected.
+Expected first initialization: `status: "initialized"`, 13 baseline regional observations, 110 archived snapshots. Repeating initialization returns `already_initialized`. An out-of-date public baseline is rejected instead of being silently corrected. If initialization stops with a baseline mismatch, inspect the actual local resource set before approving any sync:
 
-As the local database owner, open `psql -d disease_tracker` and create a separate writer (once; do not reuse the API role). Use the interactive password command if your local setup requires password authentication. Do not grant a production role membership, schema ownership, DDL, DELETE or public-table writes.
+```sh
+PHAC_INGESTION_DATABASE_URL="postgres://$(whoami)@127.0.0.1:5432/disease_tracker" npm run db:inspect:phac-ingestion
+```
+
+This read-only diagnostic reports counts, actual and expected resource-set digests, missing/extra/changed resource paths and an exact match to a reproducible earlier release if available. A null matching release means manual review is required; do not use the current digest as automatic sync approval. No raw data, credentials, migrations or writes are involved.
+
+As the local database owner, open `psql -h 127.0.0.1 -p 5432 -U "$(whoami)" -d disease_tracker` and create a separate writer (once; do not reuse the API role). Use the interactive password command if your local setup requires password authentication. Do not grant a production role membership, schema ownership, DDL, DELETE or public-table writes.
 
 ```sql
 CREATE ROLE phac_ingestion_writer LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;

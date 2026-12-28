@@ -176,13 +176,14 @@ Start with one already published source, **PHAC regional Measles**, proposed in 
 - [x] Compose and validate all 110 candidate snapshots/catalog against the current tracked release baseline, preserving WHO/CDC and other diseases. The retained original source yielded 13 Canadian observations, 108 identical published resources and only two changed Measles payloads; save baseline and candidate resource digests for later transactional verification. No database baseline checked in this phase.
 - [x] Owner verified the eight new staged-preparation tests, existing retrieval/pinned tests and lint; repeat candidate preparation succeeded. See [staged preparation instructions](../data/raw/phac/measles/README.md#phase-83--automated-preparation-and-validation-private-only).
 
-### 8.4 — Safe database synchronization (implementation ready; owner verification pending)
+### 8.4 — Safe database synchronization (complete 2026-12-28)
 
-The PHAC pilot uses a separate local-only archive, not the published API tables. Real staged PHAC bytes remain local pending a storage/reuse review; Neon development exercises the same transaction with synthetic source inputs. Owner role setup, integration tests and actual local replay must pass before closing the checkpoint.
+The PHAC pilot uses a separate local-only archive, not the published API tables. Real staged PHAC bytes remain local pending a storage/reuse review; Neon development exercises the same transaction with synthetic source inputs. The owner confirmed integration tests passed locally and on Neon development, the local baseline was reconciled and archived, and the restricted writer successfully replayed the pinned release without inserting duplicate observations.
 
-- [x] Implement transactional import reuse, shared advisory lock and revision storage; add explicit baseline/version guards to prevent stale imports or partial publication from rolling back other datasets. Replay/unchanged and failure protection are covered by the new integration tests (execution pending).
+- [x] Implement transactional import reuse, shared advisory lock and revision storage; add explicit baseline/version guards to prevent stale imports or partial publication from rolling back other datasets. Replay/unchanged and failure protection are covered by the owner-verified integration tests.
 - [x] Choose durable private authorized archive/accepted-state storage; preserve historical revisions and document recovery of the complete publication independently of stale tracked files.
-- [ ] Provision and verify the separate local ingestion role; run local and Neon development integration tests and the real local pinned-release replay. No production synchronization or real PHAC cloud archive is authorized.
+- [x] Owner verified the local and Neon development integration tests, staged preparation and existing database regression tests, lint and build.
+- [x] Provision and verify the separate local ingestion role and actual local pinned-release replay. No production synchronization or real PHAC cloud archive is authorized.
 
 ### 8.5 — Scheduled GitHub Actions
 
