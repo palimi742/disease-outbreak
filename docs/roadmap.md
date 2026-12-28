@@ -164,11 +164,11 @@ Start with one already published source, **PHAC regional Measles**, proposed in 
 - [x] Recommend the PHAC regional Measles pilot, document source inputs, unchanged/revision handling, known gaps and Phase 9 constraints.
 - [x] Owner approved the PHAC pilot by requesting Phase 8.2; fresh runner access remains a Phase 8.2 verification gate.
 
-### 8.2 — Automated source retrieval
+### 8.2 — Automated source retrieval (complete)
 
 - [x] Implement credential-free, allowlisted and bounded official retrieval for the PHAC data files, with ignored staged inputs, exact hashes, release metadata and consistent multi-file acquisition. See the [retrieval instructions](../data/raw/phac/measles/README.md#phase-82--automated-retrieval-staging-only).
 - [x] Owner verified all eight fixture tests and live retrieval; first check was new with matching pinned hashes. Subsequent local check confirmed unchanged content and matching digest. The earlier assistant network failure did not modify accepted data. Scheduled runner access remains a future verification gate.
-- [ ] Owner reruns lint after correcting the single lock-handler missing error cause. Stop on access restrictions; retain manual fallback.
+- [x] Owner confirmed lint rerun passed after correcting the single lock-handler missing error cause. Stop on access restrictions; retain manual fallback.
 
 ### 8.3 — Automated preparation and validation
 
