@@ -70,6 +70,7 @@ jobs:
         run: |
           npm run test:db
           npm run test:db:ingestion
+          npm run test:db:publication
 
       - name: Ensure tracked published resources remain unchanged
         run: git diff --exit-code -- src/data/maps src/data/surveillance

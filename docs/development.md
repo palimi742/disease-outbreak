@@ -80,7 +80,7 @@ Expect five new marker tests to pass. To exercise the complete no-secret CI test
 4. Only after the manual run succeeds, go to **Settings → Secrets and variables → Actions → Variables** and create the repository variable `PHAC_SOURCE_CHECK_ENABLED` with value `true`. This enables the weekly check. Remove it or set it to `false` to skip scheduled source jobs. Manual dispatch remains available. The schedule is UTC and execution may be delayed by GitHub; it is not a guaranteed publication time.
 5. If a marker indicates possible new data, follow the existing local retrieval/preparation/archive workflow. No GitHub job can promote the private candidate. Keep the last accepted data if any check or validation fails.
 
-CI cancels superseded runs per ref; PHAC checks share a single concurrency group and do not cancel processing mid-request. Workflows use read-only repository permissions, pinned action commits and non-persisted checkout credentials. There are no repository secrets to configure for this checkpoint. If future approved automation needs Neon, use a separately provisioned development-only role with an environment-scoped secret and verified development endpoint; do not reuse the Vercel production API role or put credentials in the workflow. Hosted full raw acquisition, durable private cloud storage and production automation require subsequent explicit review.
+CI cancels superseded runs per ref; PHAC checks share a single concurrency group and do not cancel processing mid-request. Workflows use read-only repository permissions, pinned action commits and non-persisted checkout credentials. There are no repository secrets to configure for this checkpoint. If future approved automation needs Neon, use a separately provisioned development-only role with an environment-scoped secret and verified development endpoint; do not reuse the Vercel production API role or put credentials in the workflow. The owner chose private Neon storage. Hosted full acquisition and production automation are still pending.
 
 See GitHub's [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [PostgreSQL service container guide](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers) for workflow behavior.
 
@@ -115,13 +115,13 @@ SELECT has_table_privilege(api.oid, 'public.map_snapshots', 'SELECT') AS reads_s
        has_schema_privilege(api.oid, 'public', 'CREATE') AS creates_public,
        EXISTS (
          SELECT FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-         WHERE n.nspname IN ('public', 'phac_ingestion_dev')
+         WHERE n.nspname IN ('public', 'phac_ingestion_dev', 'phac_publication_dev')
            AND c.relkind IN ('r','p','v','f')
            AND (has_table_privilege(api.oid, c.oid, 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER,REFERENCES')
              OR has_any_column_privilege(api.oid, c.oid, 'INSERT,UPDATE,REFERENCES'))
        ) AS writes_tables,
        EXISTS (
-         SELECT FROM pg_namespace n WHERE n.nspname = 'phac_ingestion_dev'
+         SELECT FROM pg_namespace n WHERE n.nspname IN ('phac_ingestion_dev', 'phac_publication_dev')
          AND has_schema_privilege(api.oid, n.oid, 'USAGE,CREATE')
        ) AS archive_access
 FROM api;
@@ -131,4 +131,4 @@ Expect one row with only `reads_snapshots` true. Stop on a missing role or unexp
 
 After development passes, repeat the read-only role review for the production API login and run `npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted` against the current release. Check Measles in the browser at national and Canadian and US regional levels. Confirm WHO monthly periods remain separate from PHAC and CDC year-to-date cutoffs. Record results without credentials.
 
-The scheduled job checks metadata only. Keep raw files local pending storage review. Production sync and unattended publication each require explicit approval. Repeat hosted checks after any approved release.
+The scheduled job checks metadata only. Keep raw files local until [private Neon development storage](../database/README.md#private-neon-development-archive-and-reviewed-release-history) and restricted writer permissions are verified. Production sync and unattended publication each require explicit approval. Repeat hosted checks after any approved release.

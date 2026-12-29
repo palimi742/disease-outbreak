@@ -207,8 +207,11 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Review tracker_api memberships, elevated privileges, schema access, table and column grants and executable security-definer functions on both branches.
 - [x] Check current live Measles periods for Canada, Ontario and Texas.
 - [x] Verify all 110 hosted resources against the current build.
-- [x] Review [PHAC reuse](../data/raw/phac/measles/README.md#reuse-review) for the personal tracker. Keep original archives private and local. Limit public output to accurate attributed aggregates and provenance.
-- [ ] Decide where scheduled ingestion can retain original evidence and revision history before enabling full retrieval outside the local machine.
+- [x] Review [PHAC reuse](../data/raw/phac/measles/README.md#reuse-review) for the personal tracker. Keep original archives private. Limit public output to accurate attributed aggregates and provenance.
+- [x] Choose a private Neon archive for PHAC originals and revision history, separate from the public API.
+- [x] Add the development archive bootstrap, append-only reviewed release history and isolated writer tests.
+- [ ] Verify the new integration test locally and on Neon development, then initialize development and check effective role permissions.
+- [ ] Verify original file retention for the pinned release and configure restricted development ingestion before connecting scheduled acquisition.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [ ] Confirm the rehearsal passes locally and on Neon development.
 - [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.

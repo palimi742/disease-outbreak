@@ -1,0 +1,208 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { connect } from "./connect.js";
+import { digest, resourceDigests } from "./import.js";
+import { syncPhacArchive, recoverPhacRelease } from "./phac-ingestion.js";
+import {
+  initPhacDevelopment,
+  grantPhacDevelopmentWriters,
+  appendReviewedPhacRelease,
+} from "./phac-development-publication.js";
+import {
+  fixture,
+  setup,
+  pinned,
+  geometry,
+} from "../scripts/tests/sources/staged-phac-fixture.js";
+import {
+  buildSnapshots,
+  buildUsRegionalSnapshots,
+} from "../scripts/snapshots/build-snapshots.js";
+import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
+import { candidateManifest } from "../scripts/snapshots/read-validated-phac-measles.js";
+import { buildReviewedPhacProjection } from "../scripts/snapshots/build-reviewed-phac-projection.js";
+
+test(
+  "durable development archive and reviewed ledger isolate roles, replay, revisions and failures",
+  { timeout: 300_000 },
+  async (t) => {
+    const name = () => "test_" + randomUUID().replaceAll("-", "");
+    const db = connect();
+    const schema = name(),
+      archiveSchema = name(),
+      publishedSchema = name();
+    const archiveWriter = name(),
+      publicationWriter = name();
+    const options = { schema, archiveSchema, publishedSchema };
+    const archiveOptions = { schema: archiveSchema, publishedSchema };
+    const table = (s, n) => db(s + "." + n);
+    t.after(async () => {
+      try {
+        for (const s of [schema, archiveSchema, publishedSchema])
+          await db`DROP SCHEMA IF EXISTS ${db(s)} CASCADE`;
+        for (const r of [archiveWriter, publicationWriter])
+          await db`DROP ROLE IF EXISTS ${db(r)}`;
+      } finally {
+        await db.end({ timeout: 5 });
+      }
+    });
+    const baseline = buildSnapshots();
+    const anchor = digest(resourceDigests(baseline.files));
+    await db`CREATE SCHEMA ${db(publishedSchema)}`;
+    await db`CREATE TABLE ${table(publishedSchema, "map_snapshots")} (path text PRIMARY KEY,payload jsonb NOT NULL)`;
+    await db`INSERT INTO ${table(publishedSchema, "map_snapshots")}
+    SELECT key,value FROM jsonb_each(${db.json(baseline.files)}::jsonb)`;
+    const init = () => initPhacDevelopment(db, { baseline, pinned }, options);
+    assert.equal((await init()).status, "initialized");
+    assert.equal((await init()).status, "already_initialized");
+    await grantPhacDevelopmentWriters(db, {
+      ...options,
+      archiveWriter,
+      publicationWriter,
+    });
+    await grantPhacDevelopmentWriters(db, {
+      ...options,
+      archiveWriter,
+      publicationWriter,
+    });
+    await db`GRANT ${db(archiveWriter)}, ${db(publicationWriter)} TO CURRENT_USER`;
+    const as = (role) => ({
+      begin: (work) =>
+        db.begin(async (sql) => {
+          await sql`SET LOCAL ROLE ${sql(role)}`;
+          return work(sql);
+        }),
+    });
+    const archiver = as(archiveWriter),
+      publisher = as(publicationWriter);
+    const read = async (s) =>
+      Object.fromEntries(
+        (await db`SELECT path,payload FROM ${table(s, "map_snapshots")}`).map(
+          ({ path, payload }) => [path, payload],
+        ),
+      );
+    const count = async (s, n) =>
+      (await db`SELECT count(*)::int AS n FROM ${table(s, n)}`)[0].n;
+    const denied = (error) => error.code === "42501";
+    assert.deepEqual(await read(schema), baseline.files);
+    await assert.rejects(
+      publisher.begin(
+        (sql) =>
+          sql`SELECT raw_files FROM ${table(archiveSchema, "accepted_releases")}`,
+      ),
+      denied,
+    );
+    await assert.rejects(
+      archiver.begin(
+        (sql) => sql`SELECT * FROM ${table(schema, "reviewed_releases")}`,
+      ),
+      denied,
+    );
+    await assert.rejects(
+      archiver.begin(
+        (sql) => sql`DELETE FROM ${table(archiveSchema, "accepted_releases")}`,
+      ),
+      denied,
+    );
+    await assert.rejects(
+      publisher.begin(
+        (sql) =>
+          sql`UPDATE ${table(schema, "reviewed_releases")} SET data_as_of='invalid'`,
+      ),
+      denied,
+    );
+    await assert.rejects(
+      publisher.begin(
+        (sql) => sql`DELETE FROM ${table(schema, "reviewed_releases")}`,
+      ),
+      denied,
+    );
+    for (const writer of [archiver, publisher]) {
+      await assert.rejects(
+        writer.begin(
+          (sql) =>
+            sql`UPDATE ${table(publishedSchema, "map_snapshots")} SET payload='{}'::jsonb`,
+        ),
+        denied,
+      );
+    }
+
+    const { load, retrieve } = await setup(t);
+    const usBaseline = buildUsRegionalSnapshots();
+    const build = async () => {
+      const loaded = await load();
+      const input = { ...loaded, baseline, usBaseline, geometry, pinned };
+      input.candidate = buildStagedPhacMeasles(input);
+      const candidateId = digest(
+        candidateManifest(input.candidate, input.metadata, false),
+      );
+      const release = buildReviewedPhacProjection(input, {
+        decision: "approve_selected_noncommercial_release",
+        scope: "phac-regional-ytd-aggregates-only",
+        candidateId,
+        sourceDigest: input.metadata.contentDigest,
+        reviewedOn: input.metadata.retrievedOn,
+      });
+      return { input, release };
+    };
+    const publish = (release, expectedReleaseId) =>
+      appendReviewedPhacRelease(publisher, {
+        schema,
+        release,
+        expectedReleaseId,
+      });
+    const first = await build();
+    await assert.rejects(publish(first.release, anchor), /not accepted/);
+    const archived = await syncPhacArchive(
+      archiver,
+      first.input,
+      archiveOptions,
+    );
+    assert.equal(archived.status, "accepted_private");
+    assert.equal(
+      (await syncPhacArchive(archiver, first.input, archiveOptions)).status,
+      "unchanged",
+    );
+    assert.deepEqual(await read(schema), baseline.files);
+    const results = await Promise.all([
+      publish(first.release, anchor),
+      publish(first.release, anchor),
+    ]);
+    assert.deepEqual(results.map((r) => r.status).sort(), [
+      "accepted_development",
+      "unchanged",
+    ]);
+    assert.deepEqual(await read(schema), first.release.files);
+    await retrieve(fixture({ cases: 2, update: "2026-12-23 15:00:00" }));
+    const second = await build();
+    await syncPhacArchive(archiver, second.input, archiveOptions);
+    await assert.rejects(publish(second.release, anchor), /Stale/);
+    const ledger = table(schema, "reviewed_releases");
+    await db`ALTER TABLE ${ledger} ADD CONSTRAINT test_reject_correction CHECK (source_update <> '2026-12-23 15:00:00')`;
+    await assert.rejects(
+      publish(second.release, first.release.id),
+      (error) => error.code === "23514",
+    );
+    assert.deepEqual(await read(schema), first.release.files);
+    assert.equal(await count(schema, "reviewed_releases"), 2);
+    await db`ALTER TABLE ${ledger} DROP CONSTRAINT test_reject_correction`;
+    assert.equal(
+      (await publish(second.release, first.release.id)).status,
+      "accepted_development",
+    );
+    assert.deepEqual(await read(schema), second.release.files);
+    assert.equal(await count(schema, "reviewed_releases"), 3);
+    assert.equal(await count(archiveSchema, "accepted_releases"), 3);
+    assert.equal(await count(archiveSchema, "observation_revisions"), 39);
+    const recovered = await recoverPhacRelease(db, archived.id, archiveOptions);
+    for (const [key, bytes] of Object.entries(first.input.files))
+      assert.equal(recovered.release.raw_files[key], bytes.toString("base64"));
+    assert.deepEqual(await read(publishedSchema), baseline.files);
+    assert.equal((await init()).releaseId, second.release.id);
+    await assert.rejects(
+      publish(first.release, second.release.id),
+      /Review required/,
+    );
+  },
+);

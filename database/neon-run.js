@@ -1,16 +1,23 @@
 import { spawnSync } from "node:child_process";
 import process from "node:process";
+import { developmentOwnerUrl } from "./phac-development-target.js";
 
 // Keep cloud operations explicit; the ordinary local scripts remain unchanged.
 const commands = {
   sync: ["database/sync.js"],
   test: ["--test", "database/import.test.js"],
   "test-ingestion": ["--test", "database/phac-ingestion.test.js"],
+  "test-publication": [
+    "--test",
+    "database/phac-development-publication.test.js",
+  ],
   dev: ["node_modules/vite/bin/vite.js", "--mode", "database"],
 };
 const task = process.argv[2];
 if (!Object.hasOwn(commands, task))
-  throw new Error("Expected sync, test, test-ingestion or dev");
+  throw new Error(
+    "Expected sync, test, test-ingestion, test-publication or dev",
+  );
 
 // Migrations and tests need a direct connection; API reads use the pooled URL.
 const variable = task === "dev" ? "DATABASE_URL" : "DATABASE_URL_UNPOOLED";
@@ -28,7 +35,11 @@ if (
   );
 }
 
-const env = { ...process.env, DATABASE_URL: url };
+const env = {
+  ...process.env,
+  DATABASE_URL:
+    task === "test-publication" ? developmentOwnerUrl(url).href : url,
+};
 if (task === "dev") {
   // The local API only needs the pooled reader connection.
   delete env.DATABASE_URL_UNPOOLED;

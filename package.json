@@ -64,7 +64,10 @@
     "db:init:phac-ingestion": "node database/phac-ingestion-run.js init",
     "db:sync:phac-ingestion": "node database/phac-ingestion-run.js sync",
     "test:db:ingestion": "node --test database/phac-ingestion.test.js",
-    "test:db:ingestion:neon": "node --env-file=.env.local database/neon-run.js test-ingestion"
+    "test:db:ingestion:neon": "node --env-file=.env.local database/neon-run.js test-ingestion",
+    "test:db:publication": "node --test database/phac-development-publication.test.js",
+    "test:db:publication:neon": "node --env-file=.env.local database/neon-run.js test-publication",
+    "db:init:phac-development": "node --env-file=.env.local database/phac-development-run.js init"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
