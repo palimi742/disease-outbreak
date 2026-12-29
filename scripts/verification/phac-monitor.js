@@ -2,11 +2,16 @@ import { appendFile } from "node:fs/promises";
 import process from "node:process";
 
 // Use calendar days because PHAC does not specify a time zone for the marker.
+function markerAgeDays(checkedAt, sourceUpdate) {
+  return (
+    (Date.parse(checkedAt.slice(0, 10)) -
+      Date.parse(sourceUpdate.slice(0, 10))) /
+    86400000
+  );
+}
+
 export function markerReport(result, publishedCutoff) {
-  const ageDays =
-    (Date.parse(result.checkedAt.slice(0, 10)) -
-      Date.parse(result.sourceUpdate.slice(0, 10))) /
-    86400000;
+  const ageDays = markerAgeDays(result.checkedAt, result.sourceUpdate);
   const newer = result.status === "marker_newer_than_published";
   const regressed = result.status === "marker_older_than_published";
   const delayed = ageDays > 8;
@@ -153,13 +158,20 @@ export async function writeIngestionSummary(
   destination = process.env.GITHUB_STEP_SUMMARY,
 ) {
   if (!destination) return;
+  // Hosted ingestion starts from fresh temporary staging on every dispatch,
+  // so this is the current retrieval, not the accepted archive's original time.
+  const ageDays = markerAgeDays(metadata.retrievedAt, metadata.sourceUpdate);
+  const delayed = ageDays > 8;
   const lines = [
     "## PHAC private development ingestion",
     "",
     "| Field | Value |",
     "| --- | --- |",
     "| Result | " + result.status + " |",
+    "| Retrieved (UTC) | " + metadata.retrievedAt + " |",
     "| Official update (zone unspecified) | " + metadata.sourceUpdate + " |",
+    "| Marker age in calendar days | " + ageDays + " |",
+    "| Possible reporting delay | " + delayed + " |",
     "| Source YTD cutoff | " + metadata.sourceDataAsOf + " |",
     "| Source digest | " + metadata.contentDigest + " |",
     "| Accepted archive ID | " + result.id + " |",
@@ -170,5 +182,13 @@ export async function writeIngestionSummary(
     "Neon development private archive only. No public snapshot or production change.",
     "",
   ];
+  if (delayed) {
+    const warning =
+      "Possible reporting delay. The marker is more than eight calendar days old.";
+    lines.push(warning, "");
+    console.log(
+      "::warning title=PHAC private development ingestion::" + warning,
+    );
+  }
   await appendFile(destination, lines.join("\n"));
 }

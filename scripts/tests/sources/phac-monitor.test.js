@@ -124,6 +124,7 @@ test("private ingestion summary excludes source rows and distinguishes private a
     },
     {
       sourceUpdate: "2026-12-21 15:00:00",
+      retrievedAt: "2026-12-29T15:17:00.000Z",
       sourceDataAsOf: "2026-12-12",
       contentDigest: "b".repeat(64),
       raw: "PRIVATE-ROWS",
@@ -134,5 +135,34 @@ test("private ingestion summary excludes source rows and distinguishes private a
   assert.match(text, /accepted_private/);
   assert.match(text, /Public publication performed \| false/);
   assert.match(text, /Inserted observation revisions \| 13/);
+  assert.match(text, /Marker age in calendar days \| 8/);
+  assert.match(text, /Possible reporting delay \| false/);
   assert.doesNotMatch(text, /PRIVATE-ROWS/);
+});
+
+test("fresh hosted replay retains the reporting-delay warning without extra requests", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "phac-ingestion-delay-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = join(dir, "summary.md");
+  await writeIngestionSummary(
+    {
+      status: "unchanged",
+      id: "a".repeat(64),
+      inserted: 0,
+      snapshots: 110,
+    },
+    {
+      sourceUpdate: "2026-12-21 15:00:00",
+      retrievedAt: "2027-01-05T15:17:00.000Z",
+      sourceDataAsOf: "2026-12-12",
+      contentDigest: "b".repeat(64),
+    },
+    file,
+  );
+  const text = await readFile(file, "utf8");
+  assert.match(text, /Marker age in calendar days \| 15/);
+  assert.match(text, /Possible reporting delay \| true/);
+  assert.match(text, /The marker is more than eight calendar days old/);
+  assert.match(text, /Inserted observation revisions \| 0/);
+  assert.match(text, /Public publication performed \| false/);
 });

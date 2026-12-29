@@ -178,16 +178,16 @@ Start with one already published source, **PHAC regional Measles**, proposed in 
 
 ### 8.4 — Safe database synchronization (complete 2026-12-28)
 
-The PHAC pilot uses a separate local-only archive, not the published API tables. Real staged PHAC bytes remain local pending a storage/reuse review; Neon development exercises the same transaction with synthetic source inputs. The owner confirmed integration tests passed locally and on Neon development, the local baseline was reconciled and archived, and the restricted writer successfully replayed the pinned release without inserting duplicate observations.
+At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, not the published API tables. Neon development exercised the same transaction with synthetic source inputs. Phase 8.7 subsequently authorized real staged bytes in the isolated private development archive. The owner confirmed integration tests passed locally and on Neon development, the local baseline was reconciled and archived, and the restricted writer successfully replayed the pinned release without inserting duplicate observations.
 
 - [x] Implement transactional import reuse, shared advisory lock and revision storage; add explicit baseline/version guards to prevent stale imports or partial publication from rolling back other datasets. Replay/unchanged and failure protection are covered by the owner-verified integration tests.
 - [x] Choose durable private authorized archive/accepted-state storage; preserve historical revisions and document recovery of the complete publication independently of stale tracked files.
 - [x] Owner verified the local and Neon development integration tests, staged preparation and existing database regression tests, lint and build.
-- [x] Provision and verify the separate local ingestion role and actual local pinned-release replay. No production synchronization or real PHAC cloud archive is authorized.
+- [x] Provision and verify the separate local ingestion role and actual local pinned-release replay. No production synchronization or real PHAC cloud archive was authorized at this checkpoint.
 
 ### 8.5 — Scheduled GitHub Actions (complete 2026-12-28)
 
-- [x] Implement a manual dispatch and opt-in weekly PHAC publication-marker check after the usual Monday report. Use the tracked reviewed publication timestamp as the durable comparison baseline, existing bounded request checks, main-only execution, concurrency and job timeouts. A marker match is not an unchanged dataset and cannot advance the accepted archive. Real staged observation files and the private accepted-state archive remain local; hosted full ingestion and private archive access require a storage/reuse review and explicit owner approval.
+- [x] Implement a manual dispatch and opt-in weekly PHAC publication-marker check after the usual Monday report. Use the tracked reviewed publication timestamp as the durable comparison baseline, existing bounded request checks, main-only execution, concurrency and job timeouts. A marker match is not an unchanged dataset and cannot advance the accepted archive. At this checkpoint, real staged observation files and the private accepted-state archive remained local; hosted full ingestion and private archive access required a storage/reuse review and explicit owner approval.
 - [x] Add CI for formatting, lint, source/snapshot/application/API tests, production build, Python preparation and synthetic migration/import checks against a disposable PostgreSQL 17 service. No Neon or Vercel credentials, deployment, cache of restricted inputs, raw source artifact uploads or production write path. All checksum tests are enabled. Hosted CI #2 passed with all checksum tests enabled.
 - [x] Owner verified five marker tests and eight retrieval tests locally.
 - [x] Verified manual marker check and owner-confirmed weekly schedule activation. See the [GitHub Actions workflow guide](development.md#github-actions-phase-85).
@@ -225,8 +225,12 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Confirm the updated publication integration tests locally (two passes, owner-reported).
 - [x] Confirm the updated Neon development publication integration tests (two passes on retry, owner-reported; initial connection interruption cause unconfirmed).
 - [x] Implement a manual main-only development ingestion workflow with an environment-scoped restricted credential, ephemeral acquisition and durable same-byte replay verification.
-- [ ] Verify fresh-runner replay/monitoring regressions locally and on Neon development, and verify the manual GitHub Actions ingestion and unchanged replay.
-- [ ] Enable scheduled development acquisition only after owner approval and successful hosted verification; avoid duplicate scheduled source checks.
+- [x] Verify the updated hosted CI regression suite and first manual GitHub Actions development ingestion (CI #18 and private ingestion #1 passed; unchanged, zero inserts, 110 validated resources and no publication).
+- [x] Verify a second fresh hosted dispatch against identical bytes (private ingestion #2: same source digest and accepted archive ID, zero inserts, 110 resources, no public publication).
+- [ ] Confirm the updated local and Neon development regression results, if not already run for the fresh-runner changes.
+- [x] Transfer the Tuesday schedule to private development ingestion behind a new explicit opt-in variable; retain the metadata-only workflow for manual diagnostics and share the concurrency group.
+- [x] Preserve the reporting-delay warning in full ingestion summaries with no additional source request.
+- [ ] Verify eight monitoring tests and owner review of the schedule change; push, confirm CI, enable the repository opt-in and verify the first scheduled development acquisition.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [ ] Confirm the rehearsal passes locally and on Neon development.
 - [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.

@@ -1,6 +1,9 @@
 name: PHAC private development ingestion
 
 on:
+  schedule:
+    # Tuesday 15:17 UTC, after the normal Monday report.
+    - cron: "17 15 * * 2"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +16,8 @@ concurrency:
 
 jobs:
   ingest:
-    if: github.ref == 'refs/heads/main'
+    # Scheduled acquisition is opt-in; manual dispatch stays available on main.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.PHAC_DEVELOPMENT_INGESTION_ENABLED == 'true'))
     environment: phac-development
     runs-on: ubuntu-24.04
     timeout-minutes: 10

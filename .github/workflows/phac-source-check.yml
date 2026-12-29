@@ -1,9 +1,6 @@
 name: PHAC source check (metadata only)
 
 on:
-  schedule:
-    # Tuesday 15:17 UTC, after the normal Monday report.
-    - cron: "17 15 * * 2"
   workflow_dispatch:
 
 permissions:
@@ -15,9 +12,9 @@ concurrency:
 
 jobs:
   check:
-    # Scheduled requests require explicit owner opt-in; a manual dispatch
-    # always requires the main branch. No live raw observation data or DB credentials.
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PHAC_SOURCE_CHECK_ENABLED == 'true')
+    # Manual diagnostic only; weekly retrieval is handled by private ingestion.
+    # No live raw observation data or DB credentials.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
 
