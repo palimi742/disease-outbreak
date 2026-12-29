@@ -4,7 +4,7 @@ Updated: 2026-12-28 (local date).
 
 ## Current goal
 
-Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Automated ingestion and operational monitoring (Phase 8) is in progress at the safe database synchronization checkpoint; further disease expansion remains ongoing. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Monitoring, logging and failure handling are next in Phase 8.6. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -306,7 +306,7 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 
 - Owner confirmed expected restricted-role grants and privilege results (public baseline read allowed, public writes denied, private archive insert allowed, archive rewrite denied) and actual local pinned-source replay (`unchanged`, zero inserted observations, 110 snapshots). Phase 8.4 complete; Phase 8.5 scheduling is next. The production read-only role and production data were not modified or independently reverified during this checkpoint. Real staged PHAC data remains local-only pending storage/reuse review.
 
-## Phase 8.5 — Scheduled GitHub Actions (implementation ready; owner verification pending)
+## Phase 8.5 — Scheduled GitHub Actions (complete 2026-12-28)
 
 - Inspected clean main at `9f53117`; no pre-existing GitHub Actions workflows. Added `.github/workflows/ci.yml` for main pushes, pull requests and manual dispatch. Uses Node 24, PostgreSQL 17 disposable service, formatting, lint, build, focused regression tests and existing isolated-schema importer/ingestion tests. Tests use committed releases or synthetic new PHAC source fixtures only; the existing Alberta historical checksum test is excluded by exact name in `test:ci` pending resolution, and the existing Vite warning remains documented. Build parity is checked via the existing manifest tests and tracked data diff. No Neon connection, production sync, deploy command or artifacts.
 - Added a credential-free, timestamp-only PHAC check and five synthetic tests, reusing the existing official update marker URL, strict parsing, response limits, timeout and single transient retry. Compare with the durable reviewed publication timestamp in tracked provenance; newer or older markers require local review, and matching timestamps do not prove unchanged dataset bytes. This check never downloads the other three CSVs, writes a staged archive, validates observations or advances accepted state. Any 2027 observation rollover still requires Phase 8.3 adapter review.
@@ -316,3 +316,7 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 - Owner confirmed five marker and eight retrieval tests passed locally. Both workflows are on main at `675c184`. GitHub reported the push CI run in progress at first check. Manual marker verification and schedule activation remain pending.
 
 - CI run #1 failed two dengue evidence checksum checks. Recovered the exact Alberta licence HTML from commit `86ad84d` and protected four original CDC/PHAC files with CRLF or mixed line endings plus the licence from Git normalization. Removed the ineffective test-name exclusion. Local evidence matches the existing provenance hashes. The next commit must include all five evidence files. Hosted verification is pending.
+
+- Owner screenshot confirms hosted CI #2 passed on main at `2335574` with both dengue checksum checks enabled. The historical Alberta licence checksum issue is resolved. Manual PHAC marker verification and weekly schedule activation remain pending.
+
+- [Manual PHAC run #1](https://github.com/palimi742/disease-outbreak/actions/runs/52440896170/job/162223414679) returned `marker_matches_published`. Both timestamps were `2026-12-21 15:00:00`. The owner confirmed setting `PHAC_SOURCE_CHECK_ENABLED=true` for Tuesdays at 15:17 UTC. The first scheduled execution remains unobserved. The job checks publication metadata only. Full retrieval, validation and private ingestion remain local. Phase 8.5 complete.

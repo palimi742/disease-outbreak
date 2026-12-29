@@ -185,12 +185,12 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Owner verified the local and Neon development integration tests, staged preparation and existing database regression tests, lint and build.
 - [x] Provision and verify the separate local ingestion role and actual local pinned-release replay. No production synchronization or real PHAC cloud archive is authorized.
 
-### 8.5 — Scheduled GitHub Actions (implementation ready; owner verification pending)
+### 8.5 — Scheduled GitHub Actions (complete 2026-12-28)
 
 - [x] Implement a manual dispatch and opt-in weekly PHAC publication-marker check after the usual Monday report. Use the tracked reviewed publication timestamp as the durable comparison baseline, existing bounded request checks, main-only execution, concurrency and job timeouts. A marker match is not an unchanged dataset and cannot advance the accepted archive. Real staged observation files and the private accepted-state archive remain local; hosted full ingestion and private archive access require a storage/reuse review and explicit owner approval.
-- [x] Add CI for formatting, lint, source/snapshot/application/API tests, production build, Python preparation and synthetic migration/import checks against a disposable PostgreSQL 17 service. No Neon or Vercel credentials, deployment, cache of restricted inputs, raw source artifact uploads or production write path. All checksum tests are enabled. The source evidence repair awaits hosted verification.
+- [x] Add CI for formatting, lint, source/snapshot/application/API tests, production build, Python preparation and synthetic migration/import checks against a disposable PostgreSQL 17 service. No Neon or Vercel credentials, deployment, cache of restricted inputs, raw source artifact uploads or production write path. All checksum tests are enabled. Hosted CI #2 passed with all checksum tests enabled.
 - [x] Owner verified five marker tests and eight retrieval tests locally.
-- [ ] Verify hosted CI and the manual marker-only run, then explicitly enable the weekly schedule. If runner access is denied, stop and keep local acquisition. See the [GitHub Actions workflow guide](development.md#github-actions-phase-85).
+- [x] Verified manual marker check and owner-confirmed weekly schedule activation. See the [GitHub Actions workflow guide](development.md#github-actions-phase-85).
 
 ### 8.6 — Monitoring, logging and failure handling
 
