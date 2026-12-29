@@ -236,18 +236,20 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 - [ ] Confirm owner opt-in and verify the first scheduled development acquisition.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [x] Verify the synthetic publication rehearsal against disposable PostgreSQL in hosted CI #19.
-- [ ] Confirm the rehearsal passes on Neon development.
+- [x] Confirm the rehearsal passes on Neon development (owner reported both ingestion integration tests passed on December 29).
 - [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.
 - [x] Verify the restricted preview publisher against disposable PostgreSQL in hosted CI #19.
-- [ ] Verify the restricted preview publisher on Neon development before configuring a persistent publication writer.
+- [x] Verify the restricted preview publisher on Neon development (covered by the owner-confirmed ingestion integration suite).
 - [x] Implement the digest-bound reviewed public projection and exercise it with the restricted preview publisher using synthetic releases.
 - [x] Verify the four public projection tests and combined restricted preview integration tests in hosted CI #19.
 - [x] Prepare guarded setup and read-only integrity verification for a separate development publication login without changing grants; allow ongoing private ingestion to audit either publication login state.
 - [x] Confirm the expanded Neon development publisher permission and ledger test (owner screenshot: passed; temporary object cleanup confirmed).
 - [x] Mitigate the separate backfill-test EPIPE during fixture seeding by batching the full snapshot fixture transactionally without weakening checks.
-- [ ] Confirm the credential tests and revised publication integration test setup locally and on Neon development, and verify hosted CI for the new audit before enabling the publisher.
-- [ ] Enable and independently verify the dedicated development publisher, then confirm the restricted ingestion login still passes its audit.
-- [ ] Connect the reviewed projection to the permanent restricted development publisher and durable accepted state before requesting production access.
+- [x] Confirm the revised publication integration suite locally and on Neon development (owner-reported passes for both after fixture batching).
+- [x] Verify the expanded six credential tests and the new audit in hosted CI #21 on `46a1f94` (all jobs passed, including both publication integration tests).
+- [x] Enable and independently verify the dedicated development publisher and existing ingestion writer (owner confirmed both verified with 15 permission checks and 110 snapshots).
+- [x] Implement the read-only development publication plan and explicit owner-reviewed private publication command, rebuilding the selected projection from the durable accepted archive with both restricted logins.
+- [ ] Verify the four new review tests, updated publication integration suites and read-only plan on Neon development; verify an actual later accepted candidate when available before requesting production access.
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
 

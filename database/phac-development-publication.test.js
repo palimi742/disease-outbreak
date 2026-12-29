@@ -30,6 +30,10 @@ import {
 import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
 import { candidateManifest } from "../scripts/snapshots/read-validated-phac-measles.js";
 import { buildReviewedPhacProjection } from "../scripts/snapshots/build-reviewed-phac-projection.js";
+import {
+  buildArchivedReviewedRelease,
+  planDevelopmentReview,
+} from "./phac-development-review.js";
 
 // Keep each fixture upload small so one large parameter does not have to
 // traverse the remote connection at once. The complete fixture still commits
@@ -217,6 +221,11 @@ test(
     assert.equal(selected.candidateId, anchor);
     assert.equal(selected.snapshots, 110);
     assert.equal(selected.publicPublicationPerformed, false);
+    const initialPlan = await publisher.begin((sql) =>
+      planDevelopmentReview(sql, selected, schema),
+    );
+    assert.equal(initialPlan.status, "unchanged");
+    assert.equal(initialPlan.candidateId, anchor);
     await assert.rejects(
       publisher.begin(
         (sql) =>
@@ -294,6 +303,38 @@ test(
       archiveOptions,
     );
     assert.equal(archived.status, "accepted_private");
+    const pending = await publisher.begin((sql) =>
+      planDevelopmentReview(sql, selected, schema),
+    );
+    assert.equal(pending.status, "review_required");
+    assert.equal(pending.candidateId, archived.id);
+    assert.equal(pending.expectedReleaseId, anchor);
+    const review = {
+      decision: "approve_selected_noncommercial_release",
+      scope: "phac-regional-ytd-aggregates-only",
+      candidateId: pending.candidateId,
+      sourceDigest: pending.sourceDigest,
+      reviewedOn: first.input.metadata.retrievedOn,
+    };
+    // Drive publication from the recovered durable original bytes using the
+    // restricted archive role, not the staged filesystem or the owner.
+    const accepted = await recoverPhacRelease(
+      archiver,
+      archived.id,
+      archiveOptions,
+    );
+    const context = { baseline, usBaseline, geometry };
+    const reviewed = buildArchivedReviewedRelease(accepted, context, review);
+    assert.deepEqual(reviewed, first.release);
+    assert.throws(
+      () =>
+        buildArchivedReviewedRelease(accepted, context, {
+          ...review,
+          sourceDigest: "0".repeat(64),
+        }),
+      /Archived review does not match/,
+    );
+
     assert.equal(
       (await syncPhacArchive(archiver, first.input, archiveOptions)).status,
       "unchanged",
@@ -359,8 +400,8 @@ test(
     assert.deepEqual(await read(schema), baseline.files);
     t.diagnostic("Stage: concurrent reviewed selection");
     const results = await Promise.all([
-      publish(first.release, anchor),
-      publish(first.release, anchor),
+      publish(reviewed, anchor),
+      publish(reviewed, anchor),
     ]);
     assert.deepEqual(results.map((r) => r.status).sort(), [
       "accepted_development",
@@ -393,6 +434,11 @@ test(
     assert.equal(corrected.candidateId, second.release.manifest.candidateId);
     assert.equal(corrected.snapshots, 110);
     assert.equal(corrected.publicPublicationPerformed, false);
+    const correctedPlan = await publisher.begin((sql) =>
+      planDevelopmentReview(sql, corrected, schema),
+    );
+    assert.equal(correctedPlan.status, "unchanged");
+    assert.equal(correctedPlan.candidateId, corrected.candidateId);
     assert.equal(await count(schema, "reviewed_releases"), 3);
     assert.equal(await count(archiveSchema, "accepted_releases"), 3);
     assert.equal(await count(archiveSchema, "observation_revisions"), 39);

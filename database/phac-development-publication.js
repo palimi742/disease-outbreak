@@ -66,6 +66,8 @@ export async function inspectDevelopmentPublication(
     status: "verified",
     releaseId: current.id,
     candidateId: current.candidate_id,
+    sourceDigest: current.source_digest,
+    baselineDigest: current.baseline_digest,
     snapshots: 110,
     sourceUpdate: current.source_update,
     sourceDataAsOf: current.data_as_of,
@@ -294,6 +296,14 @@ export async function appendReviewedPhacRelease(
         AND source_update=${manifest.sourceUpdate} AND data_as_of=${manifest.sourceDataAsOf}
         AND baseline_digest=${manifest.baselineDigest}`;
     check(accepted, "Reviewed candidate not accepted in private archive");
+    // Both archive ingestion and publication hold the same transaction lock.
+    // A newer accepted candidate invalidates a pending review before any write.
+    const [newest] = await sql`SELECT id FROM accepted_candidate_metadata
+      ORDER BY source_update DESC LIMIT 1`;
+    check(
+      newest?.id === manifest.candidateId,
+      "Newer accepted candidate requires review",
+    );
     await sql`INSERT INTO reviewed_releases
       (id,candidate_id,source_digest,source_update,data_as_of,baseline_digest,parent_id,resource_digests,manifest,bundle,measles_map,measles_details)
       VALUES (${id},${manifest.candidateId},${manifest.sourceDigest},${manifest.sourceUpdate},${manifest.sourceDataAsOf},${manifest.baselineDigest},

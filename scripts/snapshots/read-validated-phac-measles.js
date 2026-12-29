@@ -30,16 +30,8 @@ export function candidateManifest(candidate, metadata, matchesPinnedRelease) {
   };
 }
 
-export async function rebuildStagedCandidate() {
-  const pinned = await read(source + "provenance.json");
-  const { metadata, raw, matchesPinnedRelease, files } =
-    await readStagedPhacMeasles({
-      root: fileURLToPath(new URL(source + "downloads/staged/", root)),
-      pinned,
-      reviewedSchema: await read(
-        "scripts/prepare/phac-measles-global-schema.json",
-      ),
-    });
+// Use the same verified tracked baseline for staged and archived candidates.
+export async function readPhacProjectionBaseline() {
   const baseline = buildSnapshots();
   for (const [name, payload] of Object.entries(baseline.files)) {
     if (
@@ -50,6 +42,20 @@ export async function rebuildStagedCandidate() {
   }
   const geometry = await read("src/data/geography/north-america-regions.json");
   const usBaseline = buildUsRegionalSnapshots();
+  return { baseline, geometry, usBaseline };
+}
+
+export async function rebuildStagedCandidate() {
+  const pinned = await read(source + "provenance.json");
+  const { metadata, raw, matchesPinnedRelease, files } =
+    await readStagedPhacMeasles({
+      root: fileURLToPath(new URL(source + "downloads/staged/", root)),
+      pinned,
+      reviewedSchema: await read(
+        "scripts/prepare/phac-measles-global-schema.json",
+      ),
+    });
+  const { baseline, geometry, usBaseline } = await readPhacProjectionBaseline();
   const candidate = buildStagedPhacMeasles({
     metadata,
     raw,

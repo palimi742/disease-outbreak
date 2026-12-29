@@ -261,4 +261,27 @@ SELECT set_config('phac.audit_ingestion_login', 'on', true),
 COMMIT;
 ```
 
-The publication role is not yet connected to any scheduled workflow or live publication command. The production database and read-only API role remain unchanged.
+The publication role is not connected to a scheduled workflow. The production database and read-only API role remain unchanged.
+
+### Review and select an accepted development candidate
+
+With both restricted development logins verified, run:
+
+```sh
+npm run db:plan:phac-publication:neon
+```
+
+This command uses only the publication credential in a read-only transaction, verifies the selected 110-resource ledger and compares its source metadata with the latest accepted archive ID. It never contacts PHAC or opens the raw archive. Expect `unchanged` when the latest accepted candidate is already selected (including the pinned baseline), or `review_required` for a valid newer candidate. Both statuses report the candidate ID, source digest, current expected release ID, source marker and YTD cutoff, 110 snapshots and `publicPublicationPerformed: false`. A conflicting marker, regressed period, missing release or differing baseline fails closed.
+
+Run `npm run test:phac-development-review` (four tests), `npm run test:db:publication` locally and `npm run test:db:publication:neon` (two tests per database) before using the new write command. The integration suite uses synthetic releases and disposable schemas and roles, including recovery from the durable archive through the restricted ingestion role, an explicit reviewed projection, concurrent replay, correction, rollback and read-only plans before and after selection.
+
+Only when the plan reports `review_required`, review the exact candidate's original source, current reuse terms and reporting scope before explicitly approving its selection. The source and accepted candidate IDs must match the successful private ingestion summary. Do not approve if the original data, the applicable noncommercial terms, methodology, attribution or reporting scope cannot be confirmed. A marker alone is not evidence of observation contents. The command below is an owner-operated private development write, not an unattended production release:
+
+```sh
+npm run db:publish:phac-development:neon -- \
+  --approve-selected-noncommercial-release <candidate-id> <source-digest> <expected-release-id> <review-date-YYYY-MM-DD>
+```
+
+Replace the placeholders with exact values from the plan and the date of the actual review (UTC calendar date). The command rejects missing approval, a stale parent, mismatched digest, a future review date, the pinned already-selected baseline or a newer accepted candidate. It requires both separate ignored development credential files, validates their pinned endpoints and roles, and rechecks the development public snapshot baseline against the tracked build using the ingestion connection. It then recovers and validates the durable archived bytes, reconstructs the selected projection, and passes only that projection to the restricted publisher. The existing transaction lock serializes publication with ingestion; another accepted candidate superseding the reviewed ID stops the append. There is no public snapshot update, local file output, new grant, source request, GitHub secret or production access.
+
+A successful write returns `accepted_development`, the selected release ID, 110 snapshots and `privatePublicationPerformed: true`. An exact replay with the same candidate and review date returns `unchanged` and makes no ledger insert, provided the candidate is still the latest accepted candidate. Both report `publicPublicationPerformed: false`. If the operation stops or a commit response is lost, inspect the plan and publication verification again before retrying. Never retry using different review values to bypass a rejection. The original pinned release should only produce an unchanged plan; do not manufacture a new source revision for an operational test.
