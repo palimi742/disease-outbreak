@@ -4,7 +4,7 @@ Updated: 2026-12-28 (local date).
 
 ## Current goal
 
-Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Monitoring, logging and failure handling are next in Phase 8.6. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Phase 8.6 monitoring is awaiting verification. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -320,3 +320,7 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 - Owner screenshot confirms hosted CI #2 passed on main at `2335574` with both dengue checksum checks enabled. The historical Alberta licence checksum issue is resolved. Manual PHAC marker verification and weekly schedule activation remain pending.
 
 - [Manual PHAC run #1](https://github.com/palimi742/disease-outbreak/actions/runs/52440896170/job/162223414679) returned `marker_matches_published`. Both timestamps were `2026-12-21 15:00:00`. The owner confirmed setting `PHAC_SOURCE_CHECK_ENABLED=true` for Tuesdays at 15:17 UTC. The first scheduled execution remains unobserved. The job checks publication metadata only. Full retrieval, validation and private ingestion remain local. Phase 8.5 complete.
+
+## Phase 8.6 — Monitoring and failure handling (verification pending)
+
+Added PHAC Actions summaries, annotations, an eight-day freshness threshold, structured CLI events, sanitized failure categories and private revision labels. The existing weekly marker job remains metadata-only. No external delivery, persistent failure log service, publication or production access added. Owner verification pending for five monitoring tests, marker regressions, database revision assertions and hosted summary.

@@ -1,3 +1,7 @@
+import {
+  failureReport,
+  logOperation,
+} from "../scripts/verification/phac-monitor.js";
 import process from "node:process";
 import fs from "node:fs/promises";
 import postgres from "postgres";
@@ -117,18 +121,24 @@ try {
           throw new Error("Stored candidate resource differs: " + path);
     }
     db = postgres(url, { max: 1, connect_timeout: 5, onnotice: () => {} });
-    console.log(
+    const result =
       task === "init"
         ? await initPhacArchive(db, input)
-        : await syncPhacArchive(db, input),
-    );
+        : await syncPhacArchive(db, input);
+    logOperation(task, result, task === "init" ? input.pinned : input.metadata);
+    console.log(result);
   }
 } catch (error) {
-  // PostgreSQL errors can contain field values; keep driver details private.
+  const operation = process.argv[2];
   console.error(
-    error.name === "PostgresError"
-      ? "Private ingestion database operation failed; inspect locally."
-      : error.message,
+    JSON.stringify(
+      failureReport(
+        ["init", "sync", "inspect"].includes(operation)
+          ? operation
+          : "database",
+        error,
+      ),
+    ),
   );
   process.exitCode = 1;
 } finally {

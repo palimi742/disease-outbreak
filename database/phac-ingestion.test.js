@@ -88,6 +88,7 @@ test(
     );
     const imported = await syncPhacArchive(db, first, options);
     assert.equal(imported.inserted, 13);
+    assert.equal(imported.change, "new_period");
     assert.equal(imported.status, "accepted_private");
     const replay = await syncPhacArchive(db, first, options);
     assert.equal(replay.status, "unchanged");
@@ -122,6 +123,7 @@ test(
     await db`ALTER TABLE ${db(schema + ".accepted_releases")} DROP CONSTRAINT test_reject_release`;
     const corrected = await syncPhacArchive(db, second, options);
     assert.equal(corrected.inserted, 13);
+    assert.equal(corrected.change, "revision");
     assert.equal(await count("observation_revisions"), 39);
     assert.equal(await count("accepted_releases"), 3);
     assert.equal(

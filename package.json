@@ -46,6 +46,7 @@
     "prepare:cdc-measles-release": "npm run prepare:cdc-measles && node scripts/snapshots/prepare-cdc-measles-release.js",
     "test:cdc-measles-release": "node --test scripts/tests/snapshots/build-cdc-measles-release.test.js",
     "check:phac-marker": "node scripts/retrieve/check-phac-marker.js",
+    "test:phac-monitor": "node --test scripts/tests/sources/phac-monitor.test.js",
     "test:phac-marker": "node --test scripts/tests/sources/check-phac-marker.test.js",
     "format:check": "prettier --check .github/workflows README.md docs database scripts src api backend package.json vite.config.js eslint.config.js",
     "test:ci": "node --test --test-concurrency=2 scripts/tests/sources/*.test.js scripts/tests/snapshots/*.test.js scripts/tests/application/*.test.js backend/*.test.js",

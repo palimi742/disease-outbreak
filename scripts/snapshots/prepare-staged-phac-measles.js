@@ -1,3 +1,4 @@
+import { failureReport, logOperation } from "../verification/phac-monitor.js";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
@@ -75,6 +76,7 @@ try {
     metadata,
     matchesPinnedRelease,
   );
+  logOperation("prepare", result, metadata);
   console.log(
     JSON.stringify(
       {
@@ -91,6 +93,6 @@ try {
     "Private validated PHAC candidate only. No preparation of published files, database sync or deployment.",
   );
 } catch (error) {
-  console.error(`PHAC staged preparation failed: ${error.message}`);
+  console.error(JSON.stringify(failureReport("prepare", error)));
   process.exitCode = 1;
 }

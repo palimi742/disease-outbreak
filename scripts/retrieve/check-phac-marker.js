@@ -1,7 +1,13 @@
 import fs from "node:fs/promises";
 import process from "node:process";
 import { checkPhacUpdateMarker } from "./phac-measles.js";
+import {
+  failureReport,
+  markerReport,
+  writeMarkerSummary,
+} from "../verification/phac-monitor.js";
 
+let report;
 try {
   const pinned = JSON.parse(
     await fs.readFile(
@@ -12,17 +18,15 @@ try {
   const result = await checkPhacUpdateMarker({
     pinnedSourceUpdate: pinned.sourceUpdate,
   });
-  console.log(JSON.stringify(result, null, 2));
-  if (result.status === "marker_newer_than_published")
-    console.log(
-      "Newer publication marker: local retrieval and review required.",
-    );
-  if (result.status === "marker_older_than_published") {
-    console.error("Regressed publication marker: manual review required.");
-    process.exitCode = 1;
-  }
-  console.log("Metadata only; no observation files retrieved or published.");
+  report = markerReport(result, pinned.sourceDataAsOf);
 } catch (error) {
-  console.error(`PHAC marker check failed: ${error.message}`);
+  report = failureReport("marker", error);
+}
+console.log(JSON.stringify(report));
+if (report.severity === "error") process.exitCode = 1;
+try {
+  await writeMarkerSummary(report);
+} catch {
+  console.error("Unable to write PHAC workflow summary.");
   process.exitCode = 1;
 }

@@ -192,10 +192,11 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Owner verified five marker tests and eight retrieval tests locally.
 - [x] Verified manual marker check and owner-confirmed weekly schedule activation. See the [GitHub Actions workflow guide](development.md#github-actions-phase-85).
 
-### 8.6 — Monitoring, logging and failure handling
+### 8.6 — Monitoring, logging and failure handling (verification pending)
 
-- [ ] Track source check time, source update, data cutoff, publication time, changes/unchanged runs, revisions and failures; distinguish delay, unavailable, invalid and rejected candidates.
-- [ ] Document alerts, review, replay, rollback and recovery, including stale-source expectations and costs. Expose appropriate freshness without suggesting real-time data.
+- [x] Report PHAC check time, marker age, published cutoff, private revisions and categorized failures. Keep unobserved live cutoff and publication time null.
+- [x] Document [monitoring, review and recovery](development.md#phac-monitoring-and-recovery-phase-86), including freshness limits and costs.
+- [ ] Verify monitoring fixtures, private revision tests and hosted Actions summary.
 
 ### 8.7 — Testing and production release
 

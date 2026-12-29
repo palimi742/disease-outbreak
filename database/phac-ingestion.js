@@ -232,7 +232,16 @@ export async function syncPhacArchive(
       candidate.files,
       latest.resources,
     );
-    return { status: "accepted_private", id, inserted, snapshots: 110 };
+    return {
+      status: "accepted_private",
+      id,
+      inserted,
+      snapshots: 110,
+      change:
+        metadata.sourceDataAsOf === latest.data_as_of
+          ? "revision"
+          : "new_period",
+    };
   });
 }
 
