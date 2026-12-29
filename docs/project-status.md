@@ -324,3 +324,5 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 ## Phase 8.6 — Monitoring and failure handling (verification pending)
 
 Added PHAC Actions summaries, annotations, an eight-day freshness threshold, structured CLI events, sanitized failure categories and private revision labels. The existing weekly marker job remains metadata-only. No external delivery, persistent failure log service, publication or production access added. Owner verification pending for five monitoring tests, marker regressions, database revision assertions and hosted summary.
+
+- Hosted CI #4 passed on `2d34b76`. Manual PHAC run #2 reported `unavailable` after 22 seconds and the no-write check passed. The original log did not identify a specific transport failure. Added allowlisted HTTP and network diagnostics for subsequent attempts without exposing exception text. Successful hosted summary verification remains pending.

@@ -89,3 +89,22 @@ test("summary separates the pinned cutoff from unknown live observation freshnes
   assert.match(text, /cutoff is unverified/);
   assert.doesNotMatch(text, /secret/);
 });
+
+test("only safe request diagnostics reach the failure summary", () => {
+  for (const [detail, expected] of [
+    ["HTTP 503", "HTTP 503"],
+    [
+      "network, timeout or interrupted response (UND_ERR_CONNECT_TIMEOUT)",
+      "UND_ERR_CONNECT_TIMEOUT",
+    ],
+    ["network, timeout or interrupted response (ENOTFOUND)", "ENOTFOUND"],
+    ["network, timeout or interrupted response (SECRET)", null],
+  ]) {
+    const report = failureReport(
+      "marker",
+      new Error("updateDate.csv: " + detail),
+    );
+    assert.equal(report.diagnostic, expected);
+    assert.doesNotMatch(JSON.stringify(report), /SECRET/);
+  }
+});

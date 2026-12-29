@@ -37,6 +37,12 @@ export function markerReport(result, publishedCutoff) {
 
 export function failureReport(stage, error) {
   const message = String(error?.message ?? "");
+  // Only expose known transport codes, never arbitrary exception text.
+  const http = message.match(/: HTTP ([1-5]\d{2})$/)?.[1];
+  const network = message.match(
+    /network, timeout or interrupted response \((UND_ERR_CONNECT_TIMEOUT|UND_ERR_SOCKET|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENOTFOUND|ENETUNREACH|EHOSTUNREACH|timeout)\)$/,
+  )?.[1];
+  const diagnostic = http ? "HTTP " + http : (network ?? null);
   let status = "operation_failed";
   if (
     /baseline differs|anchor differs|same-marker|stale|regress|review required|Candidate ID|Stored candidate|different validated/i.test(
@@ -73,6 +79,7 @@ export function failureReport(stage, error) {
   return {
     stage,
     status,
+    diagnostic,
     severity: "error",
     checkedAt: new Date().toISOString(),
     publicationPerformed: false,
@@ -111,6 +118,9 @@ export async function writeMarkerSummary(
     "| Field | Value |",
     "| --- | --- |",
     "| Result | " + report.status + " |",
+    ...(report.diagnostic
+      ? ["| Request diagnostic | " + report.diagnostic + " |"]
+      : []),
     "| Checked (UTC) | " + report.checkedAt + " |",
     "| Official update (zone unspecified) | " +
       (report.sourceUpdate ?? "Unavailable") +
