@@ -201,6 +201,11 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 ### 8.7 — Testing and production release
 
 - [x] Add a partial-download timeout and replay test and document [release checks](development.md#phase-87-release-checks).
+- [x] Confirm nine retrieval tests and 110-resource parity on Neon development.
+- [x] Verify production tracker_api table-level read and write permissions on public.map_snapshots.
+- [x] Verify 110-resource development parity with the restricted tracker_api login.
+- [x] Review tracker_api memberships, elevated privileges, schema access, table and column grants and executable security-definer functions on both branches.
+- [x] Check current live Measles periods for Canada, Ontario and Texas.
 - [ ] Review PHAC storage and redistribution scope before moving real staged files off the local machine.
 
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.

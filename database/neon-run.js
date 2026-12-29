@@ -28,8 +28,14 @@ if (
   );
 }
 
+const env = { ...process.env, DATABASE_URL: url };
+if (task === "dev") {
+  // The local API only needs the pooled reader connection.
+  delete env.DATABASE_URL_UNPOOLED;
+}
+
 const result = spawnSync(process.execPath, commands[task], {
-  env: { ...process.env, DATABASE_URL: url },
+  env,
   stdio: "inherit",
 });
 if (result.error) throw result.error;

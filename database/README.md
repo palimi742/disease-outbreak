@@ -20,7 +20,7 @@ After linking the intended Neon project, run `neon env pull --service postgres -
 
 - `npm run test:db:neon` runs the database integration test in an isolated temporary schema using the direct connection.
 - `npm run db:sync:neon` applies migrations and imports snapshots into the linked cloud database using the direct connection.
-- `npm run dev:neon` uses the pooled connection for the local read API.
+- `npm run dev:neon` uses the pooled development `tracker_api` connection for the local read API. The launcher omits `DATABASE_URL_UNPOOLED` from the Vite child environment. Both URLs remain in the same local file, so trusted local processes can still read them. Keep the direct owner connection for administrative commands.
 
 The ordinary local commands still target local PostgreSQL by default; both sync paths use the baseline guard described below. These explicit cloud commands reject missing or non-Neon connection strings instead of silently using local PostgreSQL.
 
