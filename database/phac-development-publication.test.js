@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import fs from "node:fs/promises";
 import { connect } from "./connect.js";
 import { digest, resourceDigests } from "./import.js";
 import {
@@ -38,7 +39,8 @@ test(
       archiveSchema = name(),
       publishedSchema = name();
     const archiveWriter = name(),
-      publicationWriter = name();
+      publicationWriter = name(),
+      apiReader = name();
     const options = { schema, archiveSchema, publishedSchema };
     const archiveOptions = { schema: archiveSchema, publishedSchema };
     const table = (s, n) => db(s + "." + n);
@@ -46,7 +48,7 @@ test(
       try {
         for (const s of [schema, archiveSchema, publishedSchema])
           await db`DROP SCHEMA IF EXISTS ${db(s)} CASCADE`;
-        for (const r of [archiveWriter, publicationWriter])
+        for (const r of [archiveWriter, publicationWriter, apiReader])
           await db`DROP ROLE IF EXISTS ${db(r)}`;
       } finally {
         await db.end({ timeout: 5 });
@@ -90,6 +92,49 @@ test(
     const count = async (s, n) =>
       (await db`SELECT count(*)::int AS n FROM ${table(s, n)}`)[0].n;
     const denied = (error) => error.code === "42501";
+
+    // Exercise the real audit SQL using the disposable schemas and roles.
+    // The API test role has LOGIN but no password, and no role memberships.
+    await db`CREATE ROLE ${db(apiReader)} LOGIN`;
+    await db`GRANT USAGE ON SCHEMA ${db(publishedSchema)} TO ${db(apiReader)}`;
+    await db`GRANT SELECT ON ${table(publishedSchema, "map_snapshots")} TO ${db(apiReader)}`;
+    const audit = (
+      await fs.readFile(
+        new URL("./verify-phac-development.sql", import.meta.url),
+        "utf8",
+      )
+    )
+      .replaceAll("'public'", "'" + publishedSchema + "'")
+      .replaceAll("phac_ingestion_dev", archiveSchema)
+      .replaceAll("phac_publication_dev", schema)
+      .replaceAll("phac_ingestion_writer", archiveWriter)
+      .replaceAll("phac_publication_writer", publicationWriter)
+      .replaceAll("tracker_api", apiReader);
+    const auditChecks = [
+      "role_ok",
+      "public_ok",
+      "archive_ok",
+      "ledger_ok",
+      "isolation_ok",
+    ];
+    for (const connection of [db, archiver]) {
+      const rows = await connection.begin((sql) => sql.unsafe(audit));
+      assert.equal(rows.length, 3);
+      for (const row of rows)
+        for (const key of auditChecks)
+          assert.equal(row[key], true, row.role_name + ": " + key);
+    }
+    // The catalog-based audit must not open the protected ledger to ingestion.
+    assert.equal(
+      (
+        await archiver.begin(
+          (sql) =>
+            sql`SELECT has_schema_privilege(current_user, ${schema}, 'USAGE') AS allowed`,
+        )
+      )[0].allowed,
+      false,
+    );
+
     assert.deepEqual(await read(schema), baseline.files);
     await assert.rejects(
       publisher.begin(

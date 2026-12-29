@@ -4,13 +4,15 @@ import { createHash } from "node:crypto";
 const endpointDigest =
   "abf3aca07037e38084bd7a4f510746eb92828595dc3f172faad9f4ba2b44139f";
 
-export function developmentOwnerUrl(url) {
+export function validateDirectDevelopmentUrl(url, role, expectedHostDigest) {
   const direct = new URL(url);
   if (
     !["postgres:", "postgresql:"].includes(direct.protocol) ||
     createHash("sha256").update(direct.hostname).digest("hex") !==
-      endpointDigest ||
-    direct.username !== "neondb_owner" ||
+      expectedHostDigest ||
+    direct.username !== role ||
+    !direct.password ||
+    direct.hash ||
     direct.pathname !== "/neondb" ||
     (direct.port && direct.port !== "5432") ||
     [...direct.searchParams.keys()].some(
@@ -18,8 +20,20 @@ export function developmentOwnerUrl(url) {
     )
   )
     throw new Error(
-      "Expected the reviewed direct Neon development owner connection",
+      "Expected the reviewed direct Neon development connection and role",
     );
   direct.searchParams.set("sslmode", "verify-full");
   return direct;
+}
+
+export function developmentOwnerUrl(url) {
+  return validateDirectDevelopmentUrl(url, "neondb_owner", endpointDigest);
+}
+
+export function developmentIngestionUrl(url) {
+  return validateDirectDevelopmentUrl(
+    url,
+    "phac_ingestion_writer",
+    endpointDigest,
+  );
 }

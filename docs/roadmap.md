@@ -215,8 +215,16 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Verify effective permissions for both writers and the API with the [development role check](../database/verify-phac-development.sql). All 15 checks passed on Neon development.
 - [x] Verify all four pinned local PHAC CSVs against the recorded sizes and SHA-256 hashes.
 - [x] Implement a guarded backfill and byte-for-byte recovery check for the four pinned originals.
-- [ ] Confirm both publication tests locally and on Neon development and verify 4 files and 5,432 bytes in the private development archive.
-- [ ] Configure restricted development ingestion before connecting scheduled acquisition.
+- [x] Confirm both publication tests locally and on Neon development and verify 4 files and 5,432 bytes in the private development archive (owner-reported).
+- [x] Implement dedicated Neon development ingestion login setup, credential guard, permission verification and staged candidate sync commands.
+- [x] Diagnose the initial Neon XX000 login setup failure and replace unsupported client-side SCRAM provisioning with disabled-role initialization and a verified branch-scoped Neon CLI password reset.
+- [x] Verify the four revised credential tests (owner-reported).
+- [x] Correct the restricted-login audit after the second setup reached verification with SQLSTATE 42501; use catalog OIDs without granting access to the publication schema.
+- [x] Confirm restricted login verification without rotating the existing credential (owner-reported: all 15 checks, 110 snapshots and four original files).
+- [x] Confirm pinned replay through the restricted development writer (owner-reported: unchanged, zero inserted observations and 110 snapshots).
+- [x] Confirm the updated publication integration tests locally (two passes, owner-reported).
+- [x] Confirm the updated Neon development publication integration tests (two passes on retry, owner-reported; initial connection interruption cause unconfirmed).
+- [ ] Connect scheduled development acquisition after restricted ingestion passes.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [ ] Confirm the rehearsal passes locally and on Neon development.
 - [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.

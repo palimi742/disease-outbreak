@@ -3,7 +3,6 @@ import {
   logOperation,
 } from "../scripts/verification/phac-monitor.js";
 import process from "node:process";
-import fs from "node:fs/promises";
 import postgres from "postgres";
 import { digest, resourceDigests } from "./import.js";
 import {
@@ -14,7 +13,7 @@ import {
 } from "../scripts/snapshots/build-snapshots.js";
 import { initPhacArchive, syncPhacArchive } from "./phac-ingestion.js";
 import {
-  candidateManifest,
+  verifyStoredPhacCandidate,
   rebuildStagedCandidate,
 } from "../scripts/snapshots/read-validated-phac-measles.js";
 
@@ -96,29 +95,7 @@ try {
   } else {
     const input = await rebuildStagedCandidate();
     if (task === "sync") {
-      const manifest = candidateManifest(
-        input.candidate,
-        input.metadata,
-        input.matchesPinnedRelease,
-      );
-      if (digest(manifest) !== id)
-        throw new Error("Candidate ID does not match latest validated source");
-      const dir = new URL(
-        "../data/raw/phac/measles/downloads/validated/" + id + "/",
-        import.meta.url,
-      );
-      const read = async (path) =>
-        JSON.parse(await fs.readFile(new URL(path, dir), "utf8"));
-      if (
-        digest(await read("LOCAL-ONLY.json")) !== id ||
-        digest(await read("phac-bundle.json")) !== manifest.bundleDigest
-      )
-        throw new Error("Stored candidate manifest or bundle differs");
-      for (const [path, hash] of Object.entries(
-        manifest.candidateResourceDigests,
-      ))
-        if (digest(await read("maps/" + path)) !== hash)
-          throw new Error("Stored candidate resource differs: " + path);
+      await verifyStoredPhacCandidate(input, id);
     }
     db = postgres(url, { max: 1, connect_timeout: 5, onnotice: () => {} });
     const result =

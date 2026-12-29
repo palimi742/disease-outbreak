@@ -57,3 +57,28 @@ export async function rebuildStagedCandidate() {
   });
   return { candidate, metadata, matchesPinnedRelease, files, pinned, baseline };
 }
+
+export async function verifyStoredPhacCandidate(input, id) {
+  if (!/^[a-f0-9]{64}$/.test(id ?? "")) throw new Error("Invalid candidate ID");
+  const manifest = candidateManifest(
+    input.candidate,
+    input.metadata,
+    input.matchesPinnedRelease,
+  );
+  if (payloadDigest(manifest) !== id)
+    throw new Error("Candidate ID does not match latest validated source");
+  const dir = new URL(
+    "../../data/raw/phac/measles/downloads/validated/" + id + "/",
+    import.meta.url,
+  );
+  const read = async (path) =>
+    JSON.parse(await fs.readFile(new URL(path, dir), "utf8"));
+  if (
+    payloadDigest(await read("LOCAL-ONLY.json")) !== id ||
+    payloadDigest(await read("phac-bundle.json")) !== manifest.bundleDigest
+  )
+    throw new Error("Stored candidate manifest or bundle differs");
+  for (const [path, hash] of Object.entries(manifest.candidateResourceDigests))
+    if (payloadDigest(await read("maps/" + path)) !== hash)
+      throw new Error("Stored candidate resource differs: " + path);
+}
