@@ -210,7 +210,9 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Review [PHAC reuse](../data/raw/phac/measles/README.md#reuse-review) for the personal tracker. Keep original archives private. Limit public output to accurate attributed aggregates and provenance.
 - [x] Choose a private Neon archive for PHAC originals and revision history, separate from the public API.
 - [x] Add the development archive bootstrap, append-only reviewed release history and isolated writer tests.
-- [ ] Verify the new integration test locally and on Neon development, then initialize development and check effective role permissions.
+- [x] Verify the private archive and reviewed release ledger integration test locally and on Neon development (one pass each, owner-reported).
+- [x] Initialize the persistent Neon development archive and ledger (owner confirmed 110 snapshots, both writers NOLOGIN and no public publication).
+- [ ] Verify effective permissions for both writers and the API with the [development role check](../database/verify-phac-development.sql).
 - [ ] Verify original file retention for the pinned release and configure restricted development ingestion before connecting scheduled acquisition.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [ ] Confirm the rehearsal passes locally and on Neon development.
