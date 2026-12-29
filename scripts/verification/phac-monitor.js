@@ -111,7 +111,7 @@ export async function writeMarkerSummary(
 ) {
   if (!destination) return;
   const lines = [
-    "## PHAC regional Measles · publication marker",
+    "## PHAC regional Measles publication marker",
     "",
     report.action,
     "",

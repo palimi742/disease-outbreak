@@ -2,6 +2,10 @@
 
 See the [root README](../README.md) for the basic setup and the [database guide](../database/README.md) for PostgreSQL, Neon and Vercel workflows.
 
+## Project-wide formatting
+
+Use whitespace, line breaks or headings for spacing. Never use dots, middle dots or bullet points as decorative spacers or separators. Use bullets only for genuine lists. This applies to all project communication and output. See [project instructions](../AGENTS.md).
+
 ## Script organization
 
 Run the existing `npm run` commands from the repository root. Their names are unchanged.
@@ -33,7 +37,7 @@ npm run test:dengue
 npm run test:api
 ```
 
-The Mexico preparation tests require Python 3. Run Prettier on changed files. Keep interface text free of dot separators. See the [roadmap](roadmap.md) for the development workflow and completion criteria.
+The Mexico preparation tests require Python 3. Run Prettier on changed files. See the [roadmap](roadmap.md) for the development workflow and completion criteria.
 
 ## Loading performance
 

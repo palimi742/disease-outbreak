@@ -5,6 +5,7 @@ Updated: 2026-12-28 (local date).
 ## Current goal
 
 Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Phase 8.6 monitoring is awaiting verification. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Phase 8.6 monitoring is complete. Phase 8.7 release verification is next. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
 ## Current Canadian coverage and year policy (2026-12-17)
 
@@ -321,8 +322,10 @@ The shared-model/worldwide-dengue milestone is committed as `227d115`, and the l
 
 - [Manual PHAC run #1](https://github.com/palimi742/disease-outbreak/actions/runs/52440896170/job/162223414679) returned `marker_matches_published`. Both timestamps were `2026-12-21 15:00:00`. The owner confirmed setting `PHAC_SOURCE_CHECK_ENABLED=true` for Tuesdays at 15:17 UTC. The first scheduled execution remains unobserved. The job checks publication metadata only. Full retrieval, validation and private ingestion remain local. Phase 8.5 complete.
 
-## Phase 8.6 — Monitoring and failure handling (verification pending)
+## Phase 8.6 — Monitoring and failure handling (complete 2026-12-28)
 
 Added PHAC Actions summaries, annotations, an eight-day freshness threshold, structured CLI events, sanitized failure categories and private revision labels. The existing weekly marker job remains metadata-only. No external delivery, persistent failure log service, publication or production access added. Owner verification pending for five monitoring tests, marker regressions, database revision assertions and hosted summary.
 
 - Hosted CI #4 passed on `2d34b76`. Manual PHAC run #2 reported `unavailable` after 22 seconds and the no-write check passed. The original log did not identify a specific transport failure. Added allowlisted HTTP and network diagnostics for subsequent attempts without exposing exception text. Successful hosted summary verification remains pending.
+
+- [CI #5](https://github.com/palimi742/disease-outbreak/actions/runs/52442472623) passed on `44aa05b`. [Manual PHAC run #3](https://github.com/palimi742/disease-outbreak/actions/runs/52442481335) succeeded after run #2 failed. The owner screenshot confirmed the summary and notice rendered correctly. The December 21 marker matched, with an age of eight days and a December 12 published YTD cutoff. The check did not verify observation bytes or publish data. The cause of run #2 remains unknown. Phase 8.6 complete.

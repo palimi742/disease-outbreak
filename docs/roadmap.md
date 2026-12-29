@@ -192,11 +192,11 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Owner verified five marker tests and eight retrieval tests locally.
 - [x] Verified manual marker check and owner-confirmed weekly schedule activation. See the [GitHub Actions workflow guide](development.md#github-actions-phase-85).
 
-### 8.6 — Monitoring, logging and failure handling (verification pending)
+### 8.6 — Monitoring, logging and failure handling (complete 2026-12-28)
 
 - [x] Report PHAC check time, marker age, published cutoff, private revisions and categorized failures. Keep unobserved live cutoff and publication time null.
 - [x] Document [monitoring, review and recovery](development.md#phac-monitoring-and-recovery-phase-86), including freshness limits and costs.
-- [ ] Verify monitoring fixtures, private revision tests and hosted Actions summary.
+- [x] Verified monitoring fixtures, private revision tests and hosted Actions summary in CI #5 and manual PHAC run #3.
 
 ### 8.7 — Testing and production release
 
@@ -231,6 +231,8 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 **Done when:** optional AI features demonstrably improve exploration without inventing observations or being required to use the globe.
 
 ## Working agreement
+
+Follow the [project-wide formatting preference](../AGENTS.md) across all project work.
 
 - Keep local static, local database and hosted production modes working until a deliberate migration changes that policy.
 - Use Neon development for migration and import testing before production; keep secrets out of Git and all frontend variables. See the [database guide](../database/README.md).
