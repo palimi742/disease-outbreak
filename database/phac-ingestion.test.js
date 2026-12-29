@@ -21,6 +21,7 @@ import {
 import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
 
 import { publishPhacPreview } from "./phac-preview-publication.js";
+import { buildReviewedPhacProjection } from "../scripts/snapshots/build-reviewed-phac-projection.js";
 
 test(
   "private archive guards, revisions, replay, rollback, recovery and published isolation",
@@ -295,6 +296,35 @@ test(
         .map((row) => JSON.stringify(row))
         .sort(),
     );
+    // The actual reviewed projection goes through the same restricted transaction.
+    // Only synthetic source bytes and a synthetic review are used here.
+    const selected = buildReviewedPhacProjection(
+      { ...first, geometry, usBaseline },
+      {
+        candidateId: imported.id,
+        sourceDigest: first.metadata.contentDigest,
+        decision: "approve_selected_noncommercial_release",
+        scope: "phac-regional-ytd-aggregates-only",
+        reviewedOn: first.metadata.retrievedOn,
+      },
+    );
+    const selectedDigest = digest(resourceDigests(selected.files));
+    const selectedPublish = () =>
+      publishPhacPreview(restricted, {
+        schema: publishedSchema,
+        expected: anchor,
+        target: selected.files,
+        releaseId: selected.id,
+      });
+    assert.equal((await selectedPublish()).updated, 2);
+    const served = await published();
+    assert.equal(digest(resourceDigests(served)), selectedDigest);
+    assert.equal(served["measles.json"].localOnly, false);
+    assert.equal(served["measles-details.json"].localOnly, false);
+    assert.equal((await selectedPublish()).updated, 0);
+    assert.equal(await project(selectedDigest, baseline.files), 2);
+    assert.equal(digest(resourceDigests(await published())), anchor);
+    assert.equal(await events(), 6);
     assert.equal(await count("accepted_releases"), 3);
     assert.equal(await count("observation_revisions"), 39);
   },

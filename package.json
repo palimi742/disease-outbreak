@@ -53,6 +53,7 @@
     "retrieve:phac-measles": "node scripts/retrieve/retrieve-phac-measles.js",
     "test:retrieve:phac-measles": "node --test scripts/tests/sources/retrieve-phac-measles.test.js",
     "prepare:staged-phac-measles": "node scripts/snapshots/prepare-staged-phac-measles.js",
+    "test:reviewed-phac-projection": "node --test scripts/tests/snapshots/build-reviewed-phac-projection.test.js",
     "test:staged-phac-measles": "node --test scripts/tests/sources/staged-phac-measles.test.js",
     "prepare:phac-measles": "node scripts/prepare/prepare-phac-measles.js",
     "test:phac-measles": "node --test scripts/tests/sources/phac-measles.test.js",
