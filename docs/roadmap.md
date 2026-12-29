@@ -200,6 +200,9 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 
 ### 8.7 — Testing and production release
 
+- [x] Add a partial-download timeout and replay test and document [release checks](development.md#phase-87-release-checks).
+- [ ] Review PHAC storage and redistribution scope before moving real staged files off the local machine.
+
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
 

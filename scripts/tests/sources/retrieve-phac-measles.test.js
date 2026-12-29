@@ -263,3 +263,21 @@ test("an existing retrieval lock prevents overlapping runs", async (t) => {
   await assert.rejects(run(mock), /lock exists/);
   assert.deepEqual(mock.requests, []);
 });
+
+test("weekly download timeout retries once, preserves the archive and allows replay", async (t) => {
+  const { root, files, run, readCheck } = await setup(t);
+  const original = await run(transport(files));
+  const before = await readCheck();
+  const entries = await fs.readdir(root);
+  const interrupted = transport(files, (name) => {
+    if (name === weekly)
+      throw new DOMException("synthetic timeout", "TimeoutError");
+  });
+  await assert.rejects(run(interrupted), /interrupted response \(timeout\)/);
+  assert.deepEqual(interrupted.requests, [...filenames, weekly]);
+  assert.equal(await readCheck(), before);
+  assert.deepEqual((await fs.readdir(root)).sort(), entries.sort());
+  const replay = await run(transport(files));
+  assert.equal(replay.status, "unchanged");
+  assert.equal(replay.contentDigest, original.contentDigest);
+});

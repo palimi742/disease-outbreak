@@ -328,3 +328,7 @@ Added PHAC Actions summaries, annotations, an eight-day freshness threshold, str
 - Hosted CI #4 passed on `2d34b76`. Manual PHAC run #2 reported `unavailable` after 22 seconds and the no-write check passed. The original log did not identify a specific transport failure. Added allowlisted HTTP and network diagnostics for subsequent attempts without exposing exception text. Successful hosted summary verification remains pending.
 
 - [CI #5](https://github.com/palimi742/disease-outbreak/actions/runs/52442472623) passed on `44aa05b`. [Manual PHAC run #3](https://github.com/palimi742/disease-outbreak/actions/runs/52442481335) succeeded after run #2 failed. The owner screenshot confirmed the summary and notice rendered correctly. The December 21 marker matched, with an age of eight days and a December 12 published YTD cutoff. The check did not verify observation bytes or publish data. The cause of run #2 remains unknown. Phase 8.6 complete.
+
+## Phase 8.7 — Testing and production release (in progress)
+
+Added a synthetic weekly download timeout and replay case and a [release checklist](development.md#phase-87-release-checks). Owner verification of the nine retrieval tests, development and hosted parity, API privileges and browser behavior remains pending. Scheduled monitoring still checks only the publication marker. Production publication remains manual.

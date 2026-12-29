@@ -96,3 +96,39 @@ Local retrieval, preparation and private ingestion emit one-line JSON events alo
 - **Unavailable or delayed** — Check the official report and publication calendar. Allow the bounded retry to finish. Retry manually once after service recovers. Stop on access restrictions or rate limits.
 - **Invalid, rejected or regressed** — Preserve the last accepted release. Inspect the original private evidence, schema and reporting calendar. For a database mismatch use the read-only baseline diagnostic. Do not override the digest automatically. Review locks before removing any abandoned lock.
 - **Recovery** — A failed private transaction rolls back. Replay the same validated ID after correcting the cause. For a prior accepted release, follow [archive recovery](../database/README.md#archive-and-recovery) into a separate private location, verify resource hashes and retain subsequent revisions. Any public rollback requires independent review and explicit owner approval.
+
+## Phase 8.7 release checks
+
+Run `npm run test:retrieve:phac-measles` offline. Expect nine passes. The weekly timeout fixture interrupts a partial download twice, checks the previous successful record and archive directory, then replays the original release. Existing staged tests cover revisions and blocked rollover. The private database tests cover rollback and recovery. Reuse passing results for unchanged code.
+
+Verify Neon development first. Confirm the pooled URL in the local configuration targets development, start `npm run dev:neon`, then run `npm run verify:api -- http://localhost:5173 local` in another terminal using the printed port. Expect 110 matching resources and all invalid requests rejected. Stop on any mismatch.
+
+In the Neon SQL editor on the same branch, substitute the actual API login for `API_ROLE`. Run as the branch administrator. No password is needed in the query.
+
+```sql
+WITH api AS (
+  SELECT oid, rolsuper, rolcreaterole, rolcreatedb, rolreplication, rolbypassrls
+  FROM pg_roles WHERE rolname = 'API_ROLE'
+)
+SELECT has_table_privilege(api.oid, 'public.map_snapshots', 'SELECT') AS reads_snapshots,
+       rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls AS elevated,
+       has_schema_privilege(api.oid, 'public', 'CREATE') AS creates_public,
+       EXISTS (
+         SELECT FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname IN ('public', 'phac_ingestion_dev')
+           AND c.relkind IN ('r','p','v','f')
+           AND (has_table_privilege(api.oid, c.oid, 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER,REFERENCES')
+             OR has_any_column_privilege(api.oid, c.oid, 'INSERT,UPDATE,REFERENCES'))
+       ) AS writes_tables,
+       EXISTS (
+         SELECT FROM pg_namespace n WHERE n.nspname = 'phac_ingestion_dev'
+         AND has_schema_privilege(api.oid, n.oid, 'USAGE,CREATE')
+       ) AS archive_access
+FROM api;
+```
+
+Expect one row with only `reads_snapshots` true. Stop on a missing role or unexpected privilege. Also inspect role memberships, executable security-definer functions and private table grants before certifying least privilege. This query checks direct and inherited effective privileges within the named schemas.
+
+After development passes, repeat the read-only role review for the production API login and run `npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted` against the current release. Check Measles in the browser at national and Canadian and US regional levels. Confirm WHO monthly periods remain separate from PHAC and CDC year-to-date cutoffs. Record results without credentials.
+
+The scheduled job checks metadata only. Keep raw files local pending storage review. Production sync and unattended publication each require explicit approval. Repeat hosted checks after any approved release.
