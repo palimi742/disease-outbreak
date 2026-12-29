@@ -214,7 +214,9 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Initialize the persistent Neon development archive and ledger (owner confirmed 110 snapshots, both writers NOLOGIN and no public publication).
 - [x] Verify effective permissions for both writers and the API with the [development role check](../database/verify-phac-development.sql). All 15 checks passed on Neon development.
 - [x] Verify all four pinned local PHAC CSVs against the recorded sizes and SHA-256 hashes.
-- [ ] Verify original file retention for the pinned release and configure restricted development ingestion before connecting scheduled acquisition.
+- [x] Implement a guarded backfill and byte-for-byte recovery check for the four pinned originals.
+- [ ] Confirm both publication tests locally and on Neon development and verify 4 files and 5,432 bytes in the private development archive.
+- [ ] Configure restricted development ingestion before connecting scheduled acquisition.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [ ] Confirm the rehearsal passes locally and on Neon development.
 - [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.

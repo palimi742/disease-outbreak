@@ -3,7 +3,12 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { connect } from "./connect.js";
 import { digest, resourceDigests } from "./import.js";
-import { syncPhacArchive, recoverPhacRelease } from "./phac-ingestion.js";
+import {
+  initPhacArchive,
+  backfillPinnedPhacFiles,
+  syncPhacArchive,
+  recoverPhacRelease,
+} from "./phac-ingestion.js";
 import {
   initPhacDevelopment,
   grantPhacDevelopmentWriters,
@@ -204,5 +209,76 @@ test(
       publish(first.release, second.release.id),
       /Review required/,
     );
+  },
+);
+
+test(
+  "pinned CSV backfill verifies exact bytes, skips replay and refuses to overwrite corruption",
+  { timeout: 120_000 },
+  async (t) => {
+    const db = connect();
+    const schema = "test_" + randomUUID().replaceAll("-", "");
+    const publishedSchema = "test_" + randomUUID().replaceAll("-", "");
+    const options = { schema, publishedSchema };
+    t.after(async () => {
+      try {
+        await db`DROP SCHEMA IF EXISTS ${db(schema)} CASCADE`;
+        await db`DROP SCHEMA IF EXISTS ${db(publishedSchema)} CASCADE`;
+      } finally {
+        await db.end({ timeout: 5 });
+      }
+    });
+    const baseline = buildSnapshots();
+    const anchor = digest(resourceDigests(baseline.files));
+    const { files, metadata } = await (await setup(t)).load();
+    const input = {
+      baseline,
+      pinned: { ...pinned, artifacts: metadata.artifacts },
+      files,
+    };
+    await db`CREATE SCHEMA ${db(publishedSchema)}`;
+    await db`CREATE TABLE ${db(publishedSchema + ".map_snapshots")} AS SELECT key AS path,value AS payload FROM jsonb_each(${db.json(baseline.files)}::jsonb)`;
+    await initPhacArchive(db, input, options);
+    const releases = db(schema + ".accepted_releases");
+    const read = async () =>
+      (
+        await db`SELECT xmin::text AS version,raw_files FROM ${releases} WHERE id=${anchor}`
+      )[0];
+    const backfill = (data = input) =>
+      backfillPinnedPhacFiles(db, data, options);
+    await assert.rejects(
+      backfill({
+        ...input,
+        files: {
+          ...files,
+          "updateDate.csv": files["updateDate.csv"].subarray(1),
+        },
+      }),
+      /artifact mismatch/,
+    );
+    await assert.rejects(
+      backfill({ ...input, pinned: { ...input.pinned, reportWeek: 1 } }),
+      /baseline mismatch/,
+    );
+    assert.deepEqual((await read()).raw_files, {});
+    const results = await Promise.all([backfill(), backfill()]);
+    assert.deepEqual(results.map((r) => r.status).sort(), [
+      "archived",
+      "unchanged",
+    ]);
+    const saved = await read();
+    const { release } = await recoverPhacRelease(db, anchor, options);
+    for (const [name, bytes] of Object.entries(files))
+      assert.equal(release.raw_files[name], bytes.toString("base64"));
+    assert.equal((await backfill()).status, "unchanged");
+    assert.deepEqual(await read(), saved);
+    await db`UPDATE ${releases} SET raw_files=raw_files - 'updateDate.csv' WHERE id=${anchor}`;
+    const corrupted = await read();
+    await assert.rejects(backfill(), /Incomplete pinned originals/);
+    await assert.rejects(
+      recoverPhacRelease(db, anchor, options),
+      /Incomplete pinned originals/,
+    );
+    assert.deepEqual(await read(), corrupted);
   },
 );

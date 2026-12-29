@@ -67,6 +67,7 @@
     "test:db:ingestion:neon": "node --env-file=.env.local database/neon-run.js test-ingestion",
     "test:db:publication": "node --test database/phac-development-publication.test.js",
     "test:db:publication:neon": "node --env-file=.env.local database/neon-run.js test-publication",
+    "db:backfill:phac-development": "node --env-file=.env.local database/phac-development-run.js backfill",
     "db:init:phac-development": "node --env-file=.env.local database/phac-development-run.js init"
   },
   "dependencies": {

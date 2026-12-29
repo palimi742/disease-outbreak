@@ -11,6 +11,7 @@ import {
 import {
   filenames,
   phacArtifactDigest,
+  phacSourceBase,
 } from "../scripts/retrieve/phac-measles.js";
 import { candidateManifest } from "../scripts/snapshots/read-validated-phac-measles.js";
 
@@ -40,6 +41,97 @@ function pinnedIdentity(pinned) {
       ]),
     ),
   );
+}
+
+function verifyPinnedFiles(rawFiles, pinned, expectedSource) {
+  check(
+    rawFiles && same(Object.keys(rawFiles).sort(), [...filenames].sort()),
+    "Incomplete pinned originals",
+  );
+  const decoded = {};
+  for (const name of filenames) {
+    const matches = pinned.artifacts.filter(
+      (a) => a.url === phacSourceBase + name,
+    );
+    const encoded = rawFiles[name];
+    check(
+      matches.length === 1 && typeof encoded === "string",
+      "Invalid pinned artifact",
+    );
+    const bytes = Buffer.from(encoded, "base64");
+    check(
+      bytes.length > 0 &&
+        bytes.toString("base64") === encoded &&
+        bytes.length === matches[0].bytes &&
+        sha256(bytes) === matches[0].sha256,
+      "Pinned artifact mismatch: " + name,
+    );
+    decoded[name] = bytes;
+  }
+  check(
+    pinnedIdentity(pinned) === expectedSource,
+    "Pinned source identity mismatch",
+  );
+  return decoded;
+}
+
+// One-time owner operation. Only an empty original-file field on the exact
+// initial release is eligible. Operational writer permissions stay unchanged.
+export async function backfillPinnedPhacFiles(
+  db,
+  { baseline, pinned, files },
+  { schema = privateSchema } = {},
+) {
+  validateSchema(schema, "public");
+  const resources = resourceDigests(baseline.files);
+  const anchor = digest(resources);
+  const source = pinnedIdentity(pinned);
+  check(
+    Object.keys(resources).length === 110 &&
+      filenames.every((name) => Buffer.isBuffer(files[name])),
+    "Incomplete pinned input",
+  );
+  const encoded = Object.fromEntries(
+    filenames.map((name) => [name, files[name].toString("base64")]),
+  );
+  verifyPinnedFiles(encoded, pinned, source);
+  return importTransaction(db, schema, async (sql) => {
+    const [row] =
+      await sql`SELECT source_digest,source_update,data_as_of,manifest,resources,raw_files
+      FROM accepted_releases WHERE id=${anchor} AND baseline_digest=${anchor} FOR UPDATE`;
+    check(
+      row &&
+        row.source_digest === source &&
+        row.source_update === pinned.sourceUpdate &&
+        row.data_as_of === pinned.sourceDataAsOf &&
+        same(row.manifest, pinned) &&
+        same(row.resources, resources),
+      "Pinned archive baseline mismatch",
+    );
+    const empty = same(row.raw_files, {});
+    if (empty) {
+      const written =
+        await sql`UPDATE accepted_releases SET raw_files=${sql.json(encoded)}
+        WHERE id=${anchor} AND baseline_digest=${anchor} AND raw_files='{}'::jsonb RETURNING id`;
+      check(written.length === 1, "Pinned archive write rejected");
+    }
+    const [saved] =
+      await sql`SELECT raw_files FROM accepted_releases WHERE id=${anchor}`;
+    const recovered = verifyPinnedFiles(saved?.raw_files, pinned, source);
+    check(
+      filenames.every((name) => files[name].equals(recovered[name])),
+      "Pinned recovery mismatch",
+    );
+    return {
+      status: empty ? "archived" : "unchanged",
+      verifiedFiles: filenames.length,
+      verifiedBytes: filenames.reduce(
+        (sum, name) => sum + recovered[name].length,
+        0,
+      ),
+      publicPublicationPerformed: false,
+    };
+  });
 }
 
 async function lockBaseline(sql, publishedSchema, expected) {
@@ -278,6 +370,16 @@ export async function recoverPhacRelease(
           : digest(release.manifest)),
       "Archived release identity mismatch",
     );
+    if (
+      release.id === release.baseline_digest &&
+      !same(release.raw_files, {})
+    ) {
+      verifyPinnedFiles(
+        release.raw_files,
+        release.manifest,
+        release.source_digest,
+      );
+    }
     if (release.id !== release.baseline_digest) {
       check(
         same(release.resources, release.manifest.candidateResourceDigests) &&
