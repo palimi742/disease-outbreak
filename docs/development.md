@@ -45,4 +45,37 @@ The initial production JavaScript bundle decreased from approximately 11.46 MB t
 
 ## Automated PHAC ingestion (Phase 8.4)
 
-Follow the [private ingestion database workflow](../database/README.md#private-phac-ingestion-archive-phase-84). Run the staged-source tests, the two ingestion database integration tests locally and on the verified Neon development branch, and the existing database integration test. Do not run new data through the ordinary published sync path; real staged PHAC releases remain local-only. Phase 8.5 will address scheduling separately.
+Follow the [private ingestion database workflow](../database/README.md#private-phac-ingestion-archive-phase-84). Run the staged-source tests, the two ingestion database integration tests locally and on the verified Neon development branch, and the existing database integration test. Do not run new data through the ordinary published sync path; real staged PHAC releases remain local-only. Phase 8.5 introduces CI and a restricted source-marker schedule below.
+
+## GitHub Actions (Phase 8.5)
+
+Two workflows are defined in `.github/workflows/`. Neither requires a real database connection string or deployment secret.
+
+| Workflow                          | Trigger                                                                                                  | Scope                                                                                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CI                                | Push to main, pull request targeting main, or manual dispatch                                            | Formatting, lint, production build, regression tests, Python preparation tests, database migrations and imports in an ephemeral PostgreSQL 17 service      |
+| PHAC source check (metadata only) | Manual dispatch on main; opt-in weekly Tuesday 15:17 UTC (9:17 AM Central in winter, 10:17 AM in summer) | Official update timestamp only; compare with the tracked reviewed publication marker, no counts, private raw archives, database connections or publication |
+
+The source check uses the existing allowlisted `updateDate.csv` endpoint and bounded retrieval (15-second response timeout, one transient retry, no redirects, credential-free). Its maximum workflow duration is five minutes. A matching marker is not evidence of byte-identical observation datasets; a newer marker is a notification to retrieve and validate locally, not accepted data, and an older marker fails for review. No source raw files, database credentials or candidate artifacts are uploaded or cached. The original private archive in Phase 8.4 remains local pending storage/reuse approval, including 2027 rollover validation. Run full retrieval, preparation and private synchronization only on the authorized local machine.
+
+### Local preflight (no cloud or live source requests)
+
+```sh
+npm run test:phac-marker
+npm run format:check
+npm run lint
+```
+
+Expect five new marker tests to pass. To exercise the complete no-secret CI test set locally, first run `npm run build`, then `npm run test:ci` and `npm run test:mexico`. Build precedes the test suite so production-manifest checks actually execute. The documented Alberta historical checksum test is explicitly excluded by exact test name in `test:ci`; it remains available in the original test suite and is not considered fixed. Existing database integration tests also run in CI using only a temporary PostgreSQL service with a disposable test-only password. CI uses checked-in source evidence and synthetic new PHAC fixtures, not private downloaded files.
+
+### First hosted verification and schedule opt-in
+
+1. Review and commit the workflow changes yourself; ideally verify CI in a pull request first. A push/merge to main may trigger the separately configured Vercel deployment, so obtain owner approval before merging. The workflows themselves do not deploy.
+2. After the workflow files are on main, go to **Actions → CI** and verify the push run, or use **Run workflow**. All steps must pass, including the build parity and database tests. The known bundle-size warning is not a build failure.
+3. Go to **Actions → PHAC source check (metadata only) → Run workflow**, select main and run once. Read the output of the marker step. Valid outcomes are `marker_matches_published` or `marker_newer_than_published`; the latter requires local source review. A regressed marker, access denial or malformed response is a failure. Do not bypass blocked access. Successful metadata-only checks do not constitute actual runner access to the observation files.
+4. Only after the manual run succeeds, go to **Settings → Secrets and variables → Actions → Variables** and create the repository variable `PHAC_SOURCE_CHECK_ENABLED` with value `true`. This enables the weekly check. Remove it or set it to `false` to skip scheduled source jobs. Manual dispatch remains available. The schedule is UTC and execution may be delayed by GitHub; it is not a guaranteed publication time.
+5. If a marker indicates possible new data, follow the existing local retrieval/preparation/archive workflow. No GitHub job can promote the private candidate. Keep the last accepted data if any check or validation fails.
+
+CI cancels superseded runs per ref; PHAC checks share a single concurrency group and do not cancel processing mid-request. Workflows use read-only repository permissions, pinned action commits and non-persisted checkout credentials. There are no repository secrets to configure for this checkpoint. If future approved automation needs Neon, use a separately provisioned development-only role with an environment-scoped secret and verified development endpoint; do not reuse the Vercel production API role or put credentials in the workflow. Hosted full raw acquisition, durable private cloud storage and production automation require subsequent explicit review.
+
+See GitHub's [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [PostgreSQL service container guide](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers) for workflow behavior.

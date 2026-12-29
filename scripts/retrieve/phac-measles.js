@@ -169,6 +169,42 @@ function updateMarker(bytes) {
   return value;
 }
 
+// Hosted runners may check publication metadata only. A matching marker is
+// not proof of identical observation bytes or of a valid private release.
+export async function checkPhacUpdateMarker({
+  pinnedSourceUpdate,
+  fetcher = fetch,
+  sleep = delay,
+  now = () => new Date(),
+}) {
+  requireCondition(
+    typeof pinnedSourceUpdate === "string" &&
+      updateMarker(Buffer.from(pinnedSourceUpdate)) === pinnedSourceUpdate,
+    "Invalid pinned PHAC publication marker",
+  );
+  const sourceUpdate = updateMarker(await download(marker, fetcher, sleep));
+  const checkedAt = now().toISOString();
+  requireCondition(
+    sourceUpdate.slice(0, 10) <= checkedAt.slice(0, 10),
+    "PHAC publication marker is in the future",
+  );
+  const status =
+    sourceUpdate === pinnedSourceUpdate
+      ? "marker_matches_published"
+      : sourceUpdate > pinnedSourceUpdate
+        ? "marker_newer_than_published"
+        : "marker_older_than_published";
+  return {
+    scope: "publication_marker_only",
+    checkedAt,
+    sourceUpdate,
+    publishedSourceUpdate: pinnedSourceUpdate,
+    status,
+    datasetValidated: false,
+    publicationPerformed: false,
+  };
+}
+
 // d3 is intentionally permissive about quotes; reject unfinished or malformed
 // quoted fields before using its CSV parser on an untrusted response.
 function checkCsvQuotes(text, name) {

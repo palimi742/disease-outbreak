@@ -48,12 +48,12 @@ For database-backed development, migrations and deployment configuration, see th
 | 5     | Dynamic disease catalog and search                   | Complete                         |
 | 6     | Reusable disease visualization architecture          | Complete                         |
 | 7     | Expand disease and regional coverage                 | Complete                         |
-| 8     | Automated ingestion, validation and monitoring       | Planned                          |
+| 8     | Automated ingestion, validation and monitoring       | In progress                      |
 | 9     | Historical timelines, charts and coverage indicators | Planned                          |
 | 10    | Compatible disease comparisons                       | Planned                          |
 | 11    | Optional source-grounded AI features                 | Planned                          |
 
-The next milestone is automated ingestion and operational monitoring, beginning with a proposed PHAC regional Measles pilot. See the [source review](docs/phase-8-source-review.md) and [detailed roadmap](docs/roadmap.md) for implementation steps and completion criteria.
+Automated ingestion and operational monitoring are in progress, beginning with the PHAC regional Measles pilot. Public data publication remains manual. See the [source review](docs/phase-8-source-review.md) and [detailed roadmap](docs/roadmap.md) for implementation steps and completion criteria.
 
 ## Documentation
 

@@ -1,0 +1,46 @@
+name: PHAC source check (metadata only)
+
+on:
+  schedule:
+    # Tuesday 15:17 UTC, after the normal Monday report.
+    - cron: "17 15 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phac-source-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # Scheduled requests require explicit owner opt-in; a manual dispatch
+    # always requires the main branch. No live raw observation data or DB credentials.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PHAC_SOURCE_CHECK_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out reviewed publication baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check official publication timestamp
+        run: npm run check:phac-marker
+
+      - name: Ensure no source files or published resources were written
+        if: always()
+        run: |
+          test ! -e data/raw/phac/measles/downloads
+          git diff --exit-code -- data/raw/phac/measles src/data/maps src/data/surveillance

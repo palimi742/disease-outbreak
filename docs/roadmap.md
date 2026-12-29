@@ -185,10 +185,11 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Owner verified the local and Neon development integration tests, staged preparation and existing database regression tests, lint and build.
 - [x] Provision and verify the separate local ingestion role and actual local pinned-release replay. No production synchronization or real PHAC cloud archive is authorized.
 
-### 8.5 — Scheduled GitHub Actions
+### 8.5 — Scheduled GitHub Actions (implementation ready; owner verification pending)
 
-- [ ] Introduce manual dispatch and a source-cadence development-only schedule with concurrency, bounded retries/timeouts, protected secrets, and durable accepted-state checks. Do not upload restricted raw sources or patient-level data as CI artifacts.
-- [ ] Add formatting, lint, tests, builds and migration/import CI checks where relevant; production workflow remains disabled pending owner approval.
+- [x] Implement a manual dispatch and opt-in weekly PHAC publication-marker check after the usual Monday report. Use the tracked reviewed publication timestamp as the durable comparison baseline, existing bounded request checks, main-only execution, concurrency and job timeouts. A marker match is not an unchanged dataset and cannot advance the accepted archive. Real staged observation files and the private accepted-state archive remain local; hosted full ingestion and private archive access require a storage/reuse review and explicit owner approval.
+- [x] Add CI for formatting, lint, source/snapshot/application/API tests, production build, Python preparation and synthetic migration/import checks against a disposable PostgreSQL 17 service. No Neon or Vercel credentials, deployment, cache of restricted inputs, raw source artifact uploads or production write path. The known Alberta checksum test is explicitly excluded by exact test name in CI pending resolution.
+- [ ] Owner verifies the five new marker fixture tests, the hosted CI and manual marker-only run, then explicitly enables the weekly schedule. If runner access is denied, stop and keep local acquisition. See the [GitHub Actions workflow guide](development.md#github-actions-phase-85).
 
 ### 8.6 — Monitoring, logging and failure handling
 
