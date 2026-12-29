@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { connect } from "./connect.js";
-import { digest, importTransaction, resourceDigests, sync } from "./import.js";
+import { digest, resourceDigests, sync } from "./import.js";
 import {
   initPhacArchive,
   syncPhacArchive,
@@ -20,38 +20,7 @@ import {
 } from "../scripts/snapshots/build-snapshots.js";
 import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
 
-// Test-only projection of recovered synthetic releases. Private payloads never
-// cross the public importer boundary, even during the rehearsal.
-async function rehearsePublication(db, schema, expected, target) {
-  assert.match(schema, /^test_[a-f0-9]{32}$/);
-  const next = resourceDigests(target);
-  assert.equal(Object.keys(next).length, 110);
-  return importTransaction(db, schema, async (sql) => {
-    await sql`LOCK TABLE map_snapshots IN SHARE ROW EXCLUSIVE MODE`;
-    const rows = await sql`SELECT path,payload FROM map_snapshots`;
-    const current = resourceDigests(
-      Object.fromEntries(rows.map(({ path, payload }) => [path, payload])),
-    );
-    if (digest(current) === digest(next)) return 0;
-    if (digest(current) !== expected)
-      throw new Error("Unexpected rehearsal baseline");
-    const paths = ["measles.json", "measles-details.json"];
-    assert.deepEqual(Object.keys(current).sort(), Object.keys(next).sort());
-    for (const path of Object.keys(next)) {
-      if (!paths.includes(path)) assert.equal(current[path], next[path], path);
-    }
-    let updated = 0;
-    for (const path of paths) {
-      if (current[path] === next[path]) continue;
-      const result =
-        await sql`UPDATE map_snapshots SET payload=${sql.json(target[path])} WHERE path=${path} RETURNING payload`;
-      assert.equal(result.length, 1);
-      assert.equal(digest(result[0].payload), next[path]);
-      updated++;
-    }
-    return updated;
-  });
-}
+import { publishPhacPreview } from "./phac-preview-publication.js";
 
 test(
   "private archive guards, revisions, replay, rollback, recovery and published isolation",
@@ -61,10 +30,12 @@ test(
     const schema = "test_" + randomUUID().replaceAll("-", "");
     const publishedSchema = "test_" + randomUUID().replaceAll("-", "");
     const options = { schema, publishedSchema };
+    const writer = "test_" + randomUUID().replaceAll("-", "");
     t.after(async () => {
       try {
         await db`DROP SCHEMA IF EXISTS ${db(schema)} CASCADE`;
         await db`DROP SCHEMA IF EXISTS ${db(publishedSchema)} CASCADE`;
+        await db`DROP ROLE IF EXISTS ${db(writer)}`;
       } finally {
         await db.end({ timeout: 5 });
       }
@@ -193,10 +164,82 @@ test(
       .files;
     const releaseDigest = digest(resourceDigests(recovered.files));
     const correctionDigest = digest(resourceDigests(correctedFiles));
-    const project = (expected, files) =>
-      rehearsePublication(db, publishedSchema, expected, files);
+    const tableName = db(publishedSchema + ".map_snapshots");
+    const journal = db(publishedSchema + ".publication_events");
+    await db`CREATE TABLE ${journal} (id uuid PRIMARY KEY, release_id text NOT NULL, before_digest text NOT NULL, after_digest text NOT NULL, published_at timestamptz DEFAULT now())`;
+    await db`CREATE ROLE ${db(writer)} NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT`;
+    await db`GRANT ${db(writer)} TO CURRENT_USER`;
+    await db`GRANT USAGE ON SCHEMA ${db(publishedSchema)} TO ${db(writer)}`;
+    await db`GRANT SELECT ON ${tableName} TO ${db(writer)}`;
+    await db`GRANT UPDATE(payload) ON ${tableName} TO ${db(writer)}`;
+    await db`GRANT INSERT ON ${journal} TO ${db(writer)}`;
+    await db`ALTER TABLE ${tableName} ENABLE ROW LEVEL SECURITY`;
+    await db`CREATE POLICY preview_read ON ${tableName} FOR SELECT TO ${db(writer)} USING (true)`;
+    await db`CREATE POLICY preview_update ON ${tableName} FOR UPDATE TO ${db(writer)}
+      USING (path IN ('measles.json','measles-details.json'))
+      WITH CHECK (path IN ('measles.json','measles-details.json'))`;
+    const restricted = {
+      begin: (work) =>
+        db.begin(async (sql) => {
+          await sql`SET LOCAL ROLE ${sql(writer)}`;
+          return work(sql);
+        }),
+    };
+    const project = async (expected, files) =>
+      (
+        await publishPhacPreview(restricted, {
+          schema: publishedSchema,
+          expected,
+          target: files,
+          releaseId:
+            files === recovered.files
+              ? imported.id
+              : files === correctedFiles
+                ? corrected.id
+                : anchor,
+        })
+      ).updated;
+    await assert.rejects(
+      publishPhacPreview(restricted, {
+        schema: "public",
+        expected: anchor,
+        target: recovered.files,
+        releaseId: imported.id,
+      }),
+      /Unsafe preview schema/,
+    );
+    assert.equal(
+      await restricted.begin(async (sql) => {
+        const rows =
+          await sql`UPDATE ${tableName} SET payload='{}'::jsonb WHERE path='disease-catalog.json' RETURNING path`;
+        return rows.length;
+      }),
+      0,
+    );
+    await assert.rejects(
+      restricted.begin((sql) => sql`DELETE FROM ${tableName}`),
+      (error) => error.code === "42501",
+    );
+    await assert.rejects(
+      restricted.begin(
+        (sql) => sql`UPDATE ${journal} SET release_id='tampered'`,
+      ),
+      (error) => error.code === "42501",
+    );
+    const events = async () =>
+      (await db`SELECT count(*)::int AS n FROM ${journal}`)[0].n;
+    await assert.rejects(
+      publishPhacPreview(restricted, {
+        schema: publishedSchema,
+        expected: anchor,
+        releaseId: imported.id,
+        target: { ...recovered.files, "disease-catalog.json": {} },
+      }),
+      /Unrelated preview resource differs/,
+    );
     assert.equal(await project(anchor, recovered.files), 2);
     assert.equal(await project(anchor, recovered.files), 0);
+    assert.equal(await events(), 1);
     await assert.rejects(
       project(anchor, correctedFiles),
       /Unexpected rehearsal baseline/,
@@ -211,13 +254,47 @@ test(
         error.code === "23514" && error.constraint_name === "reject_details",
     );
     assert.equal(digest(resourceDigests(await published())), releaseDigest);
+    assert.equal(await events(), 1);
     await db`ALTER TABLE ${table} DROP CONSTRAINT reject_details`;
-    assert.equal(await project(releaseDigest, correctedFiles), 2);
+    // A failed publication journal write must roll back both resource updates.
+    await db`ALTER TABLE ${journal} ADD CONSTRAINT reject_correction CHECK (false) NOT VALID`;
+    await assert.rejects(
+      project(releaseDigest, correctedFiles),
+      (error) =>
+        error.code === "23514" && error.constraint_name === "reject_correction",
+    );
+    assert.equal(digest(resourceDigests(await published())), releaseDigest);
+    assert.equal(await events(), 1);
+    await db`ALTER TABLE ${journal} DROP CONSTRAINT reject_correction`;
+    const results = await Promise.all([
+      project(releaseDigest, correctedFiles),
+      project(releaseDigest, correctedFiles),
+    ]);
+    assert.deepEqual(results.sort(), [0, 2]);
     assert.equal(digest(resourceDigests(await published())), correctionDigest);
     assert.equal(await project(correctionDigest, recovered.files), 2);
     assert.equal(digest(resourceDigests(await published())), releaseDigest);
     assert.equal(await project(releaseDigest, baseline.files), 2);
     assert.equal(digest(resourceDigests(await published())), anchor);
+    assert.equal(await events(), 4);
+    const history =
+      await db`SELECT release_id,before_digest,after_digest FROM ${journal}`;
+    const transitions = history.map((row) => [
+      row.release_id,
+      row.before_digest,
+      row.after_digest,
+    ]);
+    assert.deepEqual(
+      transitions.map((row) => JSON.stringify(row)).sort(),
+      [
+        [imported.id, anchor, releaseDigest],
+        [corrected.id, releaseDigest, correctionDigest],
+        [imported.id, correctionDigest, releaseDigest],
+        [anchor, releaseDigest, anchor],
+      ]
+        .map((row) => JSON.stringify(row))
+        .sort(),
+    );
     assert.equal(await count("accepted_releases"), 3);
     assert.equal(await count("observation_revisions"), 39);
   },

@@ -211,7 +211,9 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [ ] Decide where scheduled ingestion can retain original evidence and revision history before enabling full retrieval outside the local machine.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [ ] Confirm the rehearsal passes locally and on Neon development.
-- [ ] Validate a restricted automated publisher on Neon development before requesting production access.
+- [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.
+- [ ] Verify the restricted preview publisher locally and on Neon development before configuring a persistent publication writer.
+- [ ] Implement and validate an approved public projection and permanent restricted publisher on Neon development before requesting production access.
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
 
