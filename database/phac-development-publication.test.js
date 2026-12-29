@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { Buffer } from "node:buffer";
 import fs from "node:fs/promises";
 import { connect } from "./connect.js";
 import { digest, resourceDigests } from "./import.js";
@@ -14,6 +15,7 @@ import {
   initPhacDevelopment,
   grantPhacDevelopmentWriters,
   appendReviewedPhacRelease,
+  inspectDevelopmentPublication,
 } from "./phac-development-publication.js";
 import {
   fixture,
@@ -28,6 +30,43 @@ import {
 import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
 import { candidateManifest } from "../scripts/snapshots/read-validated-phac-measles.js";
 import { buildReviewedPhacProjection } from "../scripts/snapshots/build-reviewed-phac-projection.js";
+
+// Keep each fixture upload small so one large parameter does not have to
+// traverse the remote connection at once. The complete fixture still commits
+// atomically and the existing archive checks verify all 110 resource digests.
+async function seedSnapshotFixture(t, db, schema, files) {
+  assert.match(schema, /^test_[a-f0-9]{32}$/);
+  const targetBytes = 1024 * 1024;
+  const batches = [];
+  let batch = [];
+  let bytes = 2;
+  for (const [path, payload] of Object.entries(files)) {
+    const row = { path, payload };
+    const rowBytes = Buffer.byteLength(JSON.stringify(row)) + 1;
+    if (batch.length && bytes + rowBytes > targetBytes) {
+      batches.push(batch);
+      batch = [];
+      bytes = 2;
+    }
+    batch.push(row);
+    bytes += rowBytes;
+  }
+  if (batch.length) batches.push(batch);
+
+  t.diagnostic("Fixture upload batches: " + batches.length);
+  await db.begin(async (sql) => {
+    const table = sql(schema + ".map_snapshots");
+    await sql`CREATE SCHEMA ${sql(schema)}`;
+    await sql`CREATE TABLE ${table} (path text PRIMARY KEY,payload jsonb NOT NULL)`;
+    for (const [index, rows] of batches.entries()) {
+      t.diagnostic(
+        "Stage: upload fixture batch " + (index + 1) + "/" + batches.length,
+      );
+      await sql`INSERT INTO ${table}
+      SELECT v->>'path',v->'payload' FROM jsonb_array_elements(${sql.json(rows)}::jsonb) v`;
+    }
+  });
+}
 
 test(
   "durable development archive and reviewed ledger isolate roles, replay, revisions and failures",
@@ -70,10 +109,7 @@ test(
     t.diagnostic("Stage: seed isolated snapshot fixture");
     const baseline = buildSnapshots();
     const anchor = digest(resourceDigests(baseline.files));
-    await db`CREATE SCHEMA ${db(publishedSchema)}`;
-    await db`CREATE TABLE ${table(publishedSchema, "map_snapshots")} (path text PRIMARY KEY,payload jsonb NOT NULL)`;
-    await db`INSERT INTO ${table(publishedSchema, "map_snapshots")}
-    SELECT key,value FROM jsonb_each(${db.json(baseline.files)}::jsonb)`;
+    await seedSnapshotFixture(t, db, publishedSchema, baseline.files);
     t.diagnostic("Stage: initialize and replay archive and ledger");
     const init = () => initPhacDevelopment(db, { baseline, pinned }, options);
     assert.equal((await init()).status, "initialized");
@@ -134,13 +170,33 @@ test(
       "ledger_ok",
       "isolation_ok",
     ];
-    for (const connection of [db, archiver]) {
-      const rows = await connection.begin((sql) => sql.unsafe(audit));
+    const assertAudit = (rows) => {
       assert.equal(rows.length, 3);
       for (const row of rows)
         for (const key of auditChecks)
           assert.equal(row[key], true, row.role_name + ": " + key);
-    }
+    };
+    for (const connection of [db, archiver, publisher])
+      assertAudit(await connection.begin((sql) => sql.unsafe(audit)));
+
+    // Only disposable roles are changed, with no password and no committed
+    // LOGIN state. Verify the same grants with both login flags enabled.
+    await db.begin(async (sql) => {
+      await sql`ALTER ROLE ${sql(archiveWriter)} LOGIN`;
+      await sql`ALTER ROLE ${sql(publicationWriter)} LOGIN`;
+      const disabledExpectation = await sql.unsafe(audit);
+      for (const row of disabledExpectation)
+        assert.equal(row.role_ok, row.role_name === apiReader);
+      await sql`SELECT set_config('phac.audit_ingestion_login', 'on', true), set_config('phac.audit_publication_login', 'on', true)`;
+      assertAudit(await sql.unsafe(audit));
+      for (const role of [archiveWriter, publicationWriter]) {
+        await sql`SET LOCAL ROLE ${sql(role)}`;
+        assertAudit(await sql.unsafe(audit));
+        await sql`RESET ROLE`;
+      }
+      await sql`ALTER ROLE ${sql(archiveWriter)} NOLOGIN`;
+      await sql`ALTER ROLE ${sql(publicationWriter)} NOLOGIN`;
+    });
     // The catalog-based audit must not open the protected ledger to ingestion.
     assert.equal(
       (
@@ -153,6 +209,14 @@ test(
     );
 
     assert.deepEqual(await read(schema), baseline.files);
+    const selected = await publisher.begin((sql) =>
+      inspectDevelopmentPublication(sql, schema),
+    );
+    assert.equal(selected.status, "verified");
+    assert.equal(selected.releaseId, anchor);
+    assert.equal(selected.candidateId, anchor);
+    assert.equal(selected.snapshots, 110);
+    assert.equal(selected.publicPublicationPerformed, false);
     await assert.rejects(
       publisher.begin(
         (sql) =>
@@ -322,6 +386,13 @@ test(
       "accepted_development",
     );
     assert.deepEqual(await read(schema), second.release.files);
+    const corrected = await publisher.begin((sql) =>
+      inspectDevelopmentPublication(sql, schema),
+    );
+    assert.equal(corrected.releaseId, second.release.id);
+    assert.equal(corrected.candidateId, second.release.manifest.candidateId);
+    assert.equal(corrected.snapshots, 110);
+    assert.equal(corrected.publicPublicationPerformed, false);
     assert.equal(await count(schema, "reviewed_releases"), 3);
     assert.equal(await count(archiveSchema, "accepted_releases"), 3);
     assert.equal(await count(archiveSchema, "observation_revisions"), 39);
@@ -367,8 +438,7 @@ test(
       pinned: { ...pinned, artifacts: metadata.artifacts },
       files,
     };
-    await db`CREATE SCHEMA ${db(publishedSchema)}`;
-    await db`CREATE TABLE ${db(publishedSchema + ".map_snapshots")} AS SELECT key AS path,value AS payload FROM jsonb_each(${db.json(baseline.files)}::jsonb)`;
+    await seedSnapshotFixture(t, db, publishedSchema, baseline.files);
     t.diagnostic("Stage: initialize isolated archive");
     await initPhacArchive(db, input, options);
     t.diagnostic("Stage: reject invalid backfill inputs");

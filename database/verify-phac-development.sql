@@ -1,10 +1,10 @@
--- Read-only. Run as the development owner or restricted ingestion writer.
+-- Read-only. Run as the development owner or either restricted writer.
 -- Resolve protected relations through the catalogs: name-based privilege
 -- inquiries require schema USAGE even when checking another role's grants.
 WITH expected(name, login, baseline_read, archive_access, ledger_access) AS (
   VALUES ('tracker_api', true, true, false, false),
          ('phac_ingestion_writer', COALESCE(current_setting('phac.audit_ingestion_login', true) = 'on', false), true, true, false),
-         ('phac_publication_writer', false, false, false, true)
+         ('phac_publication_writer', COALESCE(current_setting('phac.audit_publication_login', true) = 'on', false), false, false, true)
 ), relations AS (
   SELECT c.oid, n.nspname, c.relname
   FROM pg_catalog.pg_class c

@@ -5,6 +5,7 @@ import {
   validateDirectDevelopmentUrl,
   developmentOwnerUrl,
   developmentIngestionUrl,
+  developmentPublicationUrl,
 } from "../../../database/phac-development-target.js";
 import {
   temporaryPhacPassword,
@@ -92,4 +93,52 @@ test("only a valid password reset response for the ingestion role is accepted", 
     {},
   ])
     assert.throws(() => resetPhacPassword(wrong));
+});
+
+test("publication connection requires its own role and pinned direct endpoint", () => {
+  const publication = base.replace(
+    "phac_ingestion_writer",
+    "phac_publication_writer",
+  );
+  assert.equal(
+    validateDirectDevelopmentUrl(
+      publication,
+      "phac_publication_writer",
+      testDigest,
+    ).searchParams.get("sslmode"),
+    "verify-full",
+  );
+  assert.throws(() =>
+    validateDirectDevelopmentUrl(base, "phac_publication_writer", testDigest),
+  );
+  assert.throws(() =>
+    validateDirectDevelopmentUrl(
+      publication,
+      "phac_ingestion_writer",
+      testDigest,
+    ),
+  );
+  assert.throws(() => developmentPublicationUrl(publication));
+  assert.throws(() => developmentPublicationUrl(base));
+});
+
+test("publication password reset accepts only the explicitly selected writer", () => {
+  const response = {
+    name: "phac_publication_writer",
+    password: "synthetic-strong-password",
+  };
+  assert.equal(resetPhacPassword(response, response.name), response.password);
+  assert.throws(() => resetPhacPassword(response));
+  assert.throws(() =>
+    resetPhacPassword(
+      { ...response, name: "phac_ingestion_writer" },
+      response.name,
+    ),
+  );
+  assert.throws(() =>
+    resetPhacPassword({ ...response, name: "tracker_api" }, "tracker_api"),
+  );
+  assert.throws(() =>
+    resetPhacPassword({ ...response, password: "short" }, response.name),
+  );
 });

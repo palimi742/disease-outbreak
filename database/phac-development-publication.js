@@ -29,11 +29,49 @@ const snapshotHashes = async (sql) =>
   );
 const latestRelease = async (sql) => {
   const [row] =
-    await sql`SELECT id,source_digest,source_update,data_as_of,baseline_digest,resource_digests
+    await sql`SELECT id,candidate_id,source_digest,source_update,data_as_of,baseline_digest,resource_digests
     FROM reviewed_releases ORDER BY source_update DESC LIMIT 1`;
   check(row, "Development publication not initialized");
   return row;
 };
+
+// Read the selected development release without granting access to raw evidence
+// or public snapshots. The caller supplies a read-only transaction for checks.
+export async function inspectDevelopmentPublication(
+  sql,
+  schema = publicationSchema,
+) {
+  check(
+    schema === publicationSchema || testName(schema),
+    "Unsafe development publication schema",
+  );
+  await sql`SET LOCAL search_path TO ${sql(schema)}`;
+  const current = await latestRelease(sql);
+  const resources = await snapshotHashes(sql);
+  check(
+    identity(current.id) &&
+      identity(current.candidate_id) &&
+      identity(current.baseline_digest) &&
+      Object.keys(resources).length === 110 &&
+      pair.every((p) => resources[p]) &&
+      equal(resources, current.resource_digests),
+    "Development publication integrity mismatch",
+  );
+  const [accepted] = await sql`SELECT id FROM accepted_candidate_metadata
+    WHERE id=${current.candidate_id} AND source_digest=${current.source_digest}
+      AND source_update=${current.source_update} AND data_as_of=${current.data_as_of}
+      AND baseline_digest=${current.baseline_digest}`;
+  check(accepted, "Selected release is not linked to the accepted archive");
+  return {
+    status: "verified",
+    releaseId: current.id,
+    candidateId: current.candidate_id,
+    snapshots: 110,
+    sourceUpdate: current.source_update,
+    sourceDataAsOf: current.data_as_of,
+    publicPublicationPerformed: false,
+  };
+}
 
 // Owner-only initialization. The private ingestion archive is initialized
 // separately but idempotently; no published table is modified.

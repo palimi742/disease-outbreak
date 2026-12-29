@@ -219,7 +219,7 @@ This one-time owner operation fills only an empty `raw_files` object on the exis
 
 The owner confirmed the pinned original archive and initial permission audit. The first login setup attempt failed with SQLSTATE XX000 because [Neon does not accept client-generated password verifiers](https://neon.com/docs/manage/roles). The failed attempt may leave an ignored credential file; keep it private.
 
-Run `npm run test:phac-development-credentials` (four tests for endpoint/role guards, the disposable password, management branch verification and reset response validation). Then run the setup using the installed, authenticated Neon CLI and the reviewed development identifiers:
+Run `npm run test:phac-development-credentials` (six tests for endpoint/role guards, the disposable password, management branch verification and role-specific reset response validation). Then run the setup using the installed, authenticated Neon CLI and the reviewed development identifiers:
 
 ```sh
 npm run db:enable:phac-ingestion:neon -- <direct-development-hostname> <project-id> <development-branch-id>
@@ -229,10 +229,36 @@ Before writing, the setup verifies that the specified Neon management branch has
 
 If the CLI is not authenticated, sign in with `neon login` and retry only after checking the reported stage. Keep credential files private. If setup stops at or after save-and-enable, run the verification command below before deciding whether to retry. An already enabled role must not be reset by this command. Do not remove a setup lock without confirming no setup process is running.
 
-Run `npm run db:check:phac-ingestion:neon` to verify the restricted login independently without the owner URL. Expect `verified`, role `phac_ingestion_writer`, 15 checks, 110 snapshots, four archived files and no public publication. The second setup attempt passed credential initialization and reached restricted-login verification, but returned SQLSTATE 42501. The audit now uses catalog object IDs rather than protected schema-qualified relation names, so the writer can inspect privileges without being granted access to the publication ledger. The publication integration test exercises the actual audit as a temporary restricted role. Do not rerun login setup or rotate the password after this error; use the read-only check with the saved credential. Errors report the SQLSTATE and fixed verification step without exception text. The audit accounts for the ingestion login change using a transaction-local setting. The standalone SQL audit defaults to the original NOLOGIN expectation. To audit the enabled role manually in SQL Editor, select the development branch and use the following transaction around the existing audit query: `BEGIN; SELECT set_config('phac.audit_ingestion_login', 'on', true);` followed by the contents of the audit file and then `COMMIT;`.
+Run `npm run db:check:phac-ingestion:neon` to verify the restricted login independently without the owner URL. Expect `verified`, role `phac_ingestion_writer`, 15 checks, 110 snapshots, four archived files and no public publication. The second setup attempt passed credential initialization and reached restricted-login verification, but returned SQLSTATE 42501. The audit now uses catalog object IDs rather than protected schema-qualified relation names, so the writer can inspect privileges without being granted access to the publication ledger. The publication integration test exercises the actual audit as a temporary restricted role. Do not rerun login setup or rotate the password after this error; use the read-only check with the saved credential. Errors report the SQLSTATE and fixed verification step without exception text. The audit accounts for both writer login states using transaction-local settings. The ingestion verifier reads the current publication login flag from the role catalog and retains the fixed permission checks. The standalone SQL audit defaults to the original NOLOGIN expectation. To audit the enabled role manually in SQL Editor, select the development branch and use the following transaction around the existing audit query: `BEGIN; SELECT set_config('phac.audit_ingestion_login', 'on', true);` followed by the contents of the audit file and then `COMMIT;`.
 
 Run `npm run db:sync:phac-ingestion:neon -- <validated-candidate-id>` with an already prepared staged candidate. The command accepts only the dedicated writer URL, enforces the pinned development endpoint and TLS verification, and checks the candidate ID and every stored resource digest before using the existing archive transaction. A pinned-source replay returns `unchanged`, zero inserted observations and 110 snapshots. A new validated candidate can be privately accepted. No production, public snapshot or publication-ledger writes are allowed. Do not configure GitHub Actions credentials until the restricted login and replay have passed.
 
 ### Private development runner
 
 See [manual GitHub Actions ingestion](../docs/development.md#manual-private-neon-development-ingestion) for the environment-scoped secret and main-only workflow. The runner uses `npm run db:ingest:phac-development:ci` with only the already configured restricted writer URL in its process environment. Unlike the manual sync command, it rebuilds the staged candidate in memory instead of requiring a saved local candidate ID. It never reads the owner connection. A fresh runner may assign a different retrieval timestamp to identical source bytes. Inside the existing archive transaction, same-digest replay with a different candidate ID compares the complete original bytes and durable manifest, reconstructs the prior candidate with the first accepted acquisition metadata, and verifies both candidate identities and snapshot digests. Only acquisition-time differences are allowed. An unrelated change or corrupt archive fails closed; no accepted row, payload or observation is rewritten on replay. One development connection is needed to compare the durable archive, even on unchanged bytes; no idle worker, additional database, or public write is required.
+
+### Prepare the dedicated development publication login
+
+The private ingestion writer and selected-release publication writer are separate roles. The publication writer can read accepted candidate metadata and selected release snapshots and append to the private reviewed-release ledger. It cannot read the original CSV archive or write public snapshots. Its append grant relies on the trusted reviewed projection builder; enabling its login alone does not publish anything. No grants are expanded by the setup.
+
+Before enabling the login, run `npm run test:phac-development-credentials` (six tests) and `npm run test:db:publication` locally, followed by `npm run test:db:publication:neon` (two tests per database). Confirm the earlier `npm run test:db:ingestion:neon` result (two passes) if not already confirmed. Publish the code change to main and confirm hosted CI passes first: older ingestion code expects the publication role to be disabled.
+
+After these checks and explicit owner approval, run the following command with the same reviewed development identifiers used for ingestion setup:
+
+```sh
+npm run db:enable:phac-publication:neon -- <direct-development-hostname> <project-id> <development-branch-id>
+```
+
+The owner connection checks that ingestion is enabled and publication is disabled, verifies all 15 permissions, the four archived files and the selected release's linkage and 110 resource digests. Setup uses the same verified Neon password rotation procedure and shared setup lock, but only for the publication role. It saves the final restricted URL in the separate ignored `.env.phac-publication-development` file (mode 0600). Keep it private; do not upload it to GitHub or Vercel. Setup refuses to reset an enabled role. If setup stops after saving the credential, verify the login before retrying.
+
+Independently run `npm run db:check:phac-publication:neon` and `npm run db:check:phac-ingestion:neon`. Expect `verified`, the respective restricted role, 15 checks and 110 snapshots from each, with `publicPublicationPerformed: false`. The publisher additionally returns the verified selected release ID, accepted candidate ID and source dates; ingestion still verifies four archived files. Both verification commands are read-only. To run the standalone role audit after both logins are enabled, wrap the SQL file in a transaction and set both expectations before running it:
+
+```sql
+BEGIN;
+SELECT set_config('phac.audit_ingestion_login', 'on', true),
+       set_config('phac.audit_publication_login', 'on', true);
+-- Paste the contents of database/verify-phac-development.sql here.
+COMMIT;
+```
+
+The publication role is not yet connected to any scheduled workflow or live publication command. The production database and read-only API role remain unchanged.

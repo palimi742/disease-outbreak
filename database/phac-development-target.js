@@ -37,3 +37,11 @@ export function developmentIngestionUrl(url) {
     endpointDigest,
   );
 }
+
+export function developmentPublicationUrl(url) {
+  return validateDirectDevelopmentUrl(
+    url,
+    "phac_publication_writer",
+    endpointDigest,
+  );
+}
