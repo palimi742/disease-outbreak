@@ -168,3 +168,11 @@ Back up `phac_ingestion_dev` using an owner-controlled local database backup (e.
 ### Integration verification
 
 Run `npm run test:db:ingestion` locally and `npm run test:db:ingestion:neon` only after verifying that `.env.local` points to Neon development. Both run two isolated-schema tests using synthetic new PHAC inputs and the existing published baseline. The tests require a development owner connection to create/drop their temporary schemas, not the restricted operational writer. They exercise transactional rejection, replay, revisions, recovery and baseline protection. Neither writes actual public tables or transfers new real PHAC artifacts. Also run `npm run test:db` for the existing importer regression suite, which is one integration test. No credentials or private files should appear in CI or logs.
+
+### Phase 8.7 synthetic publication rehearsal
+
+Run `npm run test:db:ingestion` against local PostgreSQL first. After both tests pass, confirm the direct owner URL in the ignored local configuration targets Neon development and run `npm run test:db:ingestion:neon`. Expect two passes per run. Stop on failure before moving to the next environment.
+
+The first test now projects recovered synthetic releases into its randomly named test schema after verifying isolation of the private archive. It checks the full 110-resource baseline, updates only the Measles map and details, skips identical replay and rejects a stale baseline. A constraint rejects the second correction write so the test can verify rollback of the first. It then retries the correction and restores both the prior release and original baseline while retaining three releases and 39 observation revisions until test cleanup.
+
+This exercise covers snapshot transactions only. The helper lives inside the test suite. The public importer still rejects private candidates. A production publisher still needs an approved public projection, a restricted writer, durable release tracking and an approved source retention plan.

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { connect } from "./connect.js";
-import { digest, resourceDigests, sync } from "./import.js";
+import { digest, importTransaction, resourceDigests, sync } from "./import.js";
 import {
   initPhacArchive,
   syncPhacArchive,
@@ -19,6 +19,39 @@ import {
   buildUsRegionalSnapshots,
 } from "../scripts/snapshots/build-snapshots.js";
 import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
+
+// Test-only projection of recovered synthetic releases. Private payloads never
+// cross the public importer boundary, even during the rehearsal.
+async function rehearsePublication(db, schema, expected, target) {
+  assert.match(schema, /^test_[a-f0-9]{32}$/);
+  const next = resourceDigests(target);
+  assert.equal(Object.keys(next).length, 110);
+  return importTransaction(db, schema, async (sql) => {
+    await sql`LOCK TABLE map_snapshots IN SHARE ROW EXCLUSIVE MODE`;
+    const rows = await sql`SELECT path,payload FROM map_snapshots`;
+    const current = resourceDigests(
+      Object.fromEntries(rows.map(({ path, payload }) => [path, payload])),
+    );
+    if (digest(current) === digest(next)) return 0;
+    if (digest(current) !== expected)
+      throw new Error("Unexpected rehearsal baseline");
+    const paths = ["measles.json", "measles-details.json"];
+    assert.deepEqual(Object.keys(current).sort(), Object.keys(next).sort());
+    for (const path of Object.keys(next)) {
+      if (!paths.includes(path)) assert.equal(current[path], next[path], path);
+    }
+    let updated = 0;
+    for (const path of paths) {
+      if (current[path] === next[path]) continue;
+      const result =
+        await sql`UPDATE map_snapshots SET payload=${sql.json(target[path])} WHERE path=${path} RETURNING payload`;
+      assert.equal(result.length, 1);
+      assert.equal(digest(result[0].payload), next[path]);
+      updated++;
+    }
+    return updated;
+  });
+}
 
 test(
   "private archive guards, revisions, replay, rollback, recovery and published isolation",
@@ -153,6 +186,40 @@ test(
       baseline.files,
     );
     assert.equal(digest(resourceDigests(await published())), anchor);
+
+    // Exercise forward publication, replay, correction and deliberate restoration
+    // only after proving that private ingestion left the baseline untouched.
+    const correctedFiles = (await recoverPhacRelease(db, corrected.id, options))
+      .files;
+    const releaseDigest = digest(resourceDigests(recovered.files));
+    const correctionDigest = digest(resourceDigests(correctedFiles));
+    const project = (expected, files) =>
+      rehearsePublication(db, publishedSchema, expected, files);
+    assert.equal(await project(anchor, recovered.files), 2);
+    assert.equal(await project(anchor, recovered.files), 0);
+    await assert.rejects(
+      project(anchor, correctedFiles),
+      /Unexpected rehearsal baseline/,
+    );
+
+    // NOT VALID leaves the existing detail row readable but rejects its update.
+    const table = db(publishedSchema + ".map_snapshots");
+    await db`ALTER TABLE ${table} ADD CONSTRAINT reject_details CHECK (path <> 'measles-details.json') NOT VALID`;
+    await assert.rejects(
+      project(releaseDigest, correctedFiles),
+      (error) =>
+        error.code === "23514" && error.constraint_name === "reject_details",
+    );
+    assert.equal(digest(resourceDigests(await published())), releaseDigest);
+    await db`ALTER TABLE ${table} DROP CONSTRAINT reject_details`;
+    assert.equal(await project(releaseDigest, correctedFiles), 2);
+    assert.equal(digest(resourceDigests(await published())), correctionDigest);
+    assert.equal(await project(correctionDigest, recovered.files), 2);
+    assert.equal(digest(resourceDigests(await published())), releaseDigest);
+    assert.equal(await project(releaseDigest, baseline.files), 2);
+    assert.equal(digest(resourceDigests(await published())), anchor);
+    assert.equal(await count("accepted_releases"), 3);
+    assert.equal(await count("observation_revisions"), 39);
   },
 );
 

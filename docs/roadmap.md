@@ -209,7 +209,9 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Verify all 110 hosted resources against the current build.
 - [x] Review [PHAC reuse](../data/raw/phac/measles/README.md#reuse-review) for the personal tracker. Keep original archives private and local. Limit public output to accurate attributed aggregates and provenance.
 - [ ] Decide where scheduled ingestion can retain original evidence and revision history before enabling full retrieval outside the local machine.
-- [ ] Validate automated publication and rollback with synthetic releases on Neon development before requesting production access.
+- [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
+- [ ] Confirm the rehearsal passes locally and on Neon development.
+- [ ] Validate a restricted automated publisher on Neon development before requesting production access.
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
 
