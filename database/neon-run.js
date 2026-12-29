@@ -37,8 +37,9 @@ if (
 
 const env = {
   ...process.env,
-  DATABASE_URL:
-    task === "test-publication" ? developmentOwnerUrl(url).href : url,
+  DATABASE_URL: ["test-ingestion", "test-publication"].includes(task)
+    ? developmentOwnerUrl(url).href
+    : url,
 };
 if (task === "dev") {
   // The local API only needs the pooled reader connection.

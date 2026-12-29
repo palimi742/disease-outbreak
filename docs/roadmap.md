@@ -227,16 +227,21 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 - [x] Implement a manual main-only development ingestion workflow with an environment-scoped restricted credential, ephemeral acquisition and durable same-byte replay verification.
 - [x] Verify the updated hosted CI regression suite and first manual GitHub Actions development ingestion (CI #18 and private ingestion #1 passed; unchanged, zero inserts, 110 validated resources and no publication).
 - [x] Verify a second fresh hosted dispatch against identical bytes (private ingestion #2: same source digest and accepted archive ID, zero inserts, 110 resources, no public publication).
-- [ ] Confirm the updated local and Neon development regression results, if not already run for the fresh-runner changes.
+- [x] Confirm the updated fresh-runner regression suite against disposable PostgreSQL in hosted CI #19.
+- [x] Add safe connection preflight, publication-test stage and cleanup diagnostics for the repeated Neon transport failures; pin both Neon PHAC test launchers to development.
+- [x] Confirm the updated publication regression suite against Neon development (owner reported success on retry after the December 29 CONNECTION_CLOSED interruption).
 - [x] Transfer the Tuesday schedule to private development ingestion behind a new explicit opt-in variable; retain the metadata-only workflow for manual diagnostics and share the concurrency group.
 - [x] Preserve the reporting-delay warning in full ingestion summaries with no additional source request.
-- [ ] Verify eight monitoring tests and owner review of the schedule change; push, confirm CI, enable the repository opt-in and verify the first scheduled development acquisition.
+- [x] Verify the eight monitoring tests and schedule-change CI in hosted CI #19 on `fb2e476`.
+- [ ] Confirm owner opt-in and verify the first scheduled development acquisition.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
-- [ ] Confirm the rehearsal passes locally and on Neon development.
+- [x] Verify the synthetic publication rehearsal against disposable PostgreSQL in hosted CI #19.
+- [ ] Confirm the rehearsal passes on Neon development.
 - [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.
-- [ ] Verify the restricted preview publisher locally and on Neon development before configuring a persistent publication writer.
+- [x] Verify the restricted preview publisher against disposable PostgreSQL in hosted CI #19.
+- [ ] Verify the restricted preview publisher on Neon development before configuring a persistent publication writer.
 - [x] Implement the digest-bound reviewed public projection and exercise it with the restricted preview publisher using synthetic releases.
-- [ ] Verify the four public projection tests and combined restricted preview integration tests.
+- [x] Verify the four public projection tests and combined restricted preview integration tests in hosted CI #19.
 - [ ] Configure and validate a permanent restricted publisher and durable accepted state on Neon development before requesting production access.
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.

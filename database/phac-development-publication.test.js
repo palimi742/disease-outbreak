@@ -44,25 +44,41 @@ test(
     const options = { schema, archiveSchema, publishedSchema };
     const archiveOptions = { schema: archiveSchema, publishedSchema };
     const table = (s, n) => db(s + "." + n);
+    // Report only test-generated identifiers, never the connection URL or payloads.
+    t.diagnostic(
+      "Temporary schemas: " +
+        [schema, archiveSchema, publishedSchema].join(", "),
+    );
+    t.diagnostic(
+      "Temporary roles: " +
+        [archiveWriter, publicationWriter, apiReader].join(", "),
+    );
     t.after(async () => {
+      t.diagnostic("Cleanup: dropping temporary schemas and roles");
       try {
         for (const s of [schema, archiveSchema, publishedSchema])
           await db`DROP SCHEMA IF EXISTS ${db(s)} CASCADE`;
         for (const r of [archiveWriter, publicationWriter, apiReader])
           await db`DROP ROLE IF EXISTS ${db(r)}`;
+        t.diagnostic("Cleanup: confirmed");
       } finally {
         await db.end({ timeout: 5 });
       }
     });
+    t.diagnostic("Stage: read-only connection preflight");
+    await db.begin("read only", (sql) => sql`SELECT 1`);
+    t.diagnostic("Stage: seed isolated snapshot fixture");
     const baseline = buildSnapshots();
     const anchor = digest(resourceDigests(baseline.files));
     await db`CREATE SCHEMA ${db(publishedSchema)}`;
     await db`CREATE TABLE ${table(publishedSchema, "map_snapshots")} (path text PRIMARY KEY,payload jsonb NOT NULL)`;
     await db`INSERT INTO ${table(publishedSchema, "map_snapshots")}
     SELECT key,value FROM jsonb_each(${db.json(baseline.files)}::jsonb)`;
+    t.diagnostic("Stage: initialize and replay archive and ledger");
     const init = () => initPhacDevelopment(db, { baseline, pinned }, options);
     assert.equal((await init()).status, "initialized");
     assert.equal((await init()).status, "already_initialized");
+    t.diagnostic("Stage: grant temporary writer roles");
     await grantPhacDevelopmentWriters(db, {
       ...options,
       archiveWriter,
@@ -93,6 +109,7 @@ test(
       (await db`SELECT count(*)::int AS n FROM ${table(s, n)}`)[0].n;
     const denied = (error) => error.code === "42501";
 
+    t.diagnostic("Stage: audit temporary roles and denied access");
     // Exercise the real audit SQL using the disposable schemas and roles.
     // The API test role has LOGIN but no password, and no role memberships.
     await db`CREATE ROLE ${db(apiReader)} LOGIN`;
@@ -178,6 +195,9 @@ test(
       );
     }
 
+    t.diagnostic(
+      "Stage: validate synthetic candidate and archive first release",
+    );
     const { load, retrieve } = await setup(t);
     const usBaseline = buildUsRegionalSnapshots();
     const build = async () => {
@@ -214,6 +234,7 @@ test(
       (await syncPhacArchive(archiver, first.input, archiveOptions)).status,
       "unchanged",
     );
+    t.diagnostic("Stage: verify fresh-runner replay and rejection");
     // Emulate a new ephemeral runner retrieving identical official bytes one
     // day later. The accepted ID, first acquisition evidence and rows must
     // stay exactly as they were even though the fresh candidate ID differs.
@@ -272,6 +293,7 @@ test(
     );
     assert.deepEqual(await archiveState(), before);
     assert.deepEqual(await read(schema), baseline.files);
+    t.diagnostic("Stage: concurrent reviewed selection");
     const results = await Promise.all([
       publish(first.release, anchor),
       publish(first.release, anchor),
@@ -281,6 +303,7 @@ test(
       "unchanged",
     ]);
     assert.deepEqual(await read(schema), first.release.files);
+    t.diagnostic("Stage: correction, rollback and recovery");
     await retrieve(fixture({ cases: 2, update: "2026-12-23 15:00:00" }));
     const second = await build();
     await syncPhacArchive(archiver, second.input, archiveOptions);
@@ -322,14 +345,20 @@ test(
     const schema = "test_" + randomUUID().replaceAll("-", "");
     const publishedSchema = "test_" + randomUUID().replaceAll("-", "");
     const options = { schema, publishedSchema };
+    t.diagnostic("Temporary schemas: " + [schema, publishedSchema].join(", "));
     t.after(async () => {
+      t.diagnostic("Cleanup: dropping temporary schemas");
       try {
         await db`DROP SCHEMA IF EXISTS ${db(schema)} CASCADE`;
         await db`DROP SCHEMA IF EXISTS ${db(publishedSchema)} CASCADE`;
+        t.diagnostic("Cleanup: confirmed");
       } finally {
         await db.end({ timeout: 5 });
       }
     });
+    t.diagnostic("Stage: read-only connection preflight");
+    await db.begin("read only", (sql) => sql`SELECT 1`);
+    t.diagnostic("Stage: seed isolated snapshot fixture");
     const baseline = buildSnapshots();
     const anchor = digest(resourceDigests(baseline.files));
     const { files, metadata } = await (await setup(t)).load();
@@ -340,7 +369,9 @@ test(
     };
     await db`CREATE SCHEMA ${db(publishedSchema)}`;
     await db`CREATE TABLE ${db(publishedSchema + ".map_snapshots")} AS SELECT key AS path,value AS payload FROM jsonb_each(${db.json(baseline.files)}::jsonb)`;
+    t.diagnostic("Stage: initialize isolated archive");
     await initPhacArchive(db, input, options);
+    t.diagnostic("Stage: reject invalid backfill inputs");
     const releases = db(schema + ".accepted_releases");
     const read = async () =>
       (
@@ -363,6 +394,7 @@ test(
       /baseline mismatch/,
     );
     assert.deepEqual((await read()).raw_files, {});
+    t.diagnostic("Stage: concurrent backfill, exact bytes and replay");
     const results = await Promise.all([backfill(), backfill()]);
     assert.deepEqual(results.map((r) => r.status).sort(), [
       "archived",
@@ -374,6 +406,7 @@ test(
       assert.equal(release.raw_files[name], bytes.toString("base64"));
     assert.equal((await backfill()).status, "unchanged");
     assert.deepEqual(await read(), saved);
+    t.diagnostic("Stage: corrupt archive refusal");
     await db`UPDATE ${releases} SET raw_files=raw_files - 'updateDate.csv' WHERE id=${anchor}`;
     const corrupted = await read();
     await assert.rejects(backfill(), /Incomplete pinned originals/);
