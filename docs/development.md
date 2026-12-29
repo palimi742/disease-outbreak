@@ -66,7 +66,7 @@ npm run format:check
 npm run lint
 ```
 
-Expect five new marker tests to pass. To exercise the complete no-secret CI test set locally, first run `npm run build`, then `npm run test:ci` and `npm run test:mexico`. Build precedes the test suite so production-manifest checks actually execute. The documented Alberta historical checksum test is explicitly excluded by exact test name in `test:ci`; it remains available in the original test suite and is not considered fixed. Existing database integration tests also run in CI using only a temporary PostgreSQL service with a disposable test-only password. CI uses checked-in source evidence and synthetic new PHAC fixtures, not private downloaded files.
+Expect five new marker tests to pass. To exercise the complete no-secret CI test set locally, first run `npm run build`, then `npm run test:ci` and `npm run test:mexico`. Build precedes the test suite so production-manifest checks actually execute. All source checksum tests run in CI. Preserve the byte-for-byte dengue evidence files listed in `.gitattributes` when refreshing data. Existing database integration tests also run in CI using only a temporary PostgreSQL service with a disposable test-only password. CI uses checked-in source evidence and synthetic new PHAC fixtures, not private downloaded files.
 
 ### First hosted verification and schedule opt-in
 

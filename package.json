@@ -48,7 +48,7 @@
     "check:phac-marker": "node scripts/retrieve/check-phac-marker.js",
     "test:phac-marker": "node --test scripts/tests/sources/check-phac-marker.test.js",
     "format:check": "prettier --check .github/workflows README.md docs database scripts src api backend package.json vite.config.js eslint.config.js",
-    "test:ci": "node --test --test-concurrency=2 --test-name-pattern='^(?!historical provincial evidence is checksum preserved and explicitly outside the 2026 map$).*' scripts/tests/sources/*.test.js scripts/tests/snapshots/*.test.js scripts/tests/application/*.test.js backend/*.test.js",
+    "test:ci": "node --test --test-concurrency=2 scripts/tests/sources/*.test.js scripts/tests/snapshots/*.test.js scripts/tests/application/*.test.js backend/*.test.js",
     "retrieve:phac-measles": "node scripts/retrieve/retrieve-phac-measles.js",
     "test:retrieve:phac-measles": "node --test scripts/tests/sources/retrieve-phac-measles.test.js",
     "prepare:staged-phac-measles": "node scripts/snapshots/prepare-staged-phac-measles.js",

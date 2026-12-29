@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve original evidence bytes, including mixed line endings.
+/data/raw/canada/dengue/alberta-licence.html -text -whitespace
+/data/raw/cdc/dengue/jurisdictions-2026-12-17.csv -text -whitespace
+/data/raw/cdc/dengue/page-2026-12-17.html -text -whitespace
+/data/raw/cdc/dengue/summary-2026-12-17.csv -text -whitespace
+/data/raw/phac/dengue/report-2025-retrieved-2026-12-17.html -text -whitespace
