@@ -12,8 +12,10 @@ import {
   filenames,
   phacArtifactDigest,
   phacSourceBase,
+  inspectPhacFiles,
 } from "../scripts/retrieve/phac-measles.js";
 import { candidateManifest } from "../scripts/snapshots/read-validated-phac-measles.js";
+import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
 
 export const privateSchema = "phac_ingestion_dev";
 const check = (condition, message) => {
@@ -229,6 +231,60 @@ export async function initPhacArchive(
   });
 }
 
+// A fresh runner has a new first-local-retrieval timestamp even when all
+// official bytes match. Rebuild with the durable first-acceptance metadata
+// rather than treating that timestamp difference as an observation revision.
+function verifyFreshReplay(input, latest, accepted, rawFiles, manifest) {
+  const { metadata, files, geometry, baseline, usBaseline } = input;
+  const original = accepted?.manifest?.metadata;
+  const reject =
+    "Same source bytes have a different validated candidate; review required";
+  check(
+    original &&
+      geometry &&
+      usBaseline &&
+      typeof original.retrievedAt === "string" &&
+      latest.source_update === metadata.sourceUpdate &&
+      latest.data_as_of === metadata.sourceDataAsOf &&
+      digest(accepted.manifest) === latest.id &&
+      same(accepted.manifest.candidateResourceDigests, latest.resources) &&
+      digest(accepted.bundle) === accepted.manifest.bundleDigest &&
+      same(accepted.raw_files, rawFiles) &&
+      original.retrievedAt <= metadata.retrievedAt &&
+      original.retrievedOn === original.retrievedAt.slice(0, 10) &&
+      metadata.source.attribution.endsWith(
+        "retrieved " + metadata.retrievedOn + " UTC.",
+      ),
+    reject,
+  );
+  const restored = {
+    ...metadata,
+    retrievedAt: original.retrievedAt,
+    retrievedOn: original.retrievedOn,
+    source: {
+      ...metadata.source,
+      attribution: metadata.source.attribution.replace(
+        /retrieved \d{4}-\d{2}-\d{2} UTC\.$/,
+        "retrieved " + original.retrievedOn + " UTC.",
+      ),
+    },
+  };
+  check(same(restored, original), reject);
+  const { raw } = inspectPhacFiles(files);
+  const build = (metadata) =>
+    buildStagedPhacMeasles({ raw, metadata, geometry, baseline, usBaseline });
+  // Reject changes to the candidate or adapter; only the acquisition timestamp
+  // and its two provenance representations are allowed to differ.
+  const fresh = build(metadata);
+  check(same(candidateManifest(fresh, metadata, false), manifest), reject);
+  const prior = build(restored);
+  check(
+    digest(candidateManifest(prior, restored, false)) === latest.id &&
+      same(prior.candidateResourceDigests, latest.resources),
+    reject,
+  );
+}
+
 export async function syncPhacArchive(
   db,
   input,
@@ -289,10 +345,11 @@ export async function syncPhacArchive(
     if (latest.source_digest === metadata.contentDigest) {
       // The pinned release was already imported; do not create a duplicate run.
       if (!matchesPinnedRelease) {
-        check(
-          latest.id === id && same(latest.resources, resources),
-          "Same source bytes have a different validated candidate; review required",
-        );
+        if (latest.id !== id || !same(latest.resources, resources)) {
+          const [accepted] =
+            await sql`SELECT manifest,bundle,raw_files FROM accepted_releases WHERE id=${latest.id}`;
+          verifyFreshReplay(input, latest, accepted, rawFiles, manifest);
+        }
       }
       return {
         status: "unchanged",

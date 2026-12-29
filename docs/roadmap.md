@@ -224,7 +224,9 @@ The PHAC pilot uses a separate local-only archive, not the published API tables.
 - [x] Confirm pinned replay through the restricted development writer (owner-reported: unchanged, zero inserted observations and 110 snapshots).
 - [x] Confirm the updated publication integration tests locally (two passes, owner-reported).
 - [x] Confirm the updated Neon development publication integration tests (two passes on retry, owner-reported; initial connection interruption cause unconfirmed).
-- [ ] Connect scheduled development acquisition after restricted ingestion passes.
+- [x] Implement a manual main-only development ingestion workflow with an environment-scoped restricted credential, ephemeral acquisition and durable same-byte replay verification.
+- [ ] Verify fresh-runner replay/monitoring regressions locally and on Neon development, and verify the manual GitHub Actions ingestion and unchanged replay.
+- [ ] Enable scheduled development acquisition only after owner approval and successful hosted verification; avoid duplicate scheduled source checks.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [ ] Confirm the rehearsal passes locally and on Neon development.
 - [x] Implement a reusable preview publication transaction with atomic event tracking and restricted-role integration coverage.

@@ -48,14 +48,25 @@ export async function rebuildStagedCandidate() {
     )
       throw new Error(`Published static baseline differs: ${name}`);
   }
+  const geometry = await read("src/data/geography/north-america-regions.json");
+  const usBaseline = buildUsRegionalSnapshots();
   const candidate = buildStagedPhacMeasles({
     metadata,
     raw,
-    geometry: await read("src/data/geography/north-america-regions.json"),
+    geometry,
     baseline,
-    usBaseline: buildUsRegionalSnapshots(),
+    usBaseline,
   });
-  return { candidate, metadata, matchesPinnedRelease, files, pinned, baseline };
+  return {
+    candidate,
+    metadata,
+    matchesPinnedRelease,
+    files,
+    pinned,
+    baseline,
+    geometry,
+    usBaseline,
+  };
 }
 
 export async function verifyStoredPhacCandidate(input, id) {

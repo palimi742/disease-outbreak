@@ -145,3 +145,30 @@ export async function writeMarkerSummary(
     "::" + report.severity + " title=PHAC source check::" + report.action,
   );
 }
+
+// Only operational metadata, never candidate rows or raw source bytes.
+export async function writeIngestionSummary(
+  result,
+  metadata,
+  destination = process.env.GITHUB_STEP_SUMMARY,
+) {
+  if (!destination) return;
+  const lines = [
+    "## PHAC private development ingestion",
+    "",
+    "| Field | Value |",
+    "| --- | --- |",
+    "| Result | " + result.status + " |",
+    "| Official update (zone unspecified) | " + metadata.sourceUpdate + " |",
+    "| Source YTD cutoff | " + metadata.sourceDataAsOf + " |",
+    "| Source digest | " + metadata.contentDigest + " |",
+    "| Accepted archive ID | " + result.id + " |",
+    "| Inserted observation revisions | " + result.inserted + " |",
+    "| Snapshot resources validated | " + result.snapshots + " |",
+    "| Public publication performed | false |",
+    "",
+    "Neon development private archive only. No public snapshot or production change.",
+    "",
+  ];
+  await appendFile(destination, lines.join("\n"));
+}

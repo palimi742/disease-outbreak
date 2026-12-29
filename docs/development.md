@@ -49,18 +49,18 @@ The initial production JavaScript bundle decreased from approximately 11.46 MB t
 
 ## Automated PHAC ingestion (Phase 8.4)
 
-Follow the [private ingestion database workflow](../database/README.md#private-phac-ingestion-archive-phase-84). Run the staged-source tests, the two ingestion database integration tests locally and on the verified Neon development branch, and the existing database integration test. Do not run new data through the ordinary published sync path; real staged PHAC releases remain local-only. Phase 8.5 introduces CI and a restricted source-marker schedule below.
+Follow the [private ingestion database workflow](../database/README.md#private-phac-ingestion-archive-phase-84). Run the staged-source tests, the two ingestion database integration tests locally and on the verified Neon development branch, and the existing database integration test. Do not run new data through the ordinary published sync path; real staged PHAC releases remain private. Phase 8.5 introduces CI and a restricted source-marker schedule below; Phase 8.7 adds a separately guarded development-only workflow.
 
 ## GitHub Actions (Phase 8.5)
 
-Two workflows are defined in `.github/workflows/`. Neither requires a real database connection string or deployment secret.
+The original two workflows in `.github/workflows/` require no real database connection string or deployment secret. The Phase 8.7 private development workflow is documented separately below.
 
 | Workflow                          | Trigger                                                                                                  | Scope                                                                                                                                                      |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | CI                                | Push to main, pull request targeting main, or manual dispatch                                            | Formatting, lint, production build, regression tests, Python preparation tests, database migrations and imports in an ephemeral PostgreSQL 17 service      |
 | PHAC source check (metadata only) | Manual dispatch on main; opt-in weekly Tuesday 15:17 UTC (9:17 AM Central in winter, 10:17 AM in summer) | Official update timestamp only; compare with the tracked reviewed publication marker, no counts, private raw archives, database connections or publication |
 
-The source check uses the existing allowlisted `updateDate.csv` endpoint and bounded retrieval (15-second response timeout, one transient retry, no redirects, credential-free). Its maximum workflow duration is five minutes. A matching marker is not evidence of byte-identical observation datasets; a newer marker is a notification to retrieve and validate locally, not accepted data, and an older marker fails for review. No source raw files, database credentials or candidate artifacts are uploaded or cached. The original private archive in Phase 8.4 remains local pending storage/reuse approval, including 2027 rollover validation. Run full retrieval, preparation and private synchronization only on the authorized local machine.
+The source check uses the existing allowlisted `updateDate.csv` endpoint and bounded retrieval (15-second response timeout, one transient retry, no redirects, credential-free). Its maximum workflow duration is five minutes. A matching marker is not evidence of byte-identical observation datasets; a newer marker is a notification to retrieve and validate locally, not accepted data, and an older marker fails for review. No source raw files, database credentials or candidate artifacts are uploaded or cached. Phase 8.4 originally kept the private archive local. The owner has since selected the private Neon development archive. The existing scheduled marker job remains metadata only; see the separately guarded Phase 8.7 workflow below. Reporting-year rollover still requires explicit review.
 
 ### Local preflight (no cloud or live source requests)
 
@@ -80,7 +80,7 @@ Expect five new marker tests to pass. To exercise the complete no-secret CI test
 4. Only after the manual run succeeds, go to **Settings → Secrets and variables → Actions → Variables** and create the repository variable `PHAC_SOURCE_CHECK_ENABLED` with value `true`. This enables the weekly check. Remove it or set it to `false` to skip scheduled source jobs. Manual dispatch remains available. The schedule is UTC and execution may be delayed by GitHub; it is not a guaranteed publication time.
 5. If a marker indicates possible new data, follow the existing local retrieval/preparation/archive workflow. No GitHub job can promote the private candidate. Keep the last accepted data if any check or validation fails.
 
-CI cancels superseded runs per ref; PHAC checks share a single concurrency group and do not cancel processing mid-request. Workflows use read-only repository permissions, pinned action commits and non-persisted checkout credentials. There are no repository secrets to configure for this checkpoint. If future approved automation needs Neon, use a separately provisioned development-only role with an environment-scoped secret and verified development endpoint; do not reuse the Vercel production API role or put credentials in the workflow. The owner chose private Neon storage. Hosted full acquisition and production automation are still pending.
+CI cancels superseded runs per ref; PHAC checks share a single concurrency group and do not cancel processing mid-request. Workflows use read-only repository permissions, pinned action commits and non-persisted checkout credentials. There are no repository secrets to configure for this checkpoint. If future approved automation needs Neon, use a separately provisioned development-only role with an environment-scoped secret and verified development endpoint; do not reuse the Vercel production API role or put credentials in the workflow. The owner chose private Neon storage. The Phase 8.7 manual development workflow below is the next verification gate; production automation is still pending.
 
 See GitHub's [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [PostgreSQL service container guide](https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers) for workflow behavior.
 
@@ -131,4 +131,32 @@ Expect one row with only `reads_snapshots` true. Stop on a missing role or unexp
 
 After development passes, repeat the read-only role review for the production API login and run `npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted` against the current release. Check Measles in the browser at national and Canadian and US regional levels. Confirm WHO monthly periods remain separate from PHAC and CDC year-to-date cutoffs. Record results without credentials.
 
-The scheduled job checks metadata only. Keep raw files local until [private Neon development storage](../database/README.md#private-neon-development-archive-and-reviewed-release-history) and restricted writer permissions are verified. Production sync and unattended publication each require explicit approval. Repeat hosted checks after any approved release.
+The scheduled job checks metadata only. [Private Neon development storage](../database/README.md#private-neon-development-archive-and-reviewed-release-history) and restricted writer permissions are verified. Production sync and unattended publication each require explicit approval. Repeat hosted checks after any approved release.
+
+### Manual private Neon development ingestion
+
+The new `PHAC private development ingestion` workflow is manual-dispatch only, on main. No schedule has been added yet. It shares the marker job's concurrency group, uses a ten-minute job timeout, pins the existing actions, disables package caching and install scripts, and has read-only GitHub repository permissions. It validates the configured development endpoint before requesting official source files. The source retrieval process receives no database secret. Full source validation rebuilds the complete candidate in memory before opening Neon; the restricted archive import rechecks role permissions and the published baseline. Exact source replays do not insert observations, mutate snapshots or replace the original retrieval metadata. A fresh runner may report retrieval status `new` even for known bytes; the durable archive's sync status determines whether an actual release was accepted.
+
+Only the four original official CSVs are downloaded to ignored temporary storage. The workflow never uploads artifacts, caches private files or runs production publication; it removes the temporary downloads at the end. Accepted new releases are archived privately on Neon development; invalid/restricted/2027 rollover inputs stop before acceptance. The existing public metadata-only schedule remains unchanged during the pilot. The source digest, reporting dates, private archive ID, inserted revision count and validated resource count are operational metadata, not evidence of publication.
+
+Run the focused verification before committing:
+
+```sh
+npm run test:phac-monitor
+npm run test:db:publication
+npm run test:db:publication:neon
+```
+
+Expect seven monitoring tests and two passing integration tests on each database. The revised integration test simulates a fresh acquisition timestamp for identical source bytes, checks the original database row versions and observation/payload counts, and rejects an unexpected attribution change. CI also runs the full existing source, snapshot and database regression suites.
+
+After owner-reviewed changes are on main and CI is green, configure a new GitHub environment named `phac-development` in **Settings → Environments**. Under deployment branches and tags, allow only the branch `main`. Do not configure any production credentials, owner URL or API key. Add an **environment secret** (not a repository variable) called `PHAC_DEVELOPMENT_INGESTION_URL` with the existing restricted connection value from the ignored `.env.phac-development` file. On macOS, in the repository terminal use:
+
+```sh
+node --env-file=.env.phac-development -e 'const value = process.env.PHAC_DEVELOPMENT_INGESTION_URL; if (!value) process.exit(1); process.stdout.write(value)' | pbcopy
+```
+
+Paste directly into the environment secret value field; save it and clear the clipboard with `pbcopy </dev/null`. Never paste the value into chat, screenshots, shell arguments, workflow YAML, or a repository variable. GitHub stores the URL as a secret; repository maintainers able to modify trusted main-branch workflows must be trusted with that development role. The credential can append private archive history but has no public snapshot write or publication ledger access. The application and production API role remain separate.
+
+In Actions, manually dispatch **PHAC private development ingestion** on main. Review the job summary. On the previously pinned official bytes the expected archive result is `unchanged`, zero inserts, 110 snapshots, and no publication. If a valid later 2026 release exists the result may be `accepted_private`, 13 inserted revisions and 110 snapshots. A second successful dispatch against identical bytes should be unchanged with the same accepted ID. Stop on a failure; if a transaction's commit response was lost, compare the durable accepted state and replay after review. A first successful hosted run does not prove indefinite source availability. Enable scheduling only in a subsequent owner-approved checkpoint; then avoid duplicate scheduled source requests. No public data updates, deployment or production synchronization are authorized here.
+
+GitHub's [environment configuration guide](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) describes branch restrictions and environment secrets.

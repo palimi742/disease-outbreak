@@ -1,0 +1,63 @@
+name: PHAC private development ingestion
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Serialize with the existing source marker check.
+  group: phac-source-check
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: github.ref == 'refs/heads/main'
+    environment: phac-development
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out reviewed baseline
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Verify configured development-only credential
+        env:
+          PHAC_DEVELOPMENT_INGESTION_URL: ${{ secrets.PHAC_DEVELOPMENT_INGESTION_URL }}
+        run: |
+          node --input-type=module -e '
+            import { developmentIngestionUrl } from "./database/phac-development-target.js";
+            try { developmentIngestionUrl(process.env.PHAC_DEVELOPMENT_INGESTION_URL); }
+            catch { console.error("Missing or invalid development ingestion secret."); process.exitCode = 1; }
+          '
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Retrieve official PHAC files into private staging
+        run: npm run retrieve:phac-measles
+
+      - name: Validate and synchronize private Neon development archive
+        env:
+          PHAC_DEVELOPMENT_INGESTION_URL: ${{ secrets.PHAC_DEVELOPMENT_INGESTION_URL }}
+        run: npm run db:ingest:phac-development:ci
+
+      - name: Remove temporary source files and verify tracked resources
+        if: always()
+        run: |
+          rm -rf -- data/raw/phac/measles/downloads
+          git diff --exit-code -- data/raw/phac/measles src/data/maps src/data/surveillance
+
+      - name: Report unsuccessful workflow
+        if: failure()
+        run: |
+          printf '%s\n' '## PHAC private development ingestion' '' 'Workflow did not complete successfully. Inspect the failed step and any archive result in its logs. No public publication is performed by this workflow. If database commit status is uncertain, review the source and replay safely.' >> "$GITHUB_STEP_SUMMARY"

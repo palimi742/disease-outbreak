@@ -71,6 +71,7 @@
     "db:init:phac-development": "node --env-file=.env.local database/phac-development-run.js init",
     "db:enable:phac-ingestion:neon": "node --env-file=.env.local database/phac-development-enable.js",
     "db:check:phac-ingestion:neon": "node --env-file-if-exists=.env.phac-development database/phac-development-ingest.js check",
+    "db:ingest:phac-development:ci": "node database/phac-development-ingest.js sync-staged",
     "db:sync:phac-ingestion:neon": "node --env-file-if-exists=.env.phac-development database/phac-development-ingest.js sync",
     "test:phac-development-credentials": "node --test scripts/tests/sources/phac-development-credentials.test.js"
   },

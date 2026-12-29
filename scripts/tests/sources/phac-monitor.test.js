@@ -7,6 +7,7 @@ import {
   failureReport,
   markerReport,
   writeMarkerSummary,
+  writeIngestionSummary,
 } from "../../verification/phac-monitor.js";
 
 const marker = {
@@ -107,4 +108,31 @@ test("only safe request diagnostics reach the failure summary", () => {
     assert.equal(report.diagnostic, expected);
     assert.doesNotMatch(JSON.stringify(report), /SECRET/);
   }
+});
+
+test("private ingestion summary excludes source rows and distinguishes private acceptance from publication", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "phac-ingestion-summary-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = join(dir, "summary.md");
+  await writeIngestionSummary(
+    {
+      status: "accepted_private",
+      id: "a".repeat(64),
+      inserted: 13,
+      snapshots: 110,
+      rawFiles: "PRIVATE-ROWS",
+    },
+    {
+      sourceUpdate: "2026-12-21 15:00:00",
+      sourceDataAsOf: "2026-12-12",
+      contentDigest: "b".repeat(64),
+      raw: "PRIVATE-ROWS",
+    },
+    file,
+  );
+  const text = await readFile(file, "utf8");
+  assert.match(text, /accepted_private/);
+  assert.match(text, /Public publication performed \| false/);
+  assert.match(text, /Inserted observation revisions \| 13/);
+  assert.doesNotMatch(text, /PRIVATE-ROWS/);
 });

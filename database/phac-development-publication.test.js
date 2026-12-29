@@ -214,6 +214,63 @@ test(
       (await syncPhacArchive(archiver, first.input, archiveOptions)).status,
       "unchanged",
     );
+    // Emulate a new ephemeral runner retrieving identical official bytes one
+    // day later. The accepted ID, first acquisition evidence and rows must
+    // stay exactly as they were even though the fresh candidate ID differs.
+    const initial = first.input.metadata;
+    const retrievedAt = new Date(
+      Date.parse(initial.retrievedAt) + 86_400_000,
+    ).toISOString();
+    const retrievedOn = retrievedAt.slice(0, 10);
+    const freshMetadata = {
+      ...initial,
+      retrievedAt,
+      retrievedOn,
+      source: {
+        ...initial.source,
+        attribution: initial.source.attribution.replace(
+          "retrieved " + initial.retrievedOn + " UTC.",
+          "retrieved " + retrievedOn + " UTC.",
+        ),
+      },
+    };
+    const withMetadata = (metadata) => ({
+      ...first.input,
+      metadata,
+      candidate: buildStagedPhacMeasles({ ...first.input, metadata }),
+    });
+    const fresh = withMetadata(freshMetadata);
+    assert.notEqual(
+      digest(candidateManifest(fresh.candidate, fresh.metadata, false)),
+      archived.id,
+    );
+    const archiveState = () =>
+      db`SELECT id,xmin::text AS version FROM ${table(archiveSchema, "accepted_releases")} ORDER BY id`;
+    const before = await archiveState();
+    const revisions = await count(archiveSchema, "observation_revisions");
+    const payloadCount = await count(archiveSchema, "archived_payloads");
+    const freshReplay = await syncPhacArchive(archiver, fresh, archiveOptions);
+    assert.equal(freshReplay.status, "unchanged");
+    assert.equal(freshReplay.id, archived.id);
+    assert.equal(freshReplay.inserted, 0);
+    assert.deepEqual(await archiveState(), before);
+    assert.equal(
+      await count(archiveSchema, "observation_revisions"),
+      revisions,
+    );
+    assert.equal(await count(archiveSchema, "archived_payloads"), payloadCount);
+    const drift = withMetadata({
+      ...freshMetadata,
+      source: {
+        ...freshMetadata.source,
+        attribution: "Unreviewed " + freshMetadata.source.attribution,
+      },
+    });
+    await assert.rejects(
+      syncPhacArchive(archiver, drift, archiveOptions),
+      /different validated candidate/,
+    );
+    assert.deepEqual(await archiveState(), before);
     assert.deepEqual(await read(schema), baseline.files);
     const results = await Promise.all([
       publish(first.release, anchor),
