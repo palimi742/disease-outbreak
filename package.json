@@ -73,6 +73,7 @@
     "db:enable:phac-publication:neon": "node --env-file=.env.local database/phac-development-enable.js --publication",
     "db:check:phac-publication:neon": "node --env-file-if-exists=.env.phac-publication-development database/phac-development-publisher.js",
     "db:plan:phac-publication:neon": "node --env-file-if-exists=.env.phac-publication-development database/phac-development-review-run.js plan",
+    "db:promote:phac": "node --env-file-if-exists=.env.phac-publication-development --env-file-if-exists=.env.phac-serving database/phac-serving-run.js",
     "db:plan:phac-promotion:neon": "node --env-file-if-exists=.env.phac-publication-development database/phac-development-review-run.js promotion-plan",
     "test:phac-promotion-plan": "node --test scripts/tests/snapshots/phac-promotion-plan.test.js",
     "db:publish:phac-development:neon": "node --env-file-if-exists=.env.phac-development --env-file-if-exists=.env.phac-publication-development database/phac-development-review-run.js publish",

@@ -4,7 +4,8 @@ import { randomUUID } from "node:crypto";
 import { Buffer } from "node:buffer";
 import fs from "node:fs/promises";
 import { connect } from "./connect.js";
-import { digest, resourceDigests } from "./import.js";
+import { publishPhacServing } from "./phac-serving.js";
+import { sync, digest, resourceDigests } from "./import.js";
 import {
   initPhacArchive,
   backfillPinnedPhacFiles,
@@ -85,6 +86,9 @@ test(
     const archiveWriter = name(),
       publicationWriter = name(),
       apiReader = name();
+    const serving = name(),
+      storage = name(),
+      writer = name();
     const options = { schema, archiveSchema, publishedSchema };
     const archiveOptions = { schema: archiveSchema, publishedSchema };
     const table = (s, n) => db(s + "." + n);
@@ -100,9 +104,15 @@ test(
     t.after(async () => {
       t.diagnostic("Cleanup: dropping temporary schemas and roles");
       try {
-        for (const s of [schema, archiveSchema, publishedSchema])
+        for (const s of [
+          serving,
+          storage,
+          schema,
+          archiveSchema,
+          publishedSchema,
+        ])
           await db`DROP SCHEMA IF EXISTS ${db(s)} CASCADE`;
-        for (const r of [archiveWriter, publicationWriter, apiReader])
+        for (const r of [writer, archiveWriter, publicationWriter, apiReader])
           await db`DROP ROLE IF EXISTS ${db(r)}`;
         t.diagnostic("Cleanup: confirmed");
       } finally {
@@ -471,6 +481,79 @@ test(
     assert.equal(await count(schema, "reviewed_releases"), 3);
     assert.equal(await count(archiveSchema, "accepted_releases"), 3);
     assert.equal(await count(archiveSchema, "observation_revisions"), 39);
+    t.diagnostic(
+      "Stage: first serving publication, atomic rollback and replay",
+    );
+    const [servingSelection] = await publisher.begin(
+      (sql) =>
+        sql`SELECT * FROM ${table(schema, "reviewed_releases")} WHERE id=${second.release.id}`,
+    );
+    await db`CREATE SCHEMA ${db(storage)}`;
+    await sync(
+      db,
+      {
+        files: baseline.files,
+        bundles: baseline.bundles.filter(
+          (b) => b.datasets[0].diseaseId === "measles",
+        ),
+      },
+      { schema: storage },
+    );
+    const setupSql = (
+      await fs.readFile(new URL("./phac-serving.sql", import.meta.url), "utf8")
+    )
+      .replaceAll("phac_serving_writer", writer)
+      .replaceAll(/\bphac_serving\b/g, serving)
+      .replaceAll("public.", storage + ".");
+    await db.begin(async (sql) => {
+      await sql.unsafe(setupSql);
+      await sql`GRANT ${sql(writer)} TO CURRENT_USER`;
+    });
+    const restricted = as(writer);
+    const args = {
+      schema: serving,
+      plan: correctedPlan,
+      context,
+      selected: servingSelection,
+      approvedPromotionDigest: promotion.promotionDigest,
+    };
+    const apply = (overrides = {}) =>
+      publishPhacServing(restricted, { ...args, ...overrides });
+    const events = table(serving, "phac_serving_events");
+    const prior = await count(storage, "observation_revisions");
+    await assert.rejects(
+      apply({ approvedPromotionDigest: anchor }),
+      /exact reviewed/,
+    );
+    await assert.rejects(apply({ schema: "public" }), /unsafe serving/);
+    await assert.rejects(
+      restricted.begin(
+        (sql) =>
+          sql`UPDATE ${table(serving, "map_snapshots")} SET payload='{}'`,
+      ),
+      denied,
+    );
+    await assert.rejects(
+      restricted.begin(
+        (sql) => sql`DELETE FROM ${table(serving, "observation_revisions")}`,
+      ),
+      denied,
+    );
+    await db`ALTER TABLE ${events} ADD CONSTRAINT reject_event CHECK(false)`;
+    await assert.rejects(apply(), (e) => e.code === "23514");
+    assert.deepEqual(await read(storage), baseline.files);
+    assert.equal(await count(storage, "observation_revisions"), prior);
+    await db`ALTER TABLE ${events} DROP CONSTRAINT reject_event`;
+    const servingResults = await Promise.all([apply(), apply()]);
+    assert.deepEqual(servingResults.map((r) => r.status).sort(), [
+      "published_rehearsal",
+      "unchanged",
+    ]);
+    assert.equal(await count(storage, "observation_revisions"), prior + 13);
+    assert.equal(await count(serving, "phac_serving_events"), 1);
+    assert.deepEqual(await read(storage), second.release.files);
+    await db`UPDATE ${table(storage, "map_snapshots")} SET payload='{}' WHERE path='disease-catalog.json'`;
+    await assert.rejects(apply(), /unexpected serving baseline/);
     const recovered = await recoverPhacRelease(db, archived.id, archiveOptions);
     for (const [key, bytes] of Object.entries(first.input.files))
       assert.equal(recovered.release.raw_files[key], bytes.toString("base64"));

@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-28 (local date).
+Updated: 2026-12-29 (local date).
 
 ## Current goal
 
@@ -373,4 +373,10 @@ Added a read-only first production promotion plan using the restricted developme
 
 Owner screenshot: the local publication suite reached the new promotion-plan integration check but failed with `TypeError: work is not a function`; the separate pinned backfill test passed and both temporary-object cleanups completed. Corrected the disposable role transaction adapter to support both driver transaction signatures and added assertions for the restricted role, read-only mode and repeatable-read isolation. This was a test-helper error, not an observed production or ingestion failure. Rerun only the local publication suite; the actual development promotion plan still needs confirmation.
 
-The owner reported the corrected publication suite and read-only promotion plan passed. The promotion-plan checkpoint is ready for the owner's commit and hosted CI verification. The offline promotion-plan and review-command suites will also be confirmed by hosted CI. No production access or synchronization occurred.
+The owner reported the corrected publication suite and read-only promotion plan passed. Hosted CI #23 passed for `56332bc`.
+
+### First PHAC publication command
+
+Implemented manual first-release publication through restricted views. The existing publication suite now exercises the serving transaction against a disposable PostgreSQL schema using a synthetic reviewed correction. Local publication, importer and promotion-plan suites passed (eight tests total). The Neon development run could not resolve the endpoint (ENOTFOUND). Hosted CI for these changes and Neon verification remain pending.
+
+The last observed private ingestion was unchanged. There is no confirmed newer reviewed release to promote. Production setup, login activation, live publication and unattended production updates remain pending. No production access occurred during this work.

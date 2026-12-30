@@ -25,7 +25,11 @@ function area(l) {
   return !l.geographyNote && /^[A-Z]{2}-[A-Z0-9]+$/.test(code) ? code : l.id;
 }
 
-export async function loadBundle(sql, b) {
+export async function loadBundle(
+  sql,
+  b,
+  { existingRegistryOnly = false } = {},
+) {
   acceptBundle(b);
   const { runs, observations, ...catalog } = b;
   if (runs.length !== 1 || b.datasets.length !== 1)
@@ -39,20 +43,23 @@ export async function loadBundle(sql, b) {
       throw Error("Changed data requires a new ingestion run: " + run.id);
     return 0;
   }
-  for (const s of b.sources)
-    await sql`INSERT INTO sources VALUES (${s.id},${s.publisher},${sql.json(s)}) ON CONFLICT(id) DO UPDATE SET metadata=excluded.metadata,publisher=excluded.publisher`;
-  for (const d of b.datasets) {
-    await sql`INSERT INTO datasets VALUES (${d.id},${d.diseaseId},${d.sourceId},${sql.json(d)}) ON CONFLICT(id) DO UPDATE SET metadata=excluded.metadata`;
-    for (const id of d.metricIds)
-      await sql`INSERT INTO dataset_metrics VALUES (${d.id},${id}) ON CONFLICT DO NOTHING`;
-  }
-  const locations = new Map(b.locations.map((l) => [l.id, area(l)]));
-  await sql`INSERT INTO locations SELECT v->>'key',v->>'name',v->>'level',v->>'parentId'
+  // The restricted publisher checks the existing registry before appending.
+  if (!existingRegistryOnly) {
+    for (const s of b.sources)
+      await sql`INSERT INTO sources VALUES (${s.id},${s.publisher},${sql.json(s)}) ON CONFLICT(id) DO UPDATE SET metadata=excluded.metadata,publisher=excluded.publisher`;
+    for (const d of b.datasets) {
+      await sql`INSERT INTO datasets VALUES (${d.id},${d.diseaseId},${d.sourceId},${sql.json(d)}) ON CONFLICT(id) DO UPDATE SET metadata=excluded.metadata`;
+      for (const id of d.metricIds)
+        await sql`INSERT INTO dataset_metrics VALUES (${d.id},${id}) ON CONFLICT DO NOTHING`;
+    }
+    const locations = new Map(b.locations.map((l) => [l.id, area(l)]));
+    await sql`INSERT INTO locations SELECT v->>'key',v->>'name',v->>'level',v->>'parentId'
  FROM jsonb_array_elements(${sql.json(b.locations.map((l) => ({ ...l, key: area(l) })))}::jsonb) v
  ON CONFLICT(id) DO UPDATE SET name=excluded.name WHERE locations.name = replace(locations.id,'country:','')`;
-  await sql`INSERT INTO definitions SELECT v->>'id',v FROM jsonb_array_elements(${sql.json(b.definitions)}::jsonb) v ON CONFLICT DO NOTHING`;
-  await sql`INSERT INTO series SELECT v->>'id',v->>'datasetId',v->>'metricId',v->>'locationId',v->>'definitionId',v->'dimensions'
+    await sql`INSERT INTO definitions SELECT v->>'id',v FROM jsonb_array_elements(${sql.json(b.definitions)}::jsonb) v ON CONFLICT DO NOTHING`;
+    await sql`INSERT INTO series SELECT v->>'id',v->>'datasetId',v->>'metricId',v->>'locationId',v->>'definitionId',v->'dimensions'
  FROM jsonb_array_elements(${sql.json(b.series.map((s) => ({ ...s, locationId: locations.get(s.locationId) })))}::jsonb) v ON CONFLICT(id) DO NOTHING`;
+  }
   const metadata = { ...catalog };
   delete metadata.series;
   await sql`INSERT INTO ingestion_runs(id,dataset_id,content_digest,metadata) VALUES (${run.id},${run.datasetId},${digest},${sql.json({ run, ...metadata })})`;
