@@ -1,0 +1,74 @@
+// Registry metadata only. Availability comes from verified snapshot pairs.
+export const detectionFields = {
+  adenovirus: "ADENO",
+  bocavirus: "BOCA",
+  human_coronavirus: "HUMAN_CORONA",
+  metapneumovirus: "METAPNEUMO",
+  parainfluenza: "PARAINFLUENZA",
+  rhinovirus: "RHINO",
+};
+export const additionalDiseases = {
+  adenovirus: ["Adenovirus", ["AdV"], 20],
+  bocavirus: ["Human bocavirus", ["HBoV"], 10],
+  human_coronavirus: ["Other human coronaviruses", ["HCoV"], 8],
+  metapneumovirus: ["Human metapneumovirus", ["hMPV"], 12],
+  parainfluenza: ["Parainfluenza", ["HPIV"], 20],
+  rhinovirus: ["Rhinovirus", ["HRV"], 60],
+  cholera: [
+    "Cholera and acute watery diarrhoea",
+    ["AWD", "acute watery diarrhea"],
+    10000,
+    "Reported cholera and AWD cases",
+    "WHO reports include suspected, rapid-test positive and confirmed cases. Afghanistan and Myanmar report acute watery diarrhoea. Pakistan includes suspected cholera and AWD. Yemen covers only government-controlled areas from week 18. Definitions vary by country.",
+    "29 countries in WHO Table 1, including AWD reports.",
+  ],
+  mpox: [
+    "Mpox",
+    ["monkeypox"],
+    200,
+    "Confirmed mpox cases",
+    "Only the five countries reporting the most confirmed cases in the June 2026 WHO summary are shown. Other reporting countries are omitted.",
+    "Only the five highest reported country totals in the WHO table.",
+  ],
+  west_nile: [
+    "West Nile virus",
+    ["WNV", "West Nile fever"],
+    400,
+    "Reported human West Nile cases",
+    "ECDC surveillance of locally acquired human infections in the EU/EEA and reporting candidate countries. No animal outbreaks or travel-associated cases are included.",
+    "15 EU/EEA and five candidate countries. Human infections only.",
+  ],
+  yellow_fever: [
+    "Yellow fever",
+    ["YFV"],
+    40,
+    "Confirmed yellow fever cases",
+    "Confirmed human cases in the Americas during PAHO epidemiological weeks 1–47 of 2026. Calendar dates are derived from the week labels.",
+    "Six reporting countries in the Americas, PAHO weeks 1–47.",
+  ],
+};
+export const additionalMetrics = {};
+export const nationalMetricIds = {
+  rubella: "rubella_provisional_reported_cases",
+  rsv: "rsv_positivity",
+};
+for (const [key, [name, , max, title, definition, coverage]] of Object.entries(
+  additionalDiseases,
+)) {
+  const detection = Object.hasOwn(detectionFields, key);
+  const id = key + (detection ? "_detections" : "_reported_cases");
+  nationalMetricIds[key] = id;
+  additionalMetrics[id] = {
+    id,
+    name: title ?? name + " detections",
+    kind: "count",
+    unit: detection ? "detections" : "cases",
+    scale: [0, max],
+    componentsRequired: false,
+    definition:
+      definition ??
+      (key === "human_coronavirus" ? "Excludes SARS-CoV-2. " : "") +
+        "WHO FluNet detections in specimens tested primarily for influenza. Testing volume varies. Counts do not measure population prevalence or individual cases.",
+    coverage: coverage ?? "Laboratory detections. Testing volumes vary.",
+  };
+}

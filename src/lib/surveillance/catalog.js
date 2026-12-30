@@ -1,9 +1,39 @@
+import { additionalDiseases, additionalMetrics } from "./nationalCatalog.js";
 export const diseases = {
+  ...Object.fromEntries(
+    Object.entries(additionalDiseases).map(([id, [name, aliases]]) => [
+      id,
+      { id, name, aliases },
+    ]),
+  ),
+  rubella: { id: "rubella", name: "Rubella", aliases: ["German measles"] },
+  rsv: { id: "rsv", name: "RSV", aliases: ["respiratory syncytial virus"] },
   influenza: { id: "influenza", name: "Influenza", aliases: ["flu"] },
   dengue: { id: "dengue", name: "Dengue", aliases: ["dengue fever"] },
   measles: { id: "measles", name: "Measles", aliases: ["rubeola"] },
 };
 export const metrics = {
+  ...additionalMetrics,
+  rubella_provisional_reported_cases: {
+    id: "rubella_provisional_reported_cases",
+    name: "Provisional reported rubella cases",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 50],
+    definition:
+      "WHO monthly rubella total by month of onset. Reports are provisional and coverage varies by country.",
+    componentsRequired: false,
+  },
+  rsv_positivity: {
+    id: "rsv_positivity",
+    name: "RSV test positivity",
+    kind: "proportion",
+    unit: "percent",
+    scale: [0, 30],
+    definition:
+      "Weekly RSV detections divided by specimens processed for RSV in the selected surveillance setting. Testing practices vary. This percentage does not measure population prevalence.",
+    componentsRequired: true,
+  },
   measles_provisional_reported_cases: {
     id: "measles_provisional_reported_cases",
     name: "Provisional reported measles cases",
@@ -107,7 +137,13 @@ export const metrics = {
 };
 export function formatValue(value, metric) {
   if (!Number.isFinite(value)) return "No data";
+  if (metric.unit === "detections")
+    return (
+      value.toLocaleString("en-US") +
+      (value === 1 ? " detection" : " detections")
+    );
   if (metric.unit === "percent") return `${value.toFixed(2)}%`;
+  if (metric.unit === "cases" && value === 1) return "1 case";
   if (metric.unit === "cases") return `${value.toLocaleString("en-US")} cases`;
   return `${value.toLocaleString("en-US")} per 100,000`;
 }

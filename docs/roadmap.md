@@ -1,6 +1,6 @@
 # Disease Tracker development roadmap
 
-Updated: 2026-12-28 (local date).
+Updated: 2026-12-29 (local date).
 
 ## Product goal
 
@@ -106,7 +106,7 @@ Public reuse review remains a prerequisite for any tracked/static or API publica
 - [x] Prepare and verify a separate national-plus-US CDC release using the normal snapshot/database pipeline. Local release preparation completed: 52 selected CDC rows, 110 resources, 107 unchanged payloads. Owner confirmed local database verification, Neon development sync and API parity, and production sync (52 inserted, 110 snapshots). Owner confirmed hosted verification (110 resources, five rejected requests) and the live Texas count. Released in commit `d788b2c`; US regional coverage complete.
 - [x] Phase 7.8.7: PHAC Canadian regional source acquisition and review completed (four repeat-matched CSVs, 13 mapped jurisdictions, five literal zeros, 1,130 regional reports excluding two separately reported visitors; weeks 1–49 of 2026). Regional totals include confirmed and probable cases, with no classification split by jurisdiction. See [PHAC Measles acquisition review](../data/raw/phac/measles/README.md). Owner approved local preparation of the distinct PHAC metric. The adapter and pinned provenance now regenerate a private 13-observation bundle; preparation succeeded with the expected counts. Local Canadian snapshot and visualization preview implemented: 13 PHAC rows, all 135 WHO and 52 CDC rows unchanged, 110 resources, 107 unchanged payloads. Separate green PHAC legend appears at Canadian subdivision zoom alongside the blue CDC and WHO legends where applicable. Focused preparation/view tests and lint passed; owner confirmed all five browser checks passed. Owner requested improved contrast; lowered source-specific display caps (WHO and CDC 1,000+, PHAC 500+). Owner confirmed the revised preview works. Prepared the normal local release with 13 PHAC observations, five zeros, 110 resources and 107 unchanged payloads. Owner reported local checks, successful Neon development sync/API parity, and successful production sync (13 inserted, 110 snapshots). Release commit `0dfa5aa` is present on `main` and `origin/main`; owner confirmed hosted API and live browser verification passed. Canadian regional coverage complete. Never substitute national counts or combine incompatible streams.
 - [x] Review Measles reporting-period comparability before Canadian production release. Verified the original WHO 2026 cumulative totals in the pinned reporting workbook (157 mapped countries versus 129 in August). Different cutoffs, case definitions and completeness still prevent harmonized comparisons. See [Measles reporting-period review](phase-7-measles-period-review.md).
-- [x] Reporting-period decision: retain the current WHO monthly national view for the Canadian regional release. Preserve distinct CDC and PHAC year-to-date metrics, legends, and caveats. Defer the reusable monthly timeline slider and compatible regional period research to Phase 9; the WHO cumulative alternative remains documented but not selected.
+- [x] Reporting-period decision: retain the current WHO monthly national view for the Canadian regional release. Preserve distinct CDC and PHAC year-to-date metrics, legends, and caveats. Defer the reusable monthly timeline slider and compatible regional period research to Phase 10; the WHO cumulative alternative remains documented but not selected.
 - [ ] Once measles is stable, review the next candidate with the owner and repeat the same workflow. Continue influenza/dengue coverage research as appropriate. Automated scheduled ingestion remains Phase 8.
 
 ### Verification checkpoints
@@ -161,7 +161,7 @@ Start with one already published source, **PHAC regional Measles**, proposed in 
 ### 8.1 — Source acquisition and automation feasibility review
 
 - [x] Inventory existing official sources, acquisition methods, reporting cadence, reuse restrictions and automation feasibility; distinguish verified prior access from fresh access attempts.
-- [x] Recommend the PHAC regional Measles pilot, document source inputs, unchanged/revision handling, known gaps and Phase 9 constraints.
+- [x] Recommend the PHAC regional Measles pilot, document source inputs, unchanged/revision handling, known gaps and Phase 10 constraints.
 - [x] Owner approved the PHAC pilot by requesting Phase 8.2; fresh runner access remains a Phase 8.2 verification gate.
 
 ### 8.2 — Automated source retrieval (complete)
@@ -262,9 +262,20 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
 
-**Done when:** at least one suitable source is retrieved, validated and published on schedule without manual intervention after explicit production approval; replay is safe, a simulated failure leaves the last accepted snapshot available, and other sources can be added incrementally. Phase 9's historical views are not part of this implementation.
+**Done when:** at least one suitable source is retrieved, validated and published on schedule without manual intervention after explicit production approval; replay is safe, a simulated failure leaves the last accepted snapshot available, and other sources can be added incrementally. Phase 10's historical views are not part of this implementation.
 
-## Phase 9 — Historical timelines and charts
+## Phase 9 — National disease expansion
+
+Target 10–15 searchable diseases as reliable data becomes available. Phase 8 release verification remains open.
+
+- [x] Review [shared national data sources](phase-9-source-review.md) and prepare a private 15-entry preview.
+- [x] Add local West Nile coverage for US and Canadian reporting jurisdictions and five state-level Mexican respiratory series.
+- [ ] Verify source-specific reuse, reporting periods, coverage, attribution and browser behavior for each proposed release.
+- [ ] Prepare selected public extracts and verify the importer, API and hosted views against the actual baseline. Recheck PHAC promotion assumptions before changing the resource set.
+- [ ] Extend the partial mpox, cholera and yellow fever coverage and evaluate COVID-19, malaria, tuberculosis, pertussis and polio. Keep annual series separate from current outbreak reporting.
+- [ ] Extend scheduled retrieval only after validating each source's revision and failure behavior.
+
+## Phase 10 — Historical timelines and charts
 
 - [ ] Design date-range and reporting-period queries using the stored historical observations and revisions.
 - [ ] Provide a reusable monthly timeline slider and location-specific time series with coverage indicators and explicit reporting gaps. Use source-supported monthly observations; keep weekly/cumulative streams distinct unless validated compatible monthly series are available. Update map colors, values, legends and details together when changing periods.
@@ -273,7 +284,7 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 
 **Done when:** users can explore previous periods without treating absent measurements as zero or silently combining incompatible reporting periods.
 
-## Phase 10 — Compatible comparisons
+## Phase 11 — Compatible comparisons
 
 - [ ] Define which observations can be compared based on their units, case definitions, geographic coverage and periods.
 - [ ] Introduce side-by-side comparisons with clearly labeled metrics and dates; consider bivariate visualization only if the meaning remains interpretable.
@@ -281,7 +292,7 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 
 **Done when:** supported comparisons preserve their original measurement context and incompatible comparisons are identified rather than misrepresented.
 
-## Phase 11 — Optional AI features
+## Phase 12 — Optional AI features
 
 - [ ] Consider natural-language search and filtering after the data pipeline is reliable.
 - [ ] Ground generated explanations in published surveillance records, definitions and source links. Keep generated text visibly distinct from validated measurements.

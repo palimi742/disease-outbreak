@@ -19,3 +19,9 @@ The project MIT license does not relicense third-party data, assets, or dependen
 - Third-party software dependencies retain their own licenses and notices.
 
 Preserve the applicable third-party notices and check the original source terms before redistributing data or assets.
+
+## Supplemental country outlines
+
+The [supplemental geography file](../src/data/geography/supplemental-countries.json) adds 73 outlines and the Jan Mayen polygon. [Natural Earth 1:50m map units](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_map_units.geojson) supplied the map units (Git blob `85c8767de8d1564bb171892762347a4b9fae30b6`). [Natural Earth countries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson) supplied Antigua and Barbuda (blob `9d99f26dc470fcdbd08b062c813005acbdf73ccb`). The application separates French Guiana and Svalbard using existing atlas polygons.
+
+Gibraltar, Bouvet Island and the US Minor Outlying Islands use [mledoze/countries outlines](https://github.com/mledoze/countries/tree/master/data), derived from Thematic Mapping World Borders. See the [database license](../src/data/geography/country-codes-LICENSE.txt) and [upstream attribution](https://github.com/mledoze/countries#geojson-and-topojson-outlines). Source files were retrieved December 29, 2026. The extract keeps geometry, assigns numeric IDs and supplies display names. Review source terms before distribution.

@@ -2,7 +2,42 @@ import { feature } from "topojson-client";
 import world from "../data/geography/countries-110m.json" with { type: "json" };
 import regionalWorld from "../data/geography/north-america-regions.json" with { type: "json" };
 
-export const allCountries = feature(world, world.objects.countries).features;
+import supplemental from "../data/geography/supplemental-countries.json" with { type: "json" };
+
+// The coarse atlas groups these territories with their administering countries.
+// Reuse the original rings so neither area inherits an overlapping national fill.
+const base = feature(world, world.objects.countries).features;
+function separateTerritory(parentId, id, name, belongs, extra = []) {
+  const parent = base.find((area) => area.id === parentId);
+  const polygons = parent.geometry.coordinates;
+  const territory = polygons.filter(belongs);
+  if (!territory.length || territory.length === polygons.length)
+    throw new Error("Unexpected atlas geometry for " + name);
+  parent.geometry.coordinates = polygons.filter((p) => !belongs(p));
+  return {
+    type: "Feature",
+    id,
+    properties: { name },
+    geometry: { type: "MultiPolygon", coordinates: [...territory, ...extra] },
+  };
+}
+const guiana = separateTerritory(
+  "250",
+  "254",
+  "French Guiana",
+  (p) => p[0][0][0] < -40,
+);
+const svalbard = separateTerritory(
+  "578",
+  "744",
+  "Svalbard and Jan Mayen",
+  (p) => p[0][0][1] > 74,
+  [supplemental.janMayen],
+);
+const kosovo = base.find((area) => area.properties.name === "Kosovo");
+kosovo.id = "country:XKX";
+kosovo.properties = { ...kosovo.properties, adm0_a3: "XKX" };
+export const allCountries = [...base, guiana, svalbard, ...supplemental.areas];
 const splitCountryIds = new Set(["840", "124", "484"]);
 const nationalAreas = allCountries.map((country) => ({
   ...country,
@@ -15,29 +50,32 @@ export const regions = feature(
   regionalWorld,
   regionalWorld.objects.regions,
 ).features;
-export const searchAreas = [...allCountries, ...regions];
+export const searchAreas = [...nationalAreas, ...regions];
 
 // Keep existing regional geometry as the default. National-only surveillance
 // can opt into whole-country shapes until the regional label zoom threshold.
 export const REGION_ZOOM_SCALE = 850;
+export const NATIONAL_ONLY = "national-only";
 export const COUNTRY_OVERVIEW = "country-overview";
 export const US_REGIONAL_OVERVIEW = "us-regional-overview";
 export const NORTH_AMERICAN_MEASLES_OVERVIEW =
   "north-american-measles-overview";
+export const MEXICO_OVERVIEW = "mexico-overview";
+export const US_CANADA_OVERVIEW = NORTH_AMERICAN_MEASLES_OVERVIEW;
+const splitByMode = new Map([
+  [NATIONAL_ONLY, []],
+  [US_REGIONAL_OVERVIEW, ["840"]],
+  [US_CANADA_OVERVIEW, ["840", "124"]],
+  [MEXICO_OVERVIEW, ["484"]],
+  [COUNTRY_OVERVIEW, [...splitCountryIds]],
+]);
 const subdivisionCountryIds = { USA: "840", CAN: "124", MEX: "484" };
 const nationalOverview = { countries: nationalAreas, regions: [] };
 const regionalView = { countries, regions };
 export function globeAreasFor(mode, scale, selectedRegion) {
-  if (
-    mode === US_REGIONAL_OVERVIEW ||
-    mode === NORTH_AMERICAN_MEASLES_OVERVIEW
-  ) {
+  if (mode !== COUNTRY_OVERVIEW && splitByMode.has(mode)) {
     if (scale < REGION_ZOOM_SCALE) return nationalOverview;
-    // Only split countries with regional coverage, or explicitly selected
-    // subdivisions. A national report must never color a subdivision.
-    const split = new Set(
-      mode === NORTH_AMERICAN_MEASLES_OVERVIEW ? ["840", "124"] : ["840"],
-    );
+    const split = new Set(splitByMode.get(mode));
     const selectedSubdivision = regions.find(
       (region) => region.id === selectedRegion?.id,
     );
@@ -58,20 +96,9 @@ export function globeAreasFor(mode, scale, selectedRegion) {
 // Selecting a country must not automatically zoom into its unavailable
 // subdivisions. Searching for a region must reveal its actual geometry.
 export function focusScaleForGeography(area, scale, mode) {
-  if (
-    ![
-      COUNTRY_OVERVIEW,
-      US_REGIONAL_OVERVIEW,
-      NORTH_AMERICAN_MEASLES_OVERVIEW,
-    ].includes(mode)
-  )
-    return scale;
-  if (
-    mode === COUNTRY_OVERVIEW
-      ? splitCountryIds.has(String(area.id))
-      : String(area.id) === "840" ||
-        (mode === NORTH_AMERICAN_MEASLES_OVERVIEW && String(area.id) === "124")
-  )
+  const split = splitByMode.get(mode);
+  if (!split) return scale;
+  if (split.includes(String(area.id)))
     return Math.min(scale, REGION_ZOOM_SCALE - 1);
   if (regions.some((region) => region.id === area.id))
     return Math.max(scale, REGION_ZOOM_SCALE);

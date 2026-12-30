@@ -1,3 +1,8 @@
+import {
+  nationalMetrics,
+  nationalMapData,
+  buildNationalView,
+} from "../lib/views/nationalView.js";
 import useDataset from "./useDataset.js";
 import useMapData from "./useMapData.js";
 import { influenzaMapData, dengueMapData } from "../lib/mapSnapshots.js";
@@ -15,6 +20,7 @@ import {
 } from "../lib/views/measlesView.js";
 import { selectDiseaseView } from "../lib/views/diseaseView.js";
 import {
+  presentNationalDetails,
   presentInfluenzaDetails,
   presentDengueDetails,
   presentMeaslesDetails,
@@ -113,5 +119,28 @@ export default function useDiseaseView(
     detailsOpen,
     regionalScope,
   );
+  const national = Object.hasOwn(nationalMetrics, id) ? disease : null;
+  const data = useMapData(
+    national?.resources.map,
+    Boolean(national),
+    nationalMapData,
+  );
+  const details = useDataset(
+    national?.resources.details,
+    Boolean(national && detailsOpen && data.ready),
+  );
+  if (national) {
+    const view = buildNationalView(
+      national,
+      data,
+      details,
+      selectedRegion,
+      regionalScope,
+    );
+    return {
+      ...view,
+      details: presentNationalDetails(view.details, selectedRegion),
+    };
+  }
   return selectDiseaseView(id, [influenza, dengue, measles]);
 }

@@ -45,3 +45,6 @@ __pycache__/
 
 /docs/shared-data-model.md
 .neon
+
+# Local national report extracts pending reuse review
+/data/raw/national/downloads/

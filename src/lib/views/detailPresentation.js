@@ -1,3 +1,4 @@
+import NationalDetails from "../../components/national/NationalDetails.jsx";
 import { createElement } from "react";
 import MeaslesDetails from "../../components/measles/MeaslesDetails.jsx";
 import GlobalDengueDetails from "../../components/dengue/GlobalDengueDetails.jsx";
@@ -40,5 +41,12 @@ export function presentMeaslesDetails(model, selectedRegion) {
       ...model,
       selectedArea: selectedRegion,
     }),
+  };
+}
+
+export function presentNationalDetails(model, selectedArea) {
+  return {
+    loadState: model.loadState,
+    content: createElement(NationalDetails, { ...model, selectedArea }),
   };
 }

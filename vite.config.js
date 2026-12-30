@@ -1,3 +1,4 @@
+import { privateNationalPreview } from "./backend/private-national.js";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import { defineConfig } from "vite";
@@ -7,10 +8,11 @@ import { PRIVATE_MEASLES_MODE } from "./src/lib/privateMeaslesSource.js";
 import { mapApi } from "./backend/maps.js";
 
 export default defineConfig(({ mode, command, isPreview }) => {
-  const privatePreview = mode === PRIVATE_MEASLES_MODE;
+  const national = mode === "national-local";
+  const privatePreview = national || mode === PRIVATE_MEASLES_MODE;
   if (privatePreview && (command !== "serve" || isPreview)) {
     throw new Error(
-      "Measles local mode is development-only; do not build or publish it.",
+      "Private local mode is development-only; do not build or publish it.",
     );
   }
   return {
@@ -25,6 +27,8 @@ export default defineConfig(({ mode, command, isPreview }) => {
           ".npmrc",
           ".yarnrc.yml",
           "**/.git/**",
+          "**/data/raw/national/downloads/**",
+          "**/data/raw/who/flunet/VIW_FNT.csv",
           "**/data/raw/who/measles/downloads/**",
           "**/data/raw/cdc/measles/downloads/**",
           "**/data/raw/phac/measles/downloads/**",
@@ -33,7 +37,8 @@ export default defineConfig(({ mode, command, isPreview }) => {
       ...(privatePreview ? { host: "127.0.0.1", cors: false } : {}),
     },
     plugins: [
-      privatePreview &&
+      national && privateNationalPreview(),
+      mode === PRIVATE_MEASLES_MODE &&
         privateMeaslesPreview(
           process.env.MEASLES_CANDIDATE_ID,
           process.env.MEASLES_CANDIDATE_SOURCE,

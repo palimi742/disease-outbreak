@@ -1,3 +1,4 @@
+import { nationalMetricIds } from "./surveillance/nationalCatalog.js";
 import {
   loadPrivateMeasles,
   privateMeaslesPaths,
@@ -17,8 +18,23 @@ const source = mapDataSource({
   production: import.meta.env?.PROD,
   hosted: import.meta.env?.VITE_MAP_API,
 });
+const nationalPreview =
+  import.meta.env?.DEV && import.meta.env?.MODE === "national-local";
+async function loadNational(path) {
+  const response = await fetch("/_local-national/" + path, {
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Unable to load private national snapshot");
+  return response.json();
+}
 const catalogResource = createDataResource(() =>
-  loadDiseaseCatalog(source, undefined, snapshotLoaders[DISEASE_CATALOG_PATH]),
+  loadDiseaseCatalog(
+    source,
+    undefined,
+    nationalPreview
+      ? () => loadNational(DISEASE_CATALOG_PATH)
+      : snapshotLoaders[DISEASE_CATALOG_PATH],
+  ),
 );
 const resources = new Map();
 
@@ -36,6 +52,14 @@ export function datasetResource(path, kind = "snapshot") {
     resources.set(
       key,
       createDataResource(async () => {
+        if (
+          nationalPreview &&
+          Object.hasOwn(
+            nationalMetricIds,
+            path.replace(/(-details)?\.json$/, ""),
+          )
+        )
+          return loadNational(path);
         let data;
         if (
           source === "private-measles" &&
