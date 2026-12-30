@@ -11,13 +11,12 @@ const commands = {
     "--test",
     "database/phac-development-publication.test.js",
   ],
+  "test-national-release": ["--test", "database/national-release.test.js"],
   dev: ["node_modules/vite/bin/vite.js", "--mode", "database"],
 };
 const task = process.argv[2];
 if (!Object.hasOwn(commands, task))
-  throw new Error(
-    "Expected sync, test, test-ingestion, test-publication, test-national-release or dev",
-  );
+  throw new Error(`Expected one of: ${Object.keys(commands).join(", ")}`);
 
 // Migrations and tests need a direct connection; API reads use the pooled URL.
 const variable = task === "dev" ? "DATABASE_URL" : "DATABASE_URL_UNPOOLED";
@@ -37,7 +36,11 @@ if (
 
 const env = {
   ...process.env,
-  DATABASE_URL: ["test-ingestion", "test-publication"].includes(task)
+  DATABASE_URL: [
+    "test-ingestion",
+    "test-publication",
+    "test-national-release",
+  ].includes(task)
     ? developmentOwnerUrl(url).href
     : url,
 };
