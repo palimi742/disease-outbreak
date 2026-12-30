@@ -20,12 +20,12 @@ import {
   MEASLES_VIEW_ID,
 } from "../lib/views/measlesView.js";
 import { selectDiseaseView } from "../lib/views/diseaseView.js";
-import {
+const {
   presentNationalDetails,
   presentInfluenzaDetails,
   presentDengueDetails,
   presentMeaslesDetails,
-} from "../lib/views/detailPresentation.js";
+} = await import("../lib/views/detailPresentation.js");
 
 function useInfluenzaView(disease, selectedRegion, detailsOpen) {
   const enabled = Boolean(disease);

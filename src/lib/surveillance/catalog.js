@@ -24,6 +24,16 @@ export const metrics = {
       "WHO monthly rubella total by month of onset. Reports are provisional and coverage varies by country.",
     componentsRequired: false,
   },
+  rsv_reported_three_week_positivity: {
+    id: "rsv_reported_three_week_positivity",
+    name: "RSV three-week average test positivity",
+    kind: "proportion",
+    unit: "percent",
+    scale: [0, 30],
+    definition:
+      "Source-reported centered three-week average RSV test positivity. No denominator is inferred.",
+    componentsRequired: false,
+  },
   rsv_positivity: {
     id: "rsv_positivity",
     name: "RSV test positivity",

@@ -3,7 +3,7 @@ import process from "node:process";
 import { buildSnapshots } from "../snapshots/build-snapshots.js";
 import { DISEASE_CATALOG_PATH } from "../../src/lib/surveillance/diseaseCatalog.js";
 
-const [baseUrl, mode] = process.argv.slice(2);
+const [baseUrl, mode, selection] = process.argv.slice(2);
 if (!baseUrl || !["local", "hosted"].includes(mode)) {
   throw new Error("Usage: npm run verify:api -- <base-url> <local|hosted>");
 }
@@ -20,7 +20,25 @@ if (
     "Use the application's root URL without credentials, paths or query parameters",
   );
 
-const { files } = buildSnapshots();
+const baseline = buildSnapshots();
+let { files } = baseline;
+if (selection === "--national-release") {
+  const { readFileSync } = await import("node:fs");
+  const { composeNationalRelease } =
+    await import("../snapshots/build-national-release.js");
+  ({ files } = composeNationalRelease(
+    baseline,
+    JSON.parse(
+      readFileSync(
+        new URL(
+          "../../data/raw/national/downloads/selected-release.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    ),
+  ));
+} else if (selection) throw Error("Unknown API verification selection");
 const mapRoute = (path) =>
   mode === "local"
     ? `/api/maps/${path}`

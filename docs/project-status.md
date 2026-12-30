@@ -6,6 +6,12 @@ Updated: 2026-12-30 (local date).
 
 Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Phase 8.6 monitoring is complete. Phase 8.7 release verification is in progress. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
+## Phase 9 selected release preparation
+
+The 12-disease expansion has a checksum-verified selected release preparation path. It composes 1,186 selected observations from the preview with the existing baseline, yielding 15 catalog entries and 134 API resources. Worldwide regional navigation is available in the hosted frontend. The static fallback still includes the original three diseases. The selected release and raw inputs remain ignored by Git; publication requires an explicit database plan and digest-confirmed transaction.
+
+Local verification, lint, the production build, the loading budget and all 214 JavaScript tests passed. The production database plan and isolated Neon integration test could not connect from the agent environment due to DNS restrictions. No hosted data was changed. See [release instructions](phase-9-source-review.md#selected-production-release-preparation-december-30).
+
 ## Phase 9 local preview
 
 The [15-entry preview](phase-9-source-review.md) includes 12 additional surveillance series in a separate development mode. The in-process verification checks all 15 search entries, map loading, and matching values and dates in the 12 new detail panels. The local globe now covers the 249 numeric codes in the country and territory lookup. The respiratory and rubella views label the latest usable 2026 report for each country. The local preview also includes West Nile reports for 46 US states, DC, Quebec and Manitoba, plus five respiratory detection series across Mexican states. Production remains at three diseases. Historical timelines move to Phase 10. Earlier dated checkpoints retain their original phase numbers.

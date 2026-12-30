@@ -69,3 +69,47 @@ Use the [earlier source review](phase-7-source-review.md) for COVID-19, mpox, ch
 ## Release boundary
 
 Review the [WHO terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions), dataset-specific attribution and the calculated RSV measure before public distribution. Confirm the selected periods, inspect search, switching and details in a browser, and build a reviewed public projection. Keep source files and private bundles out of Git and public imports. Revalidate the PHAC promotion baseline before expanding the production catalog. No scheduled jobs or hosted database changes are part of this preview.
+
+## Selected production release preparation (December 30)
+
+The project owner confirmed the intended reuse of the selected reported values, with no changes to original figures. This is an owner-reviewed extraction decision, not a claim of additional written authorization. Source dates remain unchanged. Calculations are labeled in the UI and retain available RSV test counts; the US state three-week averages are separate source-reported percentages. Mexico's grouped PCR detections and New York's combined counts retain their documented aggregation methods.
+
+- [WHO dataset terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) permit public-health use and extraction with attribution, and require authorization for changes beyond minimal formatting. The owner accepts the selected-extract interpretation previously used for WHO Measles. No explicit WHO authorization for derived measures is claimed; calculated ratios remain independently identified, with original counts preserved.
+- [CDC agency-material terms](https://www.cdc.gov/other/agencymaterials.html), [PHAC respiratory dataset](https://open.canada.ca/data/en/dataset/5469834f-a096-4cca-a2fd-a121cf905804), [ECDC reuse notices](https://www.ecdc.europa.eu/en/ecdc-intellectual-property-notices), [PAHO publication terms](https://www.paho.org/en/publications/permissions-and-licensing) and [NSW Health copyright](https://www.health.nsw.gov.au/pages/copyright.aspx) provide the applicable reuse and attribution basis for those sources. The project does not relicense third-party data under MIT. PAHO materials retain noncommercial share-alike terms.
+- Other public authority sources use selected numeric reports with source links, original dates, a nonendorsement notice and the owner's confirmed factual-data reuse decision. Separate dataset-specific permissions were not independently established for every authority.
+
+Run `npm run prepare:national-release` on the machine with the checksum-pinned inputs. It creates an ignored `data/raw/national/downloads/selected-release.json`, comprising selected aggregate observations and validated metadata. It contains 42 provider/disease/metric bundles and 1,186 observations. The composed catalog has 15 diseases and 134 resources. The existing 109 non-catalog resources are unchanged. Raw surveillance archives and case-level data never enter the release.
+
+The frontend supports the expanded hosted catalog and worldwide geography. Ordinary static builds still use the original three-disease baseline and need no private files. The explicit release command extends the Neon serving database through the existing transaction importer. It guards against a changed baseline and preserves the private PHAC development workflow. Do not run the ordinary baseline synchronization against an expanded target; its baseline guard should reject the operation.
+
+### Hosted release procedure
+
+From the project terminal, run:
+
+```sh
+npm run prepare:national-release
+npm run test:national-release
+npm run lint
+npm run build
+```
+
+Commit and push the reviewed code, and confirm Vercel deployed it with the existing hosted API configuration. Use the isolated schema integration test on Neon development to check the import and replay without disturbing PHAC's archival or serving data:
+
+```sh
+npm run test:db:national-release:neon
+```
+
+For an explicit production release, review the read-only plan:
+
+```sh
+node --env-file=.env.neon-production database/national-release-run.js plan
+```
+
+Confirm the expected production target, 15 diseases, 134 snapshots and the selection digest. When ready, publish using the exact selection digest printed by the plan (assign it to the shell variable `SELECTION_DIGEST` first):
+
+```sh
+node --env-file=.env.neon-production database/national-release-run.js publish "$SELECTION_DIGEST"
+npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted --national-release
+```
+
+A baseline mismatch requires reconciling the live release first. No new production snapshot is published by the planning command. The normal API verification continues to check the pinned three-disease baseline unless the national-release flag is supplied. The scheduled PHAC private development workflow is unchanged; any future production measles promotion must be adapted to preserve the expanded catalog rather than promote its original 110-resource baseline.

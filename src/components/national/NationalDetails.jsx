@@ -42,6 +42,15 @@ export default function NationalDetails({
             {source.publisher}
           </a>{" "}
           {source.attribution}
+          {source.license?.url && (
+            <>
+              {" "}
+              <a href={source.license.url} target="_blank" rel="noreferrer">
+                {source.license.id}
+              </a>
+              .
+            </>
+          )}
         </p>
       )}
     </section>

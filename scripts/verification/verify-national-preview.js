@@ -103,10 +103,13 @@ try {
       parainfluenza: 32,
     };
     const mode = view.globe.geographyMode;
-    const countries=view.coverage.flatMap(c=>c.countries)
-    assert.equal(countries.filter(c=>c.national).length,mapped.length)
-    assert.equal(countries.reduce((s,c)=>s+c.regional,0),expectedRegions[id]??0)
-    assert.equal(view.reported.length,expectedRegions[id]??0)
+    const countries = view.coverage.flatMap((c) => c.countries);
+    assert.equal(countries.filter((c) => c.national).length, mapped.length);
+    assert.equal(
+      countries.reduce((s, c) => s + c.regional, 0),
+      expectedRegions[id] ?? 0,
+    );
+    assert.equal(view.reported.length, expectedRegions[id] ?? 0);
     const zoomed = globeAreasFor(mode, REGION_ZOOM_SCALE);
     const regional = regions.filter(
       (area) => view.globe.getAreaColor(area) !== NO_DATA_COLOR,
@@ -136,10 +139,19 @@ try {
       view.metric.unit === "detections" &&
       regional.some((area) => area.id.startsWith("MX-"))
     ) {
-      const projection=geoOrthographic().scale(REGION_ZOOM_SCALE).translate([425,425])
-      const scope=view.globe.getRegionalScope(projection.rotate([102,-23]),850,850)
-      assert.equal(scope,"MEX")
-      assert.equal(view.globe.getRegionalScope(projection.rotate([-140,-35]),850,850),null)
+      const projection = geoOrthographic()
+        .scale(REGION_ZOOM_SCALE)
+        .translate([425, 425]);
+      const scope = view.globe.getRegionalScope(
+        projection.rotate([102, -23]),
+        850,
+        850,
+      );
+      assert.equal(scope, "MEX");
+      assert.equal(
+        view.globe.getRegionalScope(projection.rotate([-140, -35]), 850, 850),
+        null,
+      );
       const area = regional.find((r) => r.id.startsWith("MX-"));
       const focused = buildNationalView(
         disease,

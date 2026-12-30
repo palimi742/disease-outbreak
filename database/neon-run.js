@@ -16,7 +16,7 @@ const commands = {
 const task = process.argv[2];
 if (!Object.hasOwn(commands, task))
   throw new Error(
-    "Expected sync, test, test-ingestion, test-publication or dev",
+    "Expected sync, test, test-ingestion, test-publication, test-national-release or dev",
   );
 
 // Migrations and tests need a direct connection; API reads use the pooled URL.

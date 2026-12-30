@@ -26,6 +26,12 @@ function reconcile(rows, total) {
     throw Error("Unexpected regional total");
   return rows;
 }
+function ratioParts(n, d) {
+  return {
+    numerator: { value: n, unit: "positive_specimens" },
+    denominator: { value: d, unit: "tested_specimens" },
+  };
+}
 function canadianRespiratory(add) {
   const ca = JSON.parse(
     read(
@@ -44,7 +50,7 @@ function canadianRespiratory(add) {
   const url =
     "https://health-infobase.canada.ca/respiratory-virus-surveillance/explore.html";
   for (const [code, [tests, n, adv, hmpv, hcov]] of Object.entries(ca)) {
-    const report = (id, value, definition) =>
+    const report = (id, value, definition, components = null) =>
       add(
         id,
         { ["CA-" + code]: value },
@@ -53,6 +59,7 @@ function canadianRespiratory(add) {
         "PHAC FluWatch+",
         url,
         definition,
+        components,
       );
     if (!(tests > 0 && n >= 0 && n <= tests))
       throw Error("Invalid PHAC result");
@@ -60,6 +67,7 @@ function canadianRespiratory(add) {
       "rsv",
       (100 * n) / tests,
       "Week 49 RSV positivity. " + n + " detections among " + tests + " tests.",
+      ratioParts(n, tests),
     );
     for (const [id, value] of Object.entries({
       adenovirus: adv,
@@ -167,6 +175,7 @@ function usReports(add) {
         " detections among " +
         Tests +
         " tests. Participating labs and testing volumes vary.",
+      ratio ? ratioParts(Number(Detections), Number(Tests)) : null,
     );
   }
   for (const r of respiratory) {
@@ -191,7 +200,16 @@ function usReports(add) {
 }
 
 export function addWorldReports(files, ukReports) {
-  function add(id, rows, start, end, publisher, landingUrl, definition) {
+  function add(
+    id,
+    rows,
+    start,
+    end,
+    publisher,
+    landingUrl,
+    definition,
+    components = null,
+  ) {
     const map = files[id + ".json"],
       details = files[id + "-details.json"];
     if (!map.localOnly || !details.localOnly)
@@ -225,6 +243,7 @@ export function addWorldReports(files, ukReports) {
       map.observations.push([code, row]);
       details.observations[code] = {
         ...row,
+        ...(components ? { components } : {}),
         source: { publisher, landingUrl },
         ...(previous ? { previous } : {}),
       };
@@ -252,7 +271,7 @@ export function addWorldReports(files, ukReports) {
       "4626157d5205b20800129ae64a42039e43b538d7a7ddc286ec9ce1261999696a",
     ),
   );
-  const mexico=reconcile(w.mexico,142)
+  const mexico = reconcile(w.mexico, 142);
   add(
     "mpox",
     { MEX: 142, ...mexico },

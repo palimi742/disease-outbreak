@@ -1,5 +1,11 @@
 import { nationalMetricIds } from "../surveillance/nationalCatalog.js";
-import { geoOrthographic,geoPath, scaleSequential, interpolateYlOrRd, interpolateBlues } from "d3";
+import {
+  geoOrthographic,
+  geoPath,
+  scaleSequential,
+  interpolateYlOrRd,
+  interpolateBlues,
+} from "d3";
 import { createDiseaseView } from "./diseaseView.js";
 import { metrics, formatValue } from "../surveillance/catalog.js";
 import { countryCodeFor, NO_DATA_COLOR } from "../influenza.js";
@@ -13,14 +19,27 @@ import {
 import { formatDateRange } from "../formatDate.js";
 
 export const atlas =
-  import.meta.env?.MODE === "national-local"
-    ? await import("../worldRegions.js")
+  import.meta.env != null ? await import("../worldRegions.js") : null;
+const mexicanStates = regions.filter(
+  (area) => area.properties.adm0_a3 === "MEX",
+);
+function mexicanScope(projection, width, height) {
+  if (projection.scale() < REGION_ZOOM_SCALE) return null;
+  const path = geoPath(
+    geoOrthographic()
+      .scale(projection.scale())
+      .translate(projection.translate())
+      .rotate(projection.rotate())
+      .clipExtent([
+        [0, 0],
+        [width, height],
+      ]),
+  );
+  return mexicanStates.some((area) =>
+    path.bounds(area).flat().every(Number.isFinite),
+  )
+    ? "MEX"
     : null;
-const mexicanStates=regions.filter(area=>area.properties.adm0_a3==="MEX")
-function mexicanScope(projection,width,height){
- if(projection.scale()<REGION_ZOOM_SCALE)return null
- const path=geoPath(geoOrthographic().scale(projection.scale()).translate(projection.translate()).rotate(projection.rotate()).clipExtent([[0,0],[width,height]]))
- return mexicanStates.some(area=>path.bounds(area).flat().every(Number.isFinite))?"MEX":null
 }
 const regionIds = new Set(regions.map((area) => area.id));
 export const nationalMetrics = Object.fromEntries(
@@ -33,6 +52,7 @@ export function nationalMapData(snapshot, enabled) {
     ready: Boolean(enabled && snapshot),
     period: snapshot?.period,
     regionalNote: snapshot?.regionalNote,
+    localOnly: snapshot?.localOnly === true,
     reports:
       snapshot?.observations.filter(([, row]) => row.status === "reported")
         .length ?? 0,
@@ -147,11 +167,13 @@ export function buildNationalView(
               ? "Months vary."
               : "Weeks and surveillance settings vary.")
           : period
-            ? "Local preview. " +
+            ? (data.localOnly ? "Local preview. " : "") +
               period +
               ". " +
               (metric.coverage ?? "National reports only.")
-            : "Local preview"),
+            : data.localOnly
+              ? "Local preview"
+              : "Reported surveillance data"),
     },
     detailProps: {
       metric,
@@ -164,7 +186,6 @@ export function buildNationalView(
   view.searchAreas = atlas?.worldSearchAreas;
   view.coverage = data.geographyMode?.coverage;
   view.reported = data.geographyMode?.reported;
-  if (mexico)
-    view.globe.getRegionalScope=mexicanScope;
+  if (mexico) view.globe.getRegionalScope = mexicanScope;
   return view;
 }

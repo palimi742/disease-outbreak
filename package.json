@@ -83,7 +83,13 @@
     "db:check:phac-ingestion:neon": "node --env-file-if-exists=.env.phac-development database/phac-development-ingest.js check",
     "db:ingest:phac-development:ci": "node database/phac-development-ingest.js sync-staged",
     "db:sync:phac-ingestion:neon": "node --env-file-if-exists=.env.phac-development database/phac-development-ingest.js sync",
-    "test:phac-development-credentials": "node --test scripts/tests/sources/phac-development-credentials.test.js"
+    "test:phac-development-credentials": "node --test scripts/tests/sources/phac-development-credentials.test.js",
+    "prepare:national-release": "node scripts/snapshots/prepare-national-release.js",
+    "db:plan:national-release": "node database/national-release-run.js plan",
+    "db:publish:national-release": "node database/national-release-run.js publish",
+    "test:national-release": "node --test scripts/tests/snapshots/national-release.test.js",
+    "test:db:national-release": "node --test database/national-release.test.js",
+    "test:db:national-release:neon": "node --env-file=.env.local database/neon-run.js test-national-release"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
