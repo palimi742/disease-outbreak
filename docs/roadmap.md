@@ -249,7 +249,12 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 - [x] Verify the expanded six credential tests and the new audit in hosted CI #21 on `46a1f94` (all jobs passed, including both publication integration tests).
 - [x] Enable and independently verify the dedicated development publisher and existing ingestion writer (owner confirmed both verified with 15 permission checks and 110 snapshots).
 - [x] Implement the read-only development publication plan and explicit owner-reviewed private publication command, rebuilding the selected projection from the durable accepted archive with both restricted logins.
-- [ ] Verify the four new review tests, updated publication integration suites and read-only plan on Neon development; verify an actual later accepted candidate when available before requesting production access.
+- [x] Verify the four new review tests, updated local and Neon publication integration suites and read-only development plan (owner-reported passes).
+- [x] Confirm hosted CI #22 for the reviewed development publication bridge (owner screenshot: all checks passed in 3 minutes 20 seconds on `eccfab2`).
+- [x] Implement a read-only first production promotion plan from the verified development ledger, with a tracked baseline guard, exact bundle and snapshot digests, and independent selected aggregate scope and projection checks. No production connection or write command.
+- [x] Verify the corrected disposable publication suite and live read-only development promotion plan (owner-reported passes after the test transaction adapter fix).
+- [ ] Confirm hosted CI for the promotion-plan checkpoint, including five offline promotion-plan tests, the review-command tests and disposable publication integration.
+- [ ] Verify selection of an actual later official accepted candidate before requesting production access; review any reporting-year rollover, source changes and reuse terms. Reconcile the real production baseline, preserve prior revisions and exercise a restricted transactional production publication path on development before approving a live write.
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
 

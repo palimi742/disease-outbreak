@@ -18,6 +18,8 @@ import {
   buildArchivedReviewedRelease,
 } from "./phac-development-review.js";
 
+import { planPhacPromotion } from "./phac-promotion-plan.js";
+
 const connect = (url) =>
   postgres(url.href, {
     max: 1,
@@ -46,10 +48,20 @@ try {
       : null;
   publisher = connect(publicationUrl);
   stage = "publication-plan";
-  const plan = await publisher.begin(readOnly, async (sql) =>
-    planDevelopmentReview(sql, await verifyDevelopmentPublication(sql)),
-  );
-  if (command.task === "plan") console.log(plan);
+  const promotionContext =
+    command.task === "promotion-plan"
+      ? await readPhacProjectionBaseline()
+      : null;
+  const plan = await publisher.begin(readOnly, async (sql) => {
+    const current = await planDevelopmentReview(
+      sql,
+      await verifyDevelopmentPublication(sql),
+    );
+    return promotionContext
+      ? planPhacPromotion(sql, current, promotionContext)
+      : current;
+  });
+  if (command.task !== "publish") console.log(plan);
   else {
     stage = "reviewed-candidate";
     const { review, expectedReleaseId } = command;

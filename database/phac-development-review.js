@@ -25,7 +25,8 @@ const check = (condition, message) => {
 
 // The only write entry point requires a deliberate, exact review decision.
 export function parseDevelopmentReviewCommand(args) {
-  if (args.length === 1 && args[0] === "plan") return { task: "plan" };
+  if (args.length === 1 && ["plan", "promotion-plan"].includes(args[0]))
+    return { task: args[0] };
   const [
     task,
     approval,

@@ -30,6 +30,7 @@ import {
 import { buildStagedPhacMeasles } from "../scripts/snapshots/build-staged-phac-measles.js";
 import { candidateManifest } from "../scripts/snapshots/read-validated-phac-measles.js";
 import { buildReviewedPhacProjection } from "../scripts/snapshots/build-reviewed-phac-projection.js";
+import { planPhacPromotion } from "./phac-promotion-plan.js";
 import {
   buildArchivedReviewedRelease,
   planDevelopmentReview,
@@ -131,11 +132,17 @@ test(
     });
     await db`GRANT ${db(archiveWriter)}, ${db(publicationWriter)} TO CURRENT_USER`;
     const as = (role) => ({
-      begin: (work) =>
-        db.begin(async (sql) => {
+      begin: (options, work) => {
+        // Mirror postgres.begin(work) and postgres.begin(options, work).
+        if (typeof options === "function") {
+          work = options;
+          options = "";
+        }
+        return db.begin(options, async (sql) => {
           await sql`SET LOCAL ROLE ${sql(role)}`;
           return work(sql);
-        }),
+        });
+      },
     });
     const archiver = as(archiveWriter),
       publisher = as(publicationWriter);
@@ -439,6 +446,28 @@ test(
     );
     assert.equal(correctedPlan.status, "unchanged");
     assert.equal(correctedPlan.candidateId, corrected.candidateId);
+    t.diagnostic("Stage: read-only first production promotion plan");
+    const promotion = await publisher.begin(
+      "isolation level repeatable read read only",
+      async (sql) => {
+        const [transaction] = await sql`SELECT current_user AS role,
+          current_setting('transaction_read_only') AS read_only,
+          current_setting('transaction_isolation') AS isolation`;
+        assert.equal(transaction.role, publicationWriter);
+        assert.equal(transaction.read_only, "on");
+        assert.equal(transaction.isolation, "repeatable read");
+        const verified = await inspectDevelopmentPublication(sql, schema);
+        const plan = await planDevelopmentReview(sql, verified, schema);
+        return planPhacPromotion(sql, plan, context, schema);
+      },
+    );
+    assert.equal(promotion.status, "promotion_review_required");
+    assert.equal(
+      promotion.targetResourceDigest,
+      digest(resourceDigests(second.release.files)),
+    );
+    assert.equal(promotion.productionBaselineVerified, false);
+    assert.equal(promotion.publicPublicationPerformed, false);
     assert.equal(await count(schema, "reviewed_releases"), 3);
     assert.equal(await count(archiveSchema, "accepted_releases"), 3);
     assert.equal(await count(archiveSchema, "observation_revisions"), 39);

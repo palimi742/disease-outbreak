@@ -285,3 +285,24 @@ npm run db:publish:phac-development:neon -- \
 Replace the placeholders with exact values from the plan and the date of the actual review (UTC calendar date). The command rejects missing approval, a stale parent, mismatched digest, a future review date, the pinned already-selected baseline or a newer accepted candidate. It requires both separate ignored development credential files, validates their pinned endpoints and roles, and rechecks the development public snapshot baseline against the tracked build using the ingestion connection. It then recovers and validates the durable archived bytes, reconstructs the selected projection, and passes only that projection to the restricted publisher. The existing transaction lock serializes publication with ingestion; another accepted candidate superseding the reviewed ID stops the append. There is no public snapshot update, local file output, new grant, source request, GitHub secret or production access.
 
 A successful write returns `accepted_development`, the selected release ID, 110 snapshots and `privatePublicationPerformed: true`. An exact replay with the same candidate and review date returns `unchanged` and makes no ledger insert, provided the candidate is still the latest accepted candidate. Both report `publicPublicationPerformed: false`. If the operation stops or a commit response is lost, inspect the plan and publication verification again before retrying. Never retry using different review values to bypass a rejection. The original pinned release should only produce an unchanged plan; do not manufacture a new source revision for an operational test.
+
+### Plan the first production promotion (read-only)
+
+After reviewing development selection, run:
+
+```sh
+npm run test:phac-promotion-plan
+npm run db:plan:phac-promotion:neon
+```
+
+Expect five passing offline tests. The planner uses only the existing restricted development publication URL and the verified local tracked baseline. All ledger reads share one read-only repeatable-read transaction. It never connects to production, contacts the source, writes a file or accesses raw archive files.
+
+| Result                        | Meaning                                                                                                                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `no_new_release`              | The selected release is still the tracked pinned baseline. No promotion is needed.                                                                                                                                  |
+| `awaiting_development_review` | A newer accepted candidate exists but has not been selected through explicit development review. Stop.                                                                                                              |
+| `promotion_review_required`   | The latest accepted candidate has been reviewed and selected privately. The plan binds its release ID, source digest, selected bundle digest, expected tracked baseline digest and complete target snapshot digest. |
+
+The third result requires all 13 source-reported Canadian YTD observations, the reviewed dataset scope, identical approved geography and definitions, 108 unchanged resources, and the exact recomposed Measles map and details. WHO national and CDC US regional observations remain unchanged. The plan reuses accepted archive linkage and a trusted operator-reviewed ledger; it does not independently recheck the raw files or establish licensing authorization. The `promotionDigest` is a deterministic comparison identifier, not an approval token or a signature. Both `productionBaselineVerified` and `publicPublicationPerformed` are always false. The expected public baseline refers only to the current tracked first-release baseline, not an observed production state. A subsequent public release or unrelated baseline change requires a new baseline review rather than reusing this first-promotion plan.
+
+The disposable publication integration suite also checks the planner through the restricted publisher with a synthetic corrected release. Hosted CI can verify that integration assertion; no additional live Neon regression run is necessary for the read-only planner. A real newer reviewed release, current reuse and calendar review, independent production baseline and permissions verification, transactional public publication with historical revision retention, and explicit owner approval remain prerequisites. There is no production promotion write command in this checkpoint.

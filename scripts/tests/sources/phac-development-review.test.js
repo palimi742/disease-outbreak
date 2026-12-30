@@ -39,6 +39,9 @@ const latest = {
 
 test("review command requires explicit approval bound to exact candidate, source, parent and date", () => {
   assert.deepEqual(parseDevelopmentReviewCommand(["plan"]), { task: "plan" });
+  assert.deepEqual(parseDevelopmentReviewCommand(["promotion-plan"]), {
+    task: "promotion-plan",
+  });
   assert.deepEqual(parseDevelopmentReviewCommand(args), {
     task: "publish",
     expectedReleaseId: parent,
