@@ -233,7 +233,8 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 - [x] Transfer the Tuesday schedule to private development ingestion behind a new explicit opt-in variable; retain the metadata-only workflow for manual diagnostics and share the concurrency group.
 - [x] Preserve the reporting-delay warning in full ingestion summaries with no additional source request.
 - [x] Verify the eight monitoring tests and schedule-change CI in hosted CI #19 on `fb2e476`.
-- [ ] Confirm owner opt-in and verify the first scheduled development acquisition.
+- [x] Owner confirmed `PHAC_DEVELOPMENT_INGESTION_ENABLED=true` on December 29, 2026.
+- [ ] Verify the first scheduled private development ingestion. The first eligible slot is January 5, 2027 at 15:17 UTC. Check the source reporting year before accepting a rollover.
 - [x] Add an isolated synthetic snapshot publication, replay, correction and rollback rehearsal.
 - [x] Verify the synthetic publication rehearsal against disposable PostgreSQL in hosted CI #19.
 - [x] Confirm the rehearsal passes on Neon development (owner reported both ingestion integration tests passed on December 29).
@@ -255,7 +256,8 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 - [x] Verify the corrected disposable publication suite and live read-only development promotion plan (owner-reported passes after the test transaction adapter fix).
 - [x] Confirm hosted CI #23 for the promotion-plan checkpoint, including five offline promotion-plan tests, the review-command tests and disposable publication integration.
 - [x] Implement the manual first-release command and exercise the restricted serving views locally with synthetic reviewed data, rollback, concurrent replay and stale baseline rejection.
-- [ ] Confirm the extended publication suite on Neon development and hosted CI.
+- [x] Confirm the extended publication suite on Neon development (owner-reported pass).
+- [x] Confirm hosted CI #24 for `f7c848a`.
 - [ ] Verify selection of an actual later official accepted candidate before requesting production access; review any reporting-year rollover, source changes and reuse terms. Reconcile the real production baseline, preserve prior revisions and exercise a restricted transactional production publication path on development before approving a live write.
 - [ ] Verify successful, changed, unchanged, correction, rollover, partial/invalid source, timeout, overlapping run and stale baseline scenarios; run relevant owner tests and verify 110-resource parity and read-only API permissions.
 - [ ] Request explicit owner approval for production synchronization and enabling unattended production publication; verify hosted parity and browser behavior before marking Phase 8 complete.
