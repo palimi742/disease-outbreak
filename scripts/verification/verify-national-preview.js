@@ -1,10 +1,10 @@
 // Exercise the real private loader without exposing a listening port.
 import assert from "node:assert/strict";
+import { geoOrthographic } from "d3";
 import { createServer } from "vite";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
   allCountries,
-  regions,
   globeAreasFor,
   REGION_ZOOM_SCALE,
   focusScaleForGeography,
@@ -12,18 +12,18 @@ import {
 import { NO_DATA_COLOR } from "../../src/lib/influenza.js";
 import { searchDiseases } from "../../src/lib/diseaseCatalogData.js";
 const expected = {
-  rubella: 78,
-  rsv: 92,
-  adenovirus: 53,
+  rubella: 79,
+  rsv: 93,
+  adenovirus: 54,
   bocavirus: 44,
-  human_coronavirus: 45,
-  metapneumovirus: 52,
-  parainfluenza: 50,
+  human_coronavirus: 46,
+  metapneumovirus: 53,
+  parainfluenza: 51,
   rhinovirus: 49,
-  cholera: 29,
-  mpox: 5,
+  cholera: 30,
+  mpox: 8,
   west_nile: 21,
-  yellow_fever: 6,
+  yellow_fever: 7,
 };
 const server = await createServer({
   mode: "national-local",
@@ -66,6 +66,9 @@ try {
   const { presentNationalDetails } = await server.ssrLoadModule(
     "/src/lib/views/detailPresentation.js",
   );
+  const { worldRegions: regions } = await server.ssrLoadModule(
+    "/src/lib/worldRegions.js",
+  );
   const catalog = await datasetResource("diseaseCatalog").load();
   assert.equal(catalog.diseases.length, 15);
   for (const disease of catalog.diseases) {
@@ -87,14 +90,23 @@ try {
     );
     assert.equal(mapped.length, expected[id], id);
     const expectedRegions = {
-      west_nile: 49,
-      adenovirus: 31,
+      west_nile: 115,
+      mpox: 81,
+      cholera: 51,
+      yellow_fever: 66,
+      rubella: 98,
+      rsv: 56,
+      adenovirus: 42,
       bocavirus: 28,
-      human_coronavirus: 31,
-      metapneumovirus: 30,
+      human_coronavirus: 41,
+      metapneumovirus: 41,
       parainfluenza: 32,
     };
     const mode = view.globe.geographyMode;
+    const countries=view.coverage.flatMap(c=>c.countries)
+    assert.equal(countries.filter(c=>c.national).length,mapped.length)
+    assert.equal(countries.reduce((s,c)=>s+c.regional,0),expectedRegions[id]??0)
+    assert.equal(view.reported.length,expectedRegions[id]??0)
     const zoomed = globeAreasFor(mode, REGION_ZOOM_SCALE);
     const regional = regions.filter(
       (area) => view.globe.getAreaColor(area) !== NO_DATA_COLOR,
@@ -120,11 +132,15 @@ try {
         );
       }
     }
-    if (regional.some((area) => area.id.startsWith("MX-"))) {
-      const scope = view.globe.getRegionalScope({
-        scale: () => REGION_ZOOM_SCALE,
-      });
-      const area = regional[0];
+    if (
+      view.metric.unit === "detections" &&
+      regional.some((area) => area.id.startsWith("MX-"))
+    ) {
+      const projection=geoOrthographic().scale(REGION_ZOOM_SCALE).translate([425,425])
+      const scope=view.globe.getRegionalScope(projection.rotate([102,-23]),850,850)
+      assert.equal(scope,"MEX")
+      assert.equal(view.globe.getRegionalScope(projection.rotate([-140,-35]),850,850),null)
+      const area = regional.find((r) => r.id.startsWith("MX-"));
       const focused = buildNationalView(
         disease,
         data,
@@ -136,6 +152,41 @@ try {
         focused.globe.getAreaColor(area),
         focused.legend.secondary.metricColor(focused.selection.value),
       );
+    }
+    const samples = {
+      mpox: {
+        USA: 1866,
+        "US-NY": 280,
+        CAN: 107,
+        "CA-ON": 67,
+        "CA-YT": null,
+        "CA-SK": 0,
+        MEX: 142,
+        "MX-CMX": 58,
+        ZAF: 19,
+        "AUS-2654": 88,
+        AUS: null,
+      },
+      rubella: { "JP-13": 1, "JP-01": 0, USA: 0 },
+      yellow_fever: {
+        "COL-1398": 3,
+        "COL-1399": null,
+        "BR-SP": 11,
+        "US-ID": null,
+      },
+      cholera: { USA: 4 },
+      rsv: { "GB-WLS": 0, "CA-YT": 0, "US-TX": 8.81, "US-AL": null },
+      west_nile: { "IT-RM": 69 },
+      adenovirus: { "CA-ON": 89, USA: 1040 },
+    };
+    for (const [key, expectedValue] of Object.entries(samples[id] ?? {})) {
+      const region = regions.find(
+        (r) => r.id === key || r.properties.iso_3166_2 === key,
+      );
+      const value = region
+        ? view.getObservation(region)?.value
+        : data.observations.get(key)?.value;
+      assert.equal(value ?? null, expectedValue, id + " " + key);
     }
     await detail.load();
     for (const area of [...mapped, ...regional]) {

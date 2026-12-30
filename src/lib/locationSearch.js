@@ -26,7 +26,19 @@ export function searchLocations(areas, query, limit = 8) {
   return areas
     .map((area) => {
       const name = normalize(area.properties.name);
-      return { area, name, rank: matchRank(name, term) };
+      const parent = area.properties.countryName;
+      const rank = matchRank(name, term);
+      if (!parent || rank === 0) return { area, name, rank };
+      const qualified = normalize(area.properties.name + " " + parent);
+      return {
+        area,
+        name,
+        rank: Math.min(
+          rank,
+          matchRank(qualified, term),
+          normalize(parent).startsWith(term) ? 3 : Infinity,
+        ),
+      };
     })
     .filter(({ rank }) => Number.isFinite(rank))
     .sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name))

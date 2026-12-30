@@ -18,7 +18,7 @@ function verified(artifact) {
     throw new Error("Unreviewed artifact: " + artifact.path);
   return bytes;
 }
-export function prepareNational() {
+export function prepareNational(ukReports = []) {
   const meta = JSON.parse(
     readFileSync(path("data/raw/who/measles/provenance.json")),
   );
@@ -46,6 +46,20 @@ export function prepareNational() {
   const { rows } = parseFlunet(verified(flu).toString("utf8"));
   // FluNet reports the four UK nations separately. Kosovo uses the FluNet XKX code.
   codes.add("XKX");
+  const nations = {
+    X09: "GB-ENG",
+    X10: "GB-WLS",
+    X11: "GB-NIR",
+    X12: "GB-SCT",
+  };
+  const uk = rows.filter(
+    (r) =>
+      Object.hasOwn(nations, r.COUNTRY_CODE) &&
+      r.ISO_YEAR === "2026" &&
+      r.ISO_WEEKSTARTDATE <= "2026-12-07",
+  );
+  for (const r of latestReports(respiratoryRows(uk, "rsv", true)))
+    ukReports.push({ ...r, code: nations[r.code] });
   const excluded = new Set(["X09", "X10", "X11", "X12"]);
   const respiratory = rows.filter(
     (r) =>

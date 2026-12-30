@@ -1,5 +1,5 @@
 import { nationalMetricIds } from "../surveillance/nationalCatalog.js";
-import { scaleSequential, interpolateYlOrRd, interpolateBlues } from "d3";
+import { geoOrthographic,geoPath, scaleSequential, interpolateYlOrRd, interpolateBlues } from "d3";
 import { createDiseaseView } from "./diseaseView.js";
 import { metrics, formatValue } from "../surveillance/catalog.js";
 import { countryCodeFor, NO_DATA_COLOR } from "../influenza.js";
@@ -12,19 +12,31 @@ import {
 } from "../globeAreas.js";
 import { formatDateRange } from "../formatDate.js";
 
+export const atlas =
+  import.meta.env?.MODE === "national-local"
+    ? await import("../worldRegions.js")
+    : null;
+const mexicanStates=regions.filter(area=>area.properties.adm0_a3==="MEX")
+function mexicanScope(projection,width,height){
+ if(projection.scale()<REGION_ZOOM_SCALE)return null
+ const path=geoPath(geoOrthographic().scale(projection.scale()).translate(projection.translate()).rotate(projection.rotate()).clipExtent([[0,0],[width,height]]))
+ return mexicanStates.some(area=>path.bounds(area).flat().every(Number.isFinite))?"MEX":null
+}
 const regionIds = new Set(regions.map((area) => area.id));
 export const nationalMetrics = Object.fromEntries(
   Object.entries(nationalMetricIds).map(([id, key]) => [id, metrics[key]]),
 );
 export function nationalMapData(snapshot, enabled) {
+  const observations = new Map(snapshot?.observations);
   return {
+    geographyMode: atlas?.worldMode(observations),
     ready: Boolean(enabled && snapshot),
     period: snapshot?.period,
     regionalNote: snapshot?.regionalNote,
     reports:
       snapshot?.observations.filter(([, row]) => row.status === "reported")
         .length ?? 0,
-    observations: new Map(snapshot?.observations),
+    observations,
   };
 }
 export function buildNationalView(
@@ -44,7 +56,9 @@ export function buildNationalView(
     ? formatDateRange(data.period.start, data.period.end)
     : "";
   const getObservation = (area) =>
-    regionIds.has(area?.id) || area?.properties?.iso_3166_2
+    area?.properties?.worldRegion ||
+    regionIds.has(area?.id) ||
+    area?.properties?.iso_3166_2
       ? (data.observations.get(area.id) ?? null)
       : (data.observations.get(countryCodeFor(area)) ?? null);
   const label = (row) => {
@@ -61,7 +75,7 @@ export function buildNationalView(
   const selected = getObservation(selectedRegion);
   const observation = details.data?.observations?.[selected?.detailId];
   const regionalNote = data.regionalNote;
-  const mexico = regionalNote && disease.id !== "west_nile";
+  const mexico = regionalNote && metric.unit === "detections";
   const mexicoColor = scaleSequential(interpolateBlues)
     .domain([0, 50])
     .clamp(true);
@@ -76,7 +90,7 @@ export function buildNationalView(
     getAreaColor(area) {
       const value = getValue(getObservation(area));
       if (value === null) return NO_DATA_COLOR;
-      return mexico && regionIds.has(area.id)
+      return mexico && area.id?.startsWith("MX-")
         ? mexicoColor(value)
         : color(value);
     },
@@ -88,19 +102,25 @@ export function buildNationalView(
       ]
         .filter(Boolean)
         .join(" — "),
-    geographyMode: !regionalNote
-      ? NATIONAL_ONLY
-      : disease.id === "west_nile"
-        ? US_CANADA_OVERVIEW
-        : MEXICO_OVERVIEW,
+    geographyMode:
+      data.geographyMode ??
+      (!regionalNote
+        ? NATIONAL_ONLY
+        : disease.id === "west_nile"
+          ? US_CANADA_OVERVIEW
+          : MEXICO_OVERVIEW),
     getExplanation: (row) =>
       getValue(row) === null
-        ? "No usable report for this selection."
+        ? selectedRegion?.id === "CA-YT" && disease.id === "mpox"
+          ? "PHAC suppressed the Yukon count."
+          : data.geographyMode?.split.has(String(selectedRegion?.id))
+            ? "Regional reports are available. Zoom in or search for a subdivision."
+            : "No usable report for this selection."
         : (row.definition ?? metric.definition),
     getFreshness: label,
     loadingName: disease.name,
     legend: {
-      title: mexico ? "WHO weekly national detections" : metric.name,
+      title: mexico ? "Weekly laboratory detections" : metric.name,
       secondary:
         mexico && regionalScope === "MEX"
           ? {
@@ -118,7 +138,7 @@ export function buildNationalView(
       maxSuffix: "+",
       reportingNote:
         (mexico && regionalScope === "MEX"
-          ? "Weeks and testing settings vary by country."
+          ? "Weekly counts vary by reporting period and testing setting."
           : regionalNote) ??
         (data.ready && !period
           ? data.reports +
@@ -141,8 +161,10 @@ export function buildNationalView(
       observation,
     },
   });
+  view.searchAreas = atlas?.worldSearchAreas;
+  view.coverage = data.geographyMode?.coverage;
+  view.reported = data.geographyMode?.reported;
   if (mexico)
-    view.globe.getRegionalScope = (projection) =>
-      projection.scale() >= REGION_ZOOM_SCALE ? "MEX" : null;
+    view.globe.getRegionalScope=mexicanScope;
   return view;
 }

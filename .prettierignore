@@ -15,3 +15,6 @@ data/raw/phac/measles/downloads/staged/
 
 # Phase 8.3 private candidate resources and provenance.
 data/raw/phac/measles/downloads/validated/
+
+# Generated Natural Earth topology
+src/data/geography/world-regions.json

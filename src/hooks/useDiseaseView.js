@@ -1,4 +1,5 @@
 import {
+  atlas,
   nationalMetrics,
   nationalMapData,
   buildNationalView,
@@ -142,5 +143,6 @@ export default function useDiseaseView(
       details: presentNationalDetails(view.details, selectedRegion),
     };
   }
-  return selectDiseaseView(id, [influenza, dengue, measles]);
+  const base = selectDiseaseView(id, [influenza, dengue, measles]);
+  return atlas ? atlas.extendPreview(base, selectedRegion) : base;
 }

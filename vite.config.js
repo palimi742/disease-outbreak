@@ -28,6 +28,7 @@ export default defineConfig(({ mode, command, isPreview }) => {
           ".yarnrc.yml",
           "**/.git/**",
           "**/data/raw/national/downloads/**",
+          "**/data/raw/dge/influenza/datos-abiertos-*.zip",
           "**/data/raw/who/flunet/VIW_FNT.csv",
           "**/data/raw/who/measles/downloads/**",
           "**/data/raw/cdc/measles/downloads/**",

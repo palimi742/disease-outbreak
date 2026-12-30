@@ -249,6 +249,41 @@
   backdrop-filter: blur(20px);
   font-size: 0.9rem;
 }
+.coverage-buttons {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.coverage-menu summary {
+  cursor: pointer;
+  padding: 0.7rem 0.45rem;
+  color: #eee;
+  font-size: 0.88rem;
+}
+.coverage-menu summary span {
+  float: right;
+  color: #adc2cf;
+  font-size: 0.75rem;
+}
+.coverage-menu details + details {
+  border-top: 1px solid #ffffff1a;
+}
+.browse-reports {
+  display: block;
+  color: #a6d7ff;
+  background: #1b1e21ed;
+  border: 1px solid #ffffff24;
+  border-radius: 0.6rem;
+  margin-top: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+}
+.browse-reports:hover,
+.browse-reports[aria-expanded="true"] {
+  background: #263d50;
+}
 .location-results {
   list-style: none;
   margin: 0.5rem 0 0;

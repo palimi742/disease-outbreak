@@ -73,6 +73,25 @@ const subdivisionCountryIds = { USA: "840", CAN: "124", MEX: "484" };
 const nationalOverview = { countries: nationalAreas, regions: [] };
 const regionalView = { countries, regions };
 export function globeAreasFor(mode, scale, selectedRegion) {
+  if (mode?.groups && Object.hasOwn(mode, "baseMode")) {
+    const base = globeAreasFor(mode.baseMode, scale, selectedRegion);
+    const parent = mode.parents.get(selectedRegion?.id);
+    if (scale < REGION_ZOOM_SCALE || !parent) return base;
+    return {
+      countries: base.countries.filter((a) => String(a.id) !== parent),
+      regions: [...base.regions, ...mode.groups.get(parent)],
+    };
+  }
+  if (mode?.groups) {
+    if (scale < REGION_ZOOM_SCALE) return nationalOverview;
+    const split = new Set(mode.split);
+    const selectedParent = mode.parents.get(selectedRegion?.id);
+    if (selectedParent) split.add(selectedParent);
+    return {
+      countries: nationalAreas.filter((a) => !split.has(String(a.id))),
+      regions: [...split].flatMap((id) => mode.groups.get(id)),
+    };
+  }
   if (mode !== COUNTRY_OVERVIEW && splitByMode.has(mode)) {
     if (scale < REGION_ZOOM_SCALE) return nationalOverview;
     const split = new Set(splitByMode.get(mode));
@@ -96,6 +115,18 @@ export function globeAreasFor(mode, scale, selectedRegion) {
 // Selecting a country must not automatically zoom into its unavailable
 // subdivisions. Searching for a region must reveal its actual geometry.
 export function focusScaleForGeography(area, scale, mode) {
+  if (
+    mode?.groups &&
+    Object.hasOwn(mode, "baseMode") &&
+    !area.properties?.worldRegion
+  )
+    return focusScaleForGeography(area, scale, mode.baseMode);
+  if (mode?.groups) {
+    if (mode.parents.has(area.id)) return Math.max(scale, REGION_ZOOM_SCALE);
+    return mode.split.has(String(area.id))
+      ? Math.min(scale, REGION_ZOOM_SCALE - 1)
+      : scale;
+  }
   const split = splitByMode.get(mode);
   if (!split) return scale;
   if (split.includes(String(area.id)))

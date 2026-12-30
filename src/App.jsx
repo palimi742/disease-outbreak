@@ -52,6 +52,10 @@ function App() {
           {...(view?.globe ?? emptyGlobe)}
         />
         <LocationSearch
+          key={selectedDiseaseId}
+          areas={view?.searchAreas}
+          reported={view?.reported}
+          coverage={view?.coverage}
           onSelect={(area) => {
             setSelectedRegion(area);
             globeRef.current?.focusArea(area);
