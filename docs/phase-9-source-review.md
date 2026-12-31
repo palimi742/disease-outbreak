@@ -113,3 +113,19 @@ npm run verify:api -- https://disease-outbreak-nu.vercel.app hosted --national-r
 ```
 
 A baseline mismatch requires reconciling the live release first. No new production snapshot is published by the planning command. The normal API verification continues to check the pinned three-disease baseline unless the national-release flag is supplied. The scheduled PHAC private development workflow is unchanged; any future production measles promotion must be adapted to preserve the expanded catalog rather than promote its original 110-resource baseline.
+
+## Production feedback and next source review (December 30)
+
+The owner confirmed the expanded live website works after publication. The following concerns remain open and are tracked in the [Phase 9 follow-up TODOs](roadmap.md#phase-9-follow-up-todo--data-coverage). The observations below are from the owner's hosted browser review, not a completed independent source audit.
+
+| Disease or group                                | Observed issue                                                                                  | Next review                                                                                                       |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Cholera and acute watery diarrhoea              | Sparse reporting coverage                                                                       | Seek additional official country and subdivision reports.                                                         |
+| Human bocavirus                                 | Sparse reporting coverage                                                                       | Investigate additional laboratory surveillance sources.                                                           |
+| Other human coronaviruses                       | US regional reports missing; the weekly scale tops out at 8 while Québec displays 45 detections | Seek US regional sources and recalibrate the count scale.                                                         |
+| Rhinovirus                                      | No Canadian or Mexican subdivision reports; US national coverage also missing in the screenshot | Investigate official reporting at each geographic level and distinguish combined rhinovirus/enterovirus measures. |
+| Human metapneumovirus and parainfluenza         | Low scale ceilings obscure differences in reported counts                                       | Review source distributions, regional availability and scale limits.                                              |
+| RSV                                             | Many very pale map colors; Mexico unavailable                                                   | Investigate Mexican reports and improve contrast without changing the reported metric.                            |
+| Mpox, rubella, West Nile virus and yellow fever | Limited international coverage                                                                  | Review other continents for verified national and regional reports.                                               |
+
+For each candidate, record the original source, retrieval and reporting dates, geographic level, case or laboratory definition, availability of explicit zeros, suppression rules, comparability and reuse conditions. A blank map region does not establish that there were no cases. Do not copy a national value into subdivisions or treat different reporting periods and metrics as equivalent. Maintain the live release while validating follow-up work locally.

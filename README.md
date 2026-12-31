@@ -10,7 +10,7 @@ An interactive global disease surveillance platform. Search for a disease and ex
 - Geographic color scales based on each disease's available surveillance metrics.
 - Detailed observations with reporting periods, source attribution and coverage limitations.
 - PostgreSQL-backed API with validated data imports and historical observation storage.
-- Influenza, dengue, national measles and US and Canadian regional measles surveillance are deployed.
+- Fifteen searchable disease and surveillance entries are deployed, with national and regional reporting where available.
 
 The application displays the latest validated imported snapshots, not real-time infection estimates. Data updates are currently manual. Missing observations are distinguished from reported zero.
 
@@ -39,22 +39,22 @@ For database-backed development, migrations and deployment configuration, see th
 
 ## Roadmap
 
-| Phase | Milestone                                            | Status                           |
-| ----- | ---------------------------------------------------- | -------------------------------- |
-| 1     | Interactive globe and disease search                 | Complete                         |
-| 2     | Influenza and dengue data integration                | Complete                         |
-| 3     | PostgreSQL persistence and shared data contracts     | Complete                         |
-| 4     | Neon and Vercel production deployment                | Complete (targeted verification) |
-| 5     | Dynamic disease catalog and search                   | Complete                         |
-| 6     | Reusable disease visualization architecture          | Complete                         |
-| 7     | Expand disease and regional coverage                 | Complete                         |
-| 8     | Automated ingestion, validation and monitoring       | In progress                      |
-| 9     | National disease expansion                           | Local preview                    |
-| 10    | Historical timelines, charts and coverage indicators | Planned                          |
-| 11    | Compatible disease comparisons                       | Planned                          |
-| 12    | Optional source-grounded AI features                 | Planned                          |
+| Phase | Milestone                                            | Status                                   |
+| ----- | ---------------------------------------------------- | ---------------------------------------- |
+| 1     | Interactive globe and disease search                 | Complete                                 |
+| 2     | Influenza and dengue data integration                | Complete                                 |
+| 3     | PostgreSQL persistence and shared data contracts     | Complete                                 |
+| 4     | Neon and Vercel production deployment                | Complete (targeted verification)         |
+| 5     | Dynamic disease catalog and search                   | Complete                                 |
+| 6     | Reusable disease visualization architecture          | Complete                                 |
+| 7     | Expand disease and regional coverage                 | Complete                                 |
+| 8     | Automated ingestion, validation and monitoring       | In progress                              |
+| 9     | National disease expansion                           | Deployed (coverage improvements pending) |
+| 10    | Historical timelines, charts and coverage indicators | Planned                                  |
+| 11    | Compatible disease comparisons                       | Planned                                  |
+| 12    | Optional source-grounded AI features                 | Planned                                  |
 
-The [15-entry local preview](docs/phase-9-source-review.md) requires separate source files. It includes six laboratory detection series. The public catalog remains at three diseases.
+The 15-entry catalog is live. Further coverage and map visualization improvements are tracked in the [Phase 9 follow-up TODOs](docs/roadmap.md#phase-9-follow-up-todo--data-coverage). The local preview requires separate source files; the static fallback retains the original three diseases.
 
 Automated ingestion and operational monitoring are in progress, beginning with the PHAC regional Measles pilot. Public data publication remains manual. See the [source review](docs/phase-8-source-review.md) and [detailed roadmap](docs/roadmap.md) for implementation steps and completion criteria.
 

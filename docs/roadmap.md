@@ -1,6 +1,6 @@
 # Disease Tracker development roadmap
 
-Updated: 2026-12-29 (local date).
+Updated: 2026-12-30 (local date).
 
 ## Product goal
 
@@ -266,14 +266,44 @@ At the Phase 8.4 checkpoint, the PHAC pilot used a separate local-only archive, 
 
 ## Phase 9 — National disease expansion
 
-Target 10–15 searchable diseases as reliable data becomes available. Phase 8 release verification remains open.
+The owner confirmed the 15-disease production release works on December 30, 2026. Data coverage and map visualization improvements remain open. Phase 8 release verification also remains open.
 
 - [x] Review [shared national data sources](phase-9-source-review.md) and prepare a private 15-entry preview.
 - [x] Add local West Nile coverage for US and Canadian reporting jurisdictions and five state-level Mexican respiratory series.
-- [ ] Verify source-specific reuse, reporting periods, coverage, attribution and browser behavior for each proposed release.
-- [ ] Prepare selected public extracts and verify the importer, API and hosted views against the actual baseline. Recheck PHAC promotion assumptions before changing the resource set.
-- [ ] Extend the partial mpox, cholera and yellow fever coverage and evaluate COVID-19, malaria, tuberculosis, pertussis and polio. Keep annual series separate from current outbreak reporting.
+- [x] Prepare the selected expansion release and confirm the isolated Neon release test and live deployment with the owner.
+- [ ] Complete source-specific reuse, reporting-period, coverage and attribution reviews for subsequent releases.
+- [ ] Reconcile Phase 8 PHAC promotion assumptions with the expanded resource set before another publication.
 - [ ] Extend scheduled retrieval only after validating each source's revision and failure behavior.
+
+### Phase 9 follow-up TODO — Data coverage
+
+Prioritize improving the existing 15 diseases before adding new catalog entries. Seek verified national and regional sources for the United States, Canada and Mexico, then extend coverage across the other continents wherever official reports are available.
+
+- [ ] Cholera and acute watery diarrhoea: broaden national and subnational coverage beyond the limited current reporting set; preserve the distinction between cholera and combined AWD reporting.
+- [ ] Human bocavirus: investigate additional national and regional laboratory surveillance sources.
+- [ ] Other human coronaviruses: investigate US regional reporting and fill verified gaps in other countries. Do not mix seasonal coronavirus detections with SARS-CoV-2.
+- [ ] Rhinovirus: investigate Canadian and Mexican provincial/state reporting and US national/regional coverage. Keep combined rhinovirus/enterovirus measurements separately identified, not relabeled as rhinovirus-only detections.
+- [ ] Parainfluenza and human metapneumovirus: extend national and regional coverage, especially in North America.
+- [ ] RSV: investigate Mexican national and regional reports and other missing geographic coverage; keep detection counts distinct from test positivity.
+- [ ] Mpox, rubella, West Nile virus and yellow fever: broaden national and regional coverage, including available sources outside North America. Prioritize the missing African yellow fever coverage.
+- [ ] Audit all 15 diseases by continent and country, recording national coverage, regional coverage, reporting dates, source limitations and reasons for unavailable data.
+- [ ] Evaluate COVID-19, malaria, tuberculosis, pertussis and polio after the existing disease coverage review. Keep annual series separate from current outbreak reporting.
+
+### Phase 9 follow-up TODO — Map visualization
+
+- [ ] Recalibrate color scales for other human coronaviruses, human metapneumovirus, parainfluenza and rhinovirus so that meaningful differences are visible instead of most observations saturating at the darkest color.
+- [ ] Improve visibility and contrast for low positive RSV values without misleadingly exaggerating the underlying percentages.
+- [ ] Review all 15 disease scales at national and regional zoom levels. Keep separate legends for incompatible metrics or periods, including weekly and cumulative detections.
+- [ ] Make reported zero, low positive values, missing data and suppressed observations visually distinguishable. Never infer zero from absence of a report or assign national observations to subdivisions.
+- [ ] Verify representative screenshots, map values, legend labels, location search and regional drill-down behavior across continents. Preserve the working live globe and existing three-disease baseline.
+
+### Phase 9 follow-up TODO — Release verification
+
+- [ ] Preserve original source values, exact reporting periods, definitions and provenance. Verify source reuse terms before publishing new extracts.
+- [ ] Implement and validate improvements locally, then test snapshot generation, database import/replay and API parity in development against the current expanded baseline.
+- [ ] Obtain owner approval for the next production data publication and verify the hosted maps after deployment.
+
+**Done when:** verified coverage is broadened where available, remaining gaps are documented, and all 15 diseases have readable and truthful national and regional visualizations.
 
 ## Phase 10 — Historical timelines and charts
 
