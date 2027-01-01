@@ -26,6 +26,7 @@ export function createDiseaseView({
   getAreaColor,
   getAreaDescription,
   geographyMode,
+  selectionMetric = metric,
   getExplanation,
   getFreshness,
   loadingName,
@@ -48,7 +49,7 @@ export function createDiseaseView({
         ? data.error
           ? "Unavailable"
           : "Loading…"
-        : formatValue(value, metric),
+        : formatValue(value, selectionMetric),
       explanation: getExplanation(observation, value),
       status: data.error
         ? "Could not load this dataset. Open Learn more to retry."

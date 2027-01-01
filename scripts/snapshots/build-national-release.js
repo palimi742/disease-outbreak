@@ -24,6 +24,32 @@ const whoTerms =
   "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions";
 const cdcTerms = "https://www.cdc.gov/other/agencymaterials.html";
 const licensed = (id, url) => ({ id, url });
+const internationalSources = {
+  "Hong Kong Department of Health": {
+    license: licensed(
+      "DATA.GOV.HK terms",
+      "https://data.gov.hk/en/terms-and-conditions",
+    ),
+    credit:
+      "Government of the Hong Kong SAR and Department of Health retain intellectual property rights. Centre for Health Protection, monthly notifiable diseases 2026, via DATA.GOV.HK.",
+  },
+  "KDCA PHWR": {
+    license: licensed(
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/",
+    ),
+    credit:
+      "© Korea Disease Control and Prevention Agency. Public Health Weekly Report 19(23), June 18, 2026. Week 24 figures selected and labels translated.",
+  },
+  "WHO Disease Outbreak News": {
+    license: licensed(
+      "WHO copyright policy",
+      "https://www.who.int/about/policies/publishing/copyright",
+    ),
+    credit:
+      "World Health Organization, Disease Outbreak News, Yellow fever in the WHO African Region, December 18, 2026. Reports from Burkina Faso, Côte d’Ivoire, Ghana and South Sudan.",
+  },
+};
 const fallbackTerms = {
   "PHAC FluWatch+": licensed(
     "OGL-Canada",
@@ -52,6 +78,15 @@ const fallbackTerms = {
 };
 function sourceProfile(source, code) {
   const { publisher, landingUrl } = source;
+  const international = internationalSources[publisher];
+  if (international)
+    return {
+      ...source,
+      license: international.license,
+      attribution:
+        international.credit +
+        " Accessed January 1, 2027. No endorsement implied.",
+    };
   const isWho =
     publisher === "World Health Organization" || publisher === "WHO FluNet";
   const isCdc = publisher.startsWith("CDC ");
@@ -96,10 +131,18 @@ function sourceProfile(source, code) {
       .join(" "),
   };
 }
+// Keep the metadata of immutable December runs byte-for-byte stable.
 const review = {
   reviewedOn: "2026-12-30",
   basis:
     "Project owner confirmed the release of unchanged reported values. Calculated percentages and grouped counts are explicitly identified. No separate written authorization is claimed.",
+  scope:
+    "Selected aggregate observations, source dates and provenance only. Original downloads and case-level records are excluded.",
+};
+const candidateReview = {
+  reviewedOn: "2027-01-01",
+  basis:
+    "Local candidate pending owner publication approval. Calculated percentages and grouped counts are explicitly identified. No separate written authorization is claimed.",
   scope:
     "Selected aggregate observations, source dates and provenance only. Original downloads and case-level records are excluded.",
 };
@@ -174,24 +217,56 @@ export function selectNationalRelease(original, preview) {
       if (!row.source)
         throw Error("Unresolved private report " + id + ":" + code);
       const metric =
-        id === "rsv" && !row.components
+        row.metricId ??
+        (id === "rsv" && !row.components
           ? "rsv_reported_three_week_positivity"
-          : metricId;
-      const key = canonical([id, metric, row.source.landingUrl]);
+          : metricId);
+      // New geographies from an existing source must not reimport its prior rows.
+      const supplement =
+        code.startsWith("US-HHS-") && id !== "rhinovirus"
+          ? ":hhs"
+          : row.status === "suppressed"
+            ? ":suppressed"
+            : "";
+      const key = canonical([id, metric, row.source.landingUrl, supplement]);
       if (!groups.has(key))
-        groups.set(key, { id, metric, source: row.source, rows: [] });
+        groups.set(key, {
+          id,
+          metric,
+          supplement,
+          source: row.source,
+          rows: [],
+        });
       groups.get(key).rows.push({ code, row });
     }
   }
-  for (const { id, metric, source: rawSource, rows } of groups.values()) {
+  for (const {
+    id,
+    metric,
+    supplement,
+    source: rawSource,
+    rows,
+  } of groups.values()) {
     const datasetId =
       "national-release:" +
       id +
       ":" +
       digest(rawSource.landingUrl).slice(0, 16) +
       ":" +
-      metric;
+      metric +
+      supplement;
     const source = { ...sourceProfile(rawSource), id: datasetId };
+    if (
+      rawSource.publisher === "Secretaría de Salud, DGE" &&
+      rows[0].row.metricId
+    ) {
+      source.license = licensed(
+        "DGE open data source and conditions",
+        rawSource.landingUrl,
+      );
+      source.attribution =
+        "Secretaría de Salud, Dirección General de Epidemiología, Mexico. Respiratory surveillance extract dated December 14, 2026. Outbreak Tracker counted records by residence and symptom onset.";
+    }
     // The source adapters already pin and reconcile their acquisition artifacts.
     // Here the hash identifies the selected rows, not the original download.
     const hash = digest(
@@ -236,7 +311,8 @@ export function selectNationalRelease(original, preview) {
       s.id = seriesIdentity(s);
       series.push(s);
       const weekly =
-        id === "rsv" ||
+        code === "KOR" ||
+        (id === "rsv" && !code.startsWith("MX-")) ||
         (Object.hasOwn(nationalMetricIds, id) &&
           metrics[metric].unit === "detections" &&
           !code.startsWith("MX-"));
@@ -249,7 +325,11 @@ export function selectNationalRelease(original, preview) {
             ? "week"
             : "irregular",
         aggregation: weekly ? "interval" : "year_to_date",
-        dateBasis: "unspecified",
+        dateBasis: metric.endsWith("_notifications")
+          ? "notification"
+          : code.startsWith("MX-") && row.metricId
+            ? "onset"
+            : "unspecified",
       };
       const derived =
         Boolean(row.components) ||
@@ -297,7 +377,12 @@ export function selectNationalRelease(original, preview) {
             license: source.license,
             attribution: source.attribution,
             localOnly: false,
-            reuseReview: review,
+            reuseReview:
+              supplement ||
+              rows[0].row.metricId ||
+              internationalSources[rawSource.publisher]
+                ? candidateReview
+                : review,
           },
         ],
         locations: [...locations.values()],
@@ -308,7 +393,9 @@ export function selectNationalRelease(original, preview) {
             id: runId,
             datasetId,
             retrievedAt: null,
-            retrievedOn: "2026-12-30",
+            retrievedOn: internationalSources[rawSource.publisher]
+              ? "2027-01-01"
+              : "2026-12-30",
             sourcePublishedAt: null,
             artifactReference: source.landingUrl,
             selectionHash: hash,

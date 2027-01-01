@@ -17,7 +17,21 @@ function read(name, hash) {
 const shapes = world.objects.regions.geometries;
 const known = new Set([...regions, ...shapes, ...hhsRegions].map((s) => s.id));
 function resolve(code) {
-  if (known.has(code) || ["CAN", "USA", "MEX", "ZAF"].includes(code))
+  if (
+    known.has(code) ||
+    [
+      "CAN",
+      "USA",
+      "MEX",
+      "ZAF",
+      "KOR",
+      "HKG",
+      "CIV",
+      "GHA",
+      "BFA",
+      "SSD",
+    ].includes(code)
+  )
     return code;
   const matches = shapes.filter((s) => s.properties.iso_3166_2 === code);
   if (matches.length !== 1) throw Error("Ambiguous region " + code);
@@ -85,14 +99,15 @@ function canadianRespiratory(add) {
     }
   }
 }
-// The pinned file leaves regional HMPV subtype blank. Other viruses
+// Regional HMPV and RV/EV have blank subtypes. Other viruses
 // also have subtype-specific rows which must never enter the total.
 export function nrevssRegions(weekly, virus, national) {
   const rows = weekly.filter(
     (r) =>
       r.Pathogen === virus &&
       r.Level.startsWith("Region ") &&
-      r.Subtype === (virus === "HMPV" ? "" : "Combined Type"),
+      r.Subtype ===
+        (virus === "HMPV" || virus === "RV/EV" ? "" : "Combined Type"),
   );
   if (rows.length !== hhsRegions.length)
     throw Error("Expected ten NREVSS regions");
@@ -186,6 +201,11 @@ function usReports(add) {
       Number(Detections) > Number(Tests)
     )
       throw Error("Invalid test counts");
+    const combined = virus === "RV/EV";
+    const prefix = combined
+      ? "Combined rhinovirus/enterovirus detections. The viruses cannot be separated. "
+      : "";
+    const metricId = combined ? "rv_ev_weekly_detections" : undefined;
     if (Object.hasOwn(hhsPathogens, virus)) {
       add(
         id,
@@ -194,7 +214,10 @@ function usReports(add) {
         "2026-12-12",
         "CDC NREVSS",
         url,
-        "Weekly laboratory detections across the entire HHS reporting region. State counts are unavailable. Outlines show the 50 states and DC only. Participating laboratories may include territories.",
+        prefix +
+          "Weekly laboratory detections across the entire HHS reporting region. State counts are unavailable. Outlines show the 50 states and DC only. Participating laboratories may include territories.",
+        null,
+        metricId,
       );
     }
     const ratio = id === "rsv";
@@ -209,14 +232,16 @@ function usReports(add) {
       "2026-12-12",
       "CDC NREVSS",
       url,
-      (ratio
-        ? "Weekly US test positivity. "
-        : "Weekly US laboratory detections. ") +
+      prefix +
+        (ratio
+          ? "Weekly US test positivity. "
+          : "Weekly US laboratory detections. ") +
         Detections +
         " detections among " +
         Tests +
         " tests. Participating labs and testing volumes vary.",
       ratio ? ratioParts(Number(Detections), Number(Tests)) : null,
+      metricId,
     );
   }
   for (const r of respiratory) {
@@ -240,6 +265,71 @@ function usReports(add) {
   }
 }
 
+function internationalReports(add) {
+  const reports = JSON.parse(
+    read(
+      "international-20270101.json",
+      "1c04747cede41226775ac9eeb61857dae9aeacc32d98ad2e9b690835aa4bc6c6",
+    ),
+  );
+  for (const [code, [end, value]] of Object.entries(reports.don637)) {
+    add(
+      "yellow_fever",
+      { [code]: value },
+      "2026-01-01",
+      end,
+      "WHO Disease Outbreak News",
+      "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON637",
+      "Laboratory-confirmed human yellow fever cases through the country-specific cutoff. WHO African Region report published December 18, 2026.",
+    );
+  }
+  for (const [id, value] of Object.entries(reports.hongKongJanNov)) {
+    add(
+      id,
+      { HKG: value },
+      "2026-01-01",
+      "2026-11-30",
+      "Hong Kong Department of Health",
+      "https://www.chp.gov.hk/en/statistics/data/10/26/43/7120.html?f=13",
+      "Hong Kong notifications for January through November. Figures as of December 10 are provisional. " +
+        (id === "cholera"
+          ? "Cholera only, excluding other acute watery diarrhoea."
+          : id === "rubella"
+            ? "Excludes congenital rubella syndrome."
+            : ""),
+      null,
+      id + "_notifications",
+    );
+  }
+  const url = "https://www.kdca.go.kr/bbs/gyeongbuk/178/307818/download.do";
+  for (const [id, value] of Object.entries(reports.kdcaWeek24Notifications)) {
+    add(
+      id,
+      { KOR: value },
+      "2026-06-07",
+      "2026-06-13",
+      "KDCA PHWR",
+      url,
+      "South Korea week 24 notifications under disease-specific reporting rules, including suspected cases where reportable. " +
+        (id === "cholera" ? "Cholera only." : ""),
+      null,
+      id + "_notifications",
+    );
+  }
+  for (const [id, value] of Object.entries(reports.kdcaWeek24Percent)) {
+    add(
+      id,
+      { KOR: value },
+      "2026-06-07",
+      "2026-06-13",
+      "KDCA PHWR",
+      url,
+      "South Korea sentinel laboratory detection percentage, week 24. Provisional national network result. SARS-CoV-2 is a separate column. No count or denominator inferred.",
+      null,
+      "sentinel_detection_percent",
+    );
+  }
+}
 export function addWorldReports(files, ukReports) {
   function add(
     id,
@@ -250,6 +340,7 @@ export function addWorldReports(files, ukReports) {
     landingUrl,
     definition,
     components = null,
+    metricId,
   ) {
     const map = files[id + ".json"],
       details = files[id + "-details.json"];
@@ -258,10 +349,17 @@ export function addWorldReports(files, ukReports) {
     map.period = null;
     for (const [key, value] of Object.entries(rows)) {
       const code = resolve(key);
+      const suppressed =
+        id === "mpox" &&
+        publisher === "Public Health Agency of Canada" &&
+        value === null;
       if (
-        !Number.isFinite(value) ||
-        value < 0 ||
-        (id !== "rsv" && !Number.isSafeInteger(value))
+        !suppressed &&
+        (!Number.isFinite(value) ||
+          value < 0 ||
+          (metricId === "sentinel_detection_percent"
+            ? value > 100
+            : id !== "rsv" && !Number.isSafeInteger(value)))
       )
         throw Error("Invalid measurement");
       const previous = details.observations[code];
@@ -276,9 +374,10 @@ export function addWorldReports(files, ukReports) {
       }
       const row = {
         detailId: code,
+        ...(metricId ? { metricId } : {}),
         period: { start, end },
         value,
-        status: "reported",
+        status: suppressed ? "suppressed" : "reported",
         definition,
       };
       map.observations.push([code, row]);
@@ -290,6 +389,7 @@ export function addWorldReports(files, ukReports) {
       };
     }
   }
+  internationalReports(add);
   usReports(add);
   canadianRespiratory(add);
   for (const r of ukReports) {
@@ -340,7 +440,10 @@ export function addWorldReports(files, ukReports) {
           )?.id;
     if (!code || Object.hasOwn(canada, code))
       throw Error("Unexpected PHAC location");
-    if (r.cases === "suppr.") continue;
+    if (r.cases === "suppr.") {
+      canada[code] = null;
+      continue;
+    }
     if (!/^\d+$/.test(r.cases)) throw Error("Invalid PHAC count");
     canada[code] = Number(r.cases);
   }
@@ -413,12 +516,14 @@ export function addWorldReports(files, ukReports) {
       "Zoom into the US, Canada or Italy for regional reports. Dates and case definitions vary.",
     mpox: "Zoom into the US, Canada, Mexico, South Africa or Australia. National reports mix June WHO counts and year-to-date notifications.",
     yellow_fever:
-      "Zoom into six South American countries or the US. PAHO covers weeks 1–47 and CDC covers weeks 1–51.",
+      "WHO African cutoffs vary. PAHO covers weeks 1–47 and CDC covers weeks 1–51.",
     rubella:
       "WHO monthly counts and US cumulative reports. Zoom into Japan or the US for cumulative regional data.",
     cholera:
       "WHO cholera and AWD reports plus US cholera notifications. Zoom into the US for state reports.",
-    rsv: "Weekly national positivity. Zoom into Canada and the UK for weekly reports or the US for three-week averages.",
+    rhinovirus:
+      "US and Mexican state results combine rhinovirus and enterovirus. WHO reports rhinovirus alone.",
+    rsv: "Weekly positivity except US states (three-week averages). Mexican states show cumulative RSV detections.",
   }))
     files[id + ".json"].regionalNote = note;
 }

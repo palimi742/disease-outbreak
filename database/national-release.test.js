@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { buildSnapshots } from "../scripts/snapshots/build-snapshots.js";
 import { composeNationalRelease } from "../scripts/snapshots/build-national-release.js";
 import { connect } from "./connect.js";
-import { sync } from "./import.js";
+import { digest, resourceDigests, sync } from "./import.js";
 
 test(
   "expanded release imports, replays, and retains all baseline resources in an isolated schema",
@@ -39,8 +39,25 @@ test(
       (sum, b) => sum + b.observations.length,
       0,
     );
-    assert.deepEqual(await sync(db, expanded, { schema }), {
-      inserted: count,
+    const priorPath = new URL(
+      "../data/raw/national/downloads/previous-20261230.json",
+      import.meta.url,
+    );
+    let previousCount = 0;
+    const options = { schema };
+    if (existsSync(priorPath)) {
+      const prior = composeNationalRelease(
+        baseline,
+        JSON.parse(readFileSync(priorPath)),
+      );
+      const result = await sync(db, prior, { schema });
+      assert.equal(result.inserted, 1186);
+      previousCount = result.inserted;
+      options.guardBaseline = true;
+      options.expectedBaseline = digest(resourceDigests(prior.files));
+    }
+    assert.deepEqual(await sync(db, expanded, options), {
+      inserted: count - previousCount,
       snapshots: 134,
     });
     assert.deepEqual(await sync(db, expanded, { schema }), {

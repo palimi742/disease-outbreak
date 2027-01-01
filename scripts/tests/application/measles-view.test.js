@@ -91,9 +91,17 @@ test("national color caps never change the exact source count", () => {
   });
   const result = view(usa, idle, data);
   assert.equal(result.selection.formattedValue, "4,324 cases");
-  assert.deepEqual(result.legend.scale, [0, 1000]);
+  assert.deepEqual(result.legend.scale, [0, 5000]);
   assert.equal(result.legend.maxSuffix, "+");
-  assert.equal(result.globe.getAreaColor(usa), result.legend.metricColor(1000));
+  assert.equal(result.globe.getAreaColor(usa), result.legend.metricColor(4324));
+  assert.notEqual(
+    result.legend.metricColor(4324),
+    result.legend.metricColor(1000),
+  );
+  assert.equal(
+    result.legend.metricColor(5000),
+    result.legend.metricColor(6000),
+  );
   assert.notEqual(result.legend.metricColor(30), result.legend.metricColor(0));
 });
 
@@ -293,13 +301,13 @@ test("regional viewport scope follows visible US land and restores national view
 test("regional zoom preserves national colors with a distinct CDC scale and legend", () => {
   const overview = regionalView(usa, null);
   assert.equal(overview.selection.value, 30);
-  assert.deepEqual(overview.legend.scale, [0, 1000]);
+  assert.deepEqual(overview.legend.scale, [0, 5000]);
   assert.notEqual(overview.globe.getAreaColor(usa), NO_DATA_COLOR);
   assert.equal(overview.globe.getAreaColor(texas), NO_DATA_COLOR);
   const close = regionalView(texas, "USA");
-  assert.deepEqual(close.legend.scale, [0, 1000]);
+  assert.deepEqual(close.legend.scale, [0, 5000]);
   assert.equal(overview.legend.secondary, undefined);
-  assert.deepEqual(close.legend.secondary.scale, [0, 1000]);
+  assert.deepEqual(close.legend.secondary.scale, [0, 3000]);
   assert.match(
     close.legend.secondary.reportingNote,
     /2026 year-to-date through 2026-12-17/,
@@ -476,8 +484,8 @@ test("Canadian regional coverage uses its own geometry, metric and simultaneous 
   );
   assert.match(both.selection.status, /PHAC.*2026-12-12/);
   assert.equal(both.details.regionalCountry, "CAN");
-  assert.deepEqual(both.legend.secondary.scale, [0, 1000]);
-  assert.deepEqual(both.legend.tertiary.scale, [0, 500]);
+  assert.deepEqual(both.legend.secondary.scale, [0, 3000]);
+  assert.deepEqual(both.legend.tertiary.scale, [0, 750]);
   for (const legend of [both.legend.secondary, both.legend.tertiary]) {
     const upper = legend.scale[1];
     assert.equal(legend.maxSuffix, "+");
@@ -499,7 +507,7 @@ test("Canadian regional coverage uses its own geometry, metric and simultaneous 
   );
   assert.equal(both.globe.getAreaColor(canada), both.legend.metricColor(4));
   const canadaOnly = build(ontario, "CAN");
-  assert.deepEqual(canadaOnly.legend.secondary.scale, [0, 500]);
+  assert.deepEqual(canadaOnly.legend.secondary.scale, [0, 750]);
   assert.equal(canadaOnly.legend.tertiary, undefined);
   assert.equal(build(ontario, null).selection.value, 38);
   assert.equal(build(ontario, null).globe.getAreaColor(ontario), NO_DATA_COLOR);

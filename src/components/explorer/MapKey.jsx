@@ -20,7 +20,10 @@ function LegendScale({
         )
         .concat(metricColor(maximum))
     : [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => metricColor(minimum + t * span));
-  const formatTick = (value) => value.toLocaleString("en-US");
+  const formatTick = (value) =>
+    ticks && value !== maximum && value >= 1000 && value % 1000 === 0
+      ? value / 1000 + "k"
+      : value.toLocaleString("en-US");
 
   return (
     <>
@@ -49,6 +52,8 @@ function LegendScale({
 export default function MapKey({
   secondary,
   tertiary,
+  extraLegends = [],
+  suppressedColor,
   unavailableLabel = "No data",
   ...primary
 }) {
@@ -64,6 +69,17 @@ export default function MapKey({
         <div className="key-secondary">
           <LegendScale {...tertiary} />
         </div>
+      )}
+      {extraLegends.map((info) => (
+        <div className="key-secondary" key={info.title}>
+          <LegendScale {...info} />
+        </div>
+      ))}
+      {suppressedColor && (
+        <span className="key-unavailable">
+          <i style={{ background: suppressedColor }} />
+          Suppressed
+        </span>
       )}
       <span className="key-unavailable">
         <i /> {unavailableLabel}

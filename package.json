@@ -9,6 +9,7 @@
     "test:flunet": "node --test scripts/tests/sources/prepare-flunet.test.js",
     "dev": "vite",
     "dev:national": "vite --mode national-local",
+    "audit:coverage": "node scripts/verification/audit-national-coverage.js",
     "verify:national": "node scripts/verification/verify-national-preview.js",
     "dev:measles": "vite --mode measles-local",
     "test:measles-view": "node --test scripts/tests/application/measles-view.test.js",

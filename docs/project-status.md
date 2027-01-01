@@ -6,9 +6,15 @@ Updated: 2027-01-01 (local date).
 
 Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Phase 8.6 monitoring is complete. Phase 8.7 release verification is in progress. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
 
-## Phase 9.1 local candidate
+## Phase 9 local candidate, January 1
 
-The January 1 candidate adds 30 [CDC NREVSS regional observations](phase-9-source-review.md#phase-91-us-respiratory-regions) for December 6–12, 2026. Preparation yields 1,216 selected observations, 15 diseases and 134 resources. The hosted release below remains unchanged. Preview, release and geometry tests passed. Local PostgreSQL import and replay remain unverified because the sandbox blocked both TCP and Unix socket connections. The local map now uses evenly spaced color stops at 0, 5, 50, 250 and 1,100 weekly detections for other human coronaviruses, 0, 5, 30, 120 and 550 for human metapneumovirus, and 0, 5, 40, 160 and 800 for parainfluenza. National and regional views share each weekly scale. Mexico’s cumulative state totals for these three diseases use a separate blue legend at 0, 3, 10, 40 and 400 detections. Counts and reporting dates are unchanged.
+The [candidate](phase-9-source-review.md#january-1-local-candidate) retains 15 diseases and 134 API resources. The 63 selected bundles contain 1,308 numeric observations and one suppressed Yukon mpox observation. The original 1,186 observations remain unchanged. The 122 new numeric observations comprise 30 HHS reports, 32 Mexican RSV reports, 43 combined rhinovirus/enterovirus reports and 17 international reports.
+
+Run `npm run prepare:national-release`, `npm run audit:coverage` and `npm run verify:national` with the private inputs present. The audit inventories direct reporting across seven navigation groups and 250 countries and territories. The in-memory preview checks search, zoom, map colors, legends, dates, source details and metric-specific units. All 216 tests passed, including in-memory API comparisons for every resource. Lint and the production build passed with the existing Vite chunk-size warning.
+
+The December baseline was reconstructed locally from commit `b2b83ac` and pinned sources. All prior bundles matched. The database plan now recognizes that exact expanded baseline as well as the original static baseline and the selected candidate. Unknown digests still fail closed. An isolated database test imports the previous release first when the ignored `previous-20261230.json` is present, then checks the upgrade, replay and all resource payloads.
+
+The sandbox denied PostgreSQL access and Vite port binding. PostgreSQL replay, browser screenshots and database-backed HTTP checks remain open. No hosted changes were made. Review reuse conditions and obtain owner approval before any production publication.
 
 ## Phase 9 production release and follow-up
 

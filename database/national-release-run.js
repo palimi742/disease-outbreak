@@ -43,7 +43,10 @@ if (
   throw Error("Use a direct PostgreSQL owner connection.");
 const db = postgres(url, { max: 1, connect_timeout: 5, onnotice: () => {} });
 try {
-  const before = digest(resourceDigests(baseline.files));
+  // Pinned 134-resource release reconstructed from b2b83ac and the original verified inputs.
+  const december =
+    "7f20db3b4b58c751891a784bad366cdeed03ce88719820b9c526781a09dd2d47";
+  const original = digest(resourceDigests(baseline.files));
   const after = digest(resourceDigests(expanded.files));
   const current = await db.begin(
     "isolation level repeatable read read only",
@@ -56,6 +59,7 @@ try {
       );
     },
   );
+  const before = current === december ? december : original;
   if (current !== before && current !== after)
     throw Error(
       "Target catalog differs from the pinned baseline and selected release. Preserve it and reconcile before publication.",

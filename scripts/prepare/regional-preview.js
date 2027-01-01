@@ -23,7 +23,7 @@ function check(rows, prefix, size, total) {
 
 // These supplements only exist in the loopback preview.
 export function addRegionalPreview(files) {
-  function add(id, rows, end, publisher, landingUrl, definition) {
+  function add(id, rows, end, publisher, landingUrl, definition, metricId) {
     const map = files[id + ".json"];
     const details = files[id + "-details.json"];
     if (!map.localOnly || !details.localOnly)
@@ -33,6 +33,7 @@ export function addRegionalPreview(files) {
         throw new Error("Duplicate preview location");
       const row = {
         detailId: code,
+        ...(metricId ? { metricId } : {}),
         value,
         status: "reported",
         period: { start: "2026-01-01", end },
@@ -92,6 +93,8 @@ export function addRegionalPreview(files) {
     ]),
   );
   for (const [id, [size, total]] of Object.entries({
+    rhinovirus: [32, 2996],
+    rsv: [32, 3748],
     adenovirus: [31, 449],
     bocavirus: [28, 268],
     human_coronavirus: [31, 581],
@@ -109,7 +112,16 @@ export function addRegionalPreview(files) {
         (id === "human_coronavirus"
           ? "Includes 229E, OC43, NL63 and HKU1 only. "
           : "") +
-        "These totals cannot be compared directly with weekly WHO counts.",
+        (id === "rhinovirus"
+          ? "Combined rhinovirus/enterovirus only. The viruses cannot be separated."
+          : id === "rsv"
+            ? "RSV, RSV A and RSV B combined. No RSV-specific testing denominator is available."
+            : "These totals cannot be compared directly with weekly WHO counts."),
+      id === "rsv"
+        ? "rsv_cumulative_detections"
+        : id === "rhinovirus"
+          ? "rv_ev_cumulative_detections"
+          : undefined,
     );
     files[id + ".json"].regionalNote =
       "Zoom in for cumulative Mexican state detections through Dec 13, 2026. National counts are weekly and reporting weeks vary.";

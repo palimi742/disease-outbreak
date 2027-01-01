@@ -12,14 +12,39 @@ export const diseases = {
   dengue: { id: "dengue", name: "Dengue", aliases: ["dengue fever"] },
   measles: { id: "measles", name: "Measles", aliases: ["rubeola"] },
 };
+const notificationMetrics = {};
+for (const id of ["cholera", "rubella", "mpox", "yellow_fever", "west_nile"]) {
+  const key = id + "_notifications";
+  notificationMetrics[key] = {
+    id: key,
+    name: (id === "cholera" ? "Cholera" : diseases[id].name) + " notifications",
+    kind: "count",
+    unit: "cases",
+    scale: [0, 50],
+    componentsRequired: false,
+    definition:
+      "Notifications under local reporting rules. Classification and periods vary by jurisdiction.",
+  };
+}
 export const metrics = {
+  ...notificationMetrics,
+  sentinel_detection_percent: {
+    id: "sentinel_detection_percent",
+    name: "Weekly sentinel detection rate",
+    kind: "proportion",
+    unit: "percent",
+    scale: [0, 30],
+    componentsRequired: false,
+    definition:
+      "KDCA source-reported percentage from national respiratory sentinel surveillance.",
+  },
   ...additionalMetrics,
   rubella_provisional_reported_cases: {
     id: "rubella_provisional_reported_cases",
     name: "Provisional reported rubella cases",
     kind: "count",
     unit: "cases",
-    scale: [0, 50],
+    scale: [0, 75],
     definition:
       "WHO monthly rubella total by month of onset. Reports are provisional and coverage varies by country.",
     componentsRequired: false,
@@ -29,17 +54,47 @@ export const metrics = {
     name: "RSV three-week average test positivity",
     kind: "proportion",
     unit: "percent",
-    scale: [0, 30],
+    scale: [0, 70],
     definition:
       "Source-reported centered three-week average RSV test positivity. No denominator is inferred.",
     componentsRequired: false,
+  },
+  rv_ev_weekly_detections: {
+    id: "rv_ev_weekly_detections",
+    name: "Weekly rhinovirus/enterovirus detections",
+    kind: "count",
+    unit: "detections",
+    scale: [0, 5000],
+    componentsRequired: false,
+    definition:
+      "CDC NREVSS combined rhinovirus/enterovirus laboratory detections.",
+  },
+  rv_ev_cumulative_detections: {
+    id: "rv_ev_cumulative_detections",
+    name: "Cumulative rhinovirus/enterovirus detections",
+    kind: "count",
+    unit: "detections",
+    scale: [0, 1500],
+    componentsRequired: false,
+    definition:
+      "DGE combined rhinovirus/enterovirus PCR detections by residence and symptom onset.",
+  },
+  rsv_cumulative_detections: {
+    id: "rsv_cumulative_detections",
+    name: "Cumulative RSV PCR detections",
+    kind: "count",
+    unit: "detections",
+    scale: [0, 1500],
+    componentsRequired: false,
+    definition:
+      "DGE records with RSV, RSV A or RSV B by state of residence and symptom onset.",
   },
   rsv_positivity: {
     id: "rsv_positivity",
     name: "RSV test positivity",
     kind: "proportion",
     unit: "percent",
-    scale: [0, 30],
+    scale: [0, 70],
     definition:
       "Weekly RSV detections divided by specimens processed for RSV in the selected surveillance setting. Testing practices vary. This percentage does not measure population prevalence.",
     componentsRequired: true,
@@ -49,7 +104,7 @@ export const metrics = {
     name: "Provisional reported measles cases",
     kind: "count",
     unit: "cases",
-    scale: [0, 1000],
+    scale: [0, 5000],
     definition:
       "WHO monthly source-reported measles total, including clinically compatible (temporarily including pending cases), epidemiologically linked and laboratory-confirmed cases. Counts are provisional; reporting completeness is unknown.",
     componentsRequired: false,
@@ -59,7 +114,7 @@ export const metrics = {
     name: "CDC confirmed measles cases among US residents",
     kind: "count",
     unit: "cases",
-    scale: [0, 1000],
+    scale: [0, 3000],
     definition:
       "CDC jurisdiction-reported confirmed measles cases among US residents, excluding international visitors and probable cases; preliminary year-to-date counts.",
     componentsRequired: false,
@@ -69,7 +124,7 @@ export const metrics = {
     name: "PHAC reported confirmed and probable measles cases",
     kind: "count",
     unit: "cases",
-    scale: [0, 500],
+    scale: [0, 750],
     definition:
       "PHAC province/territory-reported confirmed and probable measles cases, epidemiological year-to-date; probable-case reporting is not systematic across jurisdictions. Separately reported international visitors are excluded.",
     componentsRequired: false,
@@ -147,6 +202,12 @@ export const metrics = {
 };
 export function formatValue(value, metric) {
   if (!Number.isFinite(value)) return "No data";
+  if (metric.id?.startsWith("rv_ev_"))
+    return (
+      value.toLocaleString("en-US") +
+      " combined rhinovirus/enterovirus " +
+      (value === 1 ? "detection" : "detections")
+    );
   if (metric.unit === "detections")
     return (
       value.toLocaleString("en-US") +

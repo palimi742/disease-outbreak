@@ -13,7 +13,9 @@ export default function NationalDetails({
       <h3>{metric.name}</h3>
       <p>
         {selectedArea?.properties.name} —{" "}
-        {formatValue(observation?.value, metric)}
+        {observation?.status === "suppressed"
+          ? "Suppressed"
+          : formatValue(observation?.value, metric)}
       </p>
       <p>{period}</p>
       <p>

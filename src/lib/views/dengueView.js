@@ -41,6 +41,7 @@ export function buildDengueView({ dengue, details, selectedRegion }) {
       unitLabel: dengue.metric.unit,
       maxSuffix: "+",
       metricColor: dengue.color,
+      ticks: [0, 25, 500, 5000, 100000],
       reportingNote:
         "2026 reports only. Reporting periods vary: weekly, monthly and year-to-date counts.",
     },

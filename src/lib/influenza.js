@@ -1,11 +1,10 @@
-import { scaleSequential, interpolateYlOrRd } from "d3";
+import { mapColor } from "./views/mapColor.js";
+import { interpolateYlOrRd } from "d3";
 import codes from "../data/geography/country-codes.json" with { type: "json" };
 
 export const NO_DATA_COLOR = "#62615f";
 // A fixed domain makes the same percentage the same color in every week.
-export const positivityColor = scaleSequential(interpolateYlOrRd)
-  .domain([0, 100])
-  .clamp(true);
+export const positivityColor = mapColor([0, 1, 10, 40, 100], interpolateYlOrRd);
 
 export function countryCodeFor(area) {
   return (

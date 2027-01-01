@@ -280,29 +280,26 @@ The owner confirmed the 15-disease production release works on December 30, 2026
 Prioritize improving the existing 15 diseases before adding new catalog entries. Seek verified national and regional sources for the United States, Canada and Mexico, then extend coverage across the other continents wherever official reports are available.
 
 - [x] Phase 9.1 local candidate adds ten US HHS regions per virus for other human coronaviruses, human metapneumovirus and parainfluenza. Verify local PostgreSQL replay before publication.
-- [ ] Cholera and acute watery diarrhoea: broaden national and subnational coverage beyond the limited current reporting set; preserve the distinction between cholera and combined AWD reporting.
-- [ ] Human bocavirus: investigate additional national and regional laboratory surveillance sources.
-- [ ] Other human coronaviruses: fill verified gaps in other countries. Do not mix seasonal coronavirus detections with SARS-CoV-2.
-- [ ] Rhinovirus: investigate Canadian and Mexican provincial/state reporting and US national/regional coverage. Keep combined rhinovirus/enterovirus measurements separately identified, not relabeled as rhinovirus-only detections.
-- [ ] Parainfluenza and human metapneumovirus: extend national and regional coverage, especially in North America.
-- [ ] RSV: investigate Mexican national and regional reports and other missing geographic coverage; keep detection counts distinct from test positivity.
-- [ ] Mpox, rubella, West Nile virus and yellow fever: broaden national and regional coverage, including available sources outside North America. Prioritize the missing African yellow fever coverage.
-- [ ] Audit all 15 diseases by continent and country, recording national coverage, regional coverage, reporting dates, source limitations and reasons for unavailable data.
-- [ ] Evaluate COVID-19, malaria, tuberculosis, pertussis and polio after the existing disease coverage review. Keep annual series separate from current outbreak reporting.
+- [x] Phase 9.2 adds 32 Mexican state RSV counts with a separate legend and metric.
+- [x] Phase 9.3 separates WHO rhinovirus from US and Mexican combined rhinovirus/enterovirus reports. The Canadian provincial source review found no usable combined column in the pinned extracts.
+- [x] Phase 9.4 adds Korean sentinel percentages for five respiratory viruses, Korean and Hong Kong notifications, and four African yellow fever country reports. See [source decisions and gaps](phase-9-source-review.md#january-1-local-candidate).
+- [x] Audit all 15 diseases across 250 atlas entries with `npm run audit:coverage`. Review the five candidate diseases separately from the current release.
+- [ ] Acquire a verifiable Canadian combined province table. Revisit Singapore reuse conditions, six missing African country cutoffs and additional subnational reports when suitable evidence is available.
 
 ### Phase 9 follow-up TODO — Map visualization
 
 - [x] Recalibrate weekly and Mexican cumulative detection scales for other human coronaviruses, human metapneumovirus and parainfluenza in the local UI.
-- [ ] Recalibrate the rhinovirus scale after reviewing combined measurements.
-- [ ] Improve visibility and contrast for low positive RSV values without misleadingly exaggerating the underlying percentages.
-- [ ] Review all 15 disease scales at national and regional zoom levels. Keep separate legends for incompatible metrics or periods, including weekly and cumulative detections.
-- [ ] Make reported zero, low positive values, missing data and suppressed observations visually distinguishable. Never infer zero from absence of a report or assign national observations to subdivisions.
+- [x] Recalibrate the rhinovirus scale after reviewing combined measurements.
+- [x] Improve visibility and contrast for low positive RSV values without misleadingly exaggerating the underlying percentages.
+- [x] Review all 15 disease scales at national and regional zoom levels. Keep separate legends for incompatible metrics or periods, including weekly and cumulative detections.
+- [x] Make reported zero, low positive values, missing data and suppressed observations visually distinguishable. Never infer zero from absence of a report or assign national observations to subdivisions.
 - [ ] Verify representative screenshots, map values, legend labels, location search and regional drill-down behavior across continents. Preserve the working live globe and existing three-disease baseline.
 
 ### Phase 9 follow-up TODO — Release verification
 
 - [ ] Preserve original source values, exact reporting periods, definitions and provenance. Verify source reuse terms before publishing new extracts.
-- [ ] Implement and validate improvements locally, then test snapshot generation, database import/replay and API parity in development against the current expanded baseline.
+- [x] Validate local snapshot generation and API handler parity for 134 resources. Preserve all December ingestion bundles and reject unknown publication baselines.
+- [ ] Run the isolated PostgreSQL upgrade and replay test against the December release, then verify database-backed API parity. Local socket access was blocked.
 - [ ] Obtain owner approval for the next production data publication and verify the hosted maps after deployment.
 
 **Done when:** verified coverage is broadened where available, remaining gaps are documented, and all 15 diseases have readable and truthful national and regional visualizations.

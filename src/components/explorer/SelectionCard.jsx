@@ -14,7 +14,12 @@ export default function SelectionCard({
       {name && (
         <>
           <h2>{name}</h2>
-          <p className="selection-percentage">{formattedValue}</p>
+          <p
+            className="selection-percentage"
+            data-long={formattedValue.length > 20}
+          >
+            {formattedValue}
+          </p>
           {explanation && (
             <p className="selection-explanation">{explanation}</p>
           )}

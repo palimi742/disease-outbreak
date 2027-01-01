@@ -1,11 +1,11 @@
 import {
-  scaleSequential,
   interpolateYlOrRd,
   interpolateBlues,
   interpolateGreens,
   geoOrthographic,
   geoPath,
 } from "d3";
+import { mapColor } from "./mapColor.js";
 import { metrics, formatValue } from "../surveillance/catalog.js";
 import { countryCodeFor, NO_DATA_COLOR } from "../influenza.js";
 import {
@@ -21,8 +21,8 @@ import { createDiseaseView, resolveDetail } from "./diseaseView.js";
 export const MEASLES_VIEW_ID = "measles";
 const nationalMetric = metrics.measles_provisional_reported_cases;
 const regionalMetric = metrics.measles_cdc_confirmed_resident_cases;
-const makeColor = (metric, palette) =>
-  scaleSequential(palette).domain(metric.scale).clamp(true);
+const ticksFor = (metric) => [0, 10, 100, 500, metric.scale[1]];
+const makeColor = (metric, palette) => mapColor(ticksFor(metric), palette);
 const nationalColor = makeColor(nationalMetric, interpolateYlOrRd);
 const regionalColor = makeColor(regionalMetric, interpolateBlues);
 const phacMetric = metrics.measles_phac_confirmed_probable_cases;
@@ -196,6 +196,7 @@ export function buildMeaslesView({
         : "PHAC reported confirmed and probable measles cases",
     unitLabel: countryMetrics[code].unit,
     scale: countryMetrics[code].scale,
+    ticks: ticksFor(countryMetrics[code]),
     metricColor: countryColors[code],
     maxSuffix: "+",
     reportingNote:
@@ -248,6 +249,7 @@ export function buildMeaslesView({
         : nationalMetric.name,
       unitLabel: nationalMetric.unit,
       metricColor: nationalColor,
+      ticks: ticksFor(nationalMetric),
       maxSuffix: "+",
       reportingNote: `${data.localOnly ? "Private preview. " : ""}${periodLabel(data.period)} (month of onset). ${regionalEnabled ? (activeCountries.length ? "National reports. Missing is not zero." : coverages.CAN ? "National reports; zoom into the US or Canada for separate regional reports. Missing is not zero." : "National reports; zoom into the US for separate CDC reports. Missing is not zero.") : "National reports; zoom in for unavailable subdivisions. Missing is not zero."}`,
       ...(regionalLegends[0] ? { secondary: regionalLegends[0] } : {}),

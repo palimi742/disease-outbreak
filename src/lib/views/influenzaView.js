@@ -88,6 +88,7 @@ export function buildInfluenzaView({
       maxSuffix: "%",
       unavailableLabel: "No data",
       metricColor: positivityColor,
+      ticks: [0, 1, 10, 40, 100],
     },
     detailProps: {
       data,

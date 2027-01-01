@@ -1,14 +1,16 @@
+import { mapColor } from "./mapColor.js";
 import {
   nationalMetricIds,
-  weeklyDetectionTicks,
+  nationalTicks,
 } from "../surveillance/nationalCatalog.js";
 import {
   geoOrthographic,
   geoPath,
-  scaleSequential,
-  scaleLinear,
   interpolateYlOrRd,
   interpolateBlues,
+  interpolatePurples,
+  interpolateYlGn,
+  interpolatePuBuGn,
 } from "d3";
 import { createDiseaseView } from "./diseaseView.js";
 import { metrics, formatValue } from "../surveillance/catalog.js";
@@ -60,15 +62,15 @@ export function nationalMapData(snapshot, enabled) {
     reports:
       snapshot?.observations.filter(([, row]) => row.status === "reported")
         .length ?? 0,
+    hasUsAverage: [...observations].some(
+      ([code, row]) => /^US-[A-Z]{2}$/.test(code) && row.status === "reported",
+    ),
+    hasMexicoCounts: [...observations].some(
+      ([code, row]) =>
+        code.startsWith("MX-") && row.metricId === "rsv_cumulative_detections",
+    ),
     observations,
   };
-}
-function detectionColor(ticks, palette) {
-  const fraction = scaleLinear()
-    .domain(ticks)
-    .range(ticks.map((_, i) => i / (ticks.length - 1)))
-    .clamp(true);
-  return (value) => palette(fraction(value));
 }
 export function buildNationalView(
   disease,
@@ -78,14 +80,11 @@ export function buildNationalView(
   regionalScope,
 ) {
   const metric = nationalMetrics[disease.id];
-  const ticks = weeklyDetectionTicks[disease.id];
-  const color = ticks
-    ? detectionColor(ticks, interpolateYlOrRd)
-    : scaleSequential(
-        disease.id === "rsv" ? interpolateBlues : interpolateYlOrRd,
-      )
-        .domain(metric.scale)
-        .clamp(true);
+  const ticks = nationalTicks[disease.id];
+  const color = mapColor(
+    ticks,
+    disease.id === "rsv" ? interpolateBlues : interpolateYlOrRd,
+  );
   const period = data.period
     ? formatDateRange(data.period.start, data.period.end)
     : "";
@@ -106,25 +105,94 @@ export function buildNationalView(
     return setting ? range + " — " + setting : range;
   };
   const getValue = (row) => (row?.status === "reported" ? row.value : null);
+  const metricFor = (row) =>
+    metrics[row?.metricId] ??
+    (disease.id === "rsv" && /^US-[A-Z]{2}$/.test(row?.detailId)
+      ? metrics.rsv_reported_three_week_positivity
+      : metric);
   const selected = getObservation(selectedRegion);
+  const selectedMetric = metricFor(selected);
   const observation = details.data?.observations?.[selected?.detailId];
   const regionalNote = data.regionalNote;
-  const mexico = regionalNote && metric.unit === "detections";
-  const mexicoTicks = ticks ? [0, 3, 10, 40, 400] : undefined;
-  const mexicoColor = mexicoTicks
-    ? detectionColor(mexicoTicks, interpolateBlues)
-    : scaleSequential(interpolateBlues).domain([0, 50]).clamp(true);
+  const mexico = Boolean(
+    regionalNote &&
+    (metric.unit === "detections" ||
+      (disease.id === "rsv" && data.hasMexicoCounts)),
+  );
+  const combined =
+    data.observations.get("USA")?.metricId === "rv_ev_weekly_detections";
+  const combinedTicks = [0, 100, 400, 1000, 5000];
+  const combinedColor = mapColor(combinedTicks, interpolatePurples);
+  const mexicoTicks = combined
+    ? [0, 20, 60, 200, 1500]
+    : disease.id === "rsv"
+      ? [0, 10, 50, 200, 1500]
+      : disease.id === "bocavirus"
+        ? [0, 2, 5, 20, 70]
+        : [0, 3, 10, 40, 400];
+  const mexicoColor = mapColor(
+    mexicoTicks,
+    disease.id === "rsv" ? interpolateYlOrRd : interpolateBlues,
+  );
+  const special = new Map();
+  const extraLegends = [];
+  for (const code of ["KOR", "HKG"]) {
+    const row = data.observations.get(code);
+    const sentinel = row?.metricId === "sentinel_detection_percent";
+    if (!sentinel && !row?.metricId?.endsWith("_notifications")) continue;
+    const ticks = sentinel ? [0, 0.5, 2, 10, 30] : [0, 1, 5, 20, 50];
+    const metricColor = mapColor(
+      ticks,
+      code === "KOR" ? interpolateYlGn : interpolatePuBuGn,
+    );
+    special.set(row, metricColor);
+    extraLegends.push({
+      title: sentinel
+        ? "South Korea sentinel detection rate"
+        : code === "KOR"
+          ? "South Korea weekly notifications"
+          : "Hong Kong notifications",
+      unitLabel: metricFor(row).unit,
+      scale: metricFor(row).scale,
+      metricColor,
+      ticks,
+      maxSuffix: "+",
+      reportingNote: label(row),
+    });
+  }
+  const suppressedColor =
+    data.observations.get("CA-YT")?.status === "suppressed"
+      ? "#bd9ade"
+      : undefined;
+  const usAverage = disease.id === "rsv" && data.hasUsAverage;
+  const averageColor = mapColor(ticks, interpolatePurples);
+  if (usAverage)
+    extraLegends.push({
+      title: "US state RSV three-week positivity",
+      unitLabel: "percent",
+      ticks,
+      scale: metric.scale,
+      metricColor: averageColor,
+      maxSuffix: "+",
+    });
   const view = createDiseaseView({
     id: disease.id,
     metric,
     data,
     details,
     selectedRegion,
+    selectionMetric: selectedMetric,
     getObservation,
     getValue,
     getAreaColor(area) {
-      const value = getValue(getObservation(area));
+      const row = getObservation(area);
+      if (row?.status === "suppressed") return suppressedColor;
+      const value = getValue(row);
       if (value === null) return NO_DATA_COLOR;
+      if (usAverage && area.id?.startsWith("US-")) return averageColor(value);
+      if (special.has(row)) return special.get(row)(value);
+      if (row?.metricId === "rv_ev_weekly_detections")
+        return combinedColor(value);
       return mexico && area.id?.startsWith("MX-")
         ? mexicoColor(value)
         : color(value);
@@ -132,7 +200,12 @@ export function buildNationalView(
     getAreaDescription: (area) =>
       [
         area.properties.name,
-        formatValue(getValue(getObservation(area)), metric),
+        getObservation(area)?.status === "suppressed"
+          ? "Suppressed"
+          : formatValue(
+              getValue(getObservation(area)),
+              metricFor(getObservation(area)),
+            ),
         label(getObservation(area)),
       ]
         .filter(Boolean)
@@ -155,15 +228,36 @@ export function buildNationalView(
     getFreshness: label,
     loadingName: disease.name,
     legend: {
-      title: mexico ? "Weekly laboratory detections" : metric.name,
+      extraLegends,
+      suppressedColor,
+      tertiary: combined
+        ? {
+            title: "US weekly rhinovirus/enterovirus",
+            unitLabel: "detections",
+            metricColor: combinedColor,
+            ticks: combinedTicks,
+            scale: metrics.rv_ev_weekly_detections.scale,
+            maxSuffix: "+",
+          }
+        : undefined,
+      title:
+        disease.id === "rsv"
+          ? "Weekly RSV positivity"
+          : combined
+            ? "Weekly rhinovirus only"
+            : mexico
+              ? "Weekly laboratory detections"
+              : metric.name,
       secondary:
         mexico && regionalScope === "MEX"
           ? {
-              title: "Mexico by state",
-              unitLabel: metric.unit,
-              scale: mexicoTicks
-                ? [0, mexicoTicks.at(-1)]
-                : mexicoColor.domain(),
+              title: combined
+                ? "Mexico rhinovirus/enterovirus"
+                : disease.id === "rsv"
+                  ? "Mexico RSV by state"
+                  : "Mexico by state",
+              unitLabel: "detections",
+              scale: [0, mexicoTicks.at(-1)],
               ticks: mexicoTicks,
               metricColor: mexicoColor,
               maxSuffix: "+",
@@ -177,7 +271,9 @@ export function buildNationalView(
       maxSuffix: "+",
       reportingNote:
         (mexico && regionalScope === "MEX"
-          ? "Weekly counts vary by reporting period and testing setting."
+          ? disease.id === "rsv"
+            ? "Weekly positivity except US state three-week averages."
+            : "Weekly counts vary by reporting period and testing setting."
           : regionalNote) ??
         (data.ready && !period
           ? data.reports +
@@ -195,13 +291,15 @@ export function buildNationalView(
               : "Reported surveillance data"),
     },
     detailProps: {
-      metric,
+      metric: selectedMetric,
       regionalNote,
       period: label(selected),
       source: observation?.source ?? (selected ? details.data?.source : null),
       observation,
     },
   });
+  if (selected?.status === "suppressed")
+    view.selection.formattedValue = "Suppressed";
   view.searchAreas = data.geographyMode?.searchAreas ?? atlas?.worldSearchAreas;
   view.coverage = data.geographyMode?.coverage;
   view.reported = data.geographyMode?.reported;

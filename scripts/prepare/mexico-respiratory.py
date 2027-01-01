@@ -15,6 +15,8 @@ if hashlib.sha256(archive).hexdigest() != "1d034bac104981e5511a33f6fd24d24b3d8fe
 
 # Catálogo RESULTADO_PCR. Code 28 combines enterovirus and rhinovirus.
 codes = {
+    "rhinovirus": {"28"},
+    "rsv": {"11", "20", "21"},
     "adenovirus": {"7"},
     "bocavirus": {"37"},
     "human_coronavirus": {"22", "23", "25", "26"},

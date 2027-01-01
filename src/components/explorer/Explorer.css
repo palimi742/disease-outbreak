@@ -6,9 +6,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
   width: 14rem;
-  min-height: 18rem;
+  min-height: min(18rem, 85%);
+  max-height: 90%;
+  overflow-y: auto;
+  justify-content: safe center;
   max-width: calc(100% - 2.5rem);
   padding: 1.5rem;
   background: rgb(27 30 33 / 38%);
@@ -50,6 +52,10 @@
   font-weight: 300;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
+}
+.selection-card .selection-percentage[data-long="true"] {
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
 }
 .selection-explanation {
   margin: 1rem 0 0;
@@ -122,6 +128,8 @@
   margin-top: 0.2rem;
 }
 .key-ticks-nonlinear {
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
   display: grid;
   grid-template-columns: repeat(4, 1fr) 0;
 }

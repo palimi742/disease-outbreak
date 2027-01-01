@@ -1,11 +1,10 @@
-import { scaleSequential, interpolateYlOrRd } from "d3";
+import { mapColor } from "./views/mapColor.js";
+import { interpolateYlOrRd } from "d3";
 import { metrics } from "./surveillance/catalog.js";
 const emptyMap = new Map();
 const noCountries = new Set();
 const metric = { ...metrics.dengue_reported_cases, scale: [0, 100000] };
-const color = scaleSequential(interpolateYlOrRd)
-  .domain(metric.scale)
-  .clamp(true);
+const color = mapColor([0, 25, 500, 5000, 100000], interpolateYlOrRd);
 // Decoding compact serving data does not perform ingestion or scan source history.
 export function influenzaMapData(snapshot, enabled = true) {
   return {

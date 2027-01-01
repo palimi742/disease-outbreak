@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { digest, resourceDigests } from "../../../database/import.js";
 import { existsSync, readFileSync } from "node:fs";
 import { buildSnapshots } from "../../snapshots/build-snapshots.js";
 import { composeNationalRelease } from "../../snapshots/build-national-release.js";
 import { acceptBundle } from "../../../src/lib/surveillance/contracts.js";
 import { createMapFetch } from "../../../backend/map-snapshots.js";
 import { createDiseaseCatalogFetch } from "../../../backend/disease-catalog.js";
-import { nationalMetricIds } from "../../../src/lib/surveillance/nationalCatalog.js";
 
 const path = new URL(
   "../../../data/raw/national/downloads/selected-release.json",
@@ -45,7 +45,7 @@ test(
     assert.equal(Object.keys(result.files).length, 134);
     assert.equal(
       release.bundles.reduce((n, b) => n + b.observations.length, 0),
-      1216,
+      1309,
     );
     for (const [key, value] of Object.entries(baseline.files))
       if (key !== "disease-catalog.json")
@@ -62,22 +62,18 @@ test(
         : undefined;
     const map = createMapFetch(lookup),
       catalog = createDiseaseCatalogFetch(lookup);
-    assert.equal(
-      (
-        await (
-          await catalog(new Request("https://example.test/api/diseases"))
-        ).json()
-      ).diseases.length,
-      15,
-    );
-    for (const id of Object.keys(nationalMetricIds)) {
-      for (const path of [id + ".json", id + "-details.json"]) {
-        const response = await map(
-          new Request("https://example.test/api/maps?path=" + path),
-        );
-        assert.equal(response.status, 200, path);
-        assert.deepEqual(await response.json(), result.files[path]);
-      }
+    for (const [path, expected] of Object.entries(result.files)) {
+      const response =
+        path === "disease-catalog.json"
+          ? await catalog(new Request("https://example.test/api/diseases"))
+          : await map(
+              new Request(
+                "https://example.test/api/maps?path=" +
+                  encodeURIComponent(path),
+              ),
+            );
+      assert.equal(response.status, 200, path);
+      assert.deepEqual(await response.json(), expected, path);
     }
     assert.equal(
       (
@@ -89,7 +85,39 @@ test(
       ).status,
       400,
     );
+    const prev = new URL("previous-20261230.json", path);
+    if (existsSync(prev)) {
+      const old = JSON.parse(readFileSync(prev));
+      assert.equal(
+        digest(resourceDigests(composeNationalRelease(baseline, old).files)),
+        "7f20db3b4b58c751891a784bad366cdeed03ce88719820b9c526781a09dd2d47",
+      );
+      for (const bundle of old.bundles)
+        assert.deepEqual(
+          release.bundles.find((b) => b.runs[0].id === bundle.runs[0].id),
+          bundle,
+          bundle.datasets[0].id,
+        );
+    }
     const rows = result.files["rsv-details.json"].observations;
+    const mexico = rows["MX-CMX"];
+    assert.equal(mexico.metricId, "rsv_cumulative_detections");
+    assert.equal(mexico.value, 845);
+    assert.equal(mexico.components, null);
+    assert.equal(mexico.period.dateBasis, "onset");
+    assert.equal(mexico.period.aggregation, "year_to_date");
+    assert.equal(rows.KOR.metricId, "sentinel_detection_percent");
+    assert.equal(rows.KOR.components, null);
+    const rhino = result.files["rhinovirus-details.json"].observations;
+    assert.equal(rhino.CAN.metricId, "rhinovirus_detections");
+    assert.equal(rhino.MEX.metricId, "rhinovirus_detections");
+    assert.equal(rhino.USA.metricId, "rv_ev_weekly_detections");
+    assert.equal(rhino["MX-CMX"].metricId, "rv_ev_cumulative_detections");
+    assert.equal(rhino["US-HHS-6"].period.granularity, "week");
+    assert.equal(
+      result.files["mpox-details.json"].observations["CA-YT"].status,
+      "suppressed",
+    );
     assert.equal(rows["US-TX"].metricId, "rsv_reported_three_week_positivity");
     assert.equal(rows["US-TX"].components, null);
     assert.equal(rows["CA-ON"].components.numerator.value, 276);
