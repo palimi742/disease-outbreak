@@ -12,12 +12,30 @@ export const detectionFields = {
   parainfluenza: "PARAINFLUENZA",
   rhinovirus: "RHINO",
 };
+// Equal color intervals. Keep the scale stable when zooming into regions.
+export const weeklyDetectionTicks = {
+  human_coronavirus: [0, 5, 50, 250, 1100],
+  metapneumovirus: [0, 5, 30, 120, 550],
+  parainfluenza: [0, 5, 40, 160, 800],
+};
 export const additionalDiseases = {
   adenovirus: ["Adenovirus", ["AdV"], 20],
   bocavirus: ["Human bocavirus", ["HBoV"], 10],
-  human_coronavirus: ["Other human coronaviruses", ["HCoV"], 8],
-  metapneumovirus: ["Human metapneumovirus", ["hMPV"], 12],
-  parainfluenza: ["Parainfluenza", ["HPIV"], 20],
+  human_coronavirus: [
+    "Other human coronaviruses",
+    ["HCoV"],
+    weeklyDetectionTicks.human_coronavirus.at(-1),
+  ],
+  metapneumovirus: [
+    "Human metapneumovirus",
+    ["hMPV"],
+    weeklyDetectionTicks.metapneumovirus.at(-1),
+  ],
+  parainfluenza: [
+    "Parainfluenza",
+    ["HPIV"],
+    weeklyDetectionTicks.parainfluenza.at(-1),
+  ],
   rhinovirus: ["Rhinovirus", ["HRV"], 60],
   cholera: [
     "Cholera and acute watery diarrhoea",

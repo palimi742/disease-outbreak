@@ -128,6 +128,25 @@ try {
     if (nationalTotal) {
       const us = zoomed.regions.filter((a) => a.properties.adm0_a3 === "USA");
       assert.equal(us.length, 10);
+      const { ticks, metricColor, scale } = view.legend;
+      assert.deepEqual([ticks[0], ticks.at(-1)], scale);
+      assert.ok(nationalTotal <= scale[1]);
+      assert.equal(
+        new Set(us.map((area) => view.globe.getAreaColor(area))).size,
+        10,
+      );
+      assert.notEqual(metricColor(0), metricColor(1));
+      assert.notEqual(metricColor(0), NO_DATA_COLOR);
+      for (const area of [...mapped, ...regional]) {
+        if (area.id.startsWith("MX-")) continue;
+        const value = view.getObservation(area).value;
+        assert.ok(value <= scale[1]);
+        assert.equal(view.globe.getAreaColor(area), metricColor(value));
+      }
+      if (id === "human_coronavirus")
+        assert.notEqual(metricColor(230), metricColor(1074));
+      if (id === "metapneumovirus")
+        assert.notEqual(metricColor(17), metricColor(132));
       assert.equal(data.observations.get("USA").value, nationalTotal);
       assert.equal(
         us.reduce((sum, a) => sum + view.getObservation(a).value, 0),

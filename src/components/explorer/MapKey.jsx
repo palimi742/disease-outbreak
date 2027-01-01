@@ -3,11 +3,23 @@ function LegendScale({
   unitLabel,
   scale,
   metricColor,
+  ticks,
   maxSuffix = "",
   reportingNote,
 }) {
   const [minimum, maximum] = scale;
   const span = maximum - minimum;
+  const labels = ticks ?? [minimum, minimum + span / 2, maximum];
+  const colors = ticks
+    ? ticks
+        .slice(1)
+        .flatMap((end, i) =>
+          Array.from({ length: 8 }, (_, j) =>
+            metricColor(ticks[i] + ((end - ticks[i]) * j) / 8),
+          ),
+        )
+        .concat(metricColor(maximum))
+    : [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => metricColor(minimum + t * span));
   const formatTick = (value) => value.toLocaleString("en-US");
 
   return (
@@ -18,16 +30,16 @@ function LegendScale({
       <div
         className="key-gradient"
         style={{
-          background: `linear-gradient(to right,${[0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => metricColor(minimum + t * span)).join(",")})`,
+          background: `linear-gradient(to right,${colors.join(",")})`,
         }}
       />
-      <div className="key-ticks">
-        <span>{formatTick(minimum)}</span>
-        <span>{formatTick(minimum + span / 2)}</span>
-        <span>
-          {formatTick(maximum)}
-          {maxSuffix}
-        </span>
+      <div className={ticks ? "key-ticks key-ticks-nonlinear" : "key-ticks"}>
+        {labels.map((value, i) => (
+          <span key={value}>
+            {formatTick(value)}
+            {i === labels.length - 1 && maxSuffix}
+          </span>
+        ))}
       </div>
       {reportingNote && <p className="key-reporting-note">{reportingNote}</p>}
     </>

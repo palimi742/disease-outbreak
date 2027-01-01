@@ -1,8 +1,12 @@
-import { nationalMetricIds } from "../surveillance/nationalCatalog.js";
+import {
+  nationalMetricIds,
+  weeklyDetectionTicks,
+} from "../surveillance/nationalCatalog.js";
 import {
   geoOrthographic,
   geoPath,
   scaleSequential,
+  scaleLinear,
   interpolateYlOrRd,
   interpolateBlues,
 } from "d3";
@@ -59,6 +63,13 @@ export function nationalMapData(snapshot, enabled) {
     observations,
   };
 }
+function detectionColor(ticks, palette) {
+  const fraction = scaleLinear()
+    .domain(ticks)
+    .range(ticks.map((_, i) => i / (ticks.length - 1)))
+    .clamp(true);
+  return (value) => palette(fraction(value));
+}
 export function buildNationalView(
   disease,
   data,
@@ -67,11 +78,14 @@ export function buildNationalView(
   regionalScope,
 ) {
   const metric = nationalMetrics[disease.id];
-  const color = scaleSequential(
-    disease.id === "rsv" ? interpolateBlues : interpolateYlOrRd,
-  )
-    .domain(metric.scale)
-    .clamp(true);
+  const ticks = weeklyDetectionTicks[disease.id];
+  const color = ticks
+    ? detectionColor(ticks, interpolateYlOrRd)
+    : scaleSequential(
+        disease.id === "rsv" ? interpolateBlues : interpolateYlOrRd,
+      )
+        .domain(metric.scale)
+        .clamp(true);
   const period = data.period
     ? formatDateRange(data.period.start, data.period.end)
     : "";
@@ -96,9 +110,10 @@ export function buildNationalView(
   const observation = details.data?.observations?.[selected?.detailId];
   const regionalNote = data.regionalNote;
   const mexico = regionalNote && metric.unit === "detections";
-  const mexicoColor = scaleSequential(interpolateBlues)
-    .domain([0, 50])
-    .clamp(true);
+  const mexicoTicks = ticks ? [0, 3, 10, 40, 400] : undefined;
+  const mexicoColor = mexicoTicks
+    ? detectionColor(mexicoTicks, interpolateBlues)
+    : scaleSequential(interpolateBlues).domain([0, 50]).clamp(true);
   const view = createDiseaseView({
     id: disease.id,
     metric,
@@ -146,7 +161,10 @@ export function buildNationalView(
           ? {
               title: "Mexico by state",
               unitLabel: metric.unit,
-              scale: mexicoColor.domain(),
+              scale: mexicoTicks
+                ? [0, mexicoTicks.at(-1)]
+                : mexicoColor.domain(),
+              ticks: mexicoTicks,
               metricColor: mexicoColor,
               maxSuffix: "+",
               reportingNote:
@@ -155,6 +173,7 @@ export function buildNationalView(
           : undefined,
       unitLabel: metric.unit,
       metricColor: color,
+      ticks,
       maxSuffix: "+",
       reportingNote:
         (mexico && regionalScope === "MEX"

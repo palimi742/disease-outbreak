@@ -292,7 +292,8 @@ Prioritize improving the existing 15 diseases before adding new catalog entries.
 
 ### Phase 9 follow-up TODO — Map visualization
 
-- [ ] Recalibrate color scales for other human coronaviruses, human metapneumovirus, parainfluenza and rhinovirus so that meaningful differences are visible instead of most observations saturating at the darkest color.
+- [x] Recalibrate weekly and Mexican cumulative detection scales for other human coronaviruses, human metapneumovirus and parainfluenza in the local UI.
+- [ ] Recalibrate the rhinovirus scale after reviewing combined measurements.
 - [ ] Improve visibility and contrast for low positive RSV values without misleadingly exaggerating the underlying percentages.
 - [ ] Review all 15 disease scales at national and regional zoom levels. Keep separate legends for incompatible metrics or periods, including weekly and cumulative detections.
 - [ ] Make reported zero, low positive values, missing data and suppressed observations visually distinguishable. Never infer zero from absence of a report or assign national observations to subdivisions.

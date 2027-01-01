@@ -8,7 +8,7 @@ Influenza, worldwide dengue, national WHO measles, US regional CDC measles and C
 
 ## Phase 9.1 local candidate
 
-The January 1 candidate adds 30 [CDC NREVSS regional observations](phase-9-source-review.md#phase-91-us-respiratory-regions) for December 6–12, 2026. Preparation yields 1,216 selected observations, 15 diseases and 134 resources. The hosted release below remains unchanged. Preview, release and geometry tests passed. Local PostgreSQL import and replay remain unverified because the sandbox blocked both TCP and Unix socket connections. Map scale adjustments remain planned for Phase 9.5.
+The January 1 candidate adds 30 [CDC NREVSS regional observations](phase-9-source-review.md#phase-91-us-respiratory-regions) for December 6–12, 2026. Preparation yields 1,216 selected observations, 15 diseases and 134 resources. The hosted release below remains unchanged. Preview, release and geometry tests passed. Local PostgreSQL import and replay remain unverified because the sandbox blocked both TCP and Unix socket connections. The local map now uses evenly spaced color stops at 0, 5, 50, 250 and 1,100 weekly detections for other human coronaviruses, 0, 5, 30, 120 and 550 for human metapneumovirus, and 0, 5, 40, 160 and 800 for parainfluenza. National and regional views share each weekly scale. Mexico’s cumulative state totals for these three diseases use a separate blue legend at 0, 3, 10, 40 and 400 detections. Counts and reporting dates are unchanged.
 
 ## Phase 9 production release and follow-up
 

@@ -121,6 +121,20 @@
   justify-content: space-between;
   margin-top: 0.2rem;
 }
+.key-ticks-nonlinear {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 0;
+}
+.key-ticks-nonlinear span {
+  width: max-content;
+  transform: translateX(-50%);
+}
+.key-ticks-nonlinear span:first-child {
+  transform: none;
+}
+.key-ticks-nonlinear span:last-child {
+  transform: translateX(-100%);
+}
 .key-secondary {
   border-top: 1px solid #ffffff24;
   margin-top: 0.65rem;
