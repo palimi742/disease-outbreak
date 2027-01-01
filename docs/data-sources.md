@@ -2,6 +2,10 @@
 
 This guide documents the currently published disease datasets, interpretation rules, source coverage, and manual preparation workflow. Coverage figures below describe the December 2026 source snapshots, not current live conditions. See [project status](project-status.md) for verification history and [surveillance contracts](surveillance-contracts.md) for the data model.
 
+## US respiratory detections in the Phase 9.1 local candidate
+
+[CDC NREVSS](https://data.cdc.gov/d/rgnm-fkqb) reports weekly laboratory detections for other human coronaviruses, human metapneumovirus and parainfluenza. Zoom into the US or search for an HHS region. The number represents the entire reporting region. The outlines cover the 50 states and DC. Territory participation may vary. These counts measure positive laboratory results, not unique patients or test positivity. Compare dates and testing coverage before interpreting differences. See the [selection rules](phase-9-source-review.md#phase-91-us-respiratory-regions).
+
 ## Influenza percentages
 
 **Worldwide test positivity** is the share of reported surveillance specimens positive for influenza. It is not the percentage of residents infected or a measure of your personal infection risk. Testing practices, surveillance populations, and reporting dates differ across sources.

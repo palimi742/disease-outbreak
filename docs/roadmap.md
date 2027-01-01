@@ -279,9 +279,10 @@ The owner confirmed the 15-disease production release works on December 30, 2026
 
 Prioritize improving the existing 15 diseases before adding new catalog entries. Seek verified national and regional sources for the United States, Canada and Mexico, then extend coverage across the other continents wherever official reports are available.
 
+- [x] Phase 9.1 local candidate adds ten US HHS regions per virus for other human coronaviruses, human metapneumovirus and parainfluenza. Verify local PostgreSQL replay before publication.
 - [ ] Cholera and acute watery diarrhoea: broaden national and subnational coverage beyond the limited current reporting set; preserve the distinction between cholera and combined AWD reporting.
 - [ ] Human bocavirus: investigate additional national and regional laboratory surveillance sources.
-- [ ] Other human coronaviruses: investigate US regional reporting and fill verified gaps in other countries. Do not mix seasonal coronavirus detections with SARS-CoV-2.
+- [ ] Other human coronaviruses: fill verified gaps in other countries. Do not mix seasonal coronavirus detections with SARS-CoV-2.
 - [ ] Rhinovirus: investigate Canadian and Mexican provincial/state reporting and US national/regional coverage. Keep combined rhinovirus/enterovirus measurements separately identified, not relabeled as rhinovirus-only detections.
 - [ ] Parainfluenza and human metapneumovirus: extend national and regional coverage, especially in North America.
 - [ ] RSV: investigate Mexican national and regional reports and other missing geographic coverage; keep detection counts distinct from test positivity.

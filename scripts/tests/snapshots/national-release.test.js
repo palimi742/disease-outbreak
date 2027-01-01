@@ -45,7 +45,7 @@ test(
     assert.equal(Object.keys(result.files).length, 134);
     assert.equal(
       release.bundles.reduce((n, b) => n + b.observations.length, 0),
-      1186,
+      1216,
     );
     for (const [key, value] of Object.entries(baseline.files))
       if (key !== "disease-catalog.json")

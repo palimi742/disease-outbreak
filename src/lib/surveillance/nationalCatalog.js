@@ -1,4 +1,9 @@
 // Registry metadata only. Availability comes from verified snapshot pairs.
+export const hhsPathogens = {
+  HCOV: "human_coronavirus",
+  HMPV: "metapneumovirus",
+  PIV: "parainfluenza",
+};
 export const detectionFields = {
   adenovirus: "ADENO",
   bocavirus: "BOCA",

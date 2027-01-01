@@ -93,3 +93,43 @@ test("A national fallback cannot become an international regional observation", 
     ),
   );
 });
+
+test("HHS regions replace US states only in snapshots with HHS observations", () => {
+  const mode = worldMode(
+    new Map([["US-HHS-6", { status: "reported", value: 0 }]]),
+  );
+  const zoom = globeAreasFor(mode, REGION_ZOOM_SCALE);
+  assert.equal(zoom.regions.length, 10);
+  assert.deepEqual(
+    mode.reported.map((a) => a.id),
+    ["US-HHS-6"],
+  );
+  const states = worldMode(new Map()).groups.get("840");
+  assert.deepEqual(
+    zoom.regions.flatMap((a) => a.properties.members).sort(),
+    states.map((a) => a.id).sort(),
+  );
+  for (const area of zoom.regions) {
+    const parts = states.filter((s) => area.properties.members.includes(s.id));
+    assert.ok(
+      Math.abs(geoArea(area) - parts.reduce((sum, s) => sum + geoArea(s), 0)) <
+        1e-10,
+    );
+    assert.ok(focusForArea(area));
+    assert.equal(
+      searchLocations(mode.searchAreas, area.properties.name)[0].id,
+      area.id,
+    );
+  }
+  assert.ok(!mode.searchAreas.some((a) => a.id === "US-TX"));
+  assert.ok(
+    zoom.regions
+      .find((a) => a.id === "US-HHS-6")
+      .properties.members.includes("US-TX"),
+  );
+  assert.ok(
+    worldMode(new Map([["US-TX", { status: "reported" }]])).reported.some(
+      (a) => a.id === "US-TX",
+    ),
+  );
+});

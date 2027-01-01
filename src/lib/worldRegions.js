@@ -1,3 +1,4 @@
+import { hhsRegions } from "./hhsRegions.js";
 import { continentByCode } from "./continents.js";
 import { feature } from "topojson-client";
 import topology from "../data/geography/world-regions.json" with { type: "json" };
@@ -11,14 +12,14 @@ export const worldRegions = [
 const parentIds = new Map(
   allCountries.map((area) => [countryCodeFor(area), String(area.id)]),
 );
-const groups = new Map();
-const parents = new Map();
+const baseGroups = new Map();
+const baseParents = new Map();
 for (const region of worldRegions) {
   const parent = parentIds.get(countryCodeFor(region));
   if (!parent) throw Error("Unknown country for " + region.id);
-  if (!groups.has(parent)) groups.set(parent, []);
-  groups.get(parent).push(region);
-  parents.set(region.id, parent);
+  if (!baseGroups.has(parent)) baseGroups.set(parent, []);
+  baseGroups.get(parent).push(region);
+  baseParents.set(region.id, parent);
 }
 const countryNames = new Map(
   allCountries.map((area) => [countryCodeFor(area), area.properties.name]),
@@ -38,17 +39,32 @@ const continents = Array.from(new Set(continentByCode.values()), (name) => ({
   countries: worldSearchAreas
     .filter(
       (a) =>
-        !parents.has(a.id) && continentByCode.get(countryCodeFor(a)) === name,
+        !baseParents.has(a.id) &&
+        continentByCode.get(countryCodeFor(a)) === name,
     )
     .sort((a, b) => a.properties.name.localeCompare(b.properties.name)),
 }));
+const usa = parentIds.get("USA");
+const regionalSearch = [
+  ...worldSearchAreas.filter((a) => baseParents.get(a.id) !== usa),
+  ...hhsRegions,
+];
+const regionalGroups = new Map(baseGroups).set(usa, hhsRegions);
+const regionalParents = new Map(baseParents);
+for (const state of baseGroups.get(usa)) regionalParents.delete(state.id);
+for (const area of hhsRegions) regionalParents.set(area.id, usa);
+
 export function worldMode(observations) {
+  const hhs = hhsRegions.some((area) => observations.has(area.id));
+  const groups = hhs ? regionalGroups : baseGroups;
+  const parents = hhs ? regionalParents : baseParents;
+  const searchAreas = hhs ? regionalSearch : worldSearchAreas;
   const split = new Set();
   for (const code of observations.keys()) {
     const parent = parents.get(code);
     if (parent) split.add(parent);
   }
-  const reported = worldSearchAreas
+  const reported = searchAreas
     .filter(
       (a) => parents.has(a.id) && observations.get(a.id)?.status === "reported",
     )
@@ -69,7 +85,7 @@ export function worldMode(observations) {
           .length ?? 0,
     })),
   }));
-  return { groups, split, parents, reported, coverage };
+  return { searchAreas, groups, split, parents, reported, coverage };
 }
 
 // The original three adapters use different observation formats and zoom rules.
@@ -81,7 +97,7 @@ export function extendPreview(view, selected) {
   for (const area of searchAreas) {
     const row = view.getObservation(area);
     if (!row) continue;
-    const regional = parents.has(area.id);
+    const regional = baseParents.has(area.id);
     if (
       regional &&
       (view.id === "influenza"

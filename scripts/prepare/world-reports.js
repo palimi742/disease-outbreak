@@ -1,3 +1,5 @@
+import { hhsPathogens } from "../../src/lib/surveillance/nationalCatalog.js";
+import { hhsRegions } from "../../src/lib/hhsRegions.js";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { csvParse, csvParseRows } from "d3";
@@ -13,7 +15,7 @@ function read(name, hash) {
   return bytes.toString();
 }
 const shapes = world.objects.regions.geometries;
-const known = new Set([...regions, ...shapes].map((s) => s.id));
+const known = new Set([...regions, ...shapes, ...hhsRegions].map((s) => s.id));
 function resolve(code) {
   if (known.has(code) || ["CAN", "USA", "MEX", "ZAF"].includes(code))
     return code;
@@ -83,6 +85,36 @@ function canadianRespiratory(add) {
     }
   }
 }
+// The pinned file leaves regional HMPV subtype blank. Other viruses
+// also have subtype-specific rows which must never enter the total.
+export function nrevssRegions(weekly, virus, national) {
+  const rows = weekly.filter(
+    (r) =>
+      r.Pathogen === virus &&
+      r.Level.startsWith("Region ") &&
+      r.Subtype === (virus === "HMPV" ? "" : "Combined Type"),
+  );
+  if (rows.length !== hhsRegions.length)
+    throw Error("Expected ten NREVSS regions");
+  const counts = {};
+  for (const [index, area] of hhsRegions.entries()) {
+    const matches = rows.filter((r) => r.Level === "Region " + (index + 1));
+    if (matches.length !== 1) throw Error("Missing or duplicate NREVSS region");
+    const { Tests, Detections, State } = matches[0];
+    if (
+      State !== "" ||
+      !/^\d+$/.test(Tests) ||
+      !/^\d+$/.test(Detections) ||
+      !Number.isSafeInteger(+Tests) ||
+      +Tests <= 0 ||
+      +Detections > +Tests
+    )
+      throw Error("Invalid regional NREVSS counts");
+    counts[area.id] = Number(Detections);
+  }
+  return reconcile(counts, national);
+}
+
 function usReports(add) {
   const csv = read(
     "nndss-2026-w51.csv",
@@ -136,9 +168,7 @@ function usReports(add) {
   const url = "https://data.cdc.gov/d/rgnm-fkqb";
   for (const [virus, id] of Object.entries({
     Adenovirus: "adenovirus",
-    HCOV: "human_coronavirus",
-    HMPV: "metapneumovirus",
-    PIV: "parainfluenza",
+    ...hhsPathogens,
     RSV: "rsv",
   })) {
     const matches = respiratory.filter(
@@ -156,6 +186,17 @@ function usReports(add) {
       Number(Detections) > Number(Tests)
     )
       throw Error("Invalid test counts");
+    if (Object.hasOwn(hhsPathogens, virus)) {
+      add(
+        id,
+        nrevssRegions(respiratory, virus, Number(Detections)),
+        "2026-12-06",
+        "2026-12-12",
+        "CDC NREVSS",
+        url,
+        "Weekly laboratory detections across the entire HHS reporting region. State counts are unavailable. Outlines show the 50 states and DC only. Participating laboratories may include territories.",
+      );
+    }
     const ratio = id === "rsv";
     add(
       id,
@@ -362,9 +403,11 @@ export function addWorldReports(files, ukReports) {
     "https://id-info.jihs.go.jp/surveillance/idwr/diseases/rubella/graph/2026/rube26-49.pdf",
     "Provisional rubella diagnoses in weeks 1–49 of 2026. The WHO country figure covers one month.",
   );
-  for (const id of ["adenovirus", "human_coronavirus", "metapneumovirus"])
+  for (const id of Object.values(hhsPathogens))
     files[id + ".json"].regionalNote =
-      "Zoom into Canada for weekly detections and Mexico for cumulative counts. Reporting periods vary.";
+      "Zoom into the US for weekly HHS region totals. Mexico shows cumulative detections. Dates vary.";
+  files["adenovirus.json"].regionalNote =
+    "Zoom into Canada for weekly detections and Mexico for cumulative counts. Reporting periods vary.";
   for (const [id, note] of Object.entries({
     west_nile:
       "Zoom into the US, Canada or Italy for regional reports. Dates and case definitions vary.",

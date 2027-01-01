@@ -70,6 +70,20 @@ Use the [earlier source review](phase-7-source-review.md) for COVID-19, mpox, ch
 
 Review the [WHO terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions), dataset-specific attribution and the calculated RSV measure before public distribution. Confirm the selected periods, inspect search, switching and details in a browser, and build a reviewed public projection. Keep source files and private bundles out of Git and public imports. Revalidate the PHAC promotion baseline before expanding the production catalog. No scheduled jobs or hosted database changes are part of this preview.
 
+## Phase 9.1 US respiratory regions
+
+The local candidate uses the existing checksum-pinned `data/raw/national/downloads/nrevss-20261230.csv` from [CDC NREVSS](https://data.cdc.gov/d/rgnm-fkqb). The selected MMWR week covers December 6–12, 2026. CDC posted the rows on December 28. Use the raw weekly Detections field. Exclude moving averages and individual subtype rows. Regional HMPV has an empty subtype while its national row uses Combined Type.
+
+| Series                    | Regional subtype | Regions | Regional sum | National |
+| ------------------------- | ---------------- | ------: | -----------: | -------: |
+| HCOV excluding SARS-CoV-2 | Combined Type    |      10 |        1,074 |    1,074 |
+| HMPV                      | Empty            |      10 |          532 |      532 |
+| PIV                       | Combined Type    |      10 |          783 |      783 |
+
+The map merges state and DC boundaries according to [HHS membership](https://www.hhs.gov/ohrp/education-and-outreach/educational-collaboration-with-ohrp/ohrp-educational-events-by-hhs-region/index.html). Territories have separate atlas entries. The file does not identify individual contributing territories in each regional total. Preserve the complete CDC value and avoid assigning it to any member jurisdiction. Keep the existing [CDC attribution and reuse terms](https://www.cdc.gov/other/agencymaterials.html).
+
+Run `npm run verify:national` to check the preview. Running `npm run prepare:national-release` now generates a local candidate with 1,216 observations across 42 bundles, 15 diseases and 134 resources. The December 30 figures below describe the earlier release. A new publication requires separate owner approval.
+
 ## Selected production release preparation (December 30)
 
 The project owner confirmed the intended reuse of the selected reported values, with no changes to original figures. This is an owner-reviewed extraction decision, not a claim of additional written authorization. Source dates remain unchanged. Calculations are labeled in the UI and retain available RSV test counts; the US state three-week averages are separate source-reported percentages. Mexico's grouped PCR detections and New York's combined counts retain their documented aggregation methods.

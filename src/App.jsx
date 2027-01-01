@@ -1,3 +1,4 @@
+import { hhsPathogens } from "./lib/surveillance/nationalCatalog.js";
 import useDataset from "./hooks/useDataset.js";
 import useDiseaseView from "./hooks/useDiseaseView.js";
 import { emptyGlobe } from "./lib/views/diseaseView.js";
@@ -36,6 +37,17 @@ function App() {
         selectedDisease={selectedDisease}
         onDiseaseSelect={(id) => {
           if (!catalog.data?.diseases.some((entry) => entry.id === id)) return;
+          // Retain selections only across compatible US reporting geographies.
+          const regionalUS =
+            selectedRegion?.properties.adm0_a3 === "USA" &&
+            (selectedRegion.properties.hhsRegion ||
+              selectedRegion.properties.iso_3166_2);
+          if (
+            regionalUS &&
+            Boolean(selectedRegion.properties.hhsRegion) !==
+              Object.values(hhsPathogens).includes(id)
+          )
+            setSelectedRegion(null);
           setSelectedDiseaseId(id);
           setLearnMoreOpen(false);
         }}

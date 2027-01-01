@@ -1,10 +1,14 @@
 # Project status
 
-Updated: 2026-12-30 (local date).
+Updated: 2027-01-01 (local date).
 
 ## Current goal
 
 Influenza, worldwide dengue, national WHO measles, US regional CDC measles and Canadian regional PHAC measles use shared observation contracts, with PostgreSQL persistence and a production frontend connected to Neon through the Vercel read API. Dynamic disease catalog and search (Phase 5) and reusable disease visualization (Phase 6) are complete and deployed. The Measles expansion milestone (Phase 7.8) is owner-verified in production. Phase 8.5 is complete. Phase 8.6 monitoring is complete. Phase 8.7 release verification is in progress. See the [database guide](../database/README.md) and [development roadmap](roadmap.md).
+
+## Phase 9.1 local candidate
+
+The January 1 candidate adds 30 [CDC NREVSS regional observations](phase-9-source-review.md#phase-91-us-respiratory-regions) for December 6–12, 2026. Preparation yields 1,216 selected observations, 15 diseases and 134 resources. The hosted release below remains unchanged. Preview, release and geometry tests passed. Local PostgreSQL import and replay remain unverified because the sandbox blocked both TCP and Unix socket connections. Map scale adjustments remain planned for Phase 9.5.
 
 ## Phase 9 production release and follow-up
 
@@ -12,7 +16,7 @@ The 12-disease expansion has a checksum-verified selected release preparation pa
 
 Local verification, lint, the production build, the loading budget and all 214 JavaScript tests passed. The production database plan and isolated Neon integration test could not connect from the agent environment due to DNS restrictions. No hosted data was changed during the agent-side preparation. The owner subsequently confirmed the isolated Neon release integration test passed and the 15-disease release works on the live website on December 30. See [release instructions](phase-9-source-review.md#selected-production-release-preparation-december-30).
 
-Production browser feedback identified sparse coverage for cholera/AWD and human bocavirus, saturated respiratory detection colors, missing US regional other-coronavirus coverage, missing Canadian and Mexican regional rhinovirus coverage, and other international reporting gaps. These are open follow-up tasks, not a deployment failure. See the [Phase 9 follow-up TODOs](roadmap.md#phase-9-follow-up-todo--data-coverage) for the coverage, visualization and release checklist. No further data or deployment changes have been made.
+Production browser feedback identified sparse coverage for cholera/AWD and human bocavirus, saturated respiratory detection colors, missing US regional other-coronavirus coverage, missing Canadian and Mexican regional rhinovirus coverage, and other international reporting gaps. These are open follow-up tasks, not a deployment failure. See the [Phase 9 follow-up TODOs](roadmap.md#phase-9-follow-up-todo--data-coverage) for the coverage, visualization and release checklist.
 
 ## Phase 9 local preview
 

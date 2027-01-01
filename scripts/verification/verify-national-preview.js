@@ -98,9 +98,9 @@ try {
       rsv: 56,
       adenovirus: 42,
       bocavirus: 28,
-      human_coronavirus: 41,
-      metapneumovirus: 41,
-      parainfluenza: 32,
+      human_coronavirus: 51,
+      metapneumovirus: 51,
+      parainfluenza: 42,
     };
     const mode = view.globe.geographyMode;
     const countries = view.coverage.flatMap((c) => c.countries);
@@ -111,7 +111,7 @@ try {
     );
     assert.equal(view.reported.length, expectedRegions[id] ?? 0);
     const zoomed = globeAreasFor(mode, REGION_ZOOM_SCALE);
-    const regional = regions.filter(
+    const regional = zoomed.regions.filter(
       (area) => view.globe.getAreaColor(area) !== NO_DATA_COLOR,
     );
     assert.equal(regional.length, expectedRegions[id] ?? 0, id);
@@ -119,6 +119,33 @@ try {
     for (const area of regional) {
       assert.ok(zoomed.regions.includes(area));
       assert.equal(focusScaleForGeography(area, 200, mode), REGION_ZOOM_SCALE);
+    }
+    const nationalTotal = {
+      human_coronavirus: 1074,
+      metapneumovirus: 532,
+      parainfluenza: 783,
+    }[id];
+    if (nationalTotal) {
+      const us = zoomed.regions.filter((a) => a.properties.adm0_a3 === "USA");
+      assert.equal(us.length, 10);
+      assert.equal(data.observations.get("USA").value, nationalTotal);
+      assert.equal(
+        us.reduce((sum, a) => sum + view.getObservation(a).value, 0),
+        nationalTotal,
+      );
+      for (const area of regions.filter(
+        (a) => a.properties.adm0_a3 === "USA",
+      )) {
+        assert.equal(view.getObservation(area), null);
+        assert.equal(view.globe.getAreaColor(area), NO_DATA_COLOR);
+      }
+      for (const area of us) {
+        assert.ok(area.properties.hhsRegion);
+        assert.deepEqual(view.getObservation(area).period, {
+          start: "2026-12-06",
+          end: "2026-12-12",
+        });
+      }
     }
     if (id === "west_nile") {
       for (const [code, value] of Object.entries({

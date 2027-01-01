@@ -1,3 +1,4 @@
+import { hhsRegions } from "../../src/lib/hhsRegions.js";
 import { createHash } from "node:crypto";
 import {
   acceptBundle,
@@ -14,7 +15,7 @@ import { publishedSnapshotPaths } from "../../src/lib/surveillance/publishedReso
 const digest = (value) =>
   createHash("sha256").update(canonical(value)).digest("hex");
 const areas = new Map(
-  worldSearchAreas.map((area) => [
+  [...worldSearchAreas, ...hhsRegions].map((area) => [
     area.properties.countryName ? area.id : countryCodeFor(area),
     area,
   ]),

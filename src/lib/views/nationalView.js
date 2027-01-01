@@ -183,7 +183,7 @@ export function buildNationalView(
       observation,
     },
   });
-  view.searchAreas = atlas?.worldSearchAreas;
+  view.searchAreas = data.geographyMode?.searchAreas ?? atlas?.worldSearchAreas;
   view.coverage = data.geographyMode?.coverage;
   view.reported = data.geographyMode?.reported;
   if (mexico) view.globe.getRegionalScope = mexicanScope;
